@@ -50,7 +50,37 @@ $$W_{\text{by}} = \int_{V_i}^{V_f} P\,dV$$
 <li>The work done on the gas is $W_{\text{on}} = -W_{\text{by}}$.</li>
 <p>The area depends on the <strong>path</strong>, not just the endpoints. Work is therefore not a state function.</p>
 <p>Common processes:</p>
-<p>| Process | Condition | Work by gas | |---|---|---| | Isobaric | $P$ constant | $P\,\Delta V$ | | Isochoric | $V$ constant | $0$ | | Isothermal (ideal gas) | $T$ constant | $nRT\ln\dfrac{V_f}{V_i}$ | | Adiabatic | $Q=0$ | $-\Delta U$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Process</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Condition</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Work by gas</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Isobaric</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$P$ constant</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$P\,\Delta V$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Isochoric</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$V$ constant</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$0$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Isothermal (ideal gas)</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$T$ constant</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$nRT\ln\dfrac{V_f}{V_i}$</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Adiabatic</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$Q=0$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$-\Delta U$</td>
+    </tr>
+  </tbody>
+</table>
 <p>For the isothermal case, $P = nRT/V$ is substituted into the integral.</p>
 <pre class="mermaid">flowchart LR
     A["State A: 2 atm, 1 L"] -->|"Isobaric expansion"| B["State B: 2 atm, 3 L"]

@@ -57,7 +57,32 @@ $$N_\gamma = (4.0\times10^{4}\ \text{MeV}^{-1})(0.662\ \text{MeV}) \approx 2.6\t
 <p>The crystal therefore emits about 26,000 photons for this single gamma ray. Pulse height is proportional to this number, so a 1.324 MeV gamma ray fully absorbed in the same crystal would produce a pulse twice as tall.</p>
 <h3 id="problem-solving-application-choosing-a-scintillator">Problem-solving application: choosing a scintillator</h3>
 <p>Different jobs call for different materials. Compare these properties:</p>
-<p>| Property | Why it matters | |---|---| | Light yield $Y$ | Higher yield gives more photons per MeV, so a more precise energy measurement | | Decay time | Shorter time allows higher count rates and timing precision | | Density and $Z$ | Higher values stop gamma rays more efficiently | | Emission wavelength | It must match the photodetector's sensitive range |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Property</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Why it matters</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Light yield $Y$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Higher yield gives more photons per MeV, so a more precise energy measurement</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Decay time</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Shorter time allows higher count rates and timing precision</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Density and $Z$</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Higher values stop gamma rays more efficiently</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Emission wavelength</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">It must match the photodetector's sensitive range</td>
+    </tr>
+  </tbody>
+</table>
 <p><strong>Scenario 1: PET scanner.</strong> It must time two gamma rays precisely and stop 511 keV photons efficiently. That calls for a dense, fast crystal such as LYSO, even though its light yield is lower than that of NaI(Tl).</p>
 <p><strong>Scenario 2: gamma spectroscopy of an unknown source.</strong> Here the goal is to separate nearby energy peaks. A high-yield crystal such as NaI(Tl) is the better choice, because more photons per MeV means a cleaner measurement of each pulse.</p>
 <p><strong>Scenario 3: low-cost survey meter for large areas.</strong> Energy detail matters less than coverage and price. A cheap plastic scintillator, which can be made in large sheets, is the practical choice.</p>

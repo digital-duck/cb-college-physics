@@ -61,7 +61,28 @@ $$I_{\text{rms}} = \sqrt{\langle I^2\rangle} = \frac{I_0}{\sqrt{2}} \approx 0.70
 <li>Fuses respond to heating, which depends on rms current, so a 10 A fuse leaves a reasonable margin.</li>
 <li>Check insulation ratings against the <em>peak</em> voltage, since breakdown depends on the maximum field: $V_0 = \sqrt{2}(240) \approx 339\ \text{V}$.</li>
 <p>The general strategy is to decide which quantity the problem cares about:</p>
-<p>| Concern | Use | |---|---| | Heating, power, fuse rating | rms values | | Insulation, component voltage limits | peak values | | Timing, phase, reversal rate | $f$, $T$, $\omega$ |</p>
+<table style="border-collapse: collapse; border: 1px solid #333;">
+  <thead>
+    <tr>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Concern</th>
+      <th style="border: 1px solid #333; padding: 6px 12px;">Use</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Heating, power, fuse rating</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">rms values</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Insulation, component voltage limits</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">peak values</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #333; padding: 6px 12px;">Timing, phase, reversal rate</td>
+      <td style="border: 1px solid #333; padding: 6px 12px;">$f$, $T$, $\omega$</td>
+    </tr>
+  </tbody>
+</table>
 <p><strong>Why AC?</strong> Transformers work only with changing magnetic flux, so AC voltage can be stepped up for low-loss transmission (power loss is $I^2R$, and higher voltage means lower current for the same power) and stepped down for safe use. This is the main reason AC dominates power grids.</p>
 <p><strong>Check yourself.</strong> An AC source has $I_0 = 3.0$ A. What is $I_{\text{rms}}$, and what power does it deliver to a 10 Ω resistor? ($I_{\text{rms}} \approx 2.12$ A; $P = I_{\text{rms}}^2R = 45$ W.)</p>
   </main>
