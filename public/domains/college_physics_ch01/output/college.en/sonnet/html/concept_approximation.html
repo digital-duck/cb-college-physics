@@ -75,12 +75,12 @@ nav.toc{position:relative;height:auto}}
     <h1 class="book-title">🌸 Approximation</h1>
     <section>
 <h2>🌸 Approximation</h2>
-<p><strong>Definition.</strong> In physics, an <em>approximation</em> is a deliberate simplification of a physical model that retains the essential behavior of a system while discarding contributions whose magnitudes fall below a chosen threshold of significance. Formally, if a quantity $Q$ depends on a small dimensionless parameter $\varepsilon \operatorname{ll} 1$, then retaining only the leading-order terms in a Taylor expansion,</p>
+<p><strong>Definition.</strong> In physics, an <em>approximation</em> is a deliberate simplification of a physical model that retains the essential behavior of a system while discarding contributions whose magnitudes fall below a chosen threshold of significance. Formally, if a quantity $Q$ depends on a small dimensionless parameter $\varepsilon \ll 1$, then retaining only the leading-order terms in a Taylor expansion,</p>
 $$
 Q(\varepsilon) \approx Q(0) + \varepsilon\,Q'(0) + \tfrac{1}{2}\varepsilon^2 Q''(0) + \cdots,
 $$
 <p>constitutes a <em>perturbative approximation</em>. The truncation is justified when the neglected terms are smaller than the experimental or contextual precision required. Physical approximations may also involve geometric idealization (point masses, ideal strings) or limiting cases (frictionless surfaces, massless ropes).</p>
-<p><strong>Worked Example.</strong> Consider a simple pendulum of length $L = 1.00\ \text{m}$ released from a small angle $\theta_0 = 5.00°$. The exact equation of motion is $\ddot{\theta} + (g/L)\sin\theta = 0$, which has no closed-form solution. Applying the small-angle approximation, $\sin\theta \approx \theta$ (valid when $\theta \operatorname{ll} 1\ \text{rad}$), the equation reduces to the simple harmonic form $\ddot{\theta} + (g/L)\theta = 0$, yielding the period</p>
+<p><strong>Worked Example.</strong> Consider a simple pendulum of length $L = 1.00\ \text{m}$ released from a small angle $\theta_0 = 5.00°$. The exact equation of motion is $\ddot{\theta} + (g/L)\sin\theta = 0$, which has no closed-form solution. Applying the small-angle approximation, $\sin\theta \approx \theta$ (valid when $\theta \ll 1\ \text{rad}$), the equation reduces to the simple harmonic form $\ddot{\theta} + (g/L)\theta = 0$, yielding the period</p>
 $$
 T = 2\pi\sqrt{\frac{L}{g}} = 2\pi\sqrt{\frac{1.00}{9.81}} \approx 2.007\ \text{s}.
 $$
