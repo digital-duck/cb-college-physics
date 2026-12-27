@@ -87,6 +87,18 @@
         "file": "output/college.zh/html/book_accuracy_zh.html",
         "model": "",
         "language": "zh"
+      },
+      {
+        "target": "significant_figures",
+        "file": "output/college.en/sonnet/html/book_significant_figures.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "significant_figures",
+        "file": "output/college.zh/sonnet/html/book_significant_figures_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -129,13 +141,6 @@
       {
         "name": "approximation",
         "label": "Approximation",
-        "file": "output/college.en/sonnet/html/concept_approximation.html",
-        "model": "sonnet",
-        "language": "en"
-      },
-      {
-        "name": "approximation",
-        "label": "Approximation",
         "file": "output/intro.en/html/concept_approximation.html",
         "model": "",
         "language": "en"
@@ -143,6 +148,13 @@
       {
         "name": "approximation",
         "label": "Approximation",
+        "file": "output/college.en/sonnet/html/concept_approximation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "approximation_zh",
+        "label": "Approximation Zh",
         "file": "output/college.zh/sonnet/html/concept_approximation_zh.html",
         "model": "sonnet",
         "language": "zh"
@@ -167,23 +179,9 @@
       {
         "name": "measurement",
         "label": "Measurement",
-        "file": "output/college.en/sonnet/html/concept_measurement.html",
-        "model": "sonnet",
-        "language": "en"
-      },
-      {
-        "name": "measurement",
-        "label": "Measurement",
         "file": "output/core.en/sonnet/html/concept_measurement.html",
         "model": "sonnet",
         "language": "en"
-      },
-      {
-        "name": "measurement",
-        "label": "Measurement",
-        "file": "output/college.zh/sonnet/html/concept_measurement_zh.html",
-        "model": "sonnet",
-        "language": "zh"
       },
       {
         "name": "measurement",
@@ -193,8 +191,22 @@
         "language": "zh"
       },
       {
-        "name": "observation",
-        "label": "Observation",
+        "name": "measurement",
+        "label": "Measurement",
+        "file": "output/college.en/sonnet/html/concept_measurement.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "measurement_zh",
+        "label": "Measurement Zh",
+        "file": "output/college.zh/sonnet/html/concept_measurement_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "observation_zh",
+        "label": "Observation Zh",
         "file": "output/college.zh/sonnet/html/concept_observation_zh.html",
         "model": "sonnet",
         "language": "zh"
@@ -219,13 +231,6 @@
       {
         "name": "order_of_magnitude",
         "label": "Order Of Magnitude",
-        "file": "output/college.en/sonnet/html/concept_order_of_magnitude.html",
-        "model": "sonnet",
-        "language": "en"
-      },
-      {
-        "name": "order_of_magnitude",
-        "label": "Order Of Magnitude",
         "file": "output/intro.en/html/concept_order_of_magnitude.html",
         "model": "",
         "language": "en"
@@ -233,6 +238,13 @@
       {
         "name": "order_of_magnitude",
         "label": "Order Of Magnitude",
+        "file": "output/college.en/sonnet/html/concept_order_of_magnitude.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "order_of_magnitude_zh",
+        "label": "Order Of Magnitude Zh",
         "file": "output/college.zh/sonnet/html/concept_order_of_magnitude_zh.html",
         "model": "sonnet",
         "language": "zh"
@@ -257,13 +269,6 @@
       {
         "name": "physical_quantity",
         "label": "Physical Quantity",
-        "file": "output/college.en/sonnet/html/concept_physical_quantity.html",
-        "model": "sonnet",
-        "language": "en"
-      },
-      {
-        "name": "physical_quantity",
-        "label": "Physical Quantity",
         "file": "output/intro.en/html/concept_physical_quantity.html",
         "model": "",
         "language": "en"
@@ -271,6 +276,13 @@
       {
         "name": "physical_quantity",
         "label": "Physical Quantity",
+        "file": "output/college.en/sonnet/html/concept_physical_quantity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "physical_quantity_zh",
+        "label": "Physical Quantity Zh",
         "file": "output/college.zh/sonnet/html/concept_physical_quantity_zh.html",
         "model": "sonnet",
         "language": "zh"
@@ -295,13 +307,27 @@
         "language": "en"
       },
       {
+        "name": "precision",
+        "label": "Precision",
+        "file": "output/college.en/sonnet/html/concept_precision.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "precision_zh",
+        "label": "Precision Zh",
+        "file": "output/college.zh/sonnet/html/concept_precision_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "scientific_law",
         "label": "Scientific Law",
         "file": "output/core.en/html/concept_scientific_law.html"
       },
       {
-        "name": "scientific_law",
-        "label": "Scientific Law",
+        "name": "scientific_law_zh",
+        "label": "Scientific Law Zh",
         "file": "output/college.zh/sonnet/html/concept_scientific_law_zh.html",
         "model": "sonnet",
         "language": "zh"
@@ -312,22 +338,22 @@
         "file": "output/core.en/html/concept_scientific_method.html"
       },
       {
-        "name": "scientific_method",
-        "label": "Scientific Method",
+        "name": "scientific_method_zh",
+        "label": "Scientific Method Zh",
         "file": "output/college.zh/sonnet/html/concept_scientific_method_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
       {
-        "name": "scientific_model",
-        "label": "Scientific Model",
+        "name": "scientific_model_zh",
+        "label": "Scientific Model Zh",
         "file": "output/college.zh/sonnet/html/concept_scientific_model_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
       {
-        "name": "scientific_theory",
-        "label": "Scientific Theory",
+        "name": "scientific_theory_zh",
+        "label": "Scientific Theory Zh",
         "file": "output/college.zh/sonnet/html/concept_scientific_theory_zh.html",
         "model": "sonnet",
         "language": "zh"
@@ -343,6 +369,20 @@
         "file": "output/intro.en/html/concept_significant_figures.html",
         "model": "",
         "language": "en"
+      },
+      {
+        "name": "significant_figures",
+        "label": "Significant Figures",
+        "file": "output/college.en/sonnet/html/concept_significant_figures.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "significant_figures_zh",
+        "label": "Significant Figures Zh",
+        "file": "output/college.zh/sonnet/html/concept_significant_figures_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       },
       {
         "name": "uncertainty",
@@ -388,8 +428,8 @@
         "language": "en"
       },
       {
-        "name": "units",
-        "label": "Units",
+        "name": "units_zh",
+        "label": "Units Zh",
         "file": "output/college.zh/sonnet/html/concept_units_zh.html",
         "model": "sonnet",
         "language": "zh"
@@ -860,9 +900,28 @@
         "file": "output/college.en/sonnet/html/book_projectile_motion_applications.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "acceleration",
+        "file": "output/college.en/sonnet/html/book_acceleration.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "acceleration",
+        "file": "output/college.zh/sonnet/html/book_acceleration_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
+      {
+        "name": "acceleration",
+        "label": "Acceleration",
+        "file": "output/college.en/sonnet/html/concept_acceleration.html",
+        "model": "sonnet",
+        "language": "en"
+      },
       {
         "name": "acceleration_due_to_gravity",
         "label": "Acceleration Due To Gravity",
@@ -874,6 +933,13 @@
         "name": "acceleration_due_to_gravity_zh",
         "label": "Acceleration Due To Gravity Zh",
         "file": "output/college.zh/sonnet/html/concept_acceleration_due_to_gravity_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "acceleration_zh",
+        "label": "Acceleration Zh",
+        "file": "output/college.zh/sonnet/html/concept_acceleration_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -1217,6 +1283,42 @@
         "file": "output/college.en/sonnet/html/book_newton_problem_solving_strategy.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "free_fall",
+        "file": "output/college.en/sonnet/html/book_free_fall.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "friction",
+        "file": "output/college.en/sonnet/html/book_friction.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "inertial_frame_of_reference",
+        "file": "output/college.en/sonnet/html/book_inertial_frame_of_reference.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "free_fall",
+        "file": "output/college.zh/sonnet/html/book_free_fall_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "friction",
+        "file": "output/college.zh/sonnet/html/book_friction_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "inertial_frame_of_reference",
+        "file": "output/college.zh/sonnet/html/book_inertial_frame_of_reference_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -1305,6 +1407,48 @@
         "language": "zh"
       },
       {
+        "name": "free_fall",
+        "label": "Free Fall",
+        "file": "output/college.en/sonnet/html/concept_free_fall.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "free_fall_zh",
+        "label": "Free Fall Zh",
+        "file": "output/college.zh/sonnet/html/concept_free_fall_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "friction",
+        "label": "Friction",
+        "file": "output/college.en/sonnet/html/concept_friction.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "friction_zh",
+        "label": "Friction Zh",
+        "file": "output/college.zh/sonnet/html/concept_friction_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "gravitational_acceleration",
+        "label": "Gravitational Acceleration",
+        "file": "output/college.en/sonnet/html/concept_gravitational_acceleration.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "gravitational_acceleration_zh",
+        "label": "Gravitational Acceleration Zh",
+        "file": "output/college.zh/sonnet/html/concept_gravitational_acceleration_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "inertia",
         "label": "Inertia",
         "file": "output/college.en/sonnet/html/concept_inertia.html",
@@ -1315,6 +1459,20 @@
         "name": "inertia_zh",
         "label": "Inertia Zh",
         "file": "output/college.zh/sonnet/html/concept_inertia_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "inertial_frame_of_reference",
+        "label": "Inertial Frame Of Reference",
+        "file": "output/college.en/sonnet/html/concept_inertial_frame_of_reference.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "inertial_frame_of_reference_zh",
+        "label": "Inertial Frame Of Reference Zh",
+        "file": "output/college.zh/sonnet/html/concept_inertial_frame_of_reference_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -1429,6 +1587,20 @@
         "file": "output/college.zh/sonnet/html/concept_velocity_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "weight",
+        "label": "Weight",
+        "file": "output/college.en/sonnet/html/concept_weight.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "weight_zh",
+        "label": "Weight Zh",
+        "file": "output/college.zh/sonnet/html/concept_weight_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "source": {
@@ -1502,6 +1674,18 @@
         "file": "output/college.en/sonnet/html/book_elasticity_in_biological_structures.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "hookes_law",
+        "file": "output/college.en/sonnet/html/book_hookes_law.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "hookes_law",
+        "file": "output/college.zh/sonnet/html/book_hookes_law_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -1642,6 +1826,20 @@
         "name": "friction_zh",
         "label": "Friction Zh",
         "file": "output/college.zh/sonnet/html/concept_friction_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "hookes_law",
+        "label": "Hookes Law",
+        "file": "output/college.en/sonnet/html/concept_hookes_law.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "hookes_law_zh",
+        "label": "Hookes Law Zh",
+        "file": "output/college.zh/sonnet/html/concept_hookes_law_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -1883,6 +2081,18 @@
         "file": "output/college.en/sonnet/html/book_satellite_orbits.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "arc_length",
+        "file": "output/college.en/sonnet/html/book_arc_length.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "arc_length",
+        "file": "output/college.zh/sonnet/html/book_arc_length_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -1925,6 +2135,20 @@
         "name": "angular_velocity_zh",
         "label": "Angular Velocity Zh",
         "file": "output/college.zh/sonnet/html/concept_angular_velocity_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "arc_length",
+        "label": "Arc Length",
+        "file": "output/college.en/sonnet/html/concept_arc_length.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "arc_length_zh",
+        "label": "Arc Length Zh",
+        "file": "output/college.zh/sonnet/html/concept_arc_length_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -2372,6 +2596,18 @@
         "file": "output/college.en/sonnet/html/book_nonrenewable_energy_sources.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "gravitational_potential_energy",
+        "file": "output/college.en/sonnet/html/book_gravitational_potential_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "gravitational_potential_energy",
+        "file": "output/college.zh/sonnet/html/book_gravitational_potential_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -2456,6 +2692,34 @@
         "name": "friction_zh",
         "label": "Friction Zh",
         "file": "output/college.zh/sonnet/html/concept_friction_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "gravitational_acceleration",
+        "label": "Gravitational Acceleration",
+        "file": "output/college.en/sonnet/html/concept_gravitational_acceleration.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "gravitational_acceleration_zh",
+        "label": "Gravitational Acceleration Zh",
+        "file": "output/college.zh/sonnet/html/concept_gravitational_acceleration_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "gravitational_potential_energy",
+        "label": "Gravitational Potential Energy",
+        "file": "output/college.en/sonnet/html/concept_gravitational_potential_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "gravitational_potential_energy_zh",
+        "label": "Gravitational Potential Energy Zh",
+        "file": "output/college.zh/sonnet/html/concept_gravitational_potential_energy_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -2932,9 +3196,53 @@
         "file": "output/college.en/sonnet/html/book_muscles_joints_statics.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "normal_force",
+        "file": "output/college.en/sonnet/html/book_normal_force.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "angular_velocity",
+        "file": "output/college.en/sonnet/html/book_angular_velocity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "normal_force",
+        "file": "output/college.zh/sonnet/html/book_normal_force_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "angular_velocity",
+        "file": "output/college.zh/sonnet/html/book_angular_velocity_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "dynamic_equilibrium",
+        "file": "output/college.zh/sonnet/html/book_dynamic_equilibrium_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
+      {
+        "name": "angular_velocity",
+        "label": "Angular Velocity",
+        "file": "output/college.en/sonnet/html/concept_angular_velocity.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "angular_velocity_zh",
+        "label": "Angular Velocity Zh",
+        "file": "output/college.zh/sonnet/html/concept_angular_velocity_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
       {
         "name": "center_of_gravity",
         "label": "Center Of Gravity",
@@ -2946,6 +3254,13 @@
         "name": "center_of_gravity_zh",
         "label": "Center Of Gravity Zh",
         "file": "output/college.zh/sonnet/html/concept_center_of_gravity_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "dynamic_equilibrium_zh",
+        "label": "Dynamic Equilibrium Zh",
+        "file": "output/college.zh/sonnet/html/concept_dynamic_equilibrium_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -3086,6 +3401,20 @@
         "name": "net_external_force_zh",
         "label": "Net External Force Zh",
         "file": "output/college.zh/sonnet/html/concept_net_external_force_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "normal_force",
+        "label": "Normal Force",
+        "file": "output/college.en/sonnet/html/concept_normal_force.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "normal_force_zh",
+        "label": "Normal Force Zh",
+        "file": "output/college.zh/sonnet/html/concept_normal_force_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -3269,6 +3598,42 @@
         "file": "output/college.en/sonnet/html/book_collisions_of_extended_bodies.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "linear_momentum",
+        "file": "output/college.en/sonnet/html/book_linear_momentum.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "gravitational_potential_energy",
+        "file": "output/college.en/sonnet/html/book_gravitational_potential_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "centripetal_acceleration",
+        "file": "output/college.en/sonnet/html/book_centripetal_acceleration.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "linear_momentum",
+        "file": "output/college.zh/sonnet/html/book_linear_momentum_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "gravitational_potential_energy",
+        "file": "output/college.zh/sonnet/html/book_gravitational_potential_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "centripetal_acceleration",
+        "file": "output/college.zh/sonnet/html/book_centripetal_acceleration_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -3297,6 +3662,20 @@
         "name": "angular_velocity_zh",
         "label": "Angular Velocity Zh",
         "file": "output/college.zh/sonnet/html/concept_angular_velocity_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "centripetal_acceleration",
+        "label": "Centripetal Acceleration",
+        "file": "output/college.en/sonnet/html/concept_centripetal_acceleration.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "centripetal_acceleration_zh",
+        "label": "Centripetal Acceleration Zh",
+        "file": "output/college.zh/sonnet/html/concept_centripetal_acceleration_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -3343,9 +3722,37 @@
         "language": "zh"
       },
       {
+        "name": "gravitational_potential_energy",
+        "label": "Gravitational Potential Energy",
+        "file": "output/college.en/sonnet/html/concept_gravitational_potential_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "gravitational_potential_energy_zh",
+        "label": "Gravitational Potential Energy Zh",
+        "file": "output/college.zh/sonnet/html/concept_gravitational_potential_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "gyroscopic_precession_zh",
         "label": "Gyroscopic Precession Zh",
         "file": "output/college.zh/sonnet/html/concept_gyroscopic_precession_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "linear_momentum",
+        "label": "Linear Momentum",
+        "file": "output/college.en/sonnet/html/concept_linear_momentum.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "linear_momentum_zh",
+        "label": "Linear Momentum Zh",
+        "file": "output/college.zh/sonnet/html/concept_linear_momentum_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -4121,6 +4528,12 @@
         "file": "output/college.en/sonnet/html/book_expansion_joints.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "critical_point",
+        "file": "output/college.zh/sonnet/html/book_critical_point_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -4128,6 +4541,13 @@
         "name": "boiling_zh",
         "label": "Boiling Zh",
         "file": "output/college.zh/sonnet/html/concept_boiling_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "critical_point_zh",
+        "label": "Critical Point Zh",
+        "file": "output/college.zh/sonnet/html/concept_critical_point_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -4177,6 +4597,20 @@
         "name": "linear_thermal_expansion_zh",
         "label": "Linear Thermal Expansion Zh",
         "file": "output/college.zh/sonnet/html/concept_linear_thermal_expansion_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "mass_zh",
+        "label": "Mass Zh",
+        "file": "output/college.zh/sonnet/html/concept_mass_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "mole_zh",
+        "label": "Mole Zh",
+        "file": "output/college.zh/sonnet/html/concept_mole_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -4233,6 +4667,13 @@
         "name": "temperature_zh",
         "label": "Temperature Zh",
         "file": "output/college.zh/sonnet/html/concept_temperature_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "thermal_equilibrium_zh",
+        "label": "Thermal Equilibrium Zh",
+        "file": "output/college.zh/sonnet/html/concept_thermal_equilibrium_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -4373,6 +4814,24 @@
         "file": "output/college.en/sonnet/html/book_calorimetry.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "internal_energy",
+        "file": "output/college.en/sonnet/html/book_internal_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "internal_energy",
+        "file": "output/college.zh/sonnet/html/book_internal_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "sublimation",
+        "file": "output/college.zh/sonnet/html/book_sublimation_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -4468,6 +4927,20 @@
         "language": "zh"
       },
       {
+        "name": "internal_energy",
+        "label": "Internal Energy",
+        "file": "output/college.en/sonnet/html/concept_internal_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "internal_energy_zh",
+        "label": "Internal Energy Zh",
+        "file": "output/college.zh/sonnet/html/concept_internal_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "kinetic_energy",
         "label": "Kinetic Energy",
         "file": "output/college.en/sonnet/html/concept_kinetic_energy.html",
@@ -4520,6 +4993,13 @@
         "name": "specific_heat_zh",
         "label": "Specific Heat Zh",
         "file": "output/college.zh/sonnet/html/concept_specific_heat_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "sublimation_zh",
+        "label": "Sublimation Zh",
+        "file": "output/college.zh/sonnet/html/concept_sublimation_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -5018,6 +5498,30 @@
         "file": "output/college.en/sonnet/html/book_earthquake_wave_detection.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "constructive_interference",
+        "file": "output/college.en/sonnet/html/book_constructive_interference.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "destructive_interference",
+        "file": "output/college.en/sonnet/html/book_destructive_interference.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "constructive_interference",
+        "file": "output/college.zh/sonnet/html/book_constructive_interference_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "destructive_interference",
+        "file": "output/college.zh/sonnet/html/book_destructive_interference_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -5043,6 +5547,20 @@
         "language": "zh"
       },
       {
+        "name": "constructive_interference",
+        "label": "Constructive Interference",
+        "file": "output/college.en/sonnet/html/concept_constructive_interference.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "constructive_interference_zh",
+        "label": "Constructive Interference Zh",
+        "file": "output/college.zh/sonnet/html/concept_constructive_interference_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "critical_damping_zh",
         "label": "Critical Damping Zh",
         "file": "output/college.zh/sonnet/html/concept_critical_damping_zh.html",
@@ -5053,6 +5571,20 @@
         "name": "damped_harmonic_motion_zh",
         "label": "Damped Harmonic Motion Zh",
         "file": "output/college.zh/sonnet/html/concept_damped_harmonic_motion_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "destructive_interference",
+        "label": "Destructive Interference",
+        "file": "output/college.en/sonnet/html/concept_destructive_interference.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "destructive_interference_zh",
+        "label": "Destructive Interference Zh",
+        "file": "output/college.zh/sonnet/html/concept_destructive_interference_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -5111,6 +5643,13 @@
         "file": "output/college.zh/sonnet/html/concept_equilibrium_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "force",
+        "label": "Force",
+        "file": "output/college.en/sonnet/html/concept_force.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "force_constant_zh",
@@ -5807,6 +6346,30 @@
         "file": "output/college.en/sonnet/html/book_lightning_rod.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "conservation_of_charge",
+        "file": "output/college.en/sonnet/html/book_conservation_of_charge.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "ion",
+        "file": "output/college.en/sonnet/html/book_ion.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "conservation_of_charge",
+        "file": "output/college.zh/sonnet/html/book_conservation_of_charge_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "ion",
+        "file": "output/college.zh/sonnet/html/book_ion_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -5842,6 +6405,20 @@
         "name": "conductor_zh",
         "label": "Conductor Zh",
         "file": "output/college.zh/sonnet/html/concept_conductor_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "conservation_of_charge",
+        "label": "Conservation Of Charge",
+        "file": "output/college.en/sonnet/html/concept_conservation_of_charge.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "conservation_of_charge_zh",
+        "label": "Conservation Of Charge Zh",
+        "file": "output/college.zh/sonnet/html/concept_conservation_of_charge_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -5944,6 +6521,20 @@
         "language": "zh"
       },
       {
+        "name": "ion",
+        "label": "Ion",
+        "file": "output/college.en/sonnet/html/concept_ion.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "ion_zh",
+        "label": "Ion Zh",
+        "file": "output/college.zh/sonnet/html/concept_ion_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "lightning_rod",
         "label": "Lightning Rod",
         "file": "output/college.en/sonnet/html/concept_lightning_rod.html",
@@ -5968,6 +6559,20 @@
         "name": "polarization_zh",
         "label": "Polarization Zh",
         "file": "output/college.zh/sonnet/html/concept_polarization_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "proton",
+        "label": "Proton",
+        "file": "output/college.en/sonnet/html/concept_proton.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "proton_zh",
+        "label": "Proton Zh",
+        "file": "output/college.zh/sonnet/html/concept_proton_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -6021,6 +6626,36 @@
         "file": "output/college.zh/sonnet/html/book_defibrillator_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "target": "work",
+        "file": "output/college.en/sonnet/html/book_work.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "conservation_of_energy",
+        "file": "output/college.en/sonnet/html/book_conservation_of_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "work",
+        "file": "output/college.zh/sonnet/html/book_work_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "conservation_of_energy",
+        "file": "output/college.zh/sonnet/html/book_conservation_of_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "polar_molecule",
+        "file": "output/college.zh/sonnet/html/book_polar_molecule_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -6028,7 +6663,8 @@
         "name": "capacitance",
         "label": "Capacitance",
         "file": "output/college.en/sonnet/html/concept_capacitance.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "capacitance_zh",
@@ -6041,7 +6677,8 @@
         "name": "capacitor",
         "label": "Capacitor",
         "file": "output/college.en/sonnet/html/concept_capacitor.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "capacitor_zh",
@@ -6051,10 +6688,39 @@
         "language": "zh"
       },
       {
+        "name": "conservation_of_energy",
+        "label": "Conservation Of Energy",
+        "file": "output/college.en/sonnet/html/concept_conservation_of_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "conservation_of_energy_zh",
+        "label": "Conservation Of Energy Zh",
+        "file": "output/college.zh/sonnet/html/concept_conservation_of_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "conservative_force",
+        "label": "Conservative Force",
+        "file": "output/college.en/sonnet/html/concept_conservative_force.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "conservative_force_zh",
+        "label": "Conservative Force Zh",
+        "file": "output/college.zh/sonnet/html/concept_conservative_force_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "coulomb_force",
         "label": "Coulomb Force",
         "file": "output/college.en/sonnet/html/concept_coulomb_force.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "coulomb_force_zh",
@@ -6067,7 +6733,8 @@
         "name": "defibrillator",
         "label": "Defibrillator",
         "file": "output/college.en/sonnet/html/concept_defibrillator.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "defibrillator_zh",
@@ -6080,7 +6747,8 @@
         "name": "electric_charge",
         "label": "Electric Charge",
         "file": "output/college.en/sonnet/html/concept_electric_charge.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "electric_charge_zh",
@@ -6090,16 +6758,25 @@
         "language": "zh"
       },
       {
+        "name": "electric_field_zh",
+        "label": "Electric Field Zh",
+        "file": "output/college.zh/sonnet/html/concept_electric_field_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "electric_potential",
         "label": "Electric Potential",
         "file": "output/college.en/sonnet/html/concept_electric_potential.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "electric_potential_energy",
         "label": "Electric Potential Energy",
         "file": "output/college.en/sonnet/html/concept_electric_potential_energy.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "electric_potential_energy_zh",
@@ -6119,7 +6796,8 @@
         "name": "energy_stored_in_capacitors",
         "label": "Energy Stored In Capacitors",
         "file": "output/college.en/sonnet/html/concept_energy_stored_in_capacitors.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "energy_stored_in_capacitors_zh",
@@ -6129,10 +6807,39 @@
         "language": "zh"
       },
       {
+        "name": "kinetic_energy",
+        "label": "Kinetic Energy",
+        "file": "output/college.en/sonnet/html/concept_kinetic_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "kinetic_energy_zh",
+        "label": "Kinetic Energy Zh",
+        "file": "output/college.zh/sonnet/html/concept_kinetic_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "polar_molecule_zh",
+        "label": "Polar Molecule Zh",
+        "file": "output/college.zh/sonnet/html/concept_polar_molecule_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "polarization_zh",
+        "label": "Polarization Zh",
+        "file": "output/college.zh/sonnet/html/concept_polarization_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "potential_difference",
         "label": "Potential Difference",
         "file": "output/college.en/sonnet/html/concept_potential_difference.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "potential_difference_zh",
@@ -6145,12 +6852,27 @@
         "name": "potential_energy",
         "label": "Potential Energy",
         "file": "output/college.en/sonnet/html/concept_potential_energy.html",
-        "model": "sonnet"
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "potential_energy_zh",
         "label": "Potential Energy Zh",
         "file": "output/college.zh/sonnet/html/concept_potential_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "work",
+        "label": "Work",
+        "file": "output/college.en/sonnet/html/concept_work.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "work_zh",
+        "label": "Work Zh",
+        "file": "output/college.zh/sonnet/html/concept_work_zh.html",
         "model": "sonnet",
         "language": "zh"
       }
@@ -6443,6 +7165,24 @@
         "file": "output/college.en/sonnet/html/book_ammeter.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "electric_charge",
+        "file": "output/college.en/sonnet/html/book_electric_charge.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "electric_charge",
+        "file": "output/college.zh/sonnet/html/book_electric_charge_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "capacitor",
+        "file": "output/college.zh/sonnet/html/book_capacitor_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -6482,6 +7222,20 @@
         "language": "zh"
       },
       {
+        "name": "capacitor_zh",
+        "label": "Capacitor Zh",
+        "file": "output/college.zh/sonnet/html/concept_capacitor_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "conservation_of_charge",
+        "label": "Conservation Of Charge",
+        "file": "output/college.en/sonnet/html/concept_conservation_of_charge.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "conservation_of_charge_zh",
         "label": "Conservation Of Charge Zh",
         "file": "output/college.zh/sonnet/html/concept_conservation_of_charge_zh.html",
@@ -6489,9 +7243,30 @@
         "language": "zh"
       },
       {
+        "name": "conservation_of_energy",
+        "label": "Conservation Of Energy",
+        "file": "output/college.en/sonnet/html/concept_conservation_of_energy.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
         "name": "conservation_of_energy_zh",
         "label": "Conservation Of Energy Zh",
         "file": "output/college.zh/sonnet/html/concept_conservation_of_energy_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "electric_charge",
+        "label": "Electric Charge",
+        "file": "output/college.en/sonnet/html/concept_electric_charge.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "electric_charge_zh",
+        "label": "Electric Charge Zh",
+        "file": "output/college.zh/sonnet/html/concept_electric_charge_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -8556,6 +9331,24 @@
         "file": "output/college.en/sonnet/html/book_spectroscopic_dispersion.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "speed_of_light",
+        "file": "output/college.en/sonnet/html/book_speed_of_light.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "speed_of_light",
+        "file": "output/college.zh/sonnet/html/book_speed_of_light_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "numerical_aperture",
+        "file": "output/college.zh/sonnet/html/book_numerical_aperture_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -8756,6 +9549,13 @@
         "language": "zh"
       },
       {
+        "name": "numerical_aperture_zh",
+        "label": "Numerical Aperture Zh",
+        "file": "output/college.zh/sonnet/html/concept_numerical_aperture_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "optical_activity_zh",
         "label": "Optical Activity Zh",
         "file": "output/college.zh/sonnet/html/concept_optical_activity_zh.html",
@@ -8789,6 +9589,13 @@
         "file": "output/college.zh/sonnet/html/concept_phase_change_on_reflection_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "polarization",
+        "label": "Polarization",
+        "file": "output/college.en/sonnet/html/concept_polarization.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "polarization_zh",
@@ -8840,6 +9647,20 @@
         "language": "zh"
       },
       {
+        "name": "speed_of_light",
+        "label": "Speed Of Light",
+        "file": "output/college.en/sonnet/html/concept_speed_of_light.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "speed_of_light_zh",
+        "label": "Speed Of Light Zh",
+        "file": "output/college.zh/sonnet/html/concept_speed_of_light_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "thin_film_interference",
         "label": "Thin Film Interference",
         "file": "output/college.en/sonnet/html/concept_thin_film_interference.html",
@@ -8852,6 +9673,13 @@
         "file": "output/college.zh/sonnet/html/concept_thin_film_interference_zh.html",
         "model": "sonnet",
         "language": "zh"
+      },
+      {
+        "name": "transverse_wave",
+        "label": "Transverse Wave",
+        "file": "output/college.en/sonnet/html/concept_transverse_wave.html",
+        "model": "sonnet",
+        "language": "en"
       },
       {
         "name": "transverse_wave_zh",
@@ -9153,6 +9981,24 @@
         "file": "output/college.en/sonnet/html/book_electron_microscope.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "ionizing_radiation",
+        "file": "output/college.en/sonnet/html/book_ionizing_radiation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "target": "ionizing_radiation",
+        "file": "output/college.zh/sonnet/html/book_ionizing_radiation_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "target": "heisenberg_uncertainty_principle",
+        "file": "output/college.zh/sonnet/html/book_heisenberg_uncertainty_principle_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -9241,6 +10087,27 @@
         "language": "zh"
       },
       {
+        "name": "heisenberg_uncertainty_principle_zh",
+        "label": "Heisenberg Uncertainty Principle Zh",
+        "file": "output/college.zh/sonnet/html/concept_heisenberg_uncertainty_principle_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "ionizing_radiation",
+        "label": "Ionizing Radiation",
+        "file": "output/college.en/sonnet/html/concept_ionizing_radiation.html",
+        "model": "sonnet",
+        "language": "en"
+      },
+      {
+        "name": "ionizing_radiation_zh",
+        "label": "Ionizing Radiation Zh",
+        "file": "output/college.zh/sonnet/html/concept_ionizing_radiation_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
         "name": "momentum",
         "label": "Momentum",
         "file": "output/college.en/sonnet/html/concept_momentum.html",
@@ -9265,6 +10132,13 @@
         "name": "particle_wave_duality_zh",
         "label": "Particle Wave Duality Zh",
         "file": "output/college.zh/sonnet/html/concept_particle_wave_duality_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "photoelectric_effect_zh",
+        "label": "Photoelectric Effect Zh",
+        "file": "output/college.zh/sonnet/html/concept_photoelectric_effect_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -9307,6 +10181,13 @@
         "name": "planck_constant_zh",
         "label": "Planck Constant Zh",
         "file": "output/college.zh/sonnet/html/concept_planck_constant_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "probability_distribution_zh",
+        "label": "Probability Distribution Zh",
+        "file": "output/college.zh/sonnet/html/concept_probability_distribution_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -9418,6 +10299,12 @@
         "file": "output/college.en/sonnet/html/book_millikan_oil_drop_experiment.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "rydberg_formula",
+        "file": "output/college.zh/sonnet/html/book_rydberg_formula_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -9677,6 +10564,13 @@
         "name": "quantized_orbits_zh",
         "label": "Quantized Orbits Zh",
         "file": "output/college.zh/sonnet/html/concept_quantized_orbits_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "rydberg_formula_zh",
+        "label": "Rydberg Formula Zh",
+        "file": "output/college.zh/sonnet/html/concept_rydberg_formula_zh.html",
         "model": "sonnet",
         "language": "zh"
       },
@@ -10095,6 +10989,12 @@
         "file": "output/college.en/sonnet/html/book_nuclear_power_reactor.html",
         "model": "sonnet",
         "language": "en"
+      },
+      {
+        "target": "half_life",
+        "file": "output/college.zh/sonnet/html/book_half_life_zh.html",
+        "model": "sonnet",
+        "language": "zh"
       }
     ],
     "generated_concepts": [
@@ -10186,6 +11086,13 @@
         "name": "fission_bomb_zh",
         "label": "Fission Bomb Zh",
         "file": "output/college.zh/sonnet/html/concept_fission_bomb_zh.html",
+        "model": "sonnet",
+        "language": "zh"
+      },
+      {
+        "name": "half_life_zh",
+        "label": "Half Life Zh",
+        "file": "output/college.zh/sonnet/html/concept_half_life_zh.html",
         "model": "sonnet",
         "language": "zh"
       },

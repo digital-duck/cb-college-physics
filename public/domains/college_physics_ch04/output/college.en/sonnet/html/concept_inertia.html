@@ -51,11 +51,11 @@ a_{\text{light}} = \frac{30\ \text{N}}{15\ \text{kg}} = 2.0\ \text{m/s}^2, \qqua
 $$
 <p>The heavier cart accelerates four times more slowly, even though the applied force is identical — a direct demonstration that mass quantifies inertia.</p>
 <p><strong>Problem-solving application.</strong> Inertia reasoning is essential whenever you must find a missing force, mass, or acceleration in a system. Suppose a $1200\ \text{kg}$ car decelerates uniformly from $25\ \text{m/s}$ to rest in $5.0\ \text{s}$. First find the acceleration: $a = \Delta v/\Delta t = (0 - 25)/5.0 = -5.0\ \text{m/s}^2$. Then apply $F_{\text{net}} = ma = (1200)(-5.0) = -6000\ \text{N}$, meaning a net braking force of $6000\ \text{N}$ acted opposite to the car's motion. This two-step pattern — extract kinematics, then apply $F = ma$ — is the standard method for connecting observed motion to the forces (and the inertia) producing it, underlying problems from seatbelt design to rocket propulsion.</p>
-<pre><code>flowchart LR
-    A["Object at rest or constant velocity"] --&gt; B{"Net external force applied?"}
-    B -- No --&gt; A
-    B -- Yes --&gt; C["Acceleration a = F_net / m"]
-    C --&gt; D["Larger mass -&gt; smaller acceleration&lt;br/&gt;(greater inertia)"]</code></pre>
+<pre class="mermaid">flowchart LR
+    A["Object at rest or constant velocity"] --> B{"Net external force applied?"}
+    B -- No --> A
+    B -- Yes --> C["Acceleration a = F_net / m"]
+    C --> D["Larger mass -> smaller acceleration<br/>(greater inertia)"]</pre>
 <p><em>How Newton's First Law (no net force → no change in motion) connects to the Second Law, showing mass as the measure of inertial resistance to acceleration.</em></p>
   </main>
   <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch4: Dynamics: Force and Newton's Laws of Motion (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>

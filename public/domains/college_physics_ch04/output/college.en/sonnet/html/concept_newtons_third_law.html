@@ -50,9 +50,9 @@ $$\vec{F}_{A \to B} = -\vec{F}_{B \to A}$$
 $$a_1 = \frac{300\,\text{N}}{60\,\text{kg}} = 5\,\text{m/s}^2, \qquad a_2 = \frac{300\,\text{N}}{90\,\text{kg}} \approx 3.33\,\text{m/s}^2$$
 <p>The lighter skater recoils faster — same force, different response, because mass differs.</p>
 <p><strong>Problem-solving application.</strong> The law's power is in isolating one object at a time. To find the $60\,\text{kg}$ skater's motion, you only need the force acting <em>on</em> that skater — the $300\,\text{N}$ push from the other skater — and you apply $F = ma$ to that skater alone. You do not need to also track the reaction force the first skater exerts back, since that force acts on the <em>other</em> skater and belongs to a separate calculation. This is the standard technique in any multi-body problem: consider one object, list only the forces acting on it, and solve. A common student error is combining both members of an action-reaction pair into the same calculation — this always makes the forces cancel incorrectly and predicts zero net force where none exists. The fix is procedural, not conceptual: before solving, ask "which single object am I analyzing right now?" and discard every force that acts on anything else.</p>
-<pre><code>flowchart LR
-    A["Body A"] -- "Force on B (action)" --&gt; B["Body B"]
-    B -- "Force on A (reaction)" --&gt; A</code></pre>
+<pre class="mermaid">flowchart LR
+    A["Body A"] -- "Force on B (action)" --> B["Body B"]
+    B -- "Force on A (reaction)" --> A</pre>
 <p><em>The action force and its reaction force act on two different bodies simultaneously, equal in magnitude and opposite in direction.</em></p>
   </main>
   <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch4: Dynamics: Force and Newton's Laws of Motion (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>

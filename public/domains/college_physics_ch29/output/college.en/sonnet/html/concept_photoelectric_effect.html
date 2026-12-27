@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photoelectric Effect | College Physics Ch29</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="photoelectric-effect">Photoelectric Effect</h2>
+<p><strong>Definition.</strong> The photoelectric effect is the ejection of electrons from a metal surface when light strikes it. Recall that light delivers energy in packets called photons, each with energy $E = hf$, where $h = 6.63\times10^{-34}\ \text{J·s}$ is Planck's constant and $f$ is the light's frequency. One electron absorbs one photon. The new idea here is the metal's <strong>work function</strong> $\phi$: the minimum energy needed to free an electron from its surface. Energy conservation gives Einstein's photoelectric equation:</p>
+$$KE_{\max} = hf - \phi$$
+<p>Here $KE_{\max}$ is the kinetic energy of the fastest ejected electrons. Emission requires $hf \ge \phi$, or equivalently $f \ge \phi/h$.</p>
+<p>Frequency and intensity play different roles. Frequency sets the energy of <em>each</em> photon, and therefore $KE_{\max}$. Intensity at a fixed frequency sets the <em>number</em> of photons arriving per second, and therefore the number of electrons ejected per second. Even bright light ejects essentially no electrons if each photon's energy is less than $\phi$.</p>
+<pre class="mermaid">flowchart TD
+    A["Photon with energy hf hits metal"] --> B{"Is hf at least the work function?"}
+    B -- No --> C["No electron emitted"]
+    B -- Yes --> D["Electron can be emitted"]
+    D --> E["Maximum KE = hf minus work function"]</pre>
+<p><em>A photon's energy determines whether an electron can escape and how much kinetic energy it can have.</em></p>
+<p><strong>Worked example.</strong> Ultraviolet light of wavelength $\lambda = 250\ \text{nm}$ strikes sodium ($\phi = 2.28\ \text{eV}$). Find $KE_{\max}$.</p>
+<p>A convenient shortcut is $hc = 1240\ \text{eV·nm}$, where $c$ is the speed of light.</p>
+$$E = \frac{hc}{\lambda} = \frac{1240}{250} = 4.96\ \text{eV}$$
+$$KE_{\max} = 4.96 - 2.28 = 2.68\ \text{eV}$$
+<p>The longest wavelength that can eject electrons from sodium is $1240/2.28 = 544\ \text{nm}$.</p>
+<p><strong>Problem-solving application.</strong> Under $400\ \text{nm}$ light, a reverse voltage of $1.00\ \text{V}$ is just enough to stop the fastest electrons from a certain metal. Find its work function. What happens if the intensity doubles?</p>
+<p><em>Solution:</em></p>
+<li>Photon energy: $1240/400 = 3.10\ \text{eV}$.</li>
+<li>Stopping an electron with $1.00\ \text{V}$ means $KE_{\max} = 1.00\ \text{eV}$.</li>
+<li>Work function: $\phi = 3.10 - 1.00 = 2.10\ \text{eV}$.</li>
+<li>Doubling the intensity doubles the photon arrival rate, so the current from ejected electrons ideally doubles (with no reverse voltage). The voltage needed to stop them stays at $1.00\ \text{V}$.</li>
+<p><strong>Strategy:</strong> Convert wavelength to photon energy, subtract the work function, and treat intensity as affecting only the electron <em>count</em>.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch29: Quantum Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
