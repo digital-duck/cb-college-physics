@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loudness | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="loudness">Loudness</h2>
+<p><strong>Loudness</strong> is the perceived strength of a sound. It depends on both physical intensity and frequency. Intensity $I$ (in $\text{W/m}^2$) is usually expressed as a level in decibels:</p>
+$$\beta = 10\log_{10}\!\left(\frac{I}{I_0}\right), \qquad I_0 = 10^{-12}\ \text{W/m}^2$$
+<p>Because the ear is not equally sensitive at all frequencies, equal decibel levels need not sound equally loud. The <strong>loudness level</strong> $L_N$, in <strong>phons</strong>, corrects for this: a sound has a loudness level of $L_N$ phons if listeners judge it as loud as a 1000 Hz tone at $L_N$ dB. Curves of constant phon value across frequencies are called <em>equal-loudness contours</em>.</p>
+<p>Phons rank sounds but do not give ratios: 80 phons does not sound twice as loud as 40 phons. For that we use <strong>loudness</strong> $S$ in <strong>sones</strong>. For $L_N \geq 40$ phons, the empirical rule is</p>
+$$S = 2^{(L_N - 40)/10}$$
+<p>Each increase of 10 phons doubles the perceived loudness.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Which sounds louder: a 100 Hz tone at 62 dB or a 1000 Hz tone at 60 dB?</p>
+<li>From the standard equal-loudness contours, a 100 Hz tone at about 62 dB has $L_N \approx 40$ phons.</li>
+<li>By definition, the 1000 Hz tone at 60 dB has $L_N = 60$ phons.</li>
+<li>Convert to sones: $S_{100} = 2^0 = 1$ and $S_{1000} = 2^2 = 4$.</li>
+<p>The 1000 Hz tone sounds about <strong>four times as loud</strong>, even though its level is 2 dB <em>lower</em>.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>One violin playing a 1000 Hz note produces 70 dB at your seat. How many violins, each equally intense, are needed to sound twice as loud?</p>
+<p><strong>Translate perception into level.</strong> Twice the loudness means $+10$ phons. At 1000 Hz, that is $+10$ dB, for a target of 80 dB.</p>
+<p><strong>Translate level into intensity.</strong> Independent (incoherent) sources add in intensity, so $N$ violins give $I_N = NI_1$. Therefore</p>
+$$\Delta\beta = 10\log_{10}N = 10 \implies N = 10$$
+<p>You need <strong>ten violins</strong>, not two. Two violins add only $10\log_{10}2 \approx 3$ dB, making the sound about $2^{0.3} \approx 1.23$ times as loud.</p>
+<p>This reflects an approximate power law, $S \propto I^{0.3}$. The same reasoning applies to audio equipment: doubling perceived loudness takes roughly ten times the acoustic power. When solving such problems, check the frequency first, convert to phons, then to sones, and only then compare. Remember that these rules describe an average listener and are most direct for single steady tones; complex sounds require more detailed models.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

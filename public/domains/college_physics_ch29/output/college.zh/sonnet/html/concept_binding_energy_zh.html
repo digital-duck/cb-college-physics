@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Binding Energy | College Physics Ch29</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="binding-energy">Binding Energy</h2>
+<p><strong>结合能</strong>（binding energy，记作 $BE$）是把一个电子从材料中移出所需的<strong>最小</strong>能量：</p>
+$$BE = hf_0$$
+<p>其中 $h = 6.63\times10^{-34}\ \text{J·s} = 4.14\times10^{-15}\ \text{eV·s}$ 为普朗克常量，$f_0$ 为<strong>阈值频率</strong>。对金属而言，它通常称为<strong>逸出功</strong>。（它与核物理中的“原子核结合能”是不同的概念。）</p>
+<p>在光电效应中，一个光子把能量 $hf$ 整份交给一个电子。由能量守恒，束缚最松的电子逸出时动能最大：</p>
+$$KE_{\max} = hf - BE = h(f - f_0)$$
+<p>当 $f<f_0$ 时，单个光子能量不足，即使增大光强也通常无法打出电子。光强决定每秒到达的光子数，而不是每个光子的能量。</p>
+<h3 id="例题">例题</h3>
+<p>钠的 $BE = 2.28\ \text{eV}$，用波长 $400\ \text{nm}$ 的光照射。求阈值频率和光电子的最大速率。</p>
+<p><strong>阈值频率：</strong></p>
+$$f_0 = \frac{BE}{h} = \frac{2.28}{4.14\times10^{-15}} \approx 5.51\times10^{14}\ \text{Hz}$$
+<p><strong>最大动能</strong>（利用 $hc \approx 1240\ \text{eV·nm}$）：</p>
+$$KE_{\max} = \frac{1240}{400} - 2.28 = 0.82\ \text{eV}$$
+<p><strong>最大速率</strong>（先换算为焦耳）：</p>
+$$v_{\max} = \sqrt{\frac{2KE_{\max}}{m_e}} = \sqrt{\frac{2(0.82)(1.60\times10^{-19})}{9.11\times10^{-31}}} \approx 5.4\times10^{5}\ \text{m/s}$$
+<h3 id="解题应用-由实验数据反推材料性质">解题应用：由实验数据反推材料性质</h3>
+<p><strong>问题：</strong> 对某未知金属，入射光频率为 $7.0\times10^{14}\ \text{Hz}$ 和 $10.0\times10^{14}\ \text{Hz}$ 时，遏止电压分别为 $0.80\ \text{V}$ 和 $2.04\ \text{V}$。求 $h$、$BE$ 和 $f_0$。</p>
+<p><strong>思路：</strong> 遏止电压 $V_s$ 恰好能阻止最快的电子，故 $eV_s = KE_{\max}$，即</p>
+$$V_s = \frac{h}{e}f - \frac{BE}{e}$$
+<p>$V_s$ 对 $f$ 的图像是一条直线：斜率为 $h/e$，与横轴的交点为 $f_0$。</p>
+<p><strong>求解：</strong></p>
+$$\frac{h}{e} = \frac{2.04-0.80}{(10.0-7.0)\times10^{14}} \approx 4.13\times10^{-15}\ \text{V·s}$$
+<p>因此 $h \approx 4.13\times10^{-15}\ \text{eV·s}$。代入第一组数据：</p>
+$$BE = (4.13\times10^{-15})(7.0\times10^{14}) - 0.80 \approx 2.09\ \text{eV}$$
+$$f_0 = \frac{BE}{h} \approx 5.1\times10^{14}\ \text{Hz}$$
+<p><strong>检验与推广：</strong> 更换金属只改变直线的截距，不改变斜率，因为 $h/e$ 是普适常量。若你算出的斜率明显偏离该值，应检查单位或实验数据。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch29: Quantum Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

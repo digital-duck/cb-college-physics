@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenzs Law | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="lenzs-law">Lenzs Law</h2>
+<p><strong>楞次定律</strong>：感应电动势驱动的电流，其磁场总是<strong>阻碍引起它的磁通量变化</strong>。它就是法拉第定律中负号的物理含义：</p>
+$$\mathcal{E}=-N\frac{d\Phi_B}{dt},\qquad \Phi_B=\int \vec{B}\cdot d\vec{A}$$
+<p>注意，阻碍的是磁通量的<strong>变化</strong>，而不是磁场本身。磁通量增加时，感应磁场与原磁场反向；磁通量减少时，两者同向。这是能量守恒的要求：假如感应电流反而助长变化，微小的扰动就会使电流不断自我增强，凭空产生能量。</p>
+<p>判断方向分三步：① 确定原磁通量的方向及增减；② 确定感应磁场的方向；③ 用右手螺旋定则确定电流方向。</p>
+<h3 id="例题">例题</h3>
+<p>半径 $0.10\ \text{m}$、电阻 $2.0\ \Omega$ 的单匝圆线圈平放在纸面上。垂直纸面向里的匀强磁场在 $0.20\ \text{s}$ 内从 $0.50\ \text{T}$ 均匀减至 $0.10\ \text{T}$。求感应电流。</p>
+<p><strong>大小：</strong></p>
+$$|\mathcal{E}|=\pi r^2\left|\frac{\Delta B}{\Delta t}\right|=\pi(0.10)^2(2.0)\approx 0.063\ \text{V}$$
+$$I=\frac{|\mathcal{E}|}{R}\approx 0.031\ \text{A}$$
+<p><strong>方向：</strong> 向里的磁通量在减少，所以感应磁场也向里，以“补充”减少的部分。由右手定则，电流沿<strong>顺时针</strong>方向。</p>
+<h3 id="解题应用-下落导体棒的终端速度">解题应用：下落导体棒的终端速度</h3>
+<p>长 $L=0.50\ \text{m}$、质量 $m=0.020\ \text{kg}$ 的水平导体棒，沿两条竖直光滑导轨下落并构成回路，总电阻 $R=0.50\ \Omega$。匀强磁场 $B=0.40\ \text{T}$ 垂直于回路平面。</p>
+<p><strong>分析：</strong> 棒下落使回路面积改变。由楞次定律，感应电流受到的安培力必定阻碍这一运动，因此方向<strong>向上</strong>，无需先判断电流方向。</p>
+<p>由 $\mathcal{E}=BLv$ 和 $I=BLv/R$，得</p>
+$$m\frac{dv}{dt}=mg-\frac{B^2L^2}{R}v$$
+<p>当加速度为零时，达到终端速度：</p>
+$$v_t=\frac{mgR}{B^2L^2}=\frac{(0.020)(9.8)(0.50)}{(0.40)^2(0.50)^2}=2.45\ \text{m/s}$$
+<p><strong>能量检验：</strong> 重力功率 $mgv_t\approx 0.48\ \text{W}$，电阻发热功率 $(BLv_t)^2/R\approx 0.48\ \text{W}$。两者相等，说明减少的重力势能全部转化为焦耳热。</p>
+<p><strong>练习：</strong> 若电阻加倍，终端速度如何变化？若回路断开呢？（答：加倍；断开后没有电流和安培力，棒以 $g$ 做匀加速运动。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

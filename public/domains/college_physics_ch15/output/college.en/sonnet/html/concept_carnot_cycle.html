@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carnot Cycle | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="carnot-cycle">Carnot Cycle</h2>
+<p><strong>Definition.</strong> A <em>Carnot cycle</em> is a reversible cycle operating between a hot reservoir at $T_H$ and a cold reservoir at $T_C$ (in kelvin). For an ideal gas, it has four stages:</p>
+<li><strong>Isothermal expansion</strong> at $T_H$: the gas absorbs heat $Q_H$.</li>
+<li><strong>Adiabatic expansion</strong>: with no heat flow, the gas cools to $T_C$.</li>
+<li><strong>Isothermal compression</strong> at $T_C$: the gas rejects heat of magnitude $Q_C$.</li>
+<li><strong>Adiabatic compression</strong>: the gas warms back to $T_H$.</li>
+<p><strong>Efficiency theorem.</strong> $\eta = W/Q_H = 1 - T_C/T_H$.</p>
+<p><em>Proof.</em> The internal energy of an ideal gas depends only on $T$, so on each isotherm the heat equals the work:</p>
+$$Q_H = nRT_H\ln\frac{V_2}{V_1},\qquad Q_C = nRT_C\ln\frac{V_3}{V_4}$$
+<p>The adiabats satisfy $TV^{\gamma-1}=\text{const}$, so $T_HV_2^{\gamma-1}=T_CV_3^{\gamma-1}$ and $T_HV_1^{\gamma-1}=T_CV_4^{\gamma-1}$. Dividing gives $V_2/V_1=V_3/V_4$. Hence $Q_C/Q_H=T_C/T_H$, and since $W=Q_H-Q_C$, the result follows. $\blacksquare$</p>
+<p><strong>Carnot's theorem</strong> states that no engine operating between the same two reservoirs can be more efficient. If one were, it could drive a reversed Carnot engine, and the pair's only net effect would be to move heat from cold to hot, violating the second law.</p>
+<pre class="mermaid">flowchart LR
+    A["State 1"] -->|"Isothermal expansion at T_H, Q_H in"| B["State 2"]
+    B -->|"Adiabatic expansion"| C["State 3"]
+    C -->|"Isothermal compression at T_C, Q_C out"| D["State 4"]
+    D -->|"Adiabatic compression"| A</pre>
+<p><em>The four reversible stages of the Carnot cycle.</em></p>
+<p><strong>Worked example.</strong> An engine runs between $600\ \text{K}$ and $300\ \text{K}$, absorbing $1000\ \text{J}$ per cycle. Then $\eta = 1-300/600 = 0.50$, so $W=500\ \text{J}$ and $Q_C=500\ \text{J}$.</p>
+<p><strong>Problem-solving application.</strong> An inventor claims an engine takes in $800\ \text{J}$ at $500\ \text{K}$, rejects heat at $350\ \text{K}$, and delivers $300\ \text{J}$ of work. Is this possible?</p>
+<li>Find the limit: $\eta_{\max}=1-350/500=0.30$.</li>
+<li>Find the maximum work: $0.30\times800=240\ \text{J}$.</li>
+<li>Compare: the claimed efficiency is $300/800=0.375>0.30$, so the claim is <strong>impossible</strong>.</li>
+<p>Now consider a design choice for this $500\ \text{K}/350\ \text{K}$ engine. Raising $T_H$ by $50\ \text{K}$ gives $\eta = 1-350/550\approx0.364$. Lowering $T_C$ by $50\ \text{K}$ gives $\eta = 1-300/500=0.400$. Cooling the cold side helps more, although in practice the surroundings limit how low $T_C$ can go.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

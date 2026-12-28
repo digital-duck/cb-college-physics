@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="physics">Physics</h2>
+<p><strong>物理学</strong>研究物质、能量、空间与时间及其相互作用，目标是用尽可能少的基本规律解释尽可能多的现象。它的工作方式是：把真实问题简化为<strong>模型</strong>（如质点、无摩擦表面），用数学表达规律，推出可检验的预言，再由实验裁决。任何定律都有适用范围，例如牛顿力学在接近光速或原子尺度时就不再准确。</p>
+<p>经典力学的核心是牛顿第二定律：</p>
+$$F = m\frac{d^2x}{dt^2}$$
+<p>由它可以导出强有力的<strong>守恒定律</strong>。设一维运动中的力只依赖位置，并定义势能 $U(x)$ 满足 $F=-dU/dx$，则</p>
+$$\frac{d}{dt}\left(\frac12 mv^2+U\right)=v\left(m\frac{dv}{dt}+\frac{dU}{dx}\right)=v\,(ma-F)=0$$
+<p>因此机械能 $E=\frac12 mv^2+U$ 保持不变。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题</strong>：小球从 $h=20\ \text{m}$ 高处由静止下落，忽略空气阻力，取 $g=9.8\ \text{m/s}^2$。求落地速率。</p>
+<p><strong>建模</strong>：小球视为质点，只受重力，故机械能守恒：</p>
+$$mgh=\frac12 mv^2 \;\Rightarrow\; v=\sqrt{2gh}=\sqrt{2(9.8)(20)}\approx 19.8\ \text{m/s}$$
+<p>质量被消去，说明在此模型中轻重物体落得一样快。</p>
+<h3 id="解题应用-过山车的最低释放高度">解题应用：过山车的最低释放高度</h3>
+<p><strong>问题</strong>：小车从高度 $h$ 处静止滑下，进入半径为 $R$ 的竖直圆环轨道，忽略摩擦和转动效应。$h$ 至少多大，小车才能通过最高点而不脱轨？</p>
+<p><strong>第一步：找临界条件。</strong> 在最高点，重力与轨道支持力 $N$ 共同提供向心力：</p>
+$$mg+N=\frac{mv^2}{R}$$
+<p>轨道只能推、不能拉，即 $N\ge 0$，所以 $v^2\ge gR$。</p>
+<p><strong>第二步：用守恒律连接始末状态。</strong> 最高点离地 $2R$：</p>
+$$mgh=mg(2R)+\frac12 mv^2$$
+<p><strong>第三步：求解。</strong> 代入 $v^2=gR$，得</p>
+$$h_{\min}=\frac52 R$$
+<p><strong>第四步：检验。</strong> 结果具有长度量纲；它高于 $2R$，因为小车在顶端仍须保持运动。若有摩擦，部分机械能转化为内能，所需高度会更大。</p>
+<p><strong>解题通法</strong>：明确系统与理想化假设 → 选择适用定律 → 写出临界或边界条件 → 先做符号运算、后代数值 → 检查量纲与极限情形。</p>
+<p><strong>练习</strong>：若 $R=8\ \text{m}$，从 $h=25\ \text{m}$ 处释放，求最高点的速率，以及支持力与重力之比 $N/mg$。（答案：约 $13.3\ \text{m/s}$；$1.25$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

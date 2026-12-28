@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tangential Acceleration | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="tangential-acceleration-切向加速度">Tangential Acceleration（切向加速度）</h2>
+<h3 id="定义">定义</h3>
+<p>做圆周运动的质点，其线加速度可分解为两个互相垂直的分量。<strong>切向加速度</strong> $a_t$ 沿圆的切线方向，只改变速度的<strong>大小</strong>；<strong>向心（法向）加速度</strong> $a_c$ 指向圆心，只改变速度的<strong>方向</strong>。</p>
+<p>设半径 $r$ 恒定，角位置为 $\theta$（以弧度计）。线速率 $v=r\omega$（$\omega$ 取正值），对时间求导得</p>
+$$a_t=\frac{dv}{dt}=r\frac{d\omega}{dt}=r\alpha$$
+<p>其中 $\alpha$ 为角加速度（$\text{rad/s}^2$）。$a_t$ 与速度同向时物体加速，反向时减速。由于两分量垂直，总加速度大小为</p>
+$$a=\sqrt{a_t^2+a_c^2},\qquad a_c=\frac{v^2}{r}=\omega^2 r$$
+<p>匀速圆周运动中 $a_t=0$，但 $a_c\neq 0$。</p>
+<h3 id="例题">例题</h3>
+<p>半径 $0.50\ \text{m}$ 的轮子由静止开始，以 $\alpha=4.0\ \text{rad/s}^2$ 匀加速转动。求 $t=1.5\ \text{s}$ 时轮缘一点的加速度。</p>
+<li>角速度：$\omega=\alpha t=6.0\ \text{rad/s}$</li>
+<li>切向分量：$a_t=r\alpha=2.0\ \text{m/s}^2$</li>
+<li>向心分量：$a_c=\omega^2 r=18\ \text{m/s}^2$</li>
+<li>合成：$a=\sqrt{2.0^2+18^2}\approx 18\ \text{m/s}^2$</li>
+<p>总加速度与指向圆心的半径方向夹角为 $\phi=\arctan(a_t/a_c)\approx 6.3^\circ$。注意 $a_t$ 保持不变，而 $a_c$ 随 $t^2$ 增长。</p>
+<h3 id="解题应用-赛车何时打滑">解题应用：赛车何时打滑？</h3>
+<p>赛车在半径 $50\ \text{m}$ 的水平圆形弯道上由静止起步，$a_t=2.0\ \text{m/s}^2$ 恒定，静摩擦系数 $\mu_s=0.80$。何时开始打滑？（忽略空气阻力，并假设四轮摩擦力可被充分利用。）</p>
+<p><strong>思路</strong>：静摩擦力须同时提供两个加速度分量，因此受限的是<strong>总</strong>加速度：</p>
+$$\sqrt{a_t^2+a_c^2}\le \mu_s g=7.84\ \text{m/s}^2$$
+<p>临界时：</p>
+$$a_c=\sqrt{7.84^2-2.0^2}\approx 7.58\ \text{m/s}^2$$
+$$v=\sqrt{a_c r}\approx 19.5\ \text{m/s},\qquad t=\frac{v}{a_t}\approx 9.7\ \text{s}$$
+<p><strong>检验</strong>：若误令 $a_c=\mu_s g$，会得到 $v\approx 19.8\ \text{m/s}$，高估了安全速度。$a_t$ 越大，留给转弯的摩擦力就越少，这正是车手应在入弯前完成大部分刹车的原因之一。</p>
+<p><strong>解题要诀</strong>：先判断速率是否变化（决定 $a_t$），再用瞬时速率求 $a_c$，最后按矢量方式合成，切勿直接相加大小。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point Charge Potential | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="point-charge-potential">Point Charge Potential</h2>
+<p>The <strong>electric potential</strong> at a point is the potential energy per unit charge that a small test charge would have there. For a point charge $Q$, at distance $r$ from it,</p>
+$$V(r) = \frac{kQ}{r}, \qquad k \approx 8.99\times10^9\ \mathrm{N\,m^2/C^2},$$
+<p>with $V \to 0$ as $r \to \infty$. Potential is a <strong>scalar</strong>: it has a sign (that of $Q$) but no direction.</p>
+<p><strong>Where the formula comes from.</strong> Potential is defined by $V(r) = -\int_\infty^r \vec{E}\cdot d\vec{\ell}$. A point charge's field is radial, $E_r = kQ/r'^2$, so only radial displacement contributes and the result is path-independent:</p>
+$$V(r) = -\int_\infty^r \frac{kQ}{r'^2}\,dr' = \left[\frac{kQ}{r'}\right]_\infty^r = \frac{kQ}{r}$$
+<p>Note that $V \propto 1/r$, while the field magnitude falls as $1/r^2$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the potential $0.20\ \mathrm{m}$ from a $+4.0\ \mathrm{nC}$ charge.</p>
+$$V = \frac{(8.99\times10^9)(4.0\times10^{-9})}{0.20} \approx 180\ \mathrm{V}$$
+<p>Tripling the distance to $0.60\ \mathrm{m}$ cuts the potential to one third, about $60\ \mathrm{V}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A charge of $+4.0\ \mathrm{nC}$ sits at $x=0$ and a charge of $-2.0\ \mathrm{nC}$ at $x=0.60\ \mathrm{m}$. A proton is released from rest at $x=0.20\ \mathrm{m}$. How fast is it moving at $x=0.40\ \mathrm{m}$?</p>
+<p><strong>Strategy.</strong> The field changes along the path, so constant-acceleration kinematics fails. Use energy conservation instead. Potentials from several charges add algebraically (superposition):</p>
+$$V = \sum_i \frac{kQ_i}{r_i}$$
+<p>Here each $r_i$ is a distance, so it is always positive.</p>
+<p><strong>At the start:</strong></p>
+$$V_i = k\left(\frac{4.0\times10^{-9}}{0.20} + \frac{-2.0\times10^{-9}}{0.40}\right) \approx 135\ \mathrm{V}$$
+<p><strong>At the end:</strong></p>
+$$V_f = k\left(\frac{4.0\times10^{-9}}{0.40} + \frac{-2.0\times10^{-9}}{0.20}\right) = 0$$
+<p><strong>Conserve energy:</strong></p>
+$$\tfrac12 mv^2 = e(V_i - V_f)$$
+$$v = \sqrt{\frac{2(1.60\times10^{-19})(135)}{1.67\times10^{-27}}} \approx 1.6\times10^{5}\ \mathrm{m/s}$$
+<p><strong>Check the physics.</strong> $V=0$ at $x=0.40\ \mathrm{m}$ does <em>not</em> mean the field or the proton's speed is zero there. Both charges push or pull the proton in the $+x$ direction. Zero potential only means that bringing a test charge from infinity to that point requires zero net work.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

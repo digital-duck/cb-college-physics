@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unstable Equilibrium | College Physics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unstable-equilibrium-不稳定平衡">Unstable Equilibrium（不稳定平衡）</h2>
+<p><strong>定义。</strong> 系统处于平衡状态（合力或合力矩为零），但受到微小扰动偏离后，所受合力（或合力矩）与位移<strong>同向</strong>，使系统加速远离平衡点，这种状态称为不稳定平衡。山顶上的小球、倒立的铅笔都是例子。</p>
+<p>对一维保守系统，$F=-\dfrac{dU}{dx}$，平衡点 $x_0$ 满足 $U'(x_0)=0$。令 $\xi=x-x_0$，在 $x_0$ 附近泰勒展开得</p>
+$$F\approx -U''(x_0)\,\xi$$
+<p>若 $U''(x_0)<0$（势能取极大值），则力与位移同号。运动方程及其解为</p>
+$$m\ddot{\xi}=|U''(x_0)|\,\xi,\quad \xi(t)=Ae^{\lambda t}+Be^{-\lambda t},\quad \lambda=\sqrt{\frac{|U''(x_0)|}{m}}$$
+<p>只要 $A\neq 0$，偏离最终按指数增长。注意：若 $U''(x_0)=0$，须考察更高阶项。</p>
+<p><strong>例题。</strong> 质量 $m=0.10\ \text{kg}$ 的质点处于势场 $U=U_0\left[(x/a)^4-2(x/a)^2\right]$ 中，$U_0=0.50\ \text{J}$，$a=0.20\ \text{m}$。质点从 $x=1.0\ \text{mm}$ 处静止释放，何时到达 $1.0\ \text{cm}$？</p>
+<p><strong>解：</strong> $U'(0)=0$，$U''(0)=-4U_0/a^2=-50\ \text{N/m}<0$，故原点是不稳定平衡点，$\lambda=\sqrt{50/0.10}\approx 22.4\ \text{s}^{-1}$。由初始条件 $\dot\xi(0)=0$ 得 $\xi=\xi_0\cosh\lambda t$。令 $\cosh\lambda t=10$，解得 $t\approx 0.13\ \text{s}$。此时 $x/a=0.05$，线性近似仍然可靠。</p>
+<p><strong>解题应用：如何让倒立摆稳定？</strong> 长 $L=1.0\ \text{m}$ 的轻杆下端铰接，顶端固定 $m=2.0\ \text{kg}$ 的小球；在高 $h=0.50\ \text{m}$ 处连一水平弹簧（竖直时为原长）。求使竖直位置稳定的劲度系数 $k$。</p>
+<p><strong>思路：</strong> 写出总势能，再判断二阶导数的符号。小角度下弹簧伸长量约为 $h\sin\theta$，故</p>
+$$U(\theta)=mgL\cos\theta+\tfrac12 kh^2\sin^2\theta$$
+$$U''(0)=kh^2-mgL$$
+<p>稳定要求 $U''(0)>0$，即 $k>mgL/h^2\approx 78\ \text{N/m}$。</p>
+<li><strong>若 $k=50\ \text{N/m}$：</strong> 弹簧太软，系统仍不稳定。由 $mL^2\ddot\theta=(mgL-kh^2)\theta$ 得 $\lambda\approx 1.9\ \text{s}^{-1}$。弹簧虽不能阻止倾倒，却减缓了倾倒。</li>
+<li><strong>临界情况 $k=mgL/h^2$：</strong> $U''(0)=0$，展开到四阶得 $U\approx mgL(1-\theta^4/8)$，仍是极大值，因此依然不稳定。</li>
+<p><strong>方法小结：</strong> ① 写出 $U$；② 确认 $U'=0$；③ 检查 $U''$ 的符号（为零则看高阶项）；④ 若不稳定，用线性化方程求增长率 $\lambda$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch9: Statics and Torque (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

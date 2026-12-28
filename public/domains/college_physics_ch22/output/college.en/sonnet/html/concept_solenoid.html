@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solenoid | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="solenoid">Solenoid</h2>
+<p>A <strong>solenoid</strong> is a long wire wound into a tightly packed helix. In the <strong>ideal</strong> limit (length much greater than radius, closely spaced turns), a current $I$ through $n$ turns per unit length produces a uniform interior field and a negligible exterior field:</p>
+$$B_{\text{in}} = \mu_0 n I, \qquad B_{\text{out}} \approx 0, \qquad \mu_0 = 4\pi\times10^{-7}\ \text{T·m/A}$$
+<p>The field points along the axis, in the direction given by your right thumb when your fingers curl with the current.</p>
+<p><strong>Derivation from Ampère's law.</strong> Ampère's law states $\oint \vec B\cdot d\vec\ell = \mu_0 I_{\text{enc}}$. By symmetry, and taking the exterior field to be zero, $\vec B$ is axial inside. Choose a rectangular loop with one side of length $L$ inside, parallel to the axis, and the opposite side outside. The outside side contributes nothing because $B=0$ there. The two connecting sides contribute nothing because $\vec B$ is either perpendicular to them or zero. The loop encloses $nL$ turns, so</p>
+$$BL = \mu_0 (nL) I \;\Rightarrow\; B = \mu_0 n I.$$
+<p>The inside segment may be at any distance from the axis, which proves the field is uniform. The radius never appears.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A $0.40\ \text{m}$ solenoid has $800$ turns and carries $2.5\ \text{A}$. Find the interior field.</p>
+$$n = \frac{800}{0.40} = 2000\ \text{m}^{-1}$$
+$$B = (4\pi\times10^{-7})(2000)(2.5) \approx 6.3\times10^{-3}\ \text{T}$$
+<p>This is roughly 100 times Earth's magnetic field.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> You need $B = 0.010\ \text{T}$ inside a $0.30\ \text{m}$ solenoid of radius $2.0\ \text{cm}$. The wire can safely carry $4.0\ \text{A}$. How many turns and what length of wire are required?</p>
+<p><strong>Plan.</strong> Solve for $n$, convert to total turns $N$, then multiply by the circumference of one turn.</p>
+$$n = \frac{B}{\mu_0 I} = \frac{0.010}{(4\pi\times10^{-7})(4.0)} \approx 1990\ \text{m}^{-1}$$
+$$N = n\ell \approx 597 \text{ turns}$$
+$$\text{wire length} \approx N(2\pi r) = 597 \times 2\pi(0.020) \approx 75\ \text{m}$$
+<p><strong>Check the assumptions.</strong> The length-to-radius ratio is $15$, so the ideal model is good near the center. At the ends, however, the field falls to about half the central value. Also, $1990$ turns per meter allows only $0.50\ \text{mm}$ per turn, so thicker wire must be wound in multiple layers. Layers add their turns to $n$, but outer layers need slightly more wire.</p>
+<p><strong>Strategy takeaway:</strong> $B$ depends on turn <em>density</em> and current. Doubling both $N$ and $\ell$ leaves $B$ unchanged.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

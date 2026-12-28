@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Constancy | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="color-constancy">Color Constancy</h2>
+<p><strong>Color constancy</strong> is the ability of the eye-brain system to perceive an object's color as roughly stable even when the illumination changes. A white page looks white at noon and under warm indoor bulbs, although the light it reflects differs considerably.</p>
+<p>The challenge is that receptors never measure surface color directly. For a matte surface, the response of cone type $k \in \{L, M, S\}$ is</p>
+$$\rho_k = \int E(\lambda)\,R(\lambda)\,Q_k(\lambda)\,d\lambda$$
+<p>where $E$ is the illuminant's spectrum, $R$ is the surface's reflectance (the fraction of light reflected at each wavelength), and $Q_k$ is the cone's sensitivity. The brain wants information about $R$, but $E$ and $R$ are mixed together, so the problem is underdetermined without extra assumptions.</p>
+<p>One classic model, <strong>von Kries adaptation</strong>, proposes that each cone channel rescales itself independently. Dividing a surface's response by the response to a white reference, $\rho_k^{w}$, gives $c_k = \rho_k / \rho_k^{w}$. If each sensor responded to only a single wavelength $\lambda_k$, then</p>
+$$c_k = \frac{E(\lambda_k)R(\lambda_k)}{E(\lambda_k)R_w(\lambda_k)} = \frac{R(\lambda_k)}{R_w(\lambda_k)}$$
+<p>and the illuminant cancels exactly. Real cones respond to broad, overlapping bands, so the cancellation is only approximate.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Under a warm lamp, white paper produces $(L, M, S) = (1.20,\ 1.00,\ 0.50)$ and a shirt produces $(0.60,\ 0.30,\ 0.10)$. Dividing channel by channel:</p>
+$$c = \left(\tfrac{0.60}{1.20},\ \tfrac{0.30}{1.00},\ \tfrac{0.10}{0.50}\right) = (0.50,\ 0.30,\ 0.20)$$
+<p>The raw signal has six times as much $L$ as $S$, but relative to white the ratio is only $2.5$. Much of the apparent orange cast came from the lamp.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A camera has no white reference, so it must guess one. The <strong>gray-world algorithm</strong> assumes the average reflectance in a scene is gray.</p>
+<p><strong>Problem:</strong> A photo has mean linear RGB values $(150, 120, 90)$. Correct the pixel $(200, 120, 60)$.</p>
+<p><strong>Solution:</strong> The target gray is $(150+120+90)/3 = 120$. Each channel's gain is the target divided by that channel's mean:</p>
+$$g = \left(\tfrac{120}{150},\ \tfrac{120}{120},\ \tfrac{120}{90}\right) = \left(0.8,\ 1,\ \tfrac{4}{3}\right)$$
+<p>Multiplying the pixel by these gains gives $(160, 120, 80)$, which is less orange.</p>
+<p><strong>Check the assumption:</strong> For a close-up of a green lawn under white light, gray-world would wrongly treat the greenness as a lighting cast and push the grass toward gray. When solving constancy problems, always ask which assumption separates $E$ from $R$, and whether the scene satisfies it.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absolute Zero | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="absolute-zero">Absolute Zero</h2>
+<p><strong>定义</strong>　绝对零度是热力学温标的下限：$T=0\ \text{K}=-273.15\ ^\circ\text{C}$。此时系统处于能量最低的状态（基态），但微观运动<strong>并未完全停止</strong>。量子力学要求粒子保留零点能，例如频率为 $\omega$ 的谐振子，最低能量为 $E_0=\tfrac12\hbar\omega$，而不是零。</p>
+<p><strong>热力学第三定律</strong>指出，当 $T\to 0$ 时，处于平衡态的系统熵趋于一个常数。由 $S=k_B\ln\Omega$ 可知，若完美晶体的基态唯一（$\Omega=1$），则 $S=0$。该定律的另一种表述是：不可能通过有限次操作使系统达到 0 K。</p>
+<p><strong>例题：从气体数据推出绝对零度</strong></p>
+<p>定容气体温度计中，气体在 $0\ ^\circ\text{C}$ 时压强为 $100.0$ kPa，在 $100\ ^\circ\text{C}$ 时为 $136.6$ kPa。求压强外推为零时的温度。</p>
+<p>理想气体定容时 $P=nRT/V$，压强与温度呈线性关系。以摄氏温度 $t$ 表示：</p>
+$$P=100.0+0.366\,t$$
+<p>令 $P=0$，得 $t\approx-273\ ^\circ\text{C}$。</p>
+<p>注意这是<strong>外推</strong>结果：真实气体在到达该温度前早已液化，理想气体模型也随之失效。</p>
+<p><strong>解题应用：为什么越接近 0 K 越难降温？</strong></p>
+<p>理想（卡诺）制冷机从低温 $T_c$ 处吸热 $Q_c$，向高温 $T_h$ 处放热，所需最小功为</p>
+$$W=Q_c\,\frac{T_h-T_c}{T_c}$$
+<p>设 $T_h=300$ K，需移走 $Q_c=1.00$ J：</p>
+<p>| $T_c$ | 最小功 $W$ | |---|---| | $150$ K | $1.00$ J | | $4$ K | $74$ J | | $0.001$ K | $3.0\times10^{5}$ J |</p>
+<p>当 $T_c\to0^+$ 时，$W\to\infty$。即使机器完全可逆，移走固定热量的代价也会无限增大。（严格的不可达性由第三定律保证，因为实际中物体的热容也随温度变化。）</p>
+<p><strong>易错点</strong>　涉及温度比值的公式必须使用开尔文。例如，理想气体分子的平均平动动能为 $\bar E_k=\tfrac32k_BT$。要使 $27\ ^\circ\text{C}$ 气体的 $\bar E_k$ 加倍，应将 $300$ K 升至 $600$ K，即 $327\ ^\circ\text{C}$，而不是 $54\ ^\circ\text{C}$。</p>
+<p><strong>自测</strong>　某气体从 $-173\ ^\circ\text{C}$ 定容加热到 $27\ ^\circ\text{C}$，压强变为原来的几倍？（答：$300/100=3$ 倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

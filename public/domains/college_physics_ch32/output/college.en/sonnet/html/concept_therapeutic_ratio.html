@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Therapeutic Ratio | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="therapeutic-ratio">Therapeutic Ratio</h2>
+<p>The <strong>therapeutic ratio</strong> (TR) compares the damage radiotherapy does to a tumor with the damage it does to healthy tissue. In terms of cell killing,</p>
+$$\text{TR}=\frac{\text{fraction of cancer cells killed}}{\text{fraction of normal cells killed}}$$
+<p>A larger TR means more selective treatment. (Clinically, the term also describes the ratio of the dose causing unacceptable toxicity to the dose needed for tumor control.)</p>
+<p>Cell killing is commonly estimated with the <strong>linear-quadratic model</strong>. The surviving fraction after one dose $d$ (in gray, Gy) is</p>
+$$S=e^{-(\alpha d+\beta d^2)}$$
+<p>where $\alpha$ and $\beta$ describe the tissue's radiosensitivity. The fraction killed is $1-S$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Suppose a tumor has $\alpha=0.30,\ \beta=0.03$, and nearby normal tissue has $\alpha=0.15,\ \beta=0.05$ (units $\text{Gy}^{-1}$ and $\text{Gy}^{-2}$). The tumor receives 2 Gy.</p>
+<p><strong>Normal tissue also receives 2 Gy:</strong></p>
+$$\text{TR}=\frac{1-e^{-0.72}}{1-e^{-0.50}}=\frac{0.513}{0.393}\approx 1.30$$
+<p><strong>Beam shaping limits normal tissue to 1 Gy:</strong></p>
+$$\text{TR}=\frac{0.513}{1-e^{-0.20}}=\frac{0.513}{0.181}\approx 2.83$$
+<p>Halving the normal-tissue dose more than doubles the ratio.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Should you deliver 30 fractions of 2 Gy, or 5 fractions of 8 Gy?</p>
+<p><strong>Strategy:</strong> For $n$ equal fractions, assuming full repair between them, $S_{\text{total}}=e^{-E}$ with $E=n(\alpha d+\beta d^2)$. Over a full course, both killed fractions can approach 1, hiding differences in TR. Instead, match the tumor effect and compare normal-cell survival.</p>
+<p><strong>Step 1: Check the tumor.</strong> $30(0.72)=21.6$ and $5(2.4+1.92)=21.6$. The schedules are equivalent for tumor killing.</p>
+<p><strong>Step 2: Compare normal tissue</strong>, which receives a fraction $f$ of each tumor dose. A smaller $E$ means more survivors.</p>
+<p>| $f$ | $E$: $30\times 2$ Gy | $E$: $5\times 8$ Gy | Better for normal tissue | |---|---|---|---| | 1.00 | 15.0 | 22.0 | $30\times 2$ | | 0.50 | 6.0 | 7.0 | $30\times 2$ | | 0.25 | 2.625 | 2.5 | $5\times 8$ (slightly) |</p>
+<p><strong>Conclusion:</strong> Splitting the dose into small fractions protects normal tissue when it receives substantial dose. With very precise targeting, a few large fractions can do as well or better. This is the rationale behind stereotactic radiotherapy.</p>
+<p><strong>Your turn:</strong> Find the value of $f$ at which the two schedules spare normal tissue equally. Set $30(0.30f+0.20f^2)=5(1.2f+3.2f^2)$ and solve for $f>0$. (Answer: $f=0.3$.)</p>
+<p>This model omits tumor regrowth, reoxygenation, and dose variation across organs, all of which matter in real treatment planning.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

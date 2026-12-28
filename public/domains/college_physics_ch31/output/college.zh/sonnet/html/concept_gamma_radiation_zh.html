@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamma Radiation | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gamma-radiation">Gamma Radiation</h2>
+<p><strong>定义</strong>：$\gamma$ 射线是原子核从激发态跃迁到较低能级时放出的高能光子。它不带电荷、静止质量为零，在三种常见核辐射（$\alpha$、$\beta$、$\gamma$）中射程最远、电离能力最弱。</p>
+<p>衰变方程为</p>
+$$^{A}_{Z}\mathrm{X}^{*}\rightarrow{}^{A}_{Z}\mathrm{X}+\gamma$$
+<p>质量数 $A$ 与原子序数 $Z$ 均不变，只有原子核的能量降低。光子能量等于能级差（忽略极小的核反冲）：$E_\gamma = h\nu = hc/\lambda \approx E_i - E_f$。</p>
+<p><strong>衰减定律</strong>：光子不像带电粒子那样沿途连续损失能量，而是通过光电效应、康普顿散射或电子对产生（需 $E_\gamma>1.022\ \text{MeV}$）发生随机的单次作用。设窄束中每个光子在厚度 $dx$ 内发生作用的概率为 $\mu\,dx$，则</p>
+$$dI=-\mu I\,dx\quad\Rightarrow\quad I(x)=I_0e^{-\mu x}$$
+<p>其中 $\mu$ 为线性衰减系数，取决于材料和光子能量。令 $I=I_0/2$，得半值层 $x_{1/2}=\ln 2/\mu$。因此理论上任何有限厚度都不能把 $\gamma$ 射线完全挡住。</p>
+<p><strong>例题</strong>：$^{60}\mathrm{Co}$ 经 $\beta^-$ 衰变后，生成的 $^{60}\mathrm{Ni}^*$ 相继放出 $1.17$ 和 $1.33\ \text{MeV}$ 的光子。求后者的波长。</p>
+<p>取 $hc\approx1240\ \text{eV·nm}$：</p>
+$$\lambda=\frac{1240}{1.33\times10^6}\ \text{nm}\approx9.32\times10^{-4}\ \text{nm}=9.32\times10^{-13}\ \text{m}$$
+<p>该波长远小于原子尺度（约 $10^{-10}\ \text{m}$）。</p>
+<p><strong>解题应用：屏蔽设计</strong></p>
+<p>对 $^{60}\mathrm{Co}$ 的 $\gamma$ 射线，取铅的半值层约 $1.2\ \text{cm}$。要把强度降到原来的 $1\%$，需要多厚的铅板？</p>
+<li>列式：$\left(\tfrac12\right)^{x/x_{1/2}}=0.01$</li>
+<li>取对数：$x = x_{1/2}\dfrac{\ln 100}{\ln 2}$</li>
+<li>代入：$x\approx1.2\times6.64\approx8.0\ \text{cm}$</li>
+<p><strong>检验</strong>：$7$ 个半值层使强度降为 $1/128<1\%$，对应 $8.4\ \text{cm}$，与结果一致。实际宽束中，散射光子仍可能到达探测器（积累效应），所以工程设计需引入积累因子 $B>1$，即 $I=BI_0e^{-\mu x}$，所需铅板会更厚。</p>
+<p><strong>自测</strong>：若铅板厚 $3.6\ \text{cm}$，窄束透射比例是多少？（答：$3$ 个半值层，$12.5\%$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

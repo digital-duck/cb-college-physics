@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angular Acceleration | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="angular-acceleration-角加速度">Angular Acceleration（角加速度）</h2>
+<p><strong>定义</strong>：角加速度是角速度随时间的变化率。平均角加速度与瞬时角加速度分别为</p>
+$$\bar\alpha=\frac{\Delta\omega}{\Delta t},\qquad \alpha=\lim_{\Delta t\to0}\frac{\Delta\omega}{\Delta t}=\frac{d\omega}{dt}=\frac{d^2\theta}{dt^2}$$
+<p>单位为 $\text{rad/s}^2$。取定正转向后，$\alpha>0$ 表示 $\omega$（带符号）增大，$\alpha<0$ 表示 $\omega$ 减小。注意：负的 $\alpha$ 不一定意味着“减速”。当 $\alpha$ 与 $\omega$ <strong>同号</strong>时转得更快，<strong>异号</strong>时转得更慢。</p>
+<p>当 $\alpha$ 恒定时，对 $\alpha=d\omega/dt$ 积分两次，得到与匀变速直线运动对应的公式：</p>
+$$\omega=\omega_0+\alpha t,\quad \theta=\theta_0+\omega_0t+\tfrac12\alpha t^2,\quad \omega^2=\omega_0^2+2\alpha(\theta-\theta_0)$$
+<p>对半径为 $r$ 处的点，切向加速度 $a_t=r\alpha$，向心加速度 $a_c=r\omega^2$，两者相互垂直。</p>
+<p><strong>例题</strong>：风扇从静止开始匀角加速，$4.0\ \text{s}$ 后达到 $20\ \text{rad/s}$。求 $\alpha$ 和转过的圈数。</p>
+$$\alpha=\frac{20-0}{4.0}=5.0\ \text{rad/s}^2$$
+$$\Delta\theta=\tfrac12(5.0)(4.0)^2=40\ \text{rad}=\frac{40}{2\pi}\approx6.4\ \text{圈}$$
+<p><strong>解题应用</strong>：砂轮半径 $0.10\ \text{m}$，初角速度 $30\ \text{rad/s}$，断电后匀减速，转过 $90\ \text{rad}$ 停止。求：(1) $\alpha$；(2) 停止所需时间；(3) 刚断电时边缘一点的总加速度大小。</p>
+<p><strong>思路</strong>：先列出已知量，再选只含一个未知量的公式。</p>
+<p>(1) 题目未给时间，选不含 $t$ 的公式：</p>
+$$0=30^2+2\alpha(90)\ \Rightarrow\ \alpha=-5.0\ \text{rad/s}^2$$
+<p>(2) $0=30+(-5.0)t$，得 $t=6.0\ \text{s}$。</p>
+<p>(3) 分别求两个分量：</p>
+$$a_t=r\alpha=-0.50\ \text{m/s}^2,\qquad a_c=r\omega^2=90\ \text{m/s}^2$$
+$$a=\sqrt{a_t^2+a_c^2}\approx90\ \text{m/s}^2$$
+<p>可见高速转动时，向心分量远大于切向分量。</p>
+<p><strong>自测</strong>：若 $\omega_0=-8\ \text{rad/s}$，$\alpha=+2\ \text{rad/s}^2$，前 $4\ \text{s}$ 内物体在加速还是减速？（答：两者异号，一直减速，$t=4\ \text{s}$ 时恰好停止。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Immersion Lens | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="immersion-lens">Immersion Lens</h2>
+<p><strong>Definition.</strong> An immersion lens is a microscope objective designed to work with a liquid, usually water or oil, filling the gap between its front element and the specimen (or coverslip). Its performance is measured by the <strong>numerical aperture</strong>,</p>
+$$\mathrm{NA} = n\sin\theta,$$
+<p>where $n$ is the refractive index of the medium next to the lens and $\theta$ is the half-angle of the widest cone of light the objective accepts. Since $\sin\theta \le 1$, a "dry" objective in air ($n \approx 1.00$) cannot exceed $\mathrm{NA} = 1$. Water ($n \approx 1.33$) or immersion oil ($n \approx 1.515$) raises that ceiling.</p>
+<p>The gain matters because diffraction limits the smallest resolvable separation. By the Rayleigh criterion, for self-luminous (e.g., fluorescent) points, or matched illumination and collection apertures,</p>
+$$d_{\min} \approx \frac{0.61\,\lambda}{\mathrm{NA}},$$
+<p>where $\lambda$ is the vacuum wavelength. A larger NA resolves finer detail and also collects more light.</p>
+<p>Oil has a second benefit. By Snell's law, rays leaving glass $(n_g \approx 1.515)$ for air undergo total internal reflection beyond $\theta_c = \arcsin(1/n_g) \approx 41.3^\circ$. Index-matched oil removes this boundary, so steeper rays reach the objective.</p>
+<p><strong>Worked example.</strong> An objective accepts a half-angle of $67^\circ$. Compare dry and oil use at $\lambda = 550$ nm, treating $\theta$ as the angle in the medium.</p>
+<li>Dry: $\mathrm{NA} = 1.00\sin 67^\circ = 0.92$, so $d_{\min} = 0.61(550)/0.92 \approx 365$ nm.</li>
+<li>Oil: $\mathrm{NA} = 1.515\sin 67^\circ = 1.39$, so $d_{\min} = 0.61(550)/1.39 \approx 241$ nm.</li>
+<p>Oil improves resolution by a factor of $n = 1.515$. (Real objectives are built for one medium, so this comparison isolates the physics.)</p>
+<p><strong>Problem-solving application.</strong> You must resolve two fluorescent structures 250 nm apart in a living cell, emitting at 520 nm. Which objective works: dry $\mathrm{NA}=0.95$, water $\mathrm{NA}=1.20$, or oil $\mathrm{NA}=1.40$?</p>
+<p><em>Step 1: Find the required NA.</em></p>
+$$\mathrm{NA} \ge \frac{0.61(520)}{250} \approx 1.27$$
+<p><em>Step 2: Screen the options.</em> Only the oil lens appears to qualify.</p>
+<p><em>Step 3: Check the specimen.</em> A ray can travel from a watery sample $(n \approx 1.33)$ into glass and oil only if $n\sin\theta$ stays below about 1.33 (ignoring near-surface evanescent effects). Deep in the cell, the oil lens therefore cannot use its full 1.40, and index mismatch also causes spherical aberration that blurs the image.</p>
+<p><em>Step 4: Decide.</em> The water lens gives $d_{\min} = 0.61(520)/1.20 \approx 264$ nm, slightly short of the target. For structures right at the coverslip, choose oil. For deeper ones, none of these three reliably meets the requirement; you would need a higher-NA water objective $(\ge 1.27)$ or a super-resolution method.</p>
+<p><strong>Takeaway:</strong> check the whole optical path, not just the number printed on the objective.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

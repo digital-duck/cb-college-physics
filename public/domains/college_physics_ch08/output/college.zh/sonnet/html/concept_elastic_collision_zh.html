@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elastic Collision | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="elastic-collision">Elastic Collision</h2>
+<p><strong>弹性碰撞</strong>是指系统的总动量与总动能在碰撞前后都守恒的碰撞（动能比较的是相互作用开始前与结束后；碰撞过程中，部分动能会暂时转为弹性势能）。对一维两体碰撞，若外力冲量可忽略，则有</p>
+$$m_1v_1+m_2v_2=m_1v_1'+m_2v_2'$$
+$$\tfrac12m_1v_1^2+\tfrac12m_2v_2^2=\tfrac12m_1v_1'^2+\tfrac12m_2v_2'^2$$
+<p><strong>关键推论（相对速度反向）。</strong> 将两式按物体移项：</p>
+$$m_1(v_1-v_1')=m_2(v_2'-v_2),\qquad m_1(v_1^2-v_1'^2)=m_2(v_2'^2-v_2^2)$$
+<p>发生了实际碰撞时 $v_1\ne v_1'$，两式相除得 $v_1+v_1'=v_2+v_2'$，即</p>
+$$v_1-v_2=-(v_1'-v_2')$$
+<p>用这个一次方程代替二次的动能方程，可大大简化计算。当 $v_2=0$ 时解得</p>
+$$v_1'=\frac{m_1-m_2}{m_1+m_2}v_1,\qquad v_2'=\frac{2m_1}{m_1+m_2}v_1$$
+<h3 id="例题">例题</h3>
+<p>质量 $2\ \text{kg}$ 的滑块以 $6\ \text{m/s}$ 撞向静止的 $4\ \text{kg}$ 滑块，作一维弹性碰撞。代入公式得 $v_1'=-2\ \text{m/s}$（反弹），$v_2'=4\ \text{m/s}$。</p>
+<p>检验：动量 $2(-2)+4(4)=12\ \text{kg·m/s}$，动能 $4+32=36\ \text{J}$，均与碰前相同。</p>
+<h3 id="解题应用-中子减速">解题应用：中子减速</h3>
+<p><strong>问题：</strong> 核反应堆用石墨使快中子减速。设中子（质量 $m$）每次都与静止碳核（质量 $12m$）正碰，从 $2\ \text{MeV}$ 降到 $0.025\ \text{eV}$ 至少需碰撞几次？</p>
+<p><strong>思路：</strong> 先求单次碰撞保留的动能比例，再连乘。</p>
+$$\frac{K'}{K}=\left(\frac{v_1'}{v_1}\right)^2=\left(\frac{1-12}{1+12}\right)^2=\frac{121}{169}\approx0.716$$
+<p>经 $n$ 次碰撞后须满足</p>
+$$\left(\frac{121}{169}\right)^n\le\frac{0.025}{2\times10^6}$$
+<p>两边取对数（注意除以负数时不等号反向），得 $n\ge54.5$，故至少需要 <strong>55 次</strong>。实际中多为斜碰，平均能量损失更小，所需次数更多。</p>
+<p><strong>解题要点：</strong> 先确认题目是否说明“弹性”；选定正方向并保留速度符号；联立动量方程与相对速度方程；最后用动能守恒验算。还可用极限情形检查结果：等质量时两物体交换速度；$m_2\gg m_1$ 且 $m_2$ 静止时，$m_1$ 几乎原速弹回。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

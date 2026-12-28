@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Food Irradiation | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="food-irradiation">Food Irradiation</h2>
+<p><strong>食品辐照</strong>是用电离辐射处理食品，以杀灭害虫、延缓腐败、减少致病微生物。常用辐射源有 $^{60}\text{Co}$ 或 $^{137}\text{Cs}$ 发出的 γ 射线、电子束和 X 射线。辐射主要通过破坏 DNA 起作用，既可直接打断分子链，也可使水分子产生自由基，间接造成损伤。在法定能量范围内，辐照<strong>不会使食品带放射性</strong>。</p>
+<p>核心物理量是<strong>吸收剂量</strong>，即单位质量吸收的能量：</p>
+$$D=\frac{E}{m},\qquad 1\ \text{Gy}=1\ \text{J/kg}$$
+<p>微生物存活数通常近似服从一级动力学：</p>
+$$N(D)=N_0\cdot 10^{-D/D_{10}}$$
+<p>其中 $D_{10}$ 是使存活数降至十分之一所需的剂量。因此，实现 $n$ 个对数级的杀灭需要 $D=nD_{10}$。</p>
+<h3 id="例题">例题</h3>
+<p>某份碎牛肉含大肠杆菌 $N_0=10^4$ 个，设 $D_{10}=0.30\ \text{kGy}$，比热容 $c=3500\ \text{J/(kg·K)}$。要求达到 5 个对数级的杀灭，求剂量、预期存活数和温升。</p>
+<p><strong>解：</strong></p>
+<li>剂量：$D=5\times0.30=1.5\ \text{kGy}$</li>
+<li>存活数：$N=10^4\times10^{-5}=0.1$。这是期望值，表示平均每 10 份约有 1 个存活菌，并非某份中真有“0.1 个”细菌。</li>
+<li>温升（假设能量全部转为热）：$\Delta T=D/c=1500/3500\approx0.43\ \text{K}$</li>
+<p>温升极小，所以辐照常被称为“冷杀菌”。</p>
+<h3 id="解题应用-剂量均匀性">解题应用：剂量均匀性</h3>
+<p>实际包装内各处剂量并不相同，常用剂量均匀比 $\text{DUR}=D_{\max}/D_{\min}$ 描述。设计工艺时须同时满足两个约束：<strong>最小剂量保证安全，最大剂量不超过限值</strong>。</p>
+<p><strong>问题：</strong> 要使沙门氏菌降低 5 个对数级（设 $D_{10}=0.65\ \text{kGy}$），而生鲜碎牛肉的剂量上限为 $4.5\ \text{kGy}$（美国标准）。$\text{DUR}=1.5$ 的装置是否合格？</p>
+<p><strong>分析：</strong></p>
+$$D_{\min}\ge5\times0.65=3.25\ \text{kGy}$$
+$$D_{\max}=1.5\times3.25\approx4.88\ \text{kGy}>4.5\ \text{kGy}$$
+<p>因此不合格。必须使</p>
+$$\text{DUR}\le\frac{4.5}{3.25}\approx1.38$$
+<p>可行的改进包括减薄包装、双面照射，或改用穿透力更强的 X 射线或 γ 射线。</p>
+<p>还需注意，辐照不能可靠地破坏已经产生的细菌毒素，对病毒和芽孢的效果也较弱，也不能阻止处理后的再污染。因此，它是良好卫生操作和冷藏的补充，而不是替代。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

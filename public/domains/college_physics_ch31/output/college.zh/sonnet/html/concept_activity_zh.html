@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Activity | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="activity">Activity</h2>
+<p><strong>定义</strong> 放射性活度（activity）$A$ 是样品在单位时间内发生衰变的次数。设 $N(t)$ 为尚未衰变的原子核数目，则</p>
+$$A(t) = -\frac{dN}{dt} = \lambda N(t)$$
+<p>其中 $\lambda$ 是衰变常数，即单个原子核在单位时间内衰变的概率。第二个等号体现了衰变定律：每个核独立地以相同概率衰变，所以衰变率与现存核数成正比。解此微分方程得</p>
+$$N(t)=N_0e^{-\lambda t},\qquad A(t)=A_0e^{-\lambda t}$$
+<p>半衰期 $T_{1/2}$ 是活度减半所需的时间。令 $e^{-\lambda T_{1/2}}=\tfrac12$，得 $\lambda=\dfrac{\ln 2}{T_{1/2}}$。</p>
+<p><strong>单位</strong> 国际单位是贝可勒尔：$1\ \text{Bq}=1$ 次衰变/秒。传统单位是居里：$1\ \text{Ci}=3.7\times10^{10}\ \text{Bq}$，约等于 1 g 镭-226 的活度。</p>
+<p><strong>例题</strong> 求 $1.00\ \mu\text{g}$ 钴-60（$T_{1/2}=5.27$ 年，摩尔质量约 $59.93\ \text{g/mol}$）的活度。</p>
+<li>原子核数：$N=\dfrac{1.00\times10^{-6}}{59.93}\times6.022\times10^{23}=1.00\times10^{16}$</li>
+<li>衰变常数（时间须换算为秒）：$\lambda=\dfrac{0.693}{5.27\times3.156\times10^{7}}=4.17\times10^{-9}\ \text{s}^{-1}$</li>
+<li>活度：$A=\lambda N=4.19\times10^{7}\ \text{Bq}\approx1.13\ \text{mCi}$</li>
+<p>仅一微克物质，每秒就有约四千万次衰变。</p>
+<p><strong>解题应用</strong> 医院上午 8:00 收到活度为 $800\ \text{MBq}$ 的锝-99m（$T_{1/2}=6.01$ 小时）。某项检查需要 $500\ \text{MBq}$，最晚何时使用？</p>
+<p>由 $A=A_0e^{-\lambda t}$ 解出时间：</p>
+$$t=\frac{T_{1/2}}{\ln 2}\ln\frac{A_0}{A}=\frac{6.01}{0.693}\ln\frac{800}{500}\approx 4.08\ \text{h}$$
+<p>因此最晚约在 12:05 使用。</p>
+<p><strong>检验思路</strong>：$500\ \text{MBq}$ 高于初始值的一半（$400\ \text{MBq}$），所以所需时间应短于一个半衰期，结果合理。</p>
+<p><strong>常见误区</strong>：活度不等于辐射危害。活度只计算每秒衰变次数；实际剂量还取决于射线类型、能量、照射方式和受照组织。另外，探测器的计数率通常小于活度，因为它只能记录一部分发射出的粒子。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maximum Velocity Shm | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="maximum-velocity-shm">Maximum Velocity Shm</h2>
+<p>The <strong>maximum speed</strong> of a simple harmonic oscillator is the largest magnitude of velocity it reaches during a cycle. For a mass $m$ on an ideal spring of stiffness $k$, oscillating without friction with amplitude $X$,</p>
+$$v_{\max}=\sqrt{\frac{k}{m}}\,X=\omega X,$$
+<p>where $\omega=\sqrt{k/m}$ is the angular frequency. It occurs as the mass passes through equilibrium, $x=0$.</p>
+<p><strong>Why it is true.</strong> Mechanical energy is conserved:</p>
+$$\tfrac12 mv^2+\tfrac12 kx^2=\tfrac12 kX^2$$
+<p>The right side is the energy at a turning point, where $x=\pm X$ and $v=0$. Solving for speed gives</p>
+$$|v|=\sqrt{\frac{k}{m}\left(X^2-x^2\right)}$$
+<p>This is largest when $x^2$ is smallest, at $x=0$, which yields $v_{\max}=X\sqrt{k/m}$. Calculus agrees: if $x(t)=X\cos(\omega t+\phi)$, then $v(t)=-\omega X\sin(\omega t+\phi)$, whose magnitude peaks at $\omega X$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A $0.50\text{ kg}$ block on a $200\text{ N/m}$ spring is pulled $0.10\text{ m}$ from equilibrium and released from rest. The release point is the amplitude, so</p>
+$$v_{\max}=\sqrt{\frac{200}{0.50}}\,(0.10)=(20\text{ rad/s})(0.10\text{ m})=2.0\text{ m/s}$$
+<p>Doubling $X$ would double $v_{\max}$. Quadrupling $m$ would halve it.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> A $0.50\text{ kg}$ lump of putty is stuck onto the block above before release. From what distance must the loaded block be released to reach the same maximum speed of $2.0\text{ m/s}$?</p>
+<p><strong>Strategy.</strong> Update the angular frequency, then solve $v_{\max}=\omega X$ for amplitude.</p>
+<li><strong>New angular frequency:</strong> The oscillating mass is now $1.00\text{ kg}$:</li>
+$$\omega'=\sqrt{\frac{200}{1.00}}\approx 14.1\text{ rad/s}$$
+<li><strong>Required amplitude:</strong></li>
+$$X'=\frac{v_{\max}}{\omega'}=\frac{2.0}{14.1}\approx 0.14\text{ m}$$
+<li><strong>Interpret:</strong> The heavier system responds more slowly, so it needs a larger amplitude to reach the same speed. Releasing it from the original $0.10\text{ m}$ would give only</li>
+$$v_{\max}=(14.1)(0.10)\approx 1.4\text{ m/s}$$
+<p><strong>Check.</strong> At equilibrium, the kinetic energy is $\tfrac12(1.00)(2.0)^2=2.0\text{ J}$. At release, the spring energy is $\tfrac12(200)(0.141)^2\approx2.0\text{ J}$, as energy conservation requires.</p>
+<p><strong>Takeaway.</strong> To connect speed and amplitude, use $v_{\max}=\omega X$. Whenever mass or stiffness changes, recalculate $\omega$ and identify which quantity is being held fixed, such as amplitude or maximum speed.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

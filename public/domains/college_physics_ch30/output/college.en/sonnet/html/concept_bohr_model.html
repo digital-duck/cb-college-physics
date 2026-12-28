@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bohr Model | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="bohr-model">Bohr Model</h2>
+<p><strong>Definition.</strong> The Bohr model describes a one-electron atom or ion (H, He⁺, Li²⁺) in which the electron moves in circular orbits around the nucleus. Only certain orbits are allowed, labeled by $n = 1, 2, 3, \dots$, each with a fixed energy:</p>
+$$E_n = -(13.6\ \text{eV})\frac{Z^2}{n^2}, \qquad r_n = (52.9\ \text{pm})\frac{n^2}{Z}$$
+<p>Here $Z$ is the atomic number. The negative sign means the electron is bound, and $E = 0$ means it has just escaped. An electron does not radiate while it stays in one orbit. It absorbs or emits a photon only when it jumps between levels, and the photon carries exactly the energy difference:</p>
+$$E_{\text{photon}} = |E_f - E_i| = h\nu = \frac{hc}{\lambda}$$
+<p>A useful shortcut is $hc \approx 1240\ \text{eV·nm}$.</p>
+<pre class="mermaid">flowchart LR
+    A["n = 1<br/>-13.6 eV"] -->|"absorbs 10.2 eV"| B["n = 2<br/>-3.40 eV"]
+    C["n = 3<br/>-1.51 eV"] -->|"emits 1.89 eV (red)"| B
+    B -->|"emits 10.2 eV (UV)"| A</pre>
+<p><em>Selected hydrogen transitions: absorption raises the electron, and emission lowers it.</em></p>
+<p><strong>Worked example.</strong> What light does hydrogen emit when its electron falls from $n=3$ to $n=2$?</p>
+<li>Find the levels: $E_3 = -13.6/9 = -1.51$ eV and $E_2 = -13.6/4 = -3.40$ eV.</li>
+<li>Find the photon energy: $|E_2 - E_3| = 1.89$ eV.</li>
+<li>Convert to wavelength: $\lambda = 1240/1.89 \approx 656$ nm.</li>
+<p>This is the red line in hydrogen's visible spectrum.</p>
+<p><strong>Problem-solving application.</strong> A He⁺ ion ($Z=2$) is in its ground state. What is the longest wavelength it can absorb?</p>
+<p><em>Strategy:</em> The longest wavelength means the smallest energy, so choose the nearest higher level, $n = 1 \to 2$.</p>
+<li>$E_1 = -13.6(4)/1 = -54.4$ eV</li>
+<li>$E_2 = -13.6(4)/4 = -13.6$ eV</li>
+<li>$\Delta E = 40.8$ eV, so $\lambda = 1240/40.8 \approx 30.4$ nm (ultraviolet)</li>
+<p><em>Check:</em> He⁺ has $Z^2 = 4$ times hydrogen's level spacing, so its wavelength should be one quarter of hydrogen's 122 nm. It is.</p>
+<p><strong>Limits of the model.</strong> Bohr's formulas work well for one-electron species but fail for multi-electron atoms, where electrons repel one another. They also cannot explain fine spectral details. Quantum mechanics replaces sharp orbits with <em>orbitals</em>, which are probability distributions. Keep Bohr's quantized energy levels, but do not picture electrons as tiny planets.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

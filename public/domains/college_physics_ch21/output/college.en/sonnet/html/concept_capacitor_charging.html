@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacitor Charging | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="capacitor-charging">Capacitor Charging</h2>
+<p><strong>Definition.</strong> A capacitor charging through a resistance $R$ from an ideal DC source of EMF $\mathcal{E}$ has a voltage that rises quickly at first, then ever more slowly, approaching $\mathcal{E}$ asymptotically.</p>
+<p>The behavior follows from Kirchhoff's loop rule. With current $I = C\,dV/dt$,</p>
+$$\mathcal{E} = IR + V = RC\frac{dV}{dt} + V.$$
+<p>Separating variables gives $\dfrac{dV}{\mathcal{E}-V} = \dfrac{dt}{RC}$. Integrating with an initially uncharged capacitor, $V(0)=0$, yields</p>
+$$V(t) = \mathcal{E}\left(1 - e^{-t/\tau}\right), \qquad \tau = RC.$$
+<p>The <strong>time constant</strong> $\tau$ sets the pace. The remaining gap, $\mathcal{E}-V = \mathcal{E}e^{-t/\tau}$, shrinks by a factor of $e$ every $\tau$ seconds. The current, $I(t) = (\mathcal{E}/R)\,e^{-t/\tau}$, starts at its maximum and decays toward zero.</p>
+<pre class="mermaid">flowchart LR
+    A["t = 0: V = 0, current maximum"] --> B["t = τ: V ≈ 63% of EMF"]
+    B --> C["t = 3τ: V ≈ 95% of EMF"]
+    C --> D["t = 5τ: V ≈ 99.3% of EMF"]</pre>
+<p><em>Milestones in charging an initially uncharged capacitor.</em></p>
+<p><strong>Worked example.</strong> Let $\mathcal{E} = 12\ \text{V}$, $R = 10\ \text{k}\Omega$, and $C = 100\ \mu\text{F}$. Find $V$ and $I$ at $t = 2\ \text{s}$.</p>
+<p>First, $\tau = (10^4)(10^{-4}) = 1\ \text{s}$. Then</p>
+$$V(2) = 12(1-e^{-2}) \approx 10.4\ \text{V},$$
+$$I(2) = \frac{12}{10^4}e^{-2} \approx 0.16\ \text{mA}.$$
+<p>As a check, $IR + V \approx 1.6 + 10.4 = 12\ \text{V}$.</p>
+<p><strong>Problem-solving application.</strong> A timer circuit uses a $5.0\ \text{V}$ supply and a $47\ \mu\text{F}$ capacitor. The capacitor starts uncharged and must reach the $3.0\ \text{V}$ trigger level exactly $2.0\ \text{s}$ after switch-on. What resistor is needed?</p>
+<p>Solve the charging equation for time:</p>
+$$t = -RC\ln\left(1-\frac{V}{\mathcal{E}}\right).$$
+<p>Then isolate $R$:</p>
+$$R = \frac{-t}{C\ln(1 - V/\mathcal{E})} = \frac{-2.0}{(47\times10^{-6})\ln(0.40)} \approx 46\ \text{k}\Omega.$$
+<p>A standard $47\ \text{k}\Omega$ resistor gives $t \approx 2.02\ \text{s}$, assuming ideal component values and a trigger input that draws negligible current. In practice, capacitor tolerance can shift the timing considerably.</p>
+<p><strong>Strategy.</strong> First, identify which quantity is unknown: voltage, current, time, or a component value. For voltage or current at a known time, calculate $\tau$ and substitute directly. For time or a component value, isolate the exponential before taking the natural logarithm. Finally, check that your answer is reasonable: here, $3.0\ \text{V}$ is $60\%$ of the supply, so the required time should be slightly less than one time constant.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

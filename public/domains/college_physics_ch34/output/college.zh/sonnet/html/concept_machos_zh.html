@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Machos | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="machos">Machos</h2>
+<p><strong>定义.</strong> MACHO(Massive Compact Halo Object,晕族大质量致密天体)是指位于银河系晕中、几乎不发光的致密天体,例如褐矮星、老年白矮星、中子星或黑洞。它们曾被提议为暗物质的候选者。由于难以直接看到,主要靠<strong>微引力透镜</strong>探测:当 MACHO 从背景恒星前方经过时,引力使星光偏折汇聚,恒星暂时变亮。</p>
+<p>设透镜质量为 $M$,观测者到透镜、观测者到光源、透镜到光源的距离分别为 $D_L$、$D_S$、$D_{LS}$。透镜平面上的<strong>爱因斯坦半径</strong>为</p>
+$$R_E=\sqrt{\frac{4GM}{c^2}\,\frac{D_L D_{LS}}{D_S}}$$
+<p>若 $u$ 是透镜与光源的角距离(以爱因斯坦角 $\theta_E=R_E/D_L$ 为单位),则点透镜的总放大率为</p>
+$$A(u)=\frac{u^2+2}{u\sqrt{u^2+4}}$$
+<p>当 $u=1$ 时,$A\approx1.34$。事件的特征时标为 $t_E=R_E/v_\perp$,其中 $v_\perp$ 是横向相对速度,因此 $t_E\propto\sqrt{M}$。</p>
+<p><strong>例题.</strong> 光源位于大麦哲伦云($D_S=50$ kpc),$M=1M_\odot$,$D_L=10$ kpc,$v_\perp=200$ km/s。求 $t_E$。</p>
+<li>几何因子:$D_LD_{LS}/D_S=10\times40/50=8$ kpc $\approx2.47\times10^{20}$ m。</li>
+<li>$4GM_\odot/c^2\approx5.91\times10^{3}$ m。</li>
+<li>$R_E\approx1.21\times10^{12}$ m(约 8.1 AU)。</li>
+<li>$t_E=R_E/v_\perp\approx6.0\times10^6$ s $\approx70$ 天。</li>
+<p>若换成 $0.08M_\odot$ 的褐矮星,则 $t_E\approx70\sqrt{0.08}\approx20$ 天。</p>
+<p><strong>解题应用.</strong></p>
+<p><strong>问题一:由时标估计质量。</strong> 某事件 $t_E=40$ 天,假设距离和速度与例题相同,则</p>
+$$M\approx\left(\frac{40}{70}\right)^2M_\odot\approx0.33M_\odot$$
+<p>注意,单条光变曲线无法分别确定 $M$、$D_L$ 和 $v_\perp$(参数简并),所以这只是依赖模型的估计。</p>
+<p><strong>问题二:MACHO 占暗晕多大比例?</strong> 某一时刻背景恒星落在爱因斯坦半径内的概率称为光深 $\tau$。若暗晕全部由 MACHO 组成,朝大麦哲伦云方向预期 $\tau\approx4.7\times10^{-7}$。MACHO 合作组测得 $\tau\approx1.2\times10^{-7}$,粗略估计比例为</p>
+$$f\approx\frac{1.2}{4.7}\approx26\%$$
+<p>这只是简化估算,该组考虑探测效率和晕模型后给出的典型值约为 20%。后续的 EROS-2 与 OGLE 巡天给出了更严格的上限,其中 OGLE 2024 年的结果表明,在约 $10^{-4}$ 至数个太阳质量范围内,致密天体最多占暗物质的约 1%。因此,这一质量范围的 MACHO 不可能是暗物质的主体。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

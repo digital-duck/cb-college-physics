@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shm Period Frequency | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="shm-period-frequency">Shm Period Frequency</h2>
+<p><strong>定义</strong></p>
+<p>简谐运动由线性回复力 $F=-kx$ 产生。由牛顿第二定律得</p>
+$$m\ddot{x}+kx=0 \quad\Longrightarrow\quad x(t)=A\cos(\omega t+\varphi),\qquad \omega=\sqrt{k/m}$$
+<p>将解代回方程得 $(-m\omega^2+k)x=0$，故 $\omega^2=k/m$。余弦函数每经过 $2\pi$ 弧度重复一次，因此<strong>周期</strong>（完成一次全振动的时间）和<strong>频率</strong>（单位时间内的振动次数）为</p>
+$$T=2\pi\sqrt{\frac{m}{k}},\qquad f=\frac{1}{T}=\frac{1}{2\pi}\sqrt{\frac{k}{m}}$$
+<p>两式都不含振幅 $A$，这称为<strong>等时性</strong>。直观地说，振幅加倍时路程加倍，但各对应位置的回复力和速度也加倍，所以用时不变。该结论依赖力与位移严格成正比；若弹簧超出线性范围，结论一般不再成立。</p>
+<p><strong>例题</strong></p>
+<p>质量 $m=0.50\ \text{kg}$ 的滑块连接在 $k=200\ \text{N/m}$ 的弹簧上，在光滑水平面上振动，振幅为 $0.10\ \text{m}$。求周期、频率和最大速率。</p>
+<li>$\omega=\sqrt{200/0.50}=20\ \text{rad/s}$</li>
+<li>$T=2\pi/\omega\approx 0.314\ \text{s}$</li>
+<li>$f=1/T\approx 3.18\ \text{Hz}$</li>
+<li>$v_{\max}=\omega A=2.0\ \text{m/s}$</li>
+<p>若振幅改为 $0.20\ \text{m}$，$T$ 和 $f$ 不变，$v_{\max}$ 则增至 $4.0\ \text{m/s}$。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 某弹簧振子原周期为 $T_1=0.60\ \text{s}$。在滑块上增加 $0.30\ \text{kg}$ 后，周期变为 $T_2=0.75\ \text{s}$。求原质量 $m$ 和劲度系数 $k$。</p>
+<p><strong>思路：</strong> $k$ 未变，因此取周期之比即可消去它。</p>
+$$\left(\frac{T_2}{T_1}\right)^2=\frac{m+0.30}{m}$$
+<p>代入数据：$1.5625=1+0.30/m$，解得 $m\approx 0.533\ \text{kg}$。再由周期公式得</p>
+$$k=\frac{4\pi^2 m}{T_1^2}\approx 58.5\ \text{N/m}$$
+<p><strong>检验：</strong> 质量增大，惯性增大，周期应变长，与题设一致。</p>
+<p><strong>方法归纳：</strong> 先判断回复力是否为线性；比较两种情形时优先用比例关系，$T\propto\sqrt{m}$，$T\propto 1/\sqrt{k}$。例如，要使频率加倍，可将 $k$ 增至 4 倍，或将 $m$ 减至 $1/4$；改变振幅则无效。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

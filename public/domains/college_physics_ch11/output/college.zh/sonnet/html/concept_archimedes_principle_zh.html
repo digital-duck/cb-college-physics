@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archimedes Principle | College Physics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="archimedes-principle">Archimedes Principle</h2>
+<p><strong>定义</strong>：浸在流体（液体或气体）中的物体受到一个竖直向上的浮力，其大小等于它所排开流体的重量：</p>
+$$F_b = w_{fl} = \rho_{fl}\, V_{\text{排}}\, g$$
+<p>其中 $\rho_{fl}$ 是<strong>流体</strong>的密度，$V_{\text{排}}$ 是物体浸入部分的体积。</p>
+<p><strong>为什么成立</strong>：浮力来自压强差。静止流体中 $p = p_0 + \rho_{fl} g h$，越深处压强越大。取一个直立柱体，底面积为 $A$，高为 $H$，完全浸没，顶面深度为 $h$。侧面受力相互抵消，因此</p>
+$$F_b = (p_{\text{底}} - p_{\text{顶}})A = \rho_{fl} g\big[(h+H)-h\big]A = \rho_{fl}\, g\, V$$
+<p>对任意形状的物体，设想用同形状的流体替换它。这团流体静止不动，所以周围流体对它的合力必等于其重量；而周围的压强分布与替换前相同，故结论普遍成立。</p>
+<p><strong>浮沉条件</strong>（设 $\rho_o$ 为物体平均密度，物体完全浸没后释放）：</p>
+<li>$\rho_o > \rho_{fl}$：下沉</li>
+<li>$\rho_o = \rho_{fl}$：悬浮</li>
+<li>$\rho_o < \rho_{fl}$：上浮，最终漂浮，此时 $F_b = mg$，浸入比例 $V_{\text{排}}/V = \rho_o/\rho_{fl}$</li>
+<p><strong>例题</strong>：一金属块在空气中测得重 $27\ \text{N}$，完全浸入水中时弹簧秤示数为 $17\ \text{N}$。求其密度（$\rho_{水}=1000\ \text{kg/m}^3$，$g=10\ \text{m/s}^2$，忽略空气浮力）。</p>
+<li>浮力：$F_b = 27 - 17 = 10\ \text{N}$</li>
+<li>体积：$V = F_b/(\rho_{水} g) = 1.0\times10^{-3}\ \text{m}^3$</li>
+<li>质量：$m = 27/10 = 2.7\ \text{kg}$</li>
+<li>密度：$\rho_o = m/V = 2.7\times10^{3}\ \text{kg/m}^3$，与铝相符。</li>
+<p><strong>解题应用</strong>：一块边长 $0.20\ \text{m}$ 的正方体木块，密度 $600\ \text{kg/m}^3$，漂浮在水面。要使它恰好完全浸没，顶部至少需放多重的物体（物体不接触水）？</p>
+<p><strong>思路</strong>：画受力图，列平衡方程。向上为浮力，向下为木块重力和附加重力 $W$。</p>
+$$\rho_{水} V g = \rho_o V g + W$$
+$$W = (1000-600)\times(0.20)^3\times 10 = 32\ \text{N}$$
+<p>即需放置质量为 $3.2\ \text{kg}$ 的物体。</p>
+<p><strong>检验</strong>：原浸入比例为 $0.6$，即露出 $0.4V$；压下这部分所增加的浮力正是 $32\ \text{N}$。</p>
+<p><strong>常见错误</strong>：把物体密度代入浮力公式，或在部分浸没时使用总体积。记住：$\rho$ 取流体的，$V$ 取排开的。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch11: Fluid Statics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

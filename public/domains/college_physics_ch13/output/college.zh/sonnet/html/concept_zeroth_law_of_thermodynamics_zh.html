@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeroth Law Of Thermodynamics | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="zeroth-law-of-thermodynamics">Zeroth Law Of Thermodynamics</h2>
+<h3 id="定义">定义</h3>
+<p>两个系统通过导热壁接触，当它们的宏观状态参量不再随时间变化时，称二者处于<strong>热平衡</strong>，记作 $A\sim B$。<strong>热力学第零定律</strong>指出：</p>
+$$A\sim B\ \text{且}\ B\sim C\ \Longrightarrow\ A\sim C$$
+<p>这是一条实验定律，无法仅凭逻辑推出（“A 认识 B，B 认识 C”并不意味着“A 认识 C”）。</p>
+<p>热平衡还满足自反性（$A\sim A$）和对称性（$A\sim B \Rightarrow B\sim A$），加上第零定律给出的传递性，它就构成一个<strong>等价关系</strong>。于是所有系统可划分为互不重叠的等价类，给每一类指定一个数 $\theta$，即得<strong>温度</strong>：</p>
+$$A\sim B \iff \theta_A=\theta_B$$
+<p>注意，第零定律只保证“温度相同”有意义，并未规定哪个数值代表更热；热流方向由第二定律决定。</p>
+<h3 id="例题-温度计为何有效">例题：温度计为何有效</h3>
+<p>定容气体温度计（系统 $B$）在水的三相点（$273.16\ \text{K}$）时压强为 $40.0\ \text{kPa}$。它分别与物体 $A$、$C$ 达到热平衡时，读数均为 $54.6\ \text{kPa}$。问 $A$、$C$ 接触后是否有净热流？</p>
+<p><strong>解：</strong> 在理想气体近似下，定容时 $T\propto p$：</p>
+$$T=273.16\ \text{K}\times\frac{54.6}{40.0}\approx 373\ \text{K}$$
+<p>因 $A\sim B$ 且 $B\sim C$，由第零定律得 $A\sim C$，故<strong>没有净热流</strong>。$A$ 与 $C$ 从未接触，温度计充当了“中间人”。</p>
+<h3 id="解题应用-不接触而判断平衡">解题应用：不接触而判断平衡</h3>
+<p><strong>问题：</strong> $A$ 为 $1\ \text{mol}$ 理想气体，$p_A=100\ \text{kPa}$，$V_A=24.9\ \text{L}$。$B$ 为 $2\ \text{mol}$ 实际气体，状态方程为 $p(V-nb)=nRT$，其中 $b=0.040\ \text{L/mol}$，$p_B=200\ \text{kPa}$，$V_B=24.98\ \text{L}$。二者接触后状态会改变吗？</p>
+<p><strong>思路：</strong> 分别计算各系统的温度函数 $\theta(p,V)$，再作比较。</p>
+$$\theta_A=\frac{p_AV_A}{n_AR}=\frac{100\times 24.9}{1\times 8.314}\approx 299.5\ \text{K}$$
+$$\theta_B=\frac{p_B(V_B-n_Bb)}{n_BR}=\frac{200\times(24.98-0.080)}{2\times 8.314}\approx 299.5\ \text{K}$$
+<p><strong>结论：</strong> $\theta_A=\theta_B$，接触后状态不变。</p>
+<p><strong>易错点：</strong> 热平衡不要求压强、体积或内能相等。本题中 $p_B=2p_A$，两系统仍处于热平衡。判断时只需比较温度。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

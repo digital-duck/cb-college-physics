@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dose Equivalent | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dose-equivalent">Dose Equivalent</h2>
+<p><strong>Dose equivalent</strong> measures the biological effect of ionizing radiation. Equal absorbed energies do not cause equal damage: an alpha particle deposits its energy in a dense track that is harder for cells to repair than the sparse ionization produced by gamma rays. The <strong>relative biological effectiveness (RBE)</strong> accounts for this difference:</p>
+$$H = D \times \text{RBE}$$
+<p>Here $D$ is the absorbed dose, the energy deposited per unit mass ($D = E/m$), and RBE is a dimensionless factor.</p>
+<p>| Absorbed dose $D$ | Dose equivalent $H$ | |---|---| | gray ($1\ \text{Gy} = 1\ \text{J/kg}$) | sievert (Sv) | | rad ($1\ \text{rad} = 0.01\ \text{Gy}$) | rem |</p>
+<p>It follows that $1\ \text{Sv} = 100\ \text{rem}$. Typical RBE values are about 1 for X-rays, gamma rays, and most beta particles, and up to about 20 for alpha particles. RBE depends on particle energy, tissue, and the effect studied, so radiation protection standards use standardized weighting factors in its place.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A tissue sample receives $0.20$ rad of gamma radiation (RBE $=1$) and $0.050$ rad of alpha radiation (RBE $=20$). Find the total dose equivalent.</p>
+<p>Weight each contribution <em>before</em> adding:</p>
+$$H = (0.20)(1) + (0.050)(20) = 1.2\ \text{rem} = 12\ \text{mSv}$$
+<p>The alpha radiation supplies only 20% of the absorbed dose but about 83% of the dose equivalent.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A technician works where the gamma absorbed dose rate is $8.0\ \mu\text{Gy/h}$ and the neutron absorbed dose rate is $2.0\ \mu\text{Gy/h}$ (take RBE $=10$). The facility limits each worker to $1.0$ mSv per week. How many hours may the technician spend there?</p>
+<p><strong>1. Find the dose equivalent rate.</strong></p>
+$$\dot H = (8.0)(1) + (2.0)(10) = 28\ \mu\text{Sv/h}$$
+<p><strong>2. Apply the limit.</strong></p>
+$$t_{\max} = \frac{H_{\text{limit}}}{\dot H} = \frac{1000\ \mu\text{Sv}}{28\ \mu\text{Sv/h}} \approx 36\ \text{h}$$
+<p><strong>3. Interpret.</strong> A 40-hour week would exceed the limit. Neutrons account for $20/28 \approx 71\%$ of the biological dose, so neutron shielding should be the priority. Removing half the neutron dose rate gives $\dot H = 18\ \mu\text{Sv/h}$ and $t_{\max} \approx 56$ h, whereas removing half the gamma dose rate gives only $t_{\max} \approx 42$ h.</p>
+<p><strong>Strategy:</strong> convert energy to absorbed dose, multiply each radiation type by its own RBE, sum the results, and only then compare with a limit.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

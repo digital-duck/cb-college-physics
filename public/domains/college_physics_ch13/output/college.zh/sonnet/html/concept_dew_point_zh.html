@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dew Point | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dew-point-露点">Dew Point（露点）</h2>
+<p><strong>定义</strong>：在气压和水汽含量保持不变的条件下，将空气冷却到相对湿度达到 100% 时的温度，称为<strong>露点</strong> $T_d$。继续降温，多余的水汽通常会凝结成液态水。</p>
+<p>设气温为 $T$，实际水汽压为 $e$，饱和水汽压为 $e_s(T)$，则相对湿度为 $\mathrm{RH}=e/e_s(T)$。露点满足</p>
+$$e_s(T_d)=e=\mathrm{RH}\cdot e_s(T)$$
+<p>饱和水汽压常用 Magnus 经验公式近似（$T$ 以 °C 为单位）：</p>
+$$e_s(T)=6.112\exp\!\left(\frac{aT}{b+T}\right)\ \text{hPa},\quad a=17.62,\ b=243.12$$
+<p>代入上式，两边取自然对数，即可解出</p>
+$$\gamma=\ln(\mathrm{RH})+\frac{aT}{b+T},\qquad T_d=\frac{b\,\gamma}{a-\gamma}$$
+<p>其中 $\mathrm{RH}$ 用小数表示。注意：$T_d\le T$，两者越接近，空气越潮湿；$T_d=T$ 时空气饱和。</p>
+<h3 id="例题">例题</h3>
+<p><strong>已知</strong> $T=25\,^\circ\text{C}$，$\mathrm{RH}=60\%$，求露点。</p>
+$$\gamma=\ln 0.60+\frac{17.62\times 25}{243.12+25}\approx -0.511+1.643=1.132$$
+$$T_d=\frac{243.12\times 1.132}{17.62-1.132}\approx 16.7\,^\circ\text{C}$$
+<p>因此，任何低于约 $16.7\,^\circ\text{C}$ 的表面（如冰饮料杯壁）都会“出汗”。</p>
+<h3 id="解题应用-窗户会结露吗">解题应用：窗户会结露吗？</h3>
+<p><strong>问题</strong>：室内气温 $22\,^\circ\text{C}$，相对湿度 $50\%$，冬季窗玻璃内表面为 $9\,^\circ\text{C}$。是否结露？若会，应把湿度降到多少？</p>
+<p><strong>思路</strong>：比较表面温度与露点。</p>
+<li>按上述公式，$\gamma\approx 0.769$，得 $T_d\approx 11.1\,^\circ\text{C}$。</li>
+<li>因为 $9\,^\circ\text{C}<11.1\,^\circ\text{C}$，玻璃上<strong>会结露</strong>。</li>
+<li>避免结露的临界条件是 $T_d=9\,^\circ\text{C}$，即</li>
+$$\mathrm{RH}_{\max}=\frac{e_s(9)}{e_s(22)}\approx 43\%$$
+<p>所以应将室内湿度降到约 $43\%$ 以下，或提高玻璃表面温度（例如改用双层玻璃）。</p>
+<p><strong>易错提醒</strong>：判断是否结露，应将<strong>表面温度</strong>与露点比较，而不是看室内气温。另外，若凝结发生在 $0\,^\circ\text{C}$ 以下并直接形成冰晶，应改用<strong>霜点</strong>和冰面饱和水汽压公式计算。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Toe Epoch | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="toe-epoch">Toe Epoch</h2>
+<p><strong>Definition.</strong> The <strong>TOE (Theory of Everything) epoch</strong>, usually called the <strong>Planck epoch</strong>, is the interval from the Big Bang's extrapolated zero time to about $10^{-43}$ s. During it, gravity and the strong, weak, and electromagnetic forces are <em>hypothesized</em> to have acted as one superforce. No confirmed theory describes this unification. The epoch marks where general relativity can no longer be trusted, because quantum effects of gravity should become important.</p>
+<p><strong>Worked example: finding the time scale.</strong> Which time can be built from the constants of quantum theory ($\hbar$), gravity ($G$), and relativity ($c$)? Set $t_P = \hbar^a G^b c^d$. The units are</p>
+$$\text{s} = (\text{kg m}^2\text{s}^{-1})^a\,(\text{m}^3\text{kg}^{-1}\text{s}^{-2})^b\,(\text{m s}^{-1})^d$$
+<p>Matching exponents gives:</p>
+<li>kg: $a - b = 0$</li>
+<li>m: $2a + 3b + d = 0$</li>
+<li>s: $-a - 2b - d = 1$</li>
+<p>Solving, $a = b = \tfrac12$ and $d = -\tfrac52$, so</p>
+$$t_P = \sqrt{\frac{\hbar G}{c^5}} \approx 5.39\times10^{-44}\ \text{s}$$
+<p>The same method gives the Planck energy:</p>
+$$E_P = \sqrt{\frac{\hbar c^5}{G}} \approx 1.96\times10^{9}\ \text{J} \approx 1.22\times10^{19}\ \text{GeV}$$
+<p>Dimensional analysis gives only a characteristic scale. It does not prove that unification occurs there.</p>
+<p><strong>Problem-solving application.</strong> <em>Can a collider recreate TOE-epoch conditions? How early can it probe?</em></p>
+<p><strong>Step 1: Compare energies.</strong> The Large Hadron Collider reaches $1.36\times10^{4}$ GeV per proton collision:</p>
+$$\frac{E_P}{E_{\text{LHC}}} = \frac{1.22\times10^{19}}{1.36\times10^{4}} \approx 9\times10^{14}$$
+<p>The shortfall is about 15 orders of magnitude.</p>
+<p><strong>Step 2: Convert energy to cosmic time.</strong> In the radiation-dominated universe, temperature falls as $T \propto t^{-1/2}$. A rough calibration is $k_BT \approx 1$ MeV at $t \approx 1$ s, so</p>
+$$t \approx \left(\frac{1\ \text{MeV}}{k_BT}\right)^{2} \text{s}$$
+<p><strong>Step 3: Evaluate.</strong> Taking $k_BT \sim 1.36\times10^{7}$ MeV as the LHC scale,</p>
+$$t \approx (1.36\times10^{7})^{-2}\ \text{s} \approx 5\times10^{-15}\ \text{s}$$
+<p><strong>Interpretation.</strong> Collider physics tests conditions back to roughly $10^{-15}$ to $10^{-14}$ s. The remaining gap to $10^{-43}$ s spans nearly 30 powers of ten in time. Claims about the superforce therefore rest on theoretical candidates, such as string theory, and on possible indirect cosmological evidence. When solving problems about this era, separate what is <strong>calculated</strong> (the Planck scales), what is <strong>extrapolated</strong> (the temperature history), and what is <strong>conjectured</strong> (unification itself).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

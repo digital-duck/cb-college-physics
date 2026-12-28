@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stable Equilibrium | College Physics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="stable-equilibrium">Stable Equilibrium</h2>
+<p><strong>稳定平衡</strong>是指这样一种平衡状态：系统受到微小扰动偏离平衡位置后，会受到与位移方向相反的<strong>恢复力</strong>或<strong>恢复力矩</strong>，从而有返回原位的趋势。</p>
+<p>对一维保守系统，力与势能的关系为 $F(x)=-dU/dx$。$x_0$ 是平衡点的条件是 $U'(x_0)=0$。在 $x_0$ 附近作泰勒展开，令 $\xi=x-x_0$：</p>
+$$U(x)\approx U(x_0)+\tfrac12 U''(x_0)\,\xi^2,\qquad F\approx -U''(x_0)\,\xi$$
+<p>若 $U''(x_0)>0$，力与位移反号，平衡稳定，$x_0$ 是势能的局部极小点。若 $U''(x_0)<0$，平衡不稳定。若 $U''(x_0)=0$，二阶判据失效，须考察高阶项。例如 $U=x^4$ 在原点仍是稳定的，而 $U=x^3$ 则不是。</p>
+<h3 id="例题">例题</h3>
+<p>质量 $m=0.24\ \text{kg}$ 的质点，势能为 $U(x)=x^3-3x$（$x$ 以米计，$U$ 以焦耳计）。求稳定平衡点和小振动角频率。</p>
+<li><strong>找平衡点</strong>：$U'(x)=3x^2-3=0$，得 $x=\pm1\ \text{m}$。</li>
+<li><strong>判断稳定性</strong>：$U''(x)=6x$。$U''(1)=6>0$，稳定；$U''(-1)=-6<0$，不稳定。</li>
+<li><strong>求角频率</strong>：在 $x=1\ \text{m}$ 附近，等效劲度系数 $k=U''(1)=6\ \text{N/m}$，故</li>
+$$\omega=\sqrt{k/m}=\sqrt{6/0.24}=5\ \text{rad/s}$$
+<p>注意，“稳定”是局部性质。若质点从 $x=1$ 处获得的动能超过势垒 $U(-1)-U(1)=4\ \text{J}$，且向左运动（或经右侧折返后向左），它就会越过 $x=-1$，不再返回。</p>
+<h3 id="解题应用-倒立杆需要多硬的弹簧">解题应用：倒立杆需要多硬的弹簧？</h3>
+<p>均匀细杆质量 $m=2\ \text{kg}$，长 $L=1\ \text{m}$，下端铰接并装有扭转弹簧（扭转常数 $\kappa$）。杆竖直时弹簧无形变。要使竖直位置稳定，$\kappa$ 至少应为多大？</p>
+<p><strong>建模</strong>：设偏角为 $\theta$。总势能由弹性势能和重力势能组成：</p>
+$$U(\theta)=\tfrac12\kappa\theta^2+mg\frac{L}{2}\cos\theta$$
+<p><strong>求导</strong>：</p>
+$$U'(\theta)=\kappa\theta-mg\frac{L}{2}\sin\theta,\qquad U''(0)=\kappa-\frac{mgL}{2}$$
+<p>$U'(0)=0$，说明竖直位置是平衡点。稳定要求 $U''(0)>0$：</p>
+$$\kappa>\frac{mgL}{2}=\frac{2\times9.8\times1}{2}=9.8\ \text{N·m/rad}$$
+<p><strong>物理解释</strong>：小角度下，弹簧的恢复力矩 $\kappa\theta$ 必须大于重力的倾覆力矩 $mg(L/2)\theta$。</p>
+<p><strong>解题步骤小结</strong>：选取坐标，写出总势能，令一阶导数为零，再用二阶导数（必要时用高阶项）判断稳定性。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch9: Statics and Torque (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

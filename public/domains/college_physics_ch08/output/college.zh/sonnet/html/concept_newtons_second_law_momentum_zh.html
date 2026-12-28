@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newtons Second Law Momentum | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="newtons-second-law-momentum">Newtons Second Law Momentum</h2>
+<p><strong>定义</strong></p>
+<p>物体的动量是质量与速度的乘积：$\vec p=m\vec v$。动量是矢量，单位为 $\text{kg·m/s}$。牛顿第二定律的动量形式指出，系统所受的合外力等于其总动量的变化率：</p>
+$$\vec F_{\text{net}}=\frac{d\vec p}{dt}$$
+<p>在有限时间 $\Delta t$ 内，$\Delta\vec p/\Delta t$ 给出的是<strong>平均</strong>合外力。由乘积求导法则，当质量恒定时：</p>
+$$\vec F_{\text{net}}=\frac{d(m\vec v)}{dt}=m\frac{d\vec v}{dt}=m\vec a$$
+<p>因此 $F=ma$ 是它的特例。对定律两边积分，得到<strong>冲量–动量定理</strong>：</p>
+$$\vec J=\int_{t_1}^{t_2}\vec F_{\text{net}}\,dt=\Delta\vec p$$
+<p>它说明：动量变化一定时，作用时间越长，平均力越小。这正是安全气囊的原理。</p>
+<p><strong>例题</strong></p>
+<p>质量 $0.15\ \text{kg}$ 的棒球以 $40\ \text{m/s}$ 飞向球棒，被沿反方向以 $50\ \text{m/s}$ 击出，接触时间为 $1.5\ \text{ms}$。求球所受的平均合力。</p>
+<p>取击出方向为正，则 $v_i=-40\ \text{m/s}$，$v_f=+50\ \text{m/s}$。</p>
+$$\Delta p=m(v_f-v_i)=0.15\times[50-(-40)]=13.5\ \text{kg·m/s}$$
+$$F_{\text{avg}}=\frac{\Delta p}{\Delta t}=\frac{13.5}{1.5\times10^{-3}}=9.0\times10^{3}\ \text{N}$$
+<p>方向沿击出方向。常见错误是直接用 $50-40$，忽略了速度的方向。</p>
+<p><strong>解题应用：传送带问题</strong></p>
+<p>沙子以 $20\ \text{kg/s}$ 的速率竖直落到以 $1.5\ \text{m/s}$ 匀速运动的水平传送带上。忽略传动装置的摩擦，电动机需额外提供多大的力和功率？</p>
+<p><strong>分析：</strong> 传送带速度不变，加速度为零，但不断有沙子从水平静止加速到 $v$。取传送带和全部沙子（包括尚未落下的）为系统。在 $dt$ 内，有质量 $dm$ 的沙子获得水平速度 $v$，故 $dp=v\,dm$：</p>
+$$F=\frac{dp}{dt}=v\frac{dm}{dt}=1.5\times20=30\ \text{N}$$
+$$P=Fv=30\times1.5=45\ \text{W}$$
+<p><strong>检验：</strong> 沙子动能的增加率只有 $\frac12\frac{dm}{dt}v^2=22.5\ \text{W}$。另一半功率在沙子与传送带相对滑动时转化为内能。所以本题不能直接用动能增加率求电动机功率。</p>
+<p><strong>解题步骤小结：</strong></p>
+<li>明确研究系统；</li>
+<li>规定正方向；</li>
+<li>写出初、末动量；</li>
+<li>应用 $F_{\text{net}}=\Delta p/\Delta t$ 或 $dp/dt$；</li>
+<li>检查单位、方向和数量级。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beat Frequency | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="beat-frequency">Beat Frequency</h2>
+<p>When two waves with slightly different frequencies $f_1$ and $f_2$ overlap, their sum grows and fades periodically. Each loudness pulse is a <strong>beat</strong>, and the number of beats per second is the <strong>beat frequency</strong>:</p>
+$$f_{\text{beat}} = |f_1 - f_2|$$
+<p><strong>Why it works.</strong> At a fixed point, take two waves of equal amplitude $A$, $y_1 = A\cos(2\pi f_1 t)$ and $y_2 = A\cos(2\pi f_2 t)$. By superposition and the identity $\cos a + \cos b = 2\cos\frac{a-b}{2}\cos\frac{a+b}{2}$,</p>
+$$y = y_1 + y_2 = \underbrace{2A\cos\!\big(\pi (f_1 - f_2)t\big)}_{\text{slowly varying envelope}}\;\cos\!\left(2\pi \frac{f_1+f_2}{2}t\right)$$
+<p>The second factor is a rapid oscillation at the average frequency. The first slowly modulates its amplitude. The envelope has frequency $|f_1-f_2|/2$, but loudness depends on intensity, which is proportional to the envelope <em>squared</em>:</p>
+$$I \propto \cos^2\!\big(\pi(f_1-f_2)t\big) = \tfrac{1}{2}\Big[1+\cos\big(2\pi(f_1-f_2)t\big)\Big]$$
+<p>Thus loudness peaks $|f_1 - f_2|$ times per second. If the amplitudes are unequal, the beat frequency is unchanged, but the quiet moments are not completely silent.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Tuning forks of 256 Hz and 260 Hz sound together. What do you hear?</p>
+<li>Beat frequency: $f_{\text{beat}} = |256 - 260| = 4$ Hz</li>
+<li>Time between loud pulses: $T_{\text{beat}} = 1/4 = 0.25$ s</li>
+<li>Perceived pitch: $(256+260)/2 = 258$ Hz</li>
+<p>You hear a 258 Hz tone pulsing four times per second.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A guitar string played with a 440 Hz tuning fork produces 4 beats per second. Tightening the string slightly <em>increases</em> the beat rate. Find the string's original frequency and the tension change needed to tune it.</p>
+<p><strong>Step 1: List the candidates.</strong> Because of the absolute value, $f = 440 \pm 4$, so $f$ is either 436 Hz or 444 Hz.</p>
+<p><strong>Step 2: Use the extra clue.</strong> Tightening raises a string's frequency. If $f$ were 436 Hz, a slight increase would move it toward 440 Hz and slow the beats. The beats sped up, so $f = 444$ Hz.</p>
+<p><strong>Step 3: Correct the tension.</strong> For a string of fixed length and linear density, $f \propto \sqrt{F_T}$, where $F_T$ is the tension. Therefore,</p>
+$$\frac{F_{T,\text{new}}}{F_{T,\text{old}}} = \left(\frac{440}{444}\right)^2 \approx 0.982$$
+<p>Reduce the original tension (before the test tightening) by about <strong>1.8%</strong>.</p>
+<p><strong>Strategy to remember:</strong> a single beat measurement gives the <em>size</em> of the frequency difference, not its sign. To find the sign, change one frequency in a known direction and observe whether the beats speed up or slow down.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

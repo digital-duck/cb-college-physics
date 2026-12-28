@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Derived Units | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="derived-units">Derived Units</h2>
+<p><strong>导出单位</strong>（derived unit）是由基本单位经乘、除和乘方组合而成的单位。国际单位制（SI）有七个基本单位：$\mathrm{m, kg, s, A, K, mol, cd}$。任一导出单位都可写成</p>
+$$[Q]=\mathrm{m}^{a}\,\mathrm{kg}^{b}\,\mathrm{s}^{c}\,\mathrm{A}^{d}\,\mathrm{K}^{e}\,\mathrm{mol}^{f}\,\mathrm{cd}^{g}$$
+<p>其中 $[Q]$ 表示物理量 $Q$ 的单位，指数通常为整数。单位来自物理量的定义式：速度是位移除以时间，故单位为 $\mathrm{m\,s^{-1}}$。有些常用组合有专门名称，例如：</p>
+<li>力（牛顿）：$\mathrm{N=kg\,m\,s^{-2}}$</li>
+<li>能量（焦耳）：$\mathrm{J=N\,m=kg\,m^2\,s^{-2}}$</li>
+<li>功率（瓦特）：$\mathrm{W=J/s=kg\,m^2\,s^{-3}}$</li>
+<li>压强（帕斯卡）：$\mathrm{Pa=N/m^2=kg\,m^{-1}\,s^{-2}}$</li>
+<p>运算的关键规则是<strong>量纲齐次性</strong>：相加、相减或相等的各项必须具有相同量纲。</p>
+<h3 id="例题">例题</h3>
+<p>质量为 $1200\ \mathrm{kg}$ 的汽车以 $72\ \mathrm{km/h}$ 行驶，求其动能。</p>
+<p><strong>第一步：统一单位。</strong></p>
+$$72\ \frac{\mathrm{km}}{\mathrm{h}}\times\frac{1000\ \mathrm{m}}{1\ \mathrm{km}}\times\frac{1\ \mathrm{h}}{3600\ \mathrm{s}}=20\ \mathrm{m/s}$$
+<p><strong>第二步：连同单位代入。</strong></p>
+$$E_k=\tfrac12 mv^2=\tfrac12(1200\ \mathrm{kg})(20\ \mathrm{m/s})^2=2.4\times10^5\ \mathrm{kg\,m^2\,s^{-2}}=2.4\times10^5\ \mathrm{J}$$
+<p>结果的单位恰为焦耳，说明算式在量纲上自洽。</p>
+<h3 id="解题应用-用量纲分析推导公式">解题应用：用量纲分析推导公式</h3>
+<p><strong>问题：</strong> 单摆周期 $T$ 可能取决于摆长 $L$、摆球质量 $m$ 和重力加速度 $g$。它们应如何组合？</p>
+<p>设 $T=C\,L^{\alpha}m^{\beta}g^{\gamma}$，其中 $C$ 为无量纲常数。比较两边单位：</p>
+$$\mathrm{s}^1=\mathrm{m}^{\alpha}\,\mathrm{kg}^{\beta}\,(\mathrm{m\,s^{-2}})^{\gamma}=\mathrm{m}^{\alpha+\gamma}\,\mathrm{kg}^{\beta}\,\mathrm{s}^{-2\gamma}$$
+<p>令各基本单位的指数相等：</p>
+$$\alpha+\gamma=0,\qquad \beta=0,\qquad -2\gamma=1$$
+<p>解得 $\alpha=\tfrac12,\ \beta=0,\ \gamma=-\tfrac12$，因此</p>
+$$T=C\sqrt{\frac{L}{g}}$$
+<p>由此可知周期与质量无关，摆长变为 4 倍时周期变为 2 倍。</p>
+<p><strong>局限：</strong> 量纲分析无法确定无量纲常数。小角度摆动时 $C=2\pi$，这需要求解运动方程才能得到；摆幅较大时，周期还依赖无量纲的角振幅 $\theta_0$。此外，量纲正确只是公式成立的必要条件，而非充分条件。</p>
+<p><strong>自测：</strong> 流体阻力 $F=kv^2$，求 $k$ 的单位。（答案：$\mathrm{kg/m}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potential Energy Barrier | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="potential-energy-barrier">Potential Energy Barrier</h2>
+<p><strong>势垒</strong>是势能较高的一段区域。最简单的模型是一维方势垒：当 $0<x<a$ 时 $V(x)=V_0$，其余位置 $V=0$。若粒子能量 $E<V_0$，经典力学认为它必然被反弹，因为势垒内动能 $E-V_0<0$。量子力学中，粒子却有一定概率出现在另一侧，这称为<strong>量子隧穿</strong>。</p>
+<p>波函数满足定态薛定谔方程：</p>
+$$-\frac{\hbar^2}{2m}\frac{d^2\psi}{dx^2}+V(x)\psi=E\psi$$
+<p>势垒内的解不是振荡波，而是指数函数：</p>
+$$\psi(x)=Ce^{\kappa x}+De^{-\kappa x},\qquad \kappa=\frac{\sqrt{2m(V_0-E)}}{\hbar}$$
+<p>势垒宽度有限，所以波函数到达 $x=a$ 时并未降为零。由 $\psi$ 和 $\psi'$ 在两个边界处连续，可解出<strong>透射系数</strong>（$0<E<V_0$）：</p>
+$$T=\left[1+\frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$$
+<p>当 $\kappa a\gg1$ 时，$\sinh(\kappa a)\approx e^{\kappa a}/2$，于是</p>
+$$T\approx 16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$$
+<h3 id="例题">例题</h3>
+<p>能量 $E=1.0\ \text{eV}$ 的电子射向 $V_0=2.0\ \text{eV}$、$a=0.50\ \text{nm}$ 的势垒，求 $T$。</p>
+<p><strong>第一步</strong>，求衰减常数：</p>
+$$\kappa=\frac{\sqrt{2(9.11\times10^{-31})(1.60\times10^{-19})}}{1.055\times10^{-34}}\approx5.12\times10^{9}\ \text{m}^{-1}$$
+<p><strong>第二步</strong>，$\kappa a\approx2.56$。此时 $V_0^2/[4E(V_0-E)]=1$，故</p>
+$$T=\frac{1}{\cosh^2(2.56)}\approx0.024$$
+<p>即约 2.4% 的概率穿过。近似公式给出 $4e^{-5.12}\approx0.024$，两者吻合。</p>
+<h3 id="解题应用-扫描隧道显微镜">解题应用：扫描隧道显微镜</h3>
+<p><strong>问题</strong>：探针与样品间的真空间隙可视为势垒，有效高度 $V_0-E=4.0\ \text{eV}$。若间隙增大 $0.10\ \text{nm}$，隧穿电流如何变化？</p>
+<p><strong>思路</strong>：电流 $I\propto T$。比较两个间距时，指数前的系数相消，只需看指数项：</p>
+$$\frac{I_2}{I_1}\approx e^{-2\kappa\,\Delta a}$$
+<p><strong>求解</strong>：$\kappa\approx1.02\times10^{10}\ \text{m}^{-1}$，$2\kappa\,\Delta a\approx2.05$，所以 $I_2/I_1\approx0.13$。</p>
+<p>间隙仅增大约半个原子直径，电流就降到原来的约八分之一。正是这种指数敏感性，使显微镜能分辨原子级的表面起伏。</p>
+<p><strong>解题要点</strong>：先判断 $E$ 与 $V_0$ 的大小，再计算 $\kappa a$。若 $\kappa a\gg1$，可用指数近似；否则应使用完整公式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

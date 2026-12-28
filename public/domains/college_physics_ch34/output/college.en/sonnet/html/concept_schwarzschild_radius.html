@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schwarzschild Radius | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="schwarzschild-radius">Schwarzschild Radius</h2>
+<p><strong>Definition.</strong> The Schwarzschild radius is the critical radius associated with a mass $M$:</p>
+$$R_s = \frac{2GM}{c^2}$$
+<p>Here $G = 6.674\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}$ and $c = 2.998\times10^{8}\ \mathrm{m/s}$. If a non-rotating, uncharged mass is compressed inside $R_s$, it becomes a black hole, and the sphere $r = R_s$ is its <strong>event horizon</strong>: nothing, including light, can travel from inside it to the outside.</p>
+<p><strong>Where it comes from.</strong> Einstein's vacuum field equations give the spacetime outside a spherical mass as the Schwarzschild metric:</p>
+$$ds^2 = -\left(1-\frac{R_s}{r}\right)c^2dt^2 + \left(1-\frac{R_s}{r}\right)^{-1}dr^2 + r^2 d\Omega^2$$
+<p>For outgoing light ($ds^2=0$, $d\Omega=0$),</p>
+$$\frac{dr}{dt} = c\left(1-\frac{R_s}{r}\right),$$
+<p>which vanishes at $r=R_s$. The singular behavior there is a flaw of these coordinates, not of spacetime; coordinates that remain regular at the horizon show that it is a one-way boundary.</p>
+<p>Setting Newtonian escape velocity $\sqrt{2GM/r}$ equal to $c$ gives the same formula. This is a useful memory aid, but not a valid derivation, since Newtonian gravity does not describe light in strong fields. Note also that $r$ is defined by the sphere's area, $A = 4\pi r^2$, not by distance measured from the center.</p>
+<p><strong>Worked example.</strong> Find $R_s$ for the Sun, $M_\odot = 1.989\times10^{30}$ kg.</p>
+$$R_s = \frac{2(6.674\times10^{-11})(1.989\times10^{30})}{(2.998\times10^{8})^2} \approx 2.95\times10^{3}\ \mathrm{m}$$
+<p>The Sun would have to be squeezed to a radius of about 3 km. Because $R_s \propto M$, we get a handy scaling rule:</p>
+$$R_s \approx 2.95\ \mathrm{km}\times\frac{M}{M_\odot}$$
+<p><strong>Problem-solving application.</strong> <em>How dense must matter be to form a black hole?</em> Define the mean density using the Euclidean volume (a convenient convention in curved spacetime):</p>
+$$\bar\rho = \frac{M}{\tfrac{4}{3}\pi R_s^3} = \frac{3c^6}{32\pi G^3M^2}$$
+<p>So $\bar\rho \propto 1/M^2$. For $10\,M_\odot$, $R_s \approx 29.5$ km and $\bar\rho \approx 1.8\times10^{17}\ \mathrm{kg/m^3}$, comparable to nuclear density. For $10^8\,M_\odot$, $\bar\rho \approx 1.8\times10^{3}\ \mathrm{kg/m^3}$, less than twice the density of water.</p>
+<p><strong>Strategy:</strong> use the linear scaling for size, then apply geometry. Doubling a black hole's mass doubles its radius, quadruples its horizon area, and cuts its mean density to one quarter.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

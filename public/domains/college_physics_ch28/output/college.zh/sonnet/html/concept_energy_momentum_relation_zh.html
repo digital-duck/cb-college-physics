@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Momentum Relation | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="energy-momentum-relation">Energy Momentum Relation</h2>
+<p><strong>定义。</strong> 静止质量为 $m$ 的自由粒子，其总能量 $E$、动量大小 $p$ 与质量满足</p>
+$$E^2=(pc)^2+(mc^2)^2$$
+<p><strong>推导。</strong> 由相对论表达式 $E=\gamma mc^2$、$p=\gamma mv$（$m>0$，$\gamma=1/\sqrt{1-v^2/c^2}$）得</p>
+$$E^2-(pc)^2=\gamma^2m^2c^4\left(1-\frac{v^2}{c^2}\right)=m^2c^4$$
+<p>右边与参考系无关，所以 $E^2-(pc)^2$ 是洛伦兹不变量。两个特例：</p>
+<li>$p=0$ 时，$E=mc^2$（静能）。</li>
+<li>$m=0$ 时，$E=pc$，即 $p=E/c$。无质量粒子（如光子）以光速运动，虽无质量却携带动量。这一情形不能由 $\gamma mv$ 推出，而是该关系对 $m=0$ 的推广，并已得到实验支持。</li>
+<p>另外，两式相除得 $v=pc^2/E$。</p>
+<p><strong>例题。</strong> 电子（$mc^2=0.511\ \text{MeV}$）的动能为 $K=1.00\ \text{MeV}$，求动量和速率。</p>
+<p>总能量 $E=K+mc^2=1.511\ \text{MeV}$，故</p>
+$$pc=\sqrt{1.511^2-0.511^2}\ \text{MeV}=1.422\ \text{MeV}$$
+<p>即 $p=1.42\ \text{MeV}/c$，速率 $v/c=pc/E=0.941$。若误用经典公式 $p=\sqrt{2mK}$，会得到 $1.01\ \text{MeV}/c$，明显偏小。</p>
+<p><strong>解题应用：衰变问题。</strong> 静止的 $\pi^0$（$Mc^2=135\ \text{MeV}$）衰变为两个光子，求每个光子的能量和动量。</p>
+<li><strong>动量守恒：</strong> 初始动量为零，两光子动量必须等大反向，大小记为 $p$。</li>
+<li><strong>无质量条件：</strong> $E_\gamma=pc$，所以两光子能量相等。</li>
+<li><strong>能量守恒：</strong> $Mc^2=2E_\gamma$。</li>
+<p>因此 $E_\gamma=67.5\ \text{MeV}$，$p=67.5\ \text{MeV}/c$。</p>
+<p>注意，单个光子质量为零，但双光子系统的不变质量为</p>
+$$\sqrt{(2E_\gamma)^2-0^2}/c^2=135\ \text{MeV}/c^2$$
+<p>可见系统质量并不等于各粒子质量之和。</p>
+<p><strong>解题策略：</strong> 先对系统写出能量与动量守恒，再对每个粒子使用 $E^2-(pc)^2=(mc^2)^2$。这样通常无需求速度或 $\gamma$。计算时统一用 $E$、$pc$、$mc^2$（单位均为 MeV），可避免反复代入 $c$ 的数值。</p>
+<p><strong>自测：</strong> 动量为 $3.0\ \text{MeV}/c$ 的光子与动量为零的电子，系统总能量是多少？（答：$3.0+0.511\approx 3.5\ \text{MeV}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

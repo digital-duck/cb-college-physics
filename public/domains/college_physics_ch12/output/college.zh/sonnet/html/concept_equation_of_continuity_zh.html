@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equation Of Continuity | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="连续性方程-equation-of-continuity">连续性方程（Equation Of Continuity）</h2>
+<p><strong>定义</strong></p>
+<p>连续性方程是<strong>质量守恒</strong>在流体运动中的表达。考虑定常流动中的一段管道：流体不能穿过管壁，内部也没有质量的产生、消失或持续堆积。因此在时间 $\Delta t$ 内，从截面 1 流入的质量必等于从截面 2 流出的质量：</p>
+$$\rho_1A_1v_1\Delta t=\rho_2A_2v_2\Delta t$$
+<p>其中 $\rho$ 为密度，$A$ 为截面积，$v$ 为垂直于截面的平均流速。若流体不可压缩（$\rho_1=\rho_2$），则</p>
+$$A_1v_1=A_2v_2=Q$$
+<p>$Q$ 是体积流量，单位为 $\mathrm{m^3/s}$。可见截面越窄，流速越大。更一般的局部形式为 $\dfrac{\partial\rho}{\partial t}+\nabla\cdot(\rho\mathbf{v})=0$；对不可压缩流体，它简化为 $\nabla\cdot\mathbf{v}=0$。</p>
+<p><strong>例题</strong></p>
+<p>水管内径由 $4.0\ \mathrm{cm}$ 收缩到 $2.0\ \mathrm{cm}$，粗处流速为 $1.5\ \mathrm{m/s}$。求细处流速和流量。</p>
+<p>圆管的 $A=\pi d^2/4$，所以</p>
+$$v_2=v_1\left(\frac{d_1}{d_2}\right)^2=1.5\times 2^2=6.0\ \mathrm{m/s}$$
+$$Q=\frac{\pi(0.040)^2}{4}\times1.5\approx1.9\times10^{-3}\ \mathrm{m^3/s}$$
+<p>注意：直径减半时，面积变为四分之一，流速变为 4 倍，而不是 2 倍。</p>
+<p><strong>解题应用：分支管路</strong></p>
+<p>当管道分叉时，总流入量等于总流出量：</p>
+$$A_0v_0=\sum_{i=1}^{N}A_iv_i$$
+<p>设主动脉半径为 $1.0\ \mathrm{cm}$，血流速度为 $0.30\ \mathrm{m/s}$；毛细血管半径为 $4.0\ \mu\mathrm{m}$，流速为 $5.0\times10^{-4}\ \mathrm{m/s}$。估算同时通血的毛细血管数目 $N$。</p>
+<p><strong>思路：</strong> 把血液视为不可压缩流体，忽略血管壁的胀缩与液体交换，并取时间平均流速。</p>
+$$N=\frac{r_0^2v_0}{r_c^2v_c}=\frac{(1.0\times10^{-2})^2(0.30)}{(4.0\times10^{-6})^2(5.0\times10^{-4})}\approx3.8\times10^9$$
+<p><strong>结果解读：</strong> 单根毛细血管远比主动脉细，血流却更慢，这是因为所有毛细血管的<strong>总截面积</strong>远大于主动脉（本例中为 600 倍）。可见分支问题应比较总面积，而不是单根管子的面积。缓慢的血流也为物质交换提供了时间。</p>
+<p><strong>解题步骤：</strong> 确认流动定常、判断密度是否可视为常数、选定入口与出口截面、列出全部支路的流量，最后检查单位。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visible Light | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="visible-light">Visible Light</h2>
+<p><strong>Visible light</strong> is electromagnetic radiation that the human eye can detect, with vacuum wavelengths of roughly $400$–$750\ \text{nm}$, running from violet to red. The limits are approximate because they depend on the eye's sensitivity, which fades gradually at both ends.</p>
+<p>Light travels as a wave but exchanges energy in packets called <strong>photons</strong>. Two relations connect its properties:</p>
+$$c = f\lambda \qquad E = hf = \frac{hc}{\lambda}$$
+<p>Here $c = 3.00\times10^{8}\ \text{m/s}$, $f$ is frequency, $\lambda$ is vacuum wavelength, and $h$ is Planck's constant. A convenient shortcut is $hc \approx 1240\ \text{eV·nm}$, so visible photons carry about $1.65$–$3.10\ \text{eV}$.</p>
+<p>This energy range matches many jumps made by outer electrons in atoms and molecules. When an electron drops from a higher level to a lower one, the emitted photon carries the difference: $E = E_i - E_f$. Because isolated atoms have discrete levels, they emit sharp spectral lines. Hot solids, by contrast, emit a continuous spectrum.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A hydrogen atom has energy levels $E_n = -13.6\ \text{eV}/n^2$. What light is emitted when its electron drops from $n=3$ to $n=2$?</p>
+<p><strong>Energy:</strong></p>
+$$E = 13.6\left(\frac{1}{2^2} - \frac{1}{3^2}\right) = 1.89\ \text{eV}$$
+<p><strong>Wavelength:</strong></p>
+$$\lambda = \frac{1240\ \text{eV·nm}}{1.89\ \text{eV}} \approx 656\ \text{nm}$$
+<p>This is red light, the prominent H-alpha line seen in glowing interstellar gas clouds.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A hydrogen lamp emits a blue-green line at $486\ \text{nm}$, from a transition ending at $n=2$. (a) Find the starting level. (b) Find the wavelength of this light in water (refractive index $1.33$).</p>
+<p><strong>Strategy:</strong> Convert wavelength to photon energy, then match that energy to a level difference. For water, identify which quantity stays constant at a boundary.</p>
+<p><strong>(a)</strong> The photon energy is $E = 1240/486 = 2.55\ \text{eV}$. Therefore</p>
+$$2.55 = 13.6\left(\frac{1}{4} - \frac{1}{n^2}\right) \;\Rightarrow\; \frac{1}{n^2} = 0.0625 \;\Rightarrow\; n = 4$$
+<p><strong>(b)</strong> Frequency is fixed by the source and does not change between media. The speed drops to $c/1.33$, so the wavelength becomes</p>
+$$\lambda_{\text{water}} = \frac{486}{1.33} \approx 365\ \text{nm}$$
+<p>Although $365\ \text{nm}$ lies outside the vacuum visible range, the light does not become invisible ultraviolet. Its frequency and photon energy are unchanged, and these determine how the retina responds. This is why the visible range must be quoted with its reference medium, normally vacuum or air.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

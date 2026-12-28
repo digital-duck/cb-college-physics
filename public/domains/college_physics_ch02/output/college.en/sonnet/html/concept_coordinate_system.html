@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coordinate System | College Physics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coordinate-system">Coordinate System</h2>
+<p>A <strong>coordinate system</strong> in one dimension is a number line attached to a reference frame, the object or observer relative to which motion is measured. Setting one up requires three choices:</p>
+<li>an <strong>origin</strong>, the point where $x = 0$;</li>
+<li>a <strong>positive direction</strong>, with the opposite direction negative;</li>
+<li>a <strong>unit</strong> of length, such as the meter.</li>
+<p>Every position is then a signed number $x$. Its sign tells which side of the origin the object is on, <em>not</em> which way it is moving. Direction of motion is given by the sign of the <strong>displacement</strong>:</p>
+$$\Delta x = x_f - x_i$$
+<p>The choices are arbitrary, but they must stay fixed throughout a problem. If a second system has its origin at $x = d$, then $x' = x - d$ when it keeps the same positive direction, and $x' = d - x$ when the direction is reversed. Therefore $\Delta x' = \pm\Delta x$: moving the origin never changes displacement, reversing the axis flips only its sign, and the magnitude $|\Delta x|$ is unaffected.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Put the origin at a lamppost, with east positive. A student starts at $x = +3$ m, walks to $x = -5$ m, then returns to $x = +1$ m.</p>
+<li><strong>Displacement:</strong> $\Delta x = 1 - 3 = -2$ m, meaning 2 m west of the starting point.</li>
+<li><strong>Distance traveled:</strong> $|-5 - 3| + |1 - (-5)| = 8 + 6 = 14$ m.</li>
+<p>Now place the origin at the starting point and call west positive, so $x' = 3 - x$. The student goes from $x'_i = 0$ to $x'_f = +2$ m. The sign has changed, but the physical result, 2 m west, has not.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> Car A heads east at 15 m/s. At $t = 0$, car B is 500 m east of A and heading west at 10 m/s. Where and when do they meet?</p>
+<p><strong>Set up:</strong> Choose A's initial position as the origin and east as positive. B's velocity is therefore negative:</p>
+$$x_A(t) = 15t, \qquad x_B(t) = 500 - 10t$$
+<p><strong>Solve:</strong> Meeting means both cars have the same coordinate:</p>
+$$15t = 500 - 10t \quad\Rightarrow\quad t = 20 \text{ s}, \quad x = 300 \text{ m}$$
+<p><strong>Check:</strong> A travels 300 m and B travels 200 m, which together cover the 500 m gap.</p>
+<p><strong>Try it:</strong> Suppose B drives <em>east</em> instead. Only one sign changes: $x_B = 500 + 10t$. Show that A now catches B at $t = 100$ s, 1500 m from the origin. A well-chosen coordinate system lets signs carry the directional information, so the same method handles both head-on and catch-up problems.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch2: Kinematics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

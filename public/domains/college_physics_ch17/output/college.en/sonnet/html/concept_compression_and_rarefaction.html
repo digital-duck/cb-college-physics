@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compression And Rarefaction | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="compression-and-rarefaction">Compression And Rarefaction</h2>
+<p><strong>Definition.</strong> Recall that sound in a fluid is a longitudinal wave: particles oscillate parallel to the direction the wave travels. This oscillation produces alternating regions of <strong>compression and rarefaction</strong>, where density and pressure are respectively above and below their equilibrium values. These regions travel at the wave speed $v$, while each particle only oscillates about a fixed average position.</p>
+<p>For a wave moving in the $+x$ direction, let the particle displacement be $s(x,t) = s_{\max}\cos(kx - \omega t)$, with $k = 2\pi/\lambda$ and $\omega = 2\pi f$. Neighboring particles crowd together where displacement decreases with $x$ and spread apart where it increases. The pressure change $\Delta P$ therefore follows the negative slope of the displacement:</p>
+$$\Delta P \propto -\frac{\partial s}{\partial x} = ks_{\max}\sin(kx-\omega t)$$
+<p>Thus pressure is a quarter cycle out of phase with displacement. At the center of a compression or rarefaction, the displacement is <strong>zero</strong>: neighboring particles have moved toward that point (compression) or away from it (rarefaction).</p>
+<pre class="mermaid">flowchart LR
+    A["Compression<br/>high pressure"] ---|"λ/2"| B["Rarefaction<br/>low pressure"]
+    B ---|"λ/2"| C["Compression<br/>high pressure"]</pre>
+<p><em>Spacing of successive pressure extremes along a sound wave at one instant; adjacent compressions are one wavelength apart.</em></p>
+<p><strong>Worked example.</strong> A $686\ \text{Hz}$ tone travels through air with $v = 343\ \text{m/s}$. Find the distance from a compression to the nearest rarefaction.</p>
+$$\lambda = \frac{v}{f} = \frac{343}{686} = 0.500\ \text{m}$$
+<p>The nearest rarefaction is $\lambda/2 = 0.250\ \text{m}$ away.</p>
+<p><strong>Problem-solving application.</strong> For the same tone, take air density $\rho = 1.20\ \text{kg/m}^3$ and pressure amplitude $\Delta P_{\max} = 0.200\ \text{Pa}$. How far do the air particles move, and how soon does a compression at a given point become a rarefaction?</p>
+<p><em>Strategy:</em> solve the sound-wave amplitude relation, $\Delta P_{\max} = \rho v \omega s_{\max}$, for $s_{\max}$.</p>
+$$\omega = 2\pi(686) = 4.31\times10^{3}\ \text{rad/s}$$
+$$s_{\max} = \frac{\Delta P_{\max}}{\rho v \omega} = \frac{0.200}{(1.20)(343)(4.31\times 10^3)} = 1.13\times10^{-7}\ \text{m}$$
+<p>A compression becomes a rarefaction after half a period:</p>
+$$\Delta t = \frac{1}{2f} = 7.29\times10^{-4}\ \text{s}$$
+<p>The particles move only about $0.1\ \mu\text{m}$ from equilibrium, millions of times less than the wavelength. The wave transports energy and a pressure pattern over large distances without transporting air along with it.</p>
+<p><strong>Check yourself:</strong> If $f$ doubles while $\Delta P_{\max}$ stays fixed, what happens to the compression–rarefaction spacing and to $s_{\max}$? Since $\lambda = v/f$ and $s_{\max} \propto 1/\omega$, both are halved.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

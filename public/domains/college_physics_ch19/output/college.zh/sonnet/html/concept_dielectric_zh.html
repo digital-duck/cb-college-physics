@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dielectric | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dielectric">Dielectric</h2>
+<p><strong>电介质（dielectric）</strong>是放在电容器极板之间的绝缘材料。它内部没有可以自由迁移的电荷，但在外电场中，分子会发生<strong>极化</strong>：极性分子趋于沿电场方向排列，非极性分子的正负电荷中心被拉开。结果是在介质两个表面出现束缚电荷，它产生的电场与原电场方向相反。</p>
+<p>设自由电荷面密度为 $\sigma$。对充满极板间隙的线性、各向同性电介质，<strong>相对介电常数</strong> $\kappa \ge 1$ 描述电场被削弱的程度：</p>
+$$E=\frac{E_0}{\kappa}=\frac{\sigma}{\kappa\varepsilon_0}$$
+<p>由 $V=Ed$ 和 $C=Q/V$ 可得</p>
+$$C=\kappa C_0=\frac{\kappa\varepsilon_0 A}{d}$$
+<p>又因为 $E=(\sigma-\sigma_i)/\varepsilon_0$，束缚电荷面密度为 $\sigma_i=\sigma\left(1-\dfrac{1}{\kappa}\right)$。</p>
+<h3 id="例题">例题</h3>
+<p>平行板电容器的极板面积 $A=0.010\ \text{m}^2$，间距 $d=1.0\ \text{mm}$。插入 $\kappa=3.0$ 的电介质后，电容是多少？</p>
+$$C_0=\frac{(8.85\times10^{-12})(0.010)}{1.0\times10^{-3}}=88.5\ \text{pF},\qquad C=\kappa C_0\approx 266\ \text{pF}$$
+<h3 id="解题应用-电池是否仍然连接">解题应用：电池是否仍然连接？</h3>
+<p>上述电容器原为空气介质（$\kappa\approx1$），先充电至 $100\ \text{V}$，此时 $Q_0=8.85\ \text{nC}$，$U_0=0.443\ \mu\text{J}$。然后插入电介质。解题的关键是先判断<strong>哪个量保持不变</strong>。</p>
+<p>| 物理量 | 断开电池后插入（$Q$ 不变） | 保持连接时插入（$V$ 不变） | |---|---|---| | 电压 $V$ | $V_0/\kappa=33.3\ \text{V}$ | $100\ \text{V}$ | | 电荷 $Q$ | $8.85\ \text{nC}$ | $\kappa Q_0=26.6\ \text{nC}$ | | 电场 $E$ | $E_0/\kappa$ | $E_0$ | | 储能 $U$ | $U_0/\kappa=0.148\ \mu\text{J}$ | $\kappa U_0=1.33\ \mu\text{J}$ |</p>
+<p><strong>能量检验：</strong></p>
+<li><strong>断开电池：</strong> 储能减少约 $0.295\ \mu\text{J}$。边缘电场把介质板吸入间隙，对它做了功。</li>
+<li><strong>保持连接：</strong> 电池提供能量 $V\,\Delta Q=1.77\ \mu\text{J}$，其中 $0.885\ \mu\text{J}$ 使储能增加，另外 $0.885\ \mu\text{J}$ 是电场对介质板做的功（假设缓慢插入，忽略电阻损耗）。</li>
+<p><strong>常见错误：</strong> 不加判断就套用 $E=E_0/\kappa$。该式的前提是自由电荷不变；若电压恒定，极板会从电池获得更多电荷，使 $E=V/d$ 保持原值。</p>
+<p><strong>设计提示：</strong> 电场超过材料的<strong>击穿强度</strong> $E_{\max}$ 时，绝缘体会导电。因此电容器的最大工作电压受限于 $V_{\max}=E_{\max}d$，选材时要同时考虑 $\kappa$ 和 $E_{\max}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

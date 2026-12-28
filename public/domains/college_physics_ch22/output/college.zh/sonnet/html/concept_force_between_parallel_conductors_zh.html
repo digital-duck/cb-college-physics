@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Force Between Parallel Conductors | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="force-between-parallel-conductors">Force Between Parallel Conductors</h2>
+<p><strong>定义</strong></p>
+<p>两根相距 $d$ 的无限长平行直导线分别通有电流 $I_1$、$I_2$ 时，每单位长度所受磁力的大小为</p>
+$$\frac{F}{l}=\frac{\mu_0 I_1 I_2}{2\pi d},\qquad \mu_0\approx 4\pi\times10^{-7}\ \text{T·m/A}$$
+<p><strong>同向电流相互吸引，反向电流相互排斥。</strong></p>
+<p><strong>推导</strong></p>
+<p>由安培环路定理 $\oint \vec B\cdot d\vec s=\mu_0 I_{\text{enc}}$，取以导线 1 为中心、半径为 $d$ 的圆周。由对称性得 $B_1\cdot 2\pi d=\mu_0 I_1$，即 $B_1=\mu_0 I_1/(2\pi d)$。</p>
+<p>导线 2 上长为 $l$ 的一段受力为 $\vec F=I_2\,\vec l\times\vec B_1$。由于 $\vec l\perp\vec B_1$，有 $F=I_2 lB_1$，代入即得上式。方向由右手定则确定。根据牛顿第三定律，导线 1 受到等大反向的力。</p>
+<pre class="mermaid">flowchart LR
+    A["导线1通电流"] --> B["在导线2处产生磁场"]
+    B --> C["导线2受安培力"]
+    C --> D{"两电流方向"}
+    D -->|同向| E["相互吸引"]
+    D -->|反向| F["相互排斥"]</pre>
+<p><em>图：从电流到磁场，再到受力方向的分析链条。</em></p>
+<p><strong>例题</strong></p>
+<p>两根平行长导线相距 $5.0\ \text{cm}$，电流分别为 $10\ \text{A}$ 和 $20\ \text{A}$，方向相反。求 $2.0\ \text{m}$ 长的一段所受的力。</p>
+$$\frac{F}{l}=\frac{(4\pi\times10^{-7})(10)(20)}{2\pi(0.050)}=8.0\times10^{-4}\ \text{N/m}$$
+<p>因此 $F=1.6\times10^{-3}\ \text{N}$，为斥力。</p>
+<p><strong>解题应用：悬浮导线</strong></p>
+<p>长直导线固定在水平桌面上，通有 $I_1=100\ \text{A}$。其正上方有一根平行细导线，线密度 $\lambda=1.0\ \text{g/m}$，通有 $I_2=50\ \text{A}$。细导线在多高处可以悬浮？平衡是否稳定（仅考虑竖直方向）？</p>
+<p><strong>思路：</strong> 磁力须向上，故两电流<strong>反向</strong>。单位长度受力平衡：</p>
+$$\frac{\mu_0 I_1I_2}{2\pi h}=\lambda g$$
+$$h=\frac{\mu_0 I_1I_2}{2\pi\lambda g}=\frac{(2\times10^{-7})(100)(50)}{(1.0\times10^{-3})(9.8)}\approx 0.10\ \text{m}$$
+<p><strong>稳定性：</strong> 单位长度合力（向上为正）为 $f(y)=\dfrac{k}{y}-\lambda g$，其中 $k=\mu_0I_1I_2/(2\pi)$。因为 $f'(h)=-k/h^2<0$，导线下移时斥力增大，上移时斥力减小，合力总指向平衡位置，所以平衡是<strong>稳定</strong>的。小幅振动满足 $\lambda\ddot{\eta}=-(k/h^2)\,\eta$，结合 $k=\lambda g h$，得角频率 $\omega=\sqrt{g/h}\approx 9.9\ \text{rad/s}$。</p>
+<p><strong>解题要点：</strong> 先判断方向，再按单位长度列方程；多根导线时，对各力做<strong>矢量</strong>叠加。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

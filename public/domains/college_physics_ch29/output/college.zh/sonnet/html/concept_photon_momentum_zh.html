@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photon Momentum | College Physics Ch29</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="photon-momentum">Photon Momentum</h2>
+<p><strong>定义。</strong> 光子静质量为零，但携带动量</p>
+$$p=\frac{E}{c}=\frac{hf}{c}=\frac{h}{\lambda}$$
+<p>它来自相对论能量–动量关系 $E^2=(pc)^2+(mc^2)^2$：令 $m=0$，得 $E=pc$。再代入普朗克关系 $E=hf$ 与 $c=f\lambda$ 即得上式。注意经典公式 $p=mv$ 对光子不适用。动量是矢量，方向沿光的传播方向。</p>
+<p><strong>康普顿效应（实验验证）。</strong> X 射线光子与近似静止、自由的电子碰撞后，波长变长：</p>
+$$\lambda'-\lambda=\frac{h}{m_ec}(1-\cos\theta)$$
+<p><strong>推导。</strong> 动量守恒给出 $\vec p_e=\vec p-\vec p'$，故</p>
+$$p_e^2=p^2+p'^2-2pp'\cos\theta$$
+<p>能量守恒给出 $pc+m_ec^2=p'c+\sqrt{(p_ec)^2+(m_ec^2)^2}$。移项平方后得</p>
+$$p_e^2=(p-p')^2+2m_ec(p-p')$$
+<p>两式相减得 $m_ec(p-p')=pp'(1-\cos\theta)$。两边除以 $m_ecpp'$，并用 $1/p=\lambda/h$，即得康普顿公式。∎</p>
+<p>经典波动理论预言散射波频率等于入射频率；实验测得的随角度变化的波长移动，证实了光子像粒子一样携带动量 $h/\lambda$。</p>
+<p><strong>例题。</strong> 波长 $\lambda=0.0710\ \text{nm}$ 的 X 射线被电子散射，$\theta=90^\circ$。求散射波长和电子获得的动能。</p>
+<p>取 $h/(m_ec)=0.00243\ \text{nm}$，$hc=1240\ \text{eV·nm}$。</p>
+<li>$\lambda'=0.0710+0.00243(1-0)=0.0734\ \text{nm}$</li>
+<li>$K_e=hc\left(\dfrac{1}{\lambda}-\dfrac{1}{\lambda'}\right)$。为避免相近数相减的舍入误差，改写为 $K_e=\dfrac{hc\,\Delta\lambda}{\lambda\lambda'}$：</li>
+$$K_e=\frac{1240\times0.00243}{0.0710\times0.07343}\ \text{eV}\approx 578\ \text{eV}$$
+<p><strong>解题应用：太阳帆。</strong> 面积 $A=100\ \text{m}^2$ 的理想反射帆正对阳光，光强 $I=1360\ \text{W/m}^2$。求光压力。</p>
+<p><strong>思路：</strong> 每秒到达的光子总能量为 $IA$，总动量为 $IA/c$。反射使动量从 $+p$ 变为 $-p$，变化量大小为 $2p$，因此</p>
+$$F=\frac{2IA}{c}=\frac{2\times1360\times100}{3.00\times10^8}\approx9.1\times10^{-4}\ \text{N}$$
+<p>若帆完全吸收光，力减半。力虽小，但无需燃料且持续作用：若总质量为 $10\ \text{kg}$，仅考虑光压，一天内速度可增加约 $a t\approx 7.8\ \text{m/s}$。</p>
+<p><strong>自测：</strong> $\theta=180^\circ$ 时波长移动多大？（答：$2h/(m_ec)\approx0.00485\ \text{nm}$，此时移动最大。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch29: Quantum Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

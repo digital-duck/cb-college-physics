@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Dependence Of Resistance | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="temperature-dependence-of-resistance">Temperature Dependence Of Resistance</h2>
+<h3 id="定义">定义</h3>
+<p>导体的电阻会随温度变化。在温度变化不太大时，电阻率近似线性变化：</p>
+$$\rho=\rho_0(1+\alpha\,\Delta T),\qquad \Delta T=T-T_0$$
+<p>其中 $\rho_0$ 是参考温度 $T_0$ 下的电阻率，$\alpha$ 是<strong>电阻温度系数</strong>（单位 $^\circ\text{C}^{-1}$ 或 $\text{K}^{-1}$）。由 $R=\rho L/A$，若忽略热膨胀引起的长度 $L$ 和横截面积 $A$ 的变化，两边同乘 $L/A$ 即得</p>
+$$R=R_0(1+\alpha\,\Delta T)$$
+<p>金属的 $\alpha>0$：温度越高，晶格振动越剧烈，电子受到的散射越频繁。碳和半导体的 $\alpha<0$：升温使可参与导电的载流子增多。</p>
+<p>注意，$\alpha$ 的数值与参考温度 $T_0$ 对应，$R_0$ 必须是同一温度下的电阻。</p>
+<h3 id="例题">例题</h3>
+<p>铜线圈在 $20\,^\circ\text{C}$ 时电阻为 $10.0\ \Omega$，铜的 $\alpha=3.9\times10^{-3}\,^\circ\text{C}^{-1}$。求 $80\,^\circ\text{C}$ 时的电阻。</p>
+$$R=10.0\times[1+(3.9\times10^{-3})(80-20)]\approx 12.3\ \Omega$$
+<p>电阻增加了约 $23\%$。若线圈两端电压恒定，电流将降为原来的 $10.0/12.34\approx 81\%$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>应用一：用电阻测温度。</strong> 电动机铜绕组在 $20\,^\circ\text{C}$ 时电阻为 $2.00\ \Omega$，运行后测得 $2.50\ \Omega$。由公式反解：</p>
+$$\Delta T=\frac{R/R_0-1}{\alpha}=\frac{1.25-1}{3.9\times10^{-3}}\approx 64\,^\circ\text{C}$$
+<p>故绕组平均温度约为 $84\,^\circ\text{C}$。电阻温度计利用的正是这一原理。</p>
+<p><strong>应用二：设计温度补偿电阻。</strong> 将铜电阻与碳电阻（$\alpha_C=-5.0\times10^{-4}\,^\circ\text{C}^{-1}$）串联，要求总电阻为 $100\ \Omega$ 且不随温度变化。总电阻为</p>
+$$R=(R_{Cu}+R_C)+(R_{Cu}\alpha_{Cu}+R_C\alpha_C)\Delta T$$
+<p>令 $\Delta T$ 的系数为零：</p>
+$$R_{Cu}(3.9\times10^{-3})=R_C(5.0\times10^{-4})\;\Rightarrow\;R_C=7.8\,R_{Cu}$$
+<p>结合 $R_{Cu}+R_C=100\ \Omega$，得 $R_{Cu}\approx11.4\ \Omega$，$R_C\approx88.6\ \Omega$。</p>
+<p><strong>解题要点：</strong> 先确认参考温度，再判断 $\alpha$ 的正负，最后检查线性近似是否适用。温度跨度很大（如白炽灯丝从室温升至两千多摄氏度）时，该公式只能用于粗略估算；超导转变附近则完全不适用。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

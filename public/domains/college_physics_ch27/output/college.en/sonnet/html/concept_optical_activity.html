@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Optical Activity | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="optical-activity">Optical Activity</h2>
+<p><strong>Optical activity</strong> is the rotation of the plane of linearly polarized light as it passes through a material. It occurs in <strong>chiral</strong> structures, which cannot be superimposed on their mirror images. Examples include sugar molecules and the helical crystal lattice of quartz. Rotation that is clockwise, as seen by an observer looking toward the source, is <em>dextrorotatory</em> (+); counterclockwise is <em>levorotatory</em> (−).</p>
+<p><strong>Why it happens.</strong> Linearly polarized light is a sum of left and right circularly polarized waves of equal amplitude. A chiral medium has different refractive indices, $n_L$ and $n_R$, for the two (<strong>circular birefringence</strong>). Over a path length $l$, they develop a relative phase $\Delta\phi = 2\pi l (n_L - n_R)/\lambda$, where $\lambda$ is the vacuum wavelength. When they recombine, the light is still linearly polarized, but rotated by half that phase:</p>
+$$\alpha = \frac{\pi l}{\lambda}(n_L - n_R)$$
+<p><strong>Biot's law.</strong> For a solution, rotation is proportional to path length and concentration:</p>
+$$\alpha = [\alpha]\, l\, c$$
+<p>By convention, $l$ is in decimeters and $c$ in g/mL. The <strong>specific rotation</strong> $[\alpha]$ depends on the substance, wavelength, temperature, and solvent.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A sucrose solution in a 2.00 dm tube rotates sodium light ($\lambda = 589$ nm) by $+13.3^\circ$. For sucrose, $[\alpha] = +66.5^\circ\ \text{mL g}^{-1}\text{dm}^{-1}$. Find $c$ and $n_L - n_R$.</p>
+$$c = \frac{\alpha}{[\alpha]\, l} = \frac{13.3}{(66.5)(2.00)} = 0.100\ \text{g/mL}$$
+<p>For the index difference, use radians ($13.3^\circ = 0.232$ rad) and meters ($l = 0.200$ m):</p>
+$$n_L - n_R = \frac{\alpha\lambda}{\pi l} = \frac{(0.232)(589\times10^{-9})}{\pi(0.200)} \approx 2.18\times10^{-7}$$
+<p>A tiny difference produces an easily measured rotation because the path contains hundreds of thousands of wavelengths.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A polarimeter reads $+60^\circ$ for an unknown solution in a 2.00 dm tube. Is the true rotation $+60^\circ$ or $-120^\circ$?</p>
+<p><strong>Strategy.</strong> A plane of polarization rotated by $\alpha$ is indistinguishable from one rotated by $\alpha + 180^\circ k$, for any integer $k$. However, Biot's law says rotation scales with length, so repeat the measurement in a 1.00 dm tube.</p>
+<li>If the true value is $+60^\circ$, the new reading is $+30^\circ$.</li>
+<li>If it is $-120^\circ$, the new reading is $-60^\circ$.</li>
+<p>A result of $-60^\circ$ therefore shows that the substance is levorotatory, with $[\alpha]\,c = -60^\circ\ \text{dm}^{-1}$. This rules out $+60^\circ$, although other values of $k$ remain mathematically possible. Additional measurements at shorter lengths or lower concentrations can test them.</p>
+<p><strong>Check yourself:</strong> Equal amounts of two mirror-image molecules (a <em>racemic mixture</em>) produce what rotation? Zero, because their contributions cancel.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

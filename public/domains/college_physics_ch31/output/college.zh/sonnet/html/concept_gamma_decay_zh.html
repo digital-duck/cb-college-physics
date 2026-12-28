@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamma Decay | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gamma-decay">Gamma Decay</h2>
+<p><strong>定义。</strong> $\gamma$ 衰变是处于激发态的原子核跃迁到较低能级时发射高能光子（$\gamma$ 射线）的过程：</p>
+$$
+{}^{A}_{Z}\mathrm{X}^{*} \rightarrow {}^{A}_{Z}\mathrm{X} + \gamma
+$$
+<p>星号表示激发态。光子不带电荷，也不含核子，因此质子数 $Z$ 和质量数 $A$ 都不变。原子核能级是量子化的，所以 $\gamma$ 射线具有分立能量，可用来识别核素。激发态通常由 $\alpha$ 衰变或 $\beta$ 衰变产生。</p>
+<p><strong>能量与反冲。</strong> 设两能级的能量差为 $\Delta E$，原子核质量（低能态）为 $M$，衰变前静止。由动量守恒，原子核的反冲动量大小等于光子动量 $E_\gamma/c$。反冲速度远小于 $c$，故由能量守恒：</p>
+$$
+\Delta E = E_\gamma + \frac{E_\gamma^2}{2Mc^2}
+$$
+<p>由于 $E_\gamma \ll Mc^2$，反冲能量 $E_R \approx (\Delta E)^2/(2Mc^2)$ 很小，通常 $E_\gamma \approx \Delta E$。</p>
+<p><strong>例题。</strong> ${}^{60}\mathrm{Co}$ 经 $\beta^-$ 衰变后，通常生成激发能为 $2.506\ \mathrm{MeV}$ 的 ${}^{60}\mathrm{Ni}^*$。它先跃迁到 $1.333\ \mathrm{MeV}$ 能级，再回到基态。求两个光子的能量和第一次跃迁的反冲能量。</p>
+<p><strong>解：</strong> 忽略反冲时，</p>
+$$
+E_{\gamma 1} = 2.506 - 1.333 = 1.173\ \mathrm{MeV},\qquad E_{\gamma 2} = 1.333\ \mathrm{MeV}
+$$
+<p>取 $Mc^2 \approx 60 \times 931.5 = 5.589\times10^{4}\ \mathrm{MeV}$，则</p>
+$$
+E_R \approx \frac{(1.173)^2}{2\times 5.589\times 10^{4}}\ \mathrm{MeV} \approx 1.23\times10^{-5}\ \mathrm{MeV} = 12.3\ \mathrm{eV}
+$$
+<p>反冲能量仅约为光子能量的十万分之一。</p>
+<p><strong>解题应用：屏蔽设计。</strong> 窄束 $\gamma$ 射线穿过物质时，强度按指数规律衰减：</p>
+$$
+I(x) = I_0 e^{-\mu x}
+$$
+<p>其中 $\mu$ 是线衰减系数，取决于材料和光子能量。</p>
+<p><strong>问题：</strong> 铅对 ${}^{60}\mathrm{Co}$ 射线的 $\mu \approx 0.66\ \mathrm{cm^{-1}}$（两种能量的近似平均值）。要把强度降到原来的 $1\%$，需要多厚的铅？</p>
+<p><strong>解：</strong> 令 $I/I_0 = 0.01$，取对数得</p>
+$$
+x = \frac{\ln 100}{\mu} = \frac{4.605}{0.66\ \mathrm{cm^{-1}}} \approx 7.0\ \mathrm{cm}
+$$
+<p>实际设计中，散射光子也可能到达探测点（积累效应），所以应在此基础上增加厚度裕量。</p>
+<p><strong>自测：</strong> 强度减半所需的厚度是多少？（答案：$x_{1/2} = \ln 2/\mu \approx 1.05\ \mathrm{cm}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

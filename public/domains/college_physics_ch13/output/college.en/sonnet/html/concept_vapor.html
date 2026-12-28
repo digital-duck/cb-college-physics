@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vapor | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="vapor">Vapor</h2>
+<p>A <strong>vapor</strong> is a gas that exists at a temperature below its boiling temperature at the prevailing pressure. The water in room air at $25^\circ\text{C}$ and $1\ \text{atm}$ is a vapor, since water boils at $100^\circ\text{C}$ at that pressure. (Thermodynamics also uses a broader definition: a gas that can be liquefied by compression alone.)</p>
+<p>A vapor can persist below the boiling point because what limits it is its own partial pressure $p$, not the total pressure. Recall that, at equilibrium, $p$ cannot exceed the saturation vapor pressure $p_{\text{sat}}(T)$, and that the Clausius–Clapeyron relation gives the temperature dependence of this limit:</p>
+$$\ln\frac{p_{\text{sat}}(T_2)}{p_{\text{sat}}(T_1)} = -\frac{\Delta H_{\text{vap}}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)$$
+<p>It assumes that the vapor behaves as an ideal gas, the liquid's volume is negligible, and $\Delta H_{\text{vap}}$ is constant.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>In air at $25^\circ\text{C}$, the water vapor's pressure is $60\%$ of its saturation value, $p_{\text{sat}} = 3.17\ \text{kPa}$. At what temperature does condensation begin on cooling at constant pressure?</p>
+<p>The vapor's partial pressure is $p = 0.60(3.17) = 1.90\ \text{kPa}$. Condensation begins at the temperature $T_c$ where $p_{\text{sat}}(T_c) = p$. Using $\Delta H_{\text{vap}} = 44.0\ \text{kJ/mol}$:</p>
+$$\frac{1}{T_c} = \frac{1}{298.15} - \frac{8.314}{44{,}000}\ln(0.60)$$
+<p>This gives $T_c \approx 289.8\ \text{K}$, or about $16.7^\circ\text{C}$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>A sealed, rigid $50\ \text{m}^3$ room holds this air. How much water condenses if everything is cooled to $10^\circ\text{C}$, where $p_{\text{sat}} = 1.23\ \text{kPa}$?</p>
+<p><strong>1. Count the initial vapor.</strong></p>
+$$n_i = \frac{pV}{RT} = \frac{(1902)(50)}{(8.314)(298.15)} = 38.4\ \text{mol}$$
+<p><strong>2. Test for condensation.</strong> If all the water stayed gaseous, its pressure at constant volume would be $1.90(283.15/298.15) = 1.81\ \text{kPa}$. This exceeds $1.23\ \text{kPa}$, so some must condense.</p>
+<p><strong>3. Count the remaining vapor,</strong> which is now saturated:</p>
+$$n_f = \frac{(1228)(50)}{(8.314)(283.15)} = 26.1\ \text{mol}$$
+<p><strong>4. Find the condensed mass.</strong></p>
+$$m = (38.4 - 26.1)(18.0\ \text{g/mol}) \approx 0.22\ \text{kg}$$
+<p>The general strategy is to assume no phase change, calculate $p$, and compare it with $p_{\text{sat}}$. If $p > p_{\text{sat}}$, set the final vapor pressure to $p_{\text{sat}}$; the excess moles become liquid (or ice below freezing).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Pendulum | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="simple-pendulum">Simple Pendulum</h2>
+<p>A <strong>simple pendulum</strong> is a point mass $m$ on a massless, inextensible string of length $L$, swinging without friction in a uniform gravitational field $g$.</p>
+<p><strong>Why it oscillates.</strong> Let $\theta$ be the angle from vertical. Tension acts along the string and exerts no torque about the pivot, while gravity exerts a restoring torque $-mgL\sin\theta$. Newton's second law for rotation, with $I = mL^2$, gives</p>
+$$mL^2\ddot\theta = -mgL\sin\theta \quad\Longrightarrow\quad \ddot\theta + \frac{g}{L}\sin\theta = 0$$
+<p>This equation is nonlinear. For small angles in radians, $\sin\theta \approx \theta$, so</p>
+$$\ddot\theta + \frac{g}{L}\theta = 0$$
+<p>This is simple harmonic motion, $\theta(t) = \theta_0\cos(\omega t)$ for release from rest at $\theta_0$, with $\omega = \sqrt{g/L}$ and period</p>
+$$T = 2\pi\sqrt{\frac{L}{g}}$$
+<p>The mass cancels, and to this approximation $T$ is also independent of amplitude. For larger swings, $T$ increases: $T \approx 2\pi\sqrt{L/g}\,\left(1 + \theta_0^2/16\right)$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A pendulum with $L = 0.800$ m is released from rest at $8.0^\circ$. Take $g = 9.81\ \text{m/s}^2$.</p>
+<p><strong>Period:</strong></p>
+$$T = 2\pi\sqrt{0.800/9.81} = 1.79\ \text{s}$$
+<p><strong>Maximum speed</strong> (at the bottom): energy conservation gives</p>
+$$v_{\max} = \sqrt{2gL(1-\cos\theta_0)} = \sqrt{2(9.81)(0.800)(1-\cos 8.0^\circ)} = 0.391\ \text{m/s}$$
+<h3 id="problem-solving-application-correcting-a-clock">Problem-solving application: correcting a clock</h3>
+<p>A pendulum clock keeps correct time with $T_0 = 2.000$ s where $g = 9.81\ \text{m/s}^2$. It is moved to a place where $g' = 9.78\ \text{m/s}^2$. How much time does it lose per day, and how do you fix it?</p>
+<p><strong>Find the new period.</strong> Since $T \propto 1/\sqrt{g}$,</p>
+$$T' = T_0\sqrt{g/g'} = 2.000\sqrt{9.81/9.78} = 2.00307\ \text{s}$$
+<p><strong>Convert to clock error.</strong> The clock advances 2.000 s for every $T'$ of real time. In one day (86,400 s), it loses</p>
+$$86{,}400\left(1 - \frac{T_0}{T'}\right) \approx 132\ \text{s}$$
+<p><strong>Fix it.</strong> Restoring the period requires $L'/g' = L/g$. The original length is $L = gT_0^2/4\pi^2 = 0.9940$ m, so</p>
+$$L' = L\frac{g'}{g} = 0.9909\ \text{m}$$
+<p>Shorten the pendulum by about <strong>3.0 mm</strong>.</p>
+<p><strong>Strategy:</strong> when only one or two quantities change, use ratios such as $T'/T = \sqrt{(L'/L)(g/g')}$. Constants cancel, and the dependence is easier to see.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

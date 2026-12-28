@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Population Inversion | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="population-inversion">Population Inversion</h2>
+<p><strong>Definition.</strong> A <strong>population inversion</strong> exists when a higher energy level holds more atoms than a lower one: $N_2 > N_1$ (for equal degeneracies). It need not involve <em>most</em> atoms or the ground state. What matters is the two levels in the laser transition. The upper level is usually <strong>metastable</strong> (long-lived), so atoms can accumulate there.</p>
+<p>Light passing through the medium varies as</p>
+$$I(z) = I_0\,e^{\sigma (N_2 - N_1) z}$$
+<p>where $\sigma$ is the transition cross-section and $N_1, N_2$ are number densities. Light is amplified only if stimulated emission outpaces absorption, which requires $N_2 > N_1$.</p>
+<p><strong>Why pumping is needed.</strong> In thermal equilibrium, the Boltzmann distribution gives</p>
+$$\frac{N_2}{N_1} = e^{-(E_2-E_1)/k_BT} < 1$$
+<p>Optically pumping only two levels also fails. With pump rate $W$ (equal for absorption and stimulated emission) and spontaneous decay rate $A$, the steady state $WN_1 = (W+A)N_2$ gives</p>
+$$\frac{N_2}{N_1} = \frac{W}{W+A} < 1$$
+<p>Practical optically pumped lasers therefore use three or four levels.</p>
+<p><strong>Worked example.</strong> Ruby emits at $694.3$ nm. What is $N_2/N_1$ at $300$ K without pumping?</p>
+$$\Delta E = \frac{1240\ \text{eV·nm}}{694.3\ \text{nm}} = 1.786\ \text{eV}, \qquad k_BT = 0.02585\ \text{eV}$$
+$$\frac{N_2}{N_1} = e^{-1.786/0.02585} = e^{-69.1} \approx 1\times10^{-30}$$
+<p>Heating cannot produce inversion; any finite positive temperature gives $N_2 < N_1$.</p>
+<p><strong>Problem-solving application.</strong> A laser needs an excess $\Delta N = N_2 - N_1 = 5\times10^{16}\ \text{cm}^{-3}$, with $N = 1.6\times10^{19}\ \text{cm}^{-3}$ active ions. Compare two designs.</p>
+<li><strong>Three-level</strong> (lower laser level is the ground state). Since $N_1 + N_2 \approx N$,</li>
+$$N_2 = \frac{N+\Delta N}{2} \approx 8.0\times10^{18}\ \text{cm}^{-3}$$
+<li><strong>Four-level</strong> (lower laser level lies well above the ground state and empties quickly). Since $N_1 \approx 0$,</li>
+$$N_2 \approx \Delta N = 5\times10^{16}\ \text{cm}^{-3}$$
+<p>To sustain $N_2$, the pump must replace decaying atoms. For upper-level lifetime $\tau = 3$ ms, pump photon energy $h\nu_p = 3.6\times10^{-19}$ J, and every pump photon delivering one atom to the upper level, the absorbed power per volume is</p>
+$$P = \frac{N_2\,h\nu_p}{\tau}$$
+<p>This gives about $960\ \text{W/cm}^3$ for the three-level design and $6\ \text{W/cm}^3$ for the four-level design, a roughly 160-fold advantage.</p>
+<p><strong>Strategy:</strong> first identify where the lower laser level sits, then apply atom conservation, and finally balance pumping against decay.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

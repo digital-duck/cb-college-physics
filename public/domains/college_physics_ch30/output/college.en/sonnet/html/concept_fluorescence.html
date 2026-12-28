@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluorescence | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="fluorescence">Fluorescence</h2>
+<p><strong>Fluorescence</strong> is the prompt emission of light by an atom or molecule that has been excited by absorbing a photon, typically within about $10^{-9}$ to $10^{-7}$ s. In one important pathway, a high-energy photon lifts an electron several levels up, and the electron returns through intermediate levels, emitting a lower-energy photon at each radiative step.</p>
+<p>Energy conservation governs the process. If the system starts and ends in the ground state,</p>
+$$E_{\text{abs}} = \sum_{i=1}^{N} E_i + Q, \qquad E=\frac{hc}{\lambda}$$
+<p>where $E_i$ are the emitted photon energies and $Q \ge 0$ is energy lost without radiation, for example as heat. Because every $E_i$ is positive, a cascade with $N \ge 2$ has $E_i < E_{\text{abs}}$, so each emitted wavelength satisfies $\lambda_i > \lambda_{\text{abs}}$. When $Q=0$,</p>
+$$\frac{1}{\lambda_{\text{abs}}} = \sum_{i=1}^{N} \frac{1}{\lambda_i}$$
+<p>Note that energies and inverse wavelengths add, but wavelengths do not.</p>
+<pre class="mermaid">graph TD
+    A["n = 1 (ground state)"] -->|"absorbs 97.3 nm (UV)"| B["n = 4"]
+    B -->|"emits 1876 nm (IR)"| C["n = 3"]
+    C -->|"emits 656 nm (red)"| D["n = 2"]
+    D -->|"emits 122 nm (UV)"| E["n = 1 (ground state)"]</pre>
+<p><em>One possible fluorescence cascade in hydrogen.</em></p>
+<h3 id="worked-example">Worked example</h3>
+<p>Hydrogen has levels $E_n = -13.6/n^2$ eV. An atom in $n=1$ absorbs a photon and jumps to $n=4$, then cascades $4\to3\to2\to1$. Using $hc \approx 1240$ eV·nm:</p>
+<p>| Transition | Photon energy (eV) | Wavelength (nm) | |---|---|---| | Absorption $1\to4$ | 12.75 | 97.3 | | Emission $4\to3$ | 0.66 | 1876 | | Emission $3\to2$ | 1.89 | 656 | | Emission $2\to1$ | 10.20 | 122 |</p>
+<p><strong>Check:</strong> $0.66+1.89+10.20 = 12.75$ eV.</p>
+<p>Other routes, such as a direct $4\to1$ jump, also occur. Quantum selection rules determine which routes are allowed and how likely each one is.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A material absorbs a 250 nm photon and emits two photons, one at 600 nm. Assuming $Q=0$, find the second wavelength.</p>
+<p><strong>Strategy:</strong> Work with inverse wavelengths.</p>
+$$\frac{1}{\lambda_2} = \frac{1}{250} - \frac{1}{600} = \frac{7}{3000}\ \text{nm}^{-1}$$
+$$\lambda_2 \approx 429\ \text{nm}$$
+<p><strong>Interpret:</strong> Both emitted photons are visible (orange and violet), although the absorbed photon was ultraviolet. If some energy were lost as heat ($Q>0$) while the first photon remained at 600 nm, $\lambda_2$ would be longer than 429 nm.</p>
+<p>This downward conversion of photon energy is why fluorescent materials glow visibly under invisible ultraviolet light.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scalar | College Physics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="scalar">Scalar</h2>
+<p><strong>Definition.</strong> A <strong>scalar</strong> is a quantity completely specified by a single number with its unit: it has magnitude but no direction. Mass, time, and distance are scalars. A quantity that also requires a direction, such as displacement, is not.</p>
+<p><strong>Worked example.</strong> A hiker walks $3.0\,\text{km}$ east, then $4.0\,\text{km}$ north, then $3.0\,\text{km}$ west, taking $2.0\,\text{h}$. Find the total distance, the average speed, and how far the hiker ends from the start.</p>
+<p><em>Distance</em> is a scalar, so the lengths add by ordinary arithmetic, whichever way each leg points:</p>
+$$d = 3.0 + 4.0 + 3.0 = 10.0\,\text{km}$$
+<p>Average speed is distance divided by time, so it is also a scalar:</p>
+$$\text{average speed} = \frac{10.0\,\text{km}}{2.0\,\text{h}} = 5.0\,\text{km/h}$$
+<p>How far the hiker ends from the start depends on direction. The eastward and westward legs cancel, leaving the hiker $4.0\,\text{km}$ north of the start. Adding the three lengths gives the ground covered, not the separation between start and finish.</p>
+<p><strong>Problem-solving application.</strong> A lab team is heating water. The beaker initially holds $0.20\,\text{kg}$ of water at $20\,^\circ\text{C}$, and a student adds another $0.30\,\text{kg}$ at the same temperature. How much energy is needed to bring all the water to $60\,^\circ\text{C}$? The specific heat of water is $c = 4186\,\text{J/(kg}\cdot^\circ\text{C)}$, meaning each kilogram needs $4186\,\text{J}$ to warm by one degree Celsius. Neglect heat lost to the beaker and surroundings.</p>
+<p>Every quantity here is a scalar, so no directions or components are needed. First, add the masses:</p>
+$$m = 0.20 + 0.30 = 0.50\,\text{kg}$$
+<p>Next, find the temperature change:</p>
+$$\Delta T = 60 - 20 = 40\,^\circ\text{C}$$
+<p>Finally, multiply:</p>
+$$Q = mc\,\Delta T = (0.50)(4186)(40) \approx 8.4 \times 10^4\,\text{J}$$
+<p>Check the reasonableness: doubling either the mass or the temperature rise would double the energy required, as you should expect.</p>
+<p><strong>Strategy.</strong> Before combining quantities, ask of each one: "Does 'which way?' make sense?" If not, treat it as a scalar and use ordinary arithmetic, keeping units consistent: add only quantities of the same kind, expressed in the same unit. If direction does matter, adding the sizes alone can give the wrong answer, as the hiker's return westward showed.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch3: Two-Dimensional Kinematics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Poles | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="磁极">磁极</h2>
+<p><strong>定义</strong>　磁极是磁体对外磁性最强的区域，分为北极（N）和南极（S）。磁体自由悬挂时，指向地理北方的一端为N极。<strong>同名磁极相斥，异名磁极相吸。</strong>在磁体外部，磁感线从N极出发进入S极；在内部则由S极返回N极，形成闭合曲线。</p>
+<p>因此，磁极无法单独分离：把条形磁铁从中间切开，会得到两块各有N、S极的磁铁。这一事实可表述为<strong>磁场的高斯定律</strong>：穿过任意闭合曲面的净磁通量为零，</p>
+$$\oint_S \vec{B}\cdot d\vec{A}=0$$
+<p>即目前实验上尚未发现孤立的"磁单极子"。</p>
+<p><strong>例题</strong>　条形磁铁水平放置，左端未知。将小磁针放在左端外侧的轴线上，磁针的N极指向左方（背离磁铁）。左端是什么极？</p>
+<p><strong>解</strong>　磁针N极的指向就是该处磁场 $\vec{B}$ 的方向。磁场背离左端向外，而外部磁感线从N极出发，所以左端是<strong>N极</strong>。也可用相互作用检验：磁针靠近磁铁的是S极，它被左端吸引，结论一致。</p>
+<p><strong>解题应用</strong>　一个闭合圆柱面套住条形磁铁的N端：底面切过磁铁内部，顶面和侧面位于空气中。取向外为正，测得顶面磁通量为 $+3.0\ \text{mWb}$，侧面为 $+1.0\ \text{mWb}$。求底面磁通量。</p>
+<p><strong>分析</strong>　圆柱面内似乎只有一个N极，容易误以为净磁通量为正。但高斯定律要求</p>
+$$\Phi_{顶}+\Phi_{侧}+\Phi_{底}=0$$
+<p>所以</p>
+$$\Phi_{底}=-(3.0+1.0)\ \text{mWb}=-4.0\ \text{mWb}$$
+<p>负号表示磁通量穿入闭合面：磁铁内部的磁场由S极指向N极，恰好把从N端"流出"的磁通量全部补回。</p>
+<p><strong>解题要点</strong></p>
+<li>判断受力：先认清相邻两极是同名还是异名。</li>
+<li>判断极性：利用磁针N极指向当地磁场方向。</li>
+<li>计算磁通量：对闭合曲面使用总和为零，不要漏掉磁体内部的部分。</li>
+<p><strong>想一想</strong>　指南针的N极指向地理北方，那么地球北极附近的地磁极是哪种极性？由异名相吸可知，它在磁学意义上是<strong>S极</strong>。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

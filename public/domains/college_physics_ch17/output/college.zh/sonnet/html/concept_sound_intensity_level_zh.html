@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sound Intensity Level | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sound-intensity-level">Sound Intensity Level</h2>
+<p><strong>定义。</strong> 声强 $I$ 是单位时间内垂直通过单位面积的声能，单位为 $\mathrm{W/m^2}$。人耳能感受的声强跨越约 $10^{12}$ 倍，因此用对数标度表示更方便。<strong>声强级</strong> $\beta$（单位：分贝，dB）定义为</p>
+$$\beta = 10\log_{10}\frac{I}{I_0},\qquad I_0 = 1.0\times10^{-12}\ \mathrm{W/m^2}$$
+<p>其中 $I_0$ 是参考声强，约等于人耳在 $1000\ \mathrm{Hz}$ 处的听阈。由定义可得两处声强级之差：</p>
+$$\Delta\beta=\beta_2-\beta_1=10\log_{10}\frac{I_2}{I_1}$$
+<p>可见声强每变为原来的 $10$ 倍，声强级增加 $10\ \mathrm{dB}$；声强加倍，只增加约 $3\ \mathrm{dB}$。</p>
+<p><strong>例题。</strong> 某处声强为 $1.0\times10^{-5}\ \mathrm{W/m^2}$，则</p>
+$$\beta = 10\log_{10}\frac{1.0\times10^{-5}}{1.0\times10^{-12}} = 10\log_{10}10^{7}=70\ \mathrm{dB}$$
+<p><strong>解题应用。</strong> 一个可视为点声源的扬声器，在 $r_1=2.0\ \mathrm{m}$ 处产生 $90\ \mathrm{dB}$ 的声强级。忽略反射和空气吸收。</p>
+<p><strong>(1) 扬声器的声功率是多少？</strong></p>
+<p>反解定义式：$I_1=I_0\,10^{\beta/10}=1.0\times10^{-3}\ \mathrm{W/m^2}$。声能均匀分布在球面上，故 $I=P/(4\pi r^2)$，于是</p>
+$$P=4\pi r_1^2 I_1\approx 5.0\times10^{-2}\ \mathrm{W}$$
+<p><strong>(2) $r_2=20\ \mathrm{m}$ 处的声强级是多少？</strong></p>
+<p>由平方反比律 $I_2/I_1=(r_1/r_2)^2$，代入 $\Delta\beta$ 公式：</p>
+$$\beta_2=\beta_1-20\log_{10}\frac{r_2}{r_1}=90-20=70\ \mathrm{dB}$$
+<p><strong>(3) 要使该处达到 $80\ \mathrm{dB}$，需要多少个相同的扬声器？</strong></p>
+<p>假设各扬声器彼此不相干，且到该点的距离都约为 $20\ \mathrm{m}$，则总声强直接相加：$I_{总}=NI_2$。因此</p>
+$$80-70=10\log_{10}N\quad\Rightarrow\quad N=10$$
+<p><strong>易错提醒。</strong> 分贝值不能直接相加。两个各为 $70\ \mathrm{dB}$ 的不相干声源叠加后约为 $73\ \mathrm{dB}$，而不是 $140\ \mathrm{dB}$。正确步骤是：先把各声强级换算成声强，将声强相加，再换算回分贝。若声源相干（如同一信号驱动的两个扬声器），还须考虑干涉，不能简单地将声强相加。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

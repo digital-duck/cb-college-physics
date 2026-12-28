@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viscous Drag | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="viscous-drag">Viscous Drag</h2>
+<p><strong>Viscous drag</strong> is the resistive force a fluid exerts on an object moving through it, arising from the fluid's internal friction. For a small, smooth, rigid sphere of radius $r$ moving at velocity $\vec{v}$ relative to a fluid, <strong>Stokes' law</strong> gives</p>
+$$\vec{F}_s = -6\pi r \eta \vec{v}$$
+<p>Here $\eta$ (units: $\text{Pa·s}$) is the fluid's viscosity, a measure of that internal friction. The minus sign shows that drag opposes the relative motion. The law holds only when the flow around the sphere is slow and smooth, with fluid layers sliding past one another without swirling, and the container walls are far away.</p>
+<p><strong>Falling sphere.</strong> A sphere of density $\rho_s$, released from rest in a fluid of density $\rho_f$, feels gravity, buoyancy, and drag. Taking downward as positive, with $b = 6\pi r\eta$ and $V = \tfrac{4}{3}\pi r^3$,</p>
+$$m\frac{dv}{dt} = (\rho_s - \rho_f)Vg - bv$$
+<p>Solving this differential equation with $v(0)=0$ gives</p>
+$$v(t) = v_t\left(1 - e^{-bt/m}\right)$$
+<p>The speed approaches a constant value $v_t$, called the terminal velocity, where the net force is zero:</p>
+$$v_t = \frac{2r^2(\rho_s-\rho_f)g}{9\eta}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A steel ball ($r = 1.0\ \text{mm}$, $\rho_s = 7800\ \text{kg/m}^3$) falls through glycerin ($\rho_f = 1260\ \text{kg/m}^3$, $\eta = 1.41\ \text{Pa·s}$). The flow is slow and smooth, so Stokes' law applies.</p>
+$$v_t = \frac{2(1.0\times10^{-3})^2(7800-1260)(9.81)}{9(1.41)} \approx 1.0\times10^{-2}\ \text{m/s}$$
+<p>The exponential decays on a time scale $m/b \approx 1.2\ \text{ms}$, so the ball reaches terminal velocity almost immediately.</p>
+<h3 id="problem-solving-application-measuring-viscosity">Problem-Solving Application: Measuring Viscosity</h3>
+<p>A glass bead ($r = 0.50\ \text{mm}$, $\rho_s = 2500\ \text{kg/m}^3$) falls at constant speed through an oil ($\rho_f = 900\ \text{kg/m}^3$), covering $10.0\ \text{cm}$ in $25\ \text{s}$. The flow is smooth. Find $\eta$.</p>
+<li><strong>Find the speed:</strong> $v_t = 0.100/25 = 4.0\times10^{-3}\ \text{m/s}$.</li>
+<li><strong>Rearrange the force balance:</strong></li>
+$$\eta = \frac{2r^2(\rho_s-\rho_f)g}{9v_t}$$
+<li><strong>Substitute:</strong></li>
+$$\eta = \frac{2(5.0\times10^{-4})^2(1600)(9.81)}{9(4.0\times10^{-3})} \approx 0.22\ \text{Pa·s}$$
+<p><strong>Scaling insight:</strong> because $v_t \propto r^2$, doubling a bead's radius quadruples its terminal speed, provided the flow stays smooth. Larger, faster spheres disturb the fluid more, so Stokes' law eventually fails.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

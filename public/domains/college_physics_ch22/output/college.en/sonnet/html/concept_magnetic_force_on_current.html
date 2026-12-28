@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Force On Current | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-force-on-current">Magnetic Force On Current</h2>
+<p>A straight wire of length $l$ carrying current $I$ in a uniform magnetic field $\vec B$ experiences a force</p>
+$$\vec F = I\,\vec l\times\vec B, \qquad F = IlB\sin\theta$$
+<p>Here $\vec l$ points along the conventional current, and $\theta$ is the angle between $\vec l$ and $\vec B$. The force is greatest when the wire is perpendicular to the field and zero when it is parallel. It is always perpendicular to both the wire and the field. To find its direction, point your right-hand fingers along $\vec l$ and curl them toward $\vec B$; your thumb points along $\vec F$.</p>
+<p><strong>Why it happens.</strong> The field pushes on the moving charges inside the conductor. Each carrier of charge $q$ and drift velocity $\vec v_d$ feels $q\vec v_d\times\vec B$. With $n$ carriers per unit volume and cross-sectional area $A$, the segment holds $nAl$ carriers, so</p>
+$$\vec F = (nAl)\,q\,\vec v_d\times\vec B$$
+<p>Since $I = nqAv_d$, and $\vec l$ is taken along the current, this reduces to $\vec F = I\,\vec l\times\vec B$. Collisions within the metal transfer the force on the carriers to the wire itself.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A $0.25\ \text{m}$ wire carries $4.0\ \text{A}$ in the $+x$ direction. A $0.60\ \text{T}$ field lies in the $xy$-plane, $30^\circ$ from the $+x$ axis toward $+y$.</p>
+$$F = (4.0)(0.25)(0.60)\sin 30^\circ = 0.30\ \text{N}$$
+<p>By the right-hand rule, the force points in the $+z$ direction.</p>
+<h3 id="problem-solving-application-levitating-a-rod">Problem-solving application: levitating a rod</h3>
+<p><strong>Problem.</strong> A horizontal rod of mass $15\ \text{g}$ and length $0.20\ \text{m}$ sits in a $0.50\ \text{T}$ horizontal field pointing north, perpendicular to the rod. What current makes the rod float? Assume the leads exert no force.</p>
+<p><strong>Plan.</strong> Floating means the magnetic force points up and balances gravity:</p>
+$$IlB\sin\theta = mg$$
+<p><strong>Solve.</strong> With $\theta = 90^\circ$,</p>
+$$I = \frac{mg}{lB} = \frac{(0.015)(9.8)}{(0.20)(0.50)} \approx 1.5\ \text{A}$$
+<p><strong>Direction.</strong> East $\times$ north is up, so the current must flow east.</p>
+<p><strong>Extend it.</strong> Suppose the field stays horizontal but makes a $50^\circ$ angle with the rod. Only the field component perpendicular to the rod, $B\sin\theta$, contributes:</p>
+$$I = \frac{1.47}{\sin 50^\circ} \approx 1.9\ \text{A}$$
+<p><strong>Check your reasoning.</strong> A smaller angle means less effective field, so more current is needed. Reversing the current would push the rod downward, adding to its weight.</p>
+<p><strong>Strategy.</strong> For any force-on-wire problem: identify $\theta$, find the direction with the right-hand rule, then combine the magnetic force with the other forces using Newton's second law.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

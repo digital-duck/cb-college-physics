@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wave Nature Quantization | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="wave-nature-quantization">Wave Nature Quantization</h2>
+<p><strong>Definition.</strong> A particle with momentum $p$ has a de Broglie wavelength $\lambda = h/p$. If it is confined to a circular orbit, its wave wraps around and overlaps itself. Unless the wave returns in phase, successive laps interfere destructively and cancel. A standing wave survives only if a whole number of wavelengths fits around the circumference:</p>
+$$2\pi r = n\lambda, \qquad n = 1, 2, 3, \dots$$
+<p>Substituting $\lambda = h/(mv)$ gives</p>
+$$L = mvr = n\hbar, \qquad \hbar = \frac{h}{2\pi}.$$
+<p>This is Bohr's angular momentum rule, now explained rather than assumed. For hydrogen, combining it with the Coulomb force condition $mv^2/r = ke^2/r^2$ yields</p>
+$$r_n = n^2 a_0, \qquad E_n = -\frac{13.6\ \text{eV}}{n^2}, \qquad a_0 = 0.0529\ \text{nm}.$$
+<p><strong>Worked example.</strong> <em>Find the electron's wavelength and speed in the $n=3$ orbit.</em></p>
+<p>The radius is $r_3 = 9a_0 = 0.476$ nm. Three wavelengths fit around the orbit, so</p>
+$$\lambda = \frac{2\pi r_3}{3} = 0.997\ \text{nm}.$$
+<p>Then</p>
+$$v = \frac{h}{m\lambda} = \frac{6.63\times10^{-34}}{(9.11\times10^{-31})(9.97\times10^{-10})} \approx 7.3\times10^{5}\ \text{m/s}.$$
+<p>This is well below the speed of light, so the nonrelativistic treatment is justified.</p>
+<p><strong>Problem-solving application.</strong> <em>Model benzene's six delocalized $\pi$ electrons as waves on a ring of radius $R = 0.139$ nm. What wavelength of light excites the molecule?</em></p>
+<li><strong>Apply the fitting condition.</strong> $2\pi R = |n|\lambda$, so $p = |n|\hbar/R$. Here $n = 0, \pm1, \pm2, \dots$, where the sign gives the direction of travel and $n=0$ is a constant wave.</li>
+<li><strong>Find the energies.</strong> With no potential energy along the ring, $E_n = \dfrac{p^2}{2m} = \dfrac{n^2\hbar^2}{2mR^2} \approx (1.97\ \text{eV})\,n^2$.</li>
+<li><strong>Fill the levels.</strong> Each state holds two electrons (Pauli principle), so the six electrons fill $n = 0, +1, -1$.</li>
+<li><strong>Find the lowest transition.</strong> $\Delta E = E_2 - E_1 = 3(1.97) = 5.92$ eV.</li>
+<li><strong>Convert to wavelength.</strong> $\lambda_{\text{light}} = \dfrac{1240\ \text{eV·nm}}{5.92\ \text{eV}} \approx 209$ nm.</li>
+<p>This ultraviolet prediction is reasonably close to benzene's observed absorption bands near 180–200 nm.</p>
+<p><strong>Strategy and limits.</strong> Identify the closed path or boundary, impose the wave-fitting condition, convert wavelength to momentum, then compute energy. Remember that circular orbits are a semiclassical picture. The full Schrödinger equation gives the same hydrogen energies, but replaces orbits with three-dimensional orbitals, and its ground state has zero angular momentum, not $\hbar$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

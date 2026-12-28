@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeeman Effect | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="zeeman-effect">Zeeman Effect</h2>
+<p><strong>Definition.</strong> The Zeeman effect is the splitting of spectral lines when atoms sit in an external magnetic field $\vec B$. An orbiting electron has a magnetic moment $\vec\mu_L = -\dfrac{e}{2m_e}\vec L$, giving interaction energy $U = -\vec\mu_L\cdot\vec B$. With $\vec B = B\hat z$ and quantized $L_z = m_l\hbar$:</p>
+$$\Delta E = m_l\,\mu_B B,\qquad \mu_B=\frac{e\hbar}{2m_e}=5.79\times10^{-5}\ \text{eV/T}$$
+<p>Here $m_l = -l,\dots,+l$, so a level splits into $2l+1$ equally spaced sublevels. Electric dipole transitions obey $\Delta m_l = 0, \pm1$. The photon energy shift is therefore $\Delta m_l\,\mu_B B$, where $\Delta m_l = m_{l,i}-m_{l,f}$, giving <strong>three</strong> lines (the <em>normal</em> Zeeman effect).</p>
+<p>This result holds when the total spin of both states is zero. When spin is nonzero, level spacings depend on the Landé factor $g_J$, $\Delta E = g_J m_J\mu_B B$, often producing more than three lines (the <em>anomalous</em> effect). This applies to weak fields, where the splitting is small compared with fine structure.</p>
+<pre class="mermaid">flowchart LR
+  D["Upper level l=2"] --> D1["5 sublevels: m = -2 to +2"]
+  P["Lower level l=1"] --> P1["3 sublevels: m = -1 to +1"]
+  D1 --> T["Selection rule: Δm = -1, 0, +1"]
+  P1 --> T
+  T --> L["3 spectral lines"]</pre>
+<p><em>Nine allowed transitions collapse into three frequencies because both levels have the same spacing.</em></p>
+<p><strong>Worked example.</strong> A singlet $l=2 \to l=1$ line has $\lambda = 643.8$ nm (cadmium). Find the wavelength splitting at $B = 1.00$ T.</p>
+<p>The energy shift between adjacent lines is $\mu_B B = 5.79\times10^{-5}$ eV. Since $E = hc/\lambda$, differentiating gives $|\Delta\lambda| = \lambda^2|\Delta E|/(hc)$:</p>
+$$|\Delta\lambda| = \frac{(643.8\ \text{nm})^2(5.79\times10^{-5}\ \text{eV})}{1240\ \text{eV·nm}} = 0.0194\ \text{nm}$$
+<p>The lines appear at approximately $643.781$, $643.800$, and $643.819$ nm.</p>
+<p><strong>Problem-solving application.</strong> Astronomers measure magnetic fields this way. Suppose a sunspot line at $\lambda = 525.0$ nm has outer components each shifted $0.0386$ nm from center, and its effective Landé factor is $g_{\text{eff}} = 3.0$. Find $B$.</p>
+<li><strong>Model:</strong> $\Delta\lambda = \dfrac{\lambda^2 g_{\text{eff}}\,\mu_B B}{hc}$</li>
+<li><strong>Solve:</strong> $B = \dfrac{hc\,\Delta\lambda}{\lambda^2 g_{\text{eff}}\,\mu_B}$</li>
+<li><strong>Compute:</strong> $B = \dfrac{(1240)(0.0386)}{(525.0)^2(3.0)(5.79\times10^{-5})} \approx 1.0$ T</li>
+<li><strong>Check:</strong> This is a strong field, typical of the order expected in sunspot interiors.</li>
+<p><strong>Your turn:</strong> Would resolving the cadmium triplet at $0.50$ T require a spectrometer with resolving power $R=\lambda/\Delta\lambda$ above 50,000? The splitting halves to $0.0097$ nm, so $R \approx 66{,}000$. Yes, it would.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

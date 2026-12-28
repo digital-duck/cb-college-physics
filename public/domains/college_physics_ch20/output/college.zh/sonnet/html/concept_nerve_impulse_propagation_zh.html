@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nerve Impulse Propagation | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nerve-impulse-propagation">Nerve Impulse Propagation</h2>
+<p><strong>定义</strong>：神经冲动传导是指动作电位沿轴突依次再生的过程。某处膜去极化时，$\mathrm{Na^+}$ 内流，内流电荷沿轴浆扩散到相邻膜段，使其电位升至阈值并触发新的动作电位。因此信号幅度不随距离衰减。刚兴奋过的膜段处于不应期，所以冲动不会折返。</p>
+<p><strong>数学模型</strong>：把轴突看作漏电电缆。在阈下（被动）区域，膜电位相对静息值的偏移 $V(x,t)$ 满足电缆方程：</p>
+$$\lambda^2\frac{\partial^2 V}{\partial x^2}=\tau\frac{\partial V}{\partial t}+V,\quad \lambda=\sqrt{\frac{r_m}{r_i}},\quad \tau=r_m c_m$$
+<p>其中 $r_m$ 为单位长度轴突的膜电阻（$\Omega\cdot\text{m}$），$r_i$ 为单位长度的轴浆电阻（$\Omega/\text{m}$），$c_m$ 为单位长度膜电容。稳态时 $\partial V/\partial t=0$，半无限长轴突的有界解为 $V(x)=V_0e^{-x/\lambda}$。</p>
+<p>设轴突半径为 $a$，则 $r_m\propto 1/a$，$r_i\propto 1/a^2$，$c_m\propto a$，故 $\lambda\propto\sqrt{a}$，而 $\tau$ 与 $a$ 无关。传导速度的标度为 $v\sim\lambda/\tau\propto\sqrt{a}$。</p>
+<p><strong>例题</strong>：某无髓轴突 $\lambda=0.5\ \text{mm}$，兴奋处 $V_0=100\ \text{mV}$，阈值需去极化 $15\ \text{mV}$。按稳态近似，局部电流最远能在何处达到阈值？</p>
+<p>由 $100e^{-x/0.5}\ge 15$ 得</p>
+$$x\le 0.5\ln\frac{100}{15}\approx 0.95\ \text{mm}$$
+<p>这说明单个兴奋点的影响范围远超紧邻的离子通道，传导有较大的安全余量。实际膜需要时间充电，有效距离会更短。</p>
+<p><strong>应用解题</strong>：一条无髓轴突直径为 $1\ \mu\text{m}$，传导速度为 $1\ \text{m/s}$。</p>
+<p>(1) 信号传过 $0.5\ \text{m}$ 需多久？</p>
+$$t=\frac{0.5}{1}=0.5\ \text{s}$$
+<p>(2) 若仅靠增粗使时间缩短到 $0.05\ \text{s}$，直径应为多少？速度需提高 10 倍。由 $v\propto\sqrt{d}$ 得</p>
+$$d=1\times 10^2=100\ \mu\text{m}$$
+<p>直径增大 100 倍意味着单位长度体积增大 $10^4$ 倍，代价极高。脊椎动物的解决办法是<strong>髓鞘化</strong>：髓鞘增大膜电阻、减小膜电容，动作电位主要在郎飞结处再生，形成<strong>跳跃式传导</strong>，细纤维也能高速传导。</p>
+<p><strong>自测</strong>：若轴浆电阻率升高为原来的 4 倍，其他条件不变，$\lambda$ 和 $v$ 如何变化？（答：$r_i$ 变为 4 倍，$\tau$ 不变，故两者都减半。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

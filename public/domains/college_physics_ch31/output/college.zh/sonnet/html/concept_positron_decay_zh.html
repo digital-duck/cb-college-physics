@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Positron Decay | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="positron-decay">Positron Decay</h2>
+<p><strong>正电子衰变</strong>（$\beta^+$ 衰变）是指原子核内的一个质子转变为中子，同时放出一个正电子 $e^+$ 和一个电子中微子 $\nu_e$：</p>
+$${}^{A}_{Z}\mathrm{X}\rightarrow{}^{A}_{Z-1}\mathrm{Y}+e^{+}+\nu_e$$
+<p>质量数 $A$ 不变，原子序数 $Z$ 减 1，电荷与轻子数均守恒。自由质子比中子轻，不能自发发生此过程；只有在原子核内，且衰变能使体系能量降低时，它才可能发生。</p>
+<p><strong>能量条件。</strong> 设 $M$ 为中性原子质量，并忽略电子结合能，则核质量约为 $M-Zm_e$。因此衰变能为</p>
+$$Q=\big[(M_X-Zm_e)-(M_Y-(Z-1)m_e)-m_e\big]c^2=(M_X-M_Y-2m_e)c^2$$
+<p>自发衰变要求 $Q>0$，即母、子原子的质量差对应的能量必须超过 $2m_ec^2=1.022\ \mathrm{MeV}$。$Q$ 主要由正电子和中微子分享，所以正电子的动能是从 $0$ 到约 $Q$ 的连续谱。</p>
+<h3 id="例题">例题</h3>
+<p>求 ${}^{18}\mathrm{F}$ 衰变时正电子的最大动能。已知 $M({}^{18}\mathrm{F})=18.000938\ \mathrm{u}$，$M({}^{18}\mathrm{O})=17.999160\ \mathrm{u}$，$1\ \mathrm{u}=931.494\ \mathrm{MeV}/c^2$。</p>
+<p><strong>解：</strong> 衰变方程为 ${}^{18}_{9}\mathrm{F}\rightarrow{}^{18}_{8}\mathrm{O}+e^++\nu_e$。</p>
+<p>原子质量差对应的能量为</p>
+$$(18.000938-17.999160)\times931.494\approx1.656\ \mathrm{MeV}$$
+$$Q=1.656-1.022=0.634\ \mathrm{MeV}$$
+<p>忽略很小的核反冲能，当中微子带走的能量趋于零时，$K_{\max}\approx0.634\ \mathrm{MeV}$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题 1：</strong> ${}^{7}\mathrm{Be}$（$7.016929\ \mathrm{u}$）能否经正电子衰变成为 ${}^{7}\mathrm{Li}$（$7.016003\ \mathrm{u}$）？</p>
+<p>质量差对应 $0.000926\times931.494\approx0.863\ \mathrm{MeV}<1.022\ \mathrm{MeV}$，故 $Q<0$，不能发生。但它可以通过<strong>电子俘获</strong>衰变：</p>
+$${}^{7}\mathrm{Be}+e^-\rightarrow{}^{7}\mathrm{Li}+\nu_e$$
+<p>可见“母原子更重”并不足以保证 $\beta^+$ 衰变发生。</p>
+<p><strong>问题 2：</strong> 医学 PET 扫描为何能用 ${}^{18}\mathrm{F}$ 定位组织？</p>
+<p>正电子在组织中运动很短的距离并减速后，与电子湮灭，通常产生两个方向几乎相反的光子。若电子对近似静止，由能量与动量守恒，每个光子的能量为 $m_ec^2=0.511\ \mathrm{MeV}$。探测器同时记录到这两个光子，即可判断湮灭点位于两个探测位置的连线附近；大量连线经计算重建，便得到示踪剂的分布图像。</p>
+<p><strong>解题步骤：</strong> 先用守恒律配平方程，再用原子质量计算 $Q$；使用原子质量时，切勿遗漏 $2m_e$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

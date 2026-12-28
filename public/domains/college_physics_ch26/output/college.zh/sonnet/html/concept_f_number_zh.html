@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>F Number | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="f-number">F Number</h2>
+<p><strong>定义。</strong> 焦距 $f$ 与入瞳（从镜头前方看到的有效孔径）直径 $D$ 之比，称为<strong>光圈数</strong>（F 数）：</p>
+$$N=\frac{f}{D}$$
+<p>它无量纲，通常写作 $f/N$。例如 $f/2$ 表示 $D=f/2$。</p>
+<p><strong>为什么它决定像面亮度？</strong> 考虑一个远处的均匀面光源。镜头收集的光功率正比于孔径面积，即 $\propto D^2$。像的线度正比于 $f$，所以这些光分布在 $\propto f^2$ 的面积上。因此像面照度为</p>
+$$E\propto\frac{D^2}{f^2}=\frac{1}{N^2}$$
+<p>对校正良好的镜头，远处物体在光轴附近的照度为 $E=\dfrac{\pi T L}{4N^2}$，其中 $L$ 是物体的辐亮度，$T$ 是镜头透过率。</p>
+<p>曝光量 $H=Et\propto t/N^2$（$t$ 为快门时间）。要让照度减半，$N$ 须乘以 $\sqrt2$，这称为缩小“一挡”。常见挡位为 $1.4,\ 2,\ 2.8,\ 4,\ 5.6,\ 8$（数值经过舍入）。</p>
+<h3 id="例题">例题</h3>
+<p>一支 $50\ \text{mm}$ 镜头在 $f/2$、$1/1000\ \text{s}$ 下曝光正确。改用 $f/8$ 时，快门时间应为多少？</p>
+<li>孔径直径从 $50/2=25\ \text{mm}$ 变为 $50/8=6.25\ \text{mm}$。</li>
+<li>照度之比为 $E_2/E_1=(2/8)^2=1/16$，即缩小了四挡。</li>
+<li>要保持 $H$ 不变：$t_2=16t_1=0.016\ \text{s}$，相机上约为 $1/60\ \text{s}$。</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 用 $200\ \text{mm}$ 镜头拍摄运动员，当前设置 $f/4$、$1/125\ \text{s}$ 曝光正确。为了凝固动作，需要 $1/500\ \text{s}$。在感光度（ISO）不变时应如何调整？</p>
+<p><strong>分析：</strong> 时间缩短为原来的 $1/4$，照度必须增至 $4$ 倍：</p>
+$$\left(\frac{4}{N_2}\right)^2=4\quad\Rightarrow\quad N_2=2$$
+<p><strong>检验可行性：</strong> $f/2$ 要求 $D=200/2=100\ \text{mm}$，而 $f/4$ 只需 $50\ \text{mm}$。这样的镜头明显更大、更重、更贵。如果手头镜头最大只能开到 $f/2.8$（约提亮一挡），还差的一挡可以把 ISO 提高一倍来补偿，代价是噪声更明显。另外，开大光圈会使景深变浅，对焦要求更高。</p>
+<p><strong>适用范围：</strong> $1/N^2$ 规律适用于面光源。对恒星这类点光源，探测到的总光量主要取决于 $D^2$。近距离微距摄影中，应改用有效光圈数；对于对称型镜头，$N_{\text{eff}}\approx N(1+m)$，$m$ 为放大率。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Total Energy | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="total-energy">Total Energy</h2>
+<p><strong>总能量</strong>（total energy）是静质量为 $m$、速率为 $v$ 的物体在某一惯性系中具有的能量：</p>
+$$E=\gamma mc^2,\qquad \gamma=\frac{1}{\sqrt{1-v^2/c^2}}$$
+<p>它由<strong>静能</strong> $E_0=mc^2$ 和<strong>动能</strong> $K=(\gamma-1)mc^2$ 两部分组成，不包括外场中的势能。</p>
+<p><strong>推导。</strong> 设物体从静止开始受力加速，相对论动量为 $p=\gamma mv$。由功能定理并分部积分：</p>
+$$K=\int v\,dp=pv-\int_0^v p\,dv'=\gamma mv^2+mc^2\left(\frac1\gamma-1\right)=(\gamma-1)mc^2$$
+<p>最后一步用到 $v^2=c^2(1-1/\gamma^2)$。当 $v\ll c$ 时，$\gamma\approx 1+\dfrac{v^2}{2c^2}$，于是 $K\approx\tfrac12 mv^2$，回到牛顿力学。</p>
+<p>由 $E=\gamma mc^2$ 与 $p=\gamma mv$ 消去 $v$，可得<strong>能量–动量关系</strong>：</p>
+$$E^2=(pc)^2+(mc^2)^2$$
+<p>对无质量的光子，它给出 $E=pc$。</p>
+<h3 id="例题">例题</h3>
+<p>电子的静能为 $0.511\ \text{MeV}$，速率为 $0.80c$。求总能量、动能和动量。</p>
+<li>$\gamma=1/\sqrt{1-0.80^2}=5/3$</li>
+<li>$E=\gamma mc^2\approx 0.852\ \text{MeV}$</li>
+<li>$K=E-mc^2\approx 0.341\ \text{MeV}$</li>
+<li>$pc=\gamma mvc=E\,(v/c)\approx 0.681\ \text{MeV}$，即 $p\approx 0.681\ \text{MeV}/c$</li>
+<p>检验：$0.681^2+0.511^2\approx 0.852^2$。</p>
+<h3 id="解题应用-完全非弹性碰撞">解题应用：完全非弹性碰撞</h3>
+<p>两个静质量均为 $m$ 的粒子各以 $0.60c$ 相向运动，碰后粘在一起。求复合体的静质量 $M$。</p>
+<p><strong>思路：</strong> 孤立系统的总能量和总动量守恒，但静质量之和不一定守恒。</p>
+<li><strong>动量守恒：</strong> 初态总动量为零，所以复合体静止。</li>
+<li><strong>能量守恒：</strong> 每个粒子的 $\gamma=1.25$，因此</li>
+$$Mc^2=2\gamma mc^2=2.50\,mc^2$$
+<li><strong>结论：</strong> $M=2.50m>2m$。</li>
+<p>多出的 $0.50m$ 来自碰撞前的动能：它转化为复合体的内能，而内能会计入静质量。</p>
+<p><strong>常见错误：</strong> 直接写 $M=2m$，或用 $\tfrac12 mv^2$ 计算高速粒子的动能。处理相对论碰撞或衰变问题时，应先列出总能量与总动量的守恒方程，再用 $E^2-(pc)^2=(mc^2)^2$ 求未知质量。</p>
+<p><strong>练习：</strong> 静质量为 $M$ 的静止粒子衰变为两个静质量均为 $m$ 的粒子，求每个产物的速率。（提示：$\gamma=M/2m$，故 $v=c\sqrt{1-4m^2/M^2}$，要求 $M\ge 2m$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

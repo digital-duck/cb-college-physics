@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitot Tube | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pitot-tube">Pitot Tube</h2>
+<p>A <strong>pitot tube</strong> measures fluid speed by comparing two pressures. An opening facing directly into the flow brings the fluid to rest at a <strong>stagnation point</strong>, where it reads the <em>stagnation pressure</em> $p_0$. A second opening, flush with a surface parallel to the flow, reads the <em>static pressure</em> $p$ of the moving fluid. A device combining both is called a <strong>pitot-static tube</strong>.</p>
+<p><strong>Result.</strong> For steady, incompressible, frictionless flow along a streamline,</p>
+$$v=\sqrt{\frac{2(p_0-p)}{\rho}}$$
+<p><strong>Derivation.</strong> Apply Bernoulli's equation between a point just upstream (speed $v$) and the stagnation point (speed $0$), neglecting height changes:</p>
+$$p+\tfrac12\rho v^2=p_0$$
+<p>Solving for $v$ gives the result. The term $\tfrac12\rho v^2$ is called the <strong>dynamic pressure</strong>. The static port is assumed to sense the same $p$ as the upstream point.</p>
+<pre class="mermaid">flowchart LR
+    A["Oncoming flow: speed v"] --> B["Front opening: fluid stops"]
+    A --> C["Side port: flow passes by"]
+    B --> D["Stagnation pressure p0"]
+    C --> E["Static pressure p"]
+    D --> F["Manometer reads p0 - p"]
+    E --> F
+    F --> G["Compute v"]</pre>
+<p><em>How the two pressure readings combine to give flow speed.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A pitot-static tube in an air duct ($\rho=1.20\ \text{kg/m}^3$) is connected to a water manometer showing a height difference $\Delta h=5.0$ cm.</p>
+<p>The manometer gives</p>
+$$p_0-p=(\rho_w-\rho)g\,\Delta h=(998.8)(9.81)(0.050)\approx 490\ \text{Pa}$$
+<p>Therefore</p>
+$$v=\sqrt{\frac{2(490)}{1.20}}\approx 28.6\ \text{m/s}$$
+<p>Note the two densities: the manometer fluid sets the pressure difference, while the <strong>flowing</strong> fluid's density converts that pressure into speed.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>An aircraft's pitot-static tube reads $p_0-p=4.50$ kPa at an altitude where $\rho=0.736\ \text{kg/m}^3$. How fast is it moving relative to the air, and what error results from assuming sea-level density ($1.225\ \text{kg/m}^3$)?</p>
+<p><strong>True airspeed:</strong></p>
+$$v=\sqrt{\frac{2(4500)}{0.736}}\approx 111\ \text{m/s}$$
+<p><strong>Using sea-level density:</strong></p>
+$$v_{\text{sl}}=\sqrt{\frac{2(4500)}{1.225}}\approx 85.7\ \text{m/s}$$
+<p>The second value is about 23% low. It approximates what pilots call <em>equivalent airspeed</em>, which is useful for judging aerodynamic forces but is not the actual speed through the air.</p>
+<p><strong>Check the assumptions.</strong> Here the Mach number is about $0.35$. Compressibility makes $p_0-p$ roughly 3% larger than $\tfrac12\rho v^2$, so the incompressible formula overestimates speed by about 1.5%. At higher Mach numbers, use a compressible-flow relation.</p>
+<p><strong>Try it:</strong> If $p_0-p$ quadruples at constant density, what happens to $v$? Since $v\propto\sqrt{p_0-p}$, it only doubles.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

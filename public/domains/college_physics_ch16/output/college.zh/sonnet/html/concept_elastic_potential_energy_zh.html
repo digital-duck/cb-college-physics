@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elastic Potential Energy | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="elastic-potential-energy">Elastic Potential Energy</h2>
+<p><strong>弹性势能</strong>是弹性系统因发生形变而储存的能量。理想弹簧遵循胡克定律：弹力为 $F=-kx$，其中 $k$ 是劲度系数（单位 N/m），$x$ 是相对<strong>自然长度</strong>的位移。负号表示弹力总是指向平衡位置。</p>
+<p>缓慢拉伸弹簧时，外力大小为 $kx'$，随形变量线性增大，因此不能直接用"力 × 距离"计算功，而需要积分：</p>
+$$PE_{el}=W_{\text{外}}=\int_0^x kx'\,dx'=\frac{1}{2}kx^2$$
+<p>这正是 $F$–$x$ 图线下的三角形面积。由此可知：</p>
+<li>拉伸与压缩相同的长度，储能相同。</li>
+<li>形变量加倍，储能变为 $4$ 倍。</li>
+<li>公式仅在弹性限度内（胡克定律成立时）适用。</li>
+<h3 id="例题">例题</h3>
+<p>劲度系数 $k=200\ \text{N/m}$ 的水平弹簧被压缩 $0.10\ \text{m}$，随后将质量 $0.050\ \text{kg}$ 的小球弹出。忽略摩擦和弹簧质量，求小球离开弹簧时的速率。</p>
+<p>弹性势能全部转化为动能：</p>
+$$\frac12 kx^2=\frac12 mv^2$$
+<p>储能为 $\frac12(200)(0.10)^2=1.0\ \text{J}$，因此</p>
+$$v=\sqrt{\frac{2(1.0)}{0.050}}\approx 6.3\ \text{m/s}$$
+<h3 id="解题应用">解题应用</h3>
+<p>质量 $m=0.50\ \text{kg}$ 的物块从竖直弹簧顶端上方 $h=0.40\ \text{m}$ 处由静止释放，$k=200\ \text{N/m}$，取 $g=9.8\ \text{m/s}^2$。求弹簧的最大压缩量 $x$。</p>
+<p><strong>分析：</strong> 选取物块、弹簧和地球为系统，忽略空气阻力及碰撞时的能量损失。初、末状态的速率都为零，所以减少的重力势能全部转化为弹性势能。注意物块下降的总高度是 $h+x$，而不是 $h$：</p>
+$$mg(h+x)=\frac12 kx^2$$
+<p>代入数据并整理：</p>
+$$100x^2-4.9x-1.96=0$$
+<p>取正根，得 $x\approx 0.17\ \text{m}$。负根不符合本题对 $x$（压缩量）的定义，应舍去。</p>
+<p><strong>通用策略：</strong></p>
+<li>确定系统以及初、末状态。</li>
+<li>从弹簧自然长度处量取 $x$。</li>
+<li>列出能量守恒方程；若有摩擦，需计入机械能损失。</li>
+<li>检查解的物理意义。</li>
+<p><strong>易错提醒：</strong> 弹簧形变量从 $x_1$ 增至 $x_2$ 时，储能增量是 $\frac12k(x_2^2-x_1^2)$，而不是 $\frac12k(x_2-x_1)^2$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

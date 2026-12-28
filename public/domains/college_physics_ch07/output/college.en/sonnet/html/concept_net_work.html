@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Net Work | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="net-work">Net Work</h2>
+<p><strong>Net work</strong> is the total work done on an object by all the forces acting on it. It is the one new idea here, built from two familiar ones: the work done by a single force and kinetic energy, $K=\tfrac12mv^2$. For a particle, or a rigid body that moves without rotating, every force acts through the same displacement, so</p>
+$$W_{\text{net}}=\sum_i W_i=\sum_i\int \vec F_i\cdot d\vec r=\int \vec F_{\text{net}}\cdot d\vec r .$$
+<p>For constant forces and a straight displacement $\vec d$, each term is $W_i=F_i d\cos\theta_i$, where $\theta_i$ is the angle between $\vec F_i$ and $\vec d$. If different parts of a system move differently (for example, when it rotates or deforms), add the work of each force using the displacement of its own point of application.</p>
+<p>Recall the work–energy theorem, which shows why this sum matters. For a particle of constant mass $m$, Newton's second law gives</p>
+$$W_{\text{net}}=\int m\frac{d\vec v}{dt}\cdot\vec v\,dt=\int \frac{d}{dt}\left(\tfrac12 mv^2\right)dt=\Delta K .$$
+<p>Thus positive net work increases speed, negative net work decreases it, and zero net work leaves speed unchanged between the start and end points.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A $10\ \text{kg}$ crate starts from rest and is pulled $4.0\ \text{m}$ across a level floor by a $50\ \text{N}$ force angled $37^\circ$ above the horizontal. The coefficient of kinetic friction is $0.20$. Find $W_{\text{net}}$ and the final speed. Use $g=9.8\ \text{m/s}^2$, $\cos37^\circ\approx0.80$, and $\sin37^\circ\approx0.60$.</p>
+<p>The pull partly supports the crate, so the normal force is</p>
+$$N=mg-F\sin37^\circ=98-30=68\ \text{N},$$
+<p>and friction is $f_k=0.20(68)=13.6\ \text{N}$.</p>
+<p>| Force | Work | |---|---| | Pull | $50(4.0)(0.80)=160\ \text{J}$ | | Friction | $-13.6(4.0)=-54.4\ \text{J}$ | | Gravity, normal | $0$ (perpendicular to motion) |</p>
+<p>So $W_{\text{net}}=105.6\ \text{J}$. Setting this equal to $\tfrac12mv^2$ gives $v=\sqrt{2(105.6)/10}\approx4.6\ \text{m/s}$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>If the pull is now removed, how much farther does the crate slide?</strong></p>
+<p>The forces have changed, so recalculate them. Now $N=98\ \text{N}$ and $f_k=19.6\ \text{N}$. Only friction does work, and the crate's kinetic energy falls from $105.6\ \text{J}$ to zero:</p>
+$$-19.6\,d=0-105.6\quad\Rightarrow\quad d\approx5.4\ \text{m}.$$
+<p>No acceleration or time calculation is needed.</p>
+<p><strong>Strategy:</strong></p>
+<li>Choose the object and the start and end points.</li>
+<li>Draw a free-body diagram for each stage of the motion.</li>
+<li>Add the signed work done by every force.</li>
+<li>Set the sum equal to $K_f-K_i$ and solve.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Telescope | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="telescope">Telescope</h2>
+<p>A <strong>refracting telescope</strong> magnifies the angular size of distant objects using two converging lenses: a long-focal-length <strong>objective</strong> ($f_o$) and a short-focal-length <strong>eyepiece</strong> ($f_e$). Light from a distant object arrives as nearly parallel rays, so the objective forms a real, inverted image in its focal plane. The eyepiece, placed a distance $f_e$ beyond that image, acts as a magnifying glass and sends parallel rays to a relaxed eye.</p>
+<p><strong>Why it magnifies.</strong> Suppose the object makes a small angle $\theta_o$ with the optical axis. A ray through the center of the objective is undeviated, so the image height has magnitude $h \approx f_o\theta_o$. Viewed through the eyepiece, that image subtends $\theta_e \approx h/f_e$. Including a minus sign for inversion, the <strong>angular magnification</strong> is</p>
+$$M = \frac{\theta_e}{\theta_o} = -\frac{f_o}{f_e}, \qquad L = f_o + f_e$$
+<p>where $L$ is the lens separation. These results assume thin lenses and small angles.</p>
+<p>Magnification cannot create detail that the objective fails to capture. Diffraction through an aperture of diameter $D$ limits the smallest resolvable angle (in radians) to</p>
+$$\theta_{\min} \approx 1.22\,\frac{\lambda}{D}$$
+<h3 id="worked-example">Worked example</h3>
+<p>A telescope has $f_o = 900$ mm and $f_e = 25$ mm. Then $M = -900/25 = -36$ and $L = 925$ mm. The Moon, about $0.52^\circ$ wide to the unaided eye, appears inverted and roughly $36 \times 0.52^\circ \approx 19^\circ$ wide.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> You want to see two equally bright stars separated by $1.5''$ (arcseconds) as distinct. Choose an aperture and an eyepiece, given $f_o = 900$ mm, $\lambda = 550$ nm, and an eye that comfortably resolves about $120''$.</p>
+<p><strong>Step 1: Aperture.</strong> Convert the angle: $1.5'' = 1.5/206{,}265 = 7.27\times10^{-6}$ rad. Then</p>
+$$D \ge \frac{1.22(550\times10^{-9}\ \text{m})}{7.27\times10^{-6}} \approx 0.092\ \text{m}$$
+<p>A $100$ mm objective is sufficient.</p>
+<p><strong>Step 2: Magnification.</strong> The eye needs the separation enlarged to $120''$, so $|M| \ge 120/1.5 = 80$.</p>
+<p><strong>Step 3: Eyepiece.</strong> $f_e \le 900/80 = 11.25$ mm. A $10$ mm eyepiece gives $|M| = 90$.</p>
+<p><strong>Check:</strong> The beam leaving the eyepiece (the <em>exit pupil</em>) has diameter $D/|M| \approx 1.1$ mm, which easily fits into the eye. In practice, atmospheric turbulence may still blur the pair, so observe on a steady night.</p>
+<p><strong>Strategy:</strong> Use $D$ to determine what can be resolved, then use $f_o/f_e$ to make that detail large enough to see.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

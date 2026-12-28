@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Amplitude Modulation | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="amplitude-modulation">Amplitude Modulation</h2>
+<p><strong>Amplitude modulation (AM)</strong> encodes a message by making a carrier wave's amplitude follow the message signal, while the carrier frequency $f_c$ stays fixed. For a single audio tone of frequency $f_m \ll f_c$,</p>
+$$s(t) = A_c\,[1 + m\cos(2\pi f_m t)]\cos(2\pi f_c t), \qquad m = \frac{A_m}{A_c}$$
+<p>Here $A_c$ is the carrier amplitude, $A_m$ is the message amplitude, and $m$ is the <strong>modulation index</strong>. The outline of the wave, $A_c[1 + m\cos(2\pi f_m t)]$, is called the <strong>envelope</strong>. If $0 \le m \le 1$, the envelope reproduces the audio and a simple envelope detector can recover it. If $m > 1$ (<strong>overmodulation</strong>), that detector produces a distorted signal.</p>
+<p>Applying the identity $\cos\alpha\cos\beta = \tfrac12[\cos(\alpha-\beta) + \cos(\alpha+\beta)]$ reveals what is actually transmitted:</p>
+$$s(t) = A_c\cos(2\pi f_c t) + \frac{mA_c}{2}\cos[2\pi(f_c - f_m)t] + \frac{mA_c}{2}\cos[2\pi(f_c + f_m)t]$$
+<p>An AM signal therefore contains a <strong>carrier</strong> and two <strong>sidebands</strong>. Its bandwidth is $2f_m$. For general audio, $f_m$ is the highest audio frequency.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $1000$ kHz carrier with $A_c = 10$ V is modulated by a $5$ kHz tone with $A_m = 6$ V.</p>
+<li><strong>Modulation index:</strong> $m = 6/10 = 0.6$</li>
+<li><strong>Frequencies:</strong> $995$, $1000$, and $1005$ kHz</li>
+<li><strong>Sideband amplitudes:</strong> $mA_c/2 = 3$ V each</li>
+<li><strong>Bandwidth:</strong> $2(5) = 10$ kHz</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> An oscilloscope shows an AM envelope whose peak amplitude swings between $V_{\max} = 9$ V and $V_{\min} = 1$ V. The unmodulated carrier delivers $10$ kW to the antenna. Find $m$, the total power, and the fraction of power carrying information.</p>
+<p><strong>Step 1: Read the envelope.</strong> Since $V_{\max} = A_c(1+m)$ and $V_{\min} = A_c(1-m)$,</p>
+$$m = \frac{V_{\max} - V_{\min}}{V_{\max} + V_{\min}} = \frac{8}{10} = 0.8$$
+<p><strong>Step 2: Add the powers.</strong> Power is proportional to amplitude squared, and sinusoids of different frequencies contribute independently to average power. Each sideband has $(m/2)^2 = m^2/4$ times the carrier power, so</p>
+$$P_{\text{total}} = P_c\left(1 + \frac{m^2}{2}\right) = 10(1 + 0.32) = 13.2 \text{ kW}$$
+<p><strong>Step 3: Find the efficiency.</strong> Only the sidebands carry the message:</p>
+$$\eta = \frac{m^2}{2 + m^2} = \frac{0.64}{2.64} \approx 24\%$$
+<p><strong>Interpretation.</strong> About three quarters of the transmitted power goes into the carrier. Even at $m = 1$, efficiency reaches only $33\%$. This cost buys inexpensive receivers. Systems that need to save power can suppress the carrier, but their receivers must then reconstruct it.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

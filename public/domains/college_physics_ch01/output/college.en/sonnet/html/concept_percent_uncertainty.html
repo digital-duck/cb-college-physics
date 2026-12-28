@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Percent Uncertainty | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="percent-uncertainty">Percent Uncertainty</h2>
+<p><strong>Definition.</strong> Every measurement has an uncertainty, written as $x \pm \delta x$, where $x$ is the measured value and $\delta x$ is the <strong>absolute uncertainty</strong> (same units as $x$). The <strong>percent uncertainty</strong> expresses that uncertainty relative to the size of the measurement:</p>
+$$\%\,\text{uncertainty} = \frac{\delta x}{|x|}\times 100\%, \qquad x \neq 0$$
+<p>It is dimensionless, so you can compare the precision of measurements with different sizes or units. A smaller percentage means a more precise measurement, though not necessarily a more accurate one, since an undetected systematic error can shift every reading.</p>
+<p><strong>Propagation rules.</strong> When you calculate with measured values, their uncertainties carry into the result. A common worst-case estimate, valid for small uncertainties, is:</p>
+<li><strong>Products and quotients:</strong> add percent uncertainties.</li>
+<li><strong>Powers:</strong> for $y = x^n$, multiply the percent uncertainty of $x$ by $|n|$.</li>
+<li><strong>Sums and differences:</strong> add <em>absolute</em> uncertainties, then convert to a percentage.</li>
+<p>(For independent random uncertainties, laboratory courses often combine these terms in quadrature, as the square root of the sum of squares.)</p>
+<p><strong>Worked example.</strong> A table's length is measured as $2.00 \pm 0.01\ \text{m}$ and a coin's diameter as $2.4 \pm 0.1\ \text{cm}$.</p>
+$$\text{Table: } \frac{0.01}{2.00}\times 100\% = 0.5\% \qquad \text{Coin: } \frac{0.1}{2.4}\times 100\% \approx 4\%$$
+<p>The table measurement has the larger absolute uncertainty (1 cm versus 0.1 cm), yet it is about eight times more precise in relative terms.</p>
+<p><strong>Problem-solving application.</strong> You want to find $g$ with a pendulum using $g = 4\pi^2 L/T^2$. You measure $L = 1.000 \pm 0.005\ \text{m}$ and time a single swing period as $T = 2.0 \pm 0.1\ \text{s}$. Which measurement should you improve?</p>
+<li>Percent uncertainties: $L$ has $0.5\%$ and $T$ has $5\%$.</li>
+<li>Because $T$ is squared, it contributes $2 \times 5\% = 10\%$.</li>
+<li>The total is $0.5\% + 10\% = 10.5\%$. The constant $4\pi^2$ contributes nothing.</li>
+<li>The result is $g \approx 9.87\ \text{m/s}^2$ with $\delta g = 0.105 \times 9.87 \approx 1.0\ \text{m/s}^2$, so report $g = 9.9 \pm 1.0\ \text{m/s}^2$.</li>
+<p>Timing dominates the error. Instead, time 20 swings: $t = 40.0 \pm 0.1\ \text{s}$. The percent uncertainty in $t$, and therefore in $T = t/20$, is now $0.25\%$. The total becomes $0.5\% + 2(0.25\%) = 1.0\%$, about ten times better with the same stopwatch. Now length and timing contribute equally, so further gains require improving both.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

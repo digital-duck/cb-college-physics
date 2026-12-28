@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aurora | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="aurora">Aurora</h2>
+<p>An <strong>aurora</strong> is light emitted by the upper atmosphere when energetic charged particles, mostly electrons, travel down Earth's magnetic field lines and collide with atoms and molecules. These particles are generally <em>not</em> cosmic rays. They come from the magnetosphere, which is powered by the solar wind, and typically carry keV energies, far below those of most cosmic rays.</p>
+<p>A particle of charge $q$ and mass $m$ in a magnetic field $B$ feels the force $\vec F = q\vec v\times\vec B$. This bends its perpendicular velocity $v_\perp$ into a circle of radius</p>
+$$r=\frac{mv_\perp}{|q|B}$$
+<p>while motion parallel to the field continues, producing a spiral. Collisions excite or ionize the gas, and excited particles then emit specific wavelengths. Atomic oxygen produces green (557.7 nm) and red (630.0 nm) light, while ionized molecular nitrogen produces blue-violet light.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>How tightly does a 10 keV electron spiral where $B = 5\times10^{-5}$ T?</strong></p>
+<p>Its kinetic energy is $1.60\times10^{-15}$ J. The speed is about $0.2c$, so a nonrelativistic estimate is adequate:</p>
+$$v=\sqrt{2K/m}\approx 5.93\times10^{7}\ \text{m/s}$$
+<p>If all the motion is perpendicular to the field,</p>
+$$r=\frac{(9.11\times10^{-31})(5.93\times10^{7})}{(1.60\times10^{-19})(5\times10^{-5})}\approx 6.7\ \text{m}$$
+<p>The spiral is tiny compared with the thousands of kilometers traveled, so the electron effectively follows the field line.</p>
+<p>A green photon has energy $E = hc/\lambda \approx 2.22$ eV. One 10 keV electron therefore has enough energy to drive many excitations and ionizations.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Which electrons actually reach the atmosphere?</strong></p>
+<p>In a slowly varying field, with no other forces or collisions, the magnetic moment $mv_\perp^2/2B$ and the speed $v$ are conserved. If $\alpha$ is the <strong>pitch angle</strong> between $\vec v$ and $\vec B$, then</p>
+$$\frac{\sin^2\alpha}{B}=\text{constant}$$
+<p>As $B$ increases, $\alpha$ grows. At $\alpha=90^\circ$ the particle reflects, an effect called <strong>magnetic mirroring</strong>.</p>
+<p>Suppose $B_{eq}=2\times10^{-7}$ T far out above the equator and $B_{atm}=5\times10^{-5}$ T at the atmosphere. To reach the atmosphere, an electron needs</p>
+$$\sin^2\alpha_{eq}\le \frac{B_{eq}}{B_{atm}}=0.004 \quad\Rightarrow\quad \alpha_{eq}\lesssim 3.6^\circ$$
+<p>This narrow range (and its counterpart near $180^\circ$, leading to the other hemisphere) is the <strong>loss cone</strong>. For directions distributed isotropically, the two cones contain only $1-\cos 3.6^\circ \approx 0.2\%$ of electrons.</p>
+<p><strong>Interpretation:</strong> a bright, sustained aurora requires processes that keep refilling the loss cone, such as scattering by plasma waves, or that accelerate electrons along the field toward Earth.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

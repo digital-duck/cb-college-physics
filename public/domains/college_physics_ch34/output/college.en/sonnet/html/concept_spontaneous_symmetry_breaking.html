@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spontaneous Symmetry Breaking | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spontaneous-symmetry-breaking">Spontaneous Symmetry Breaking</h2>
+<p><strong>Spontaneous symmetry breaking</strong> occurs when the laws governing a system have a symmetry that its lowest-energy state (the <em>vacuum</em>) does not share. A pencil balanced on its tip favors no direction, yet it must fall in one.</p>
+<p>In the early universe, the key quantity is a field $\phi$ whose potential energy depends on temperature $T$. When the universe is hot, the minimum sits at the symmetric point $\phi=0$. As it cools below a critical temperature $T_c$, that point becomes unstable and the field settles into a nonzero value. In the Standard Model, this is how the electromagnetic and weak interactions became distinct. Strictly, that change was a smooth <em>crossover</em> rather than a sharp phase transition, and the Higgs symmetry involved is a gauge symmetry, so "breaking" is a useful but simplified description. Earlier splittings, such as the strong force separating from the electroweak force, remain hypothetical.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Model the transition with a real field, where $a,\lambda>0$:</p>
+$$V(\phi,T)=\tfrac12 a\,(T^2-T_c^2)\,\phi^2+\tfrac14\lambda\phi^4$$
+<p>The symmetry is $\phi\to-\phi$. Equilibrium requires</p>
+$$\frac{\partial V}{\partial\phi}=\phi\left[a(T^2-T_c^2)+\lambda\phi^2\right]=0$$
+<li>For $T>T_c$, the only real solution is $\phi=0$, which respects the symmetry.</li>
+<li>For $T<T_c$, $\phi=0$ becomes a local maximum, and two minima appear:</li>
+$$\phi_{\min}=\pm\sqrt{\frac{a(T_c^2-T^2)}{\lambda}}$$
+<p>The potential remains symmetric, but the universe must occupy <em>one</em> minimum. Since $\phi_{\min}$ grows continuously from zero, this model describes a second-order transition.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> The Higgs potential today is $V=-\mu^2|H|^2+\lambda|H|^4$, with minimum $|H|^2=v^2/2$. Given $v=246$ GeV and Higgs mass $m_H=125$ GeV, find $\lambda$. Then predict the W boson mass using $m_W=gv/2$, with $g=0.653$.</p>
+<p><strong>Solution:</strong> Minimizing $V$ gives $v^2=\mu^2/\lambda$. The curvature about this minimum gives $m_H^2=2\lambda v^2$. Therefore</p>
+$$\lambda=\frac{m_H^2}{2v^2}=\frac{125^2}{2(246)^2}\approx 0.129$$
+$$m_W=\frac{(0.653)(246)}{2}\approx 80.3\ \text{GeV}$$
+<p>This agrees well with the measured value of about $80.4$ GeV. The W boson gains mass, making the weak force short-ranged, while the photon stays massless.</p>
+<p><strong>When did this happen?</strong> The crossover occurred near $k_BT\approx160$ GeV. Dividing by $k_B=8.62\times10^{-5}$ eV/K gives $T\approx1.9\times10^{15}$ K, reached roughly $10^{-11}$ s after the Big Bang.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

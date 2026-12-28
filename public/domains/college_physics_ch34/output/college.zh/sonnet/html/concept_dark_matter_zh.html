@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dark Matter | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dark-matter">Dark Matter</h2>
+<p><strong>定义。</strong> 暗物质（dark matter）是不发射、不吸收也不反射可观测电磁辐射，只能主要通过引力效应推断其存在的物质。其粒子本质至今未知。</p>
+<p>关键证据来自星系旋转曲线。设恒星质量为 $m$，在半径 $r$ 处以速率 $v$ 做圆周运动，并假设质量分布球对称。由壳层定理，只有轨道内的质量 $M(r)$ 产生净引力：</p>
+$$\frac{GM(r)m}{r^2}=\frac{mv^2}{r}\quad\Longrightarrow\quad M(r)=\frac{v^2r}{G}$$
+<p>若可见物质就是全部质量，那么在星系外围 $M(r)$ 近似恒定，应有 $v\propto r^{-1/2}$。但观测到的 $v(r)$ 大致保持平坦，因此 $M(r)\propto r$。再由 $dM/dr=4\pi r^2\rho$ 得</p>
+$$\rho(r)=\frac{v^2}{4\pi Gr^2}$$
+<p>这说明在可见盘之外，仍延伸着一个质量可观的<strong>暗物质晕</strong>。</p>
+<p><strong>例题。</strong> 某类银河系星系在 $r=50\ \text{kpc}$ 处的 $v=220\ \text{km/s}$，可见质量约为 $6\times10^{10}M_\odot$。取 $G=4.30\times10^{-6}\ \text{kpc}\,(\text{km/s})^2M_\odot^{-1}$，则</p>
+$$M=\frac{220^2\times50}{4.30\times10^{-6}}\approx5.6\times10^{11}M_\odot$$
+<p>总质量约为可见质量的 9 倍，即暗物质约为可见物质的 8 倍。这与“约十倍”的量级相符。该比值随星系和所取半径而变化；就整个宇宙平均而言，暗物质约为普通物质的 5 倍。</p>
+<p><strong>解题应用。</strong> 某星系的可见质量 $5\times10^{10}M_\odot$ 全部位于 10 kpc 以内，测得 10 kpc 和 40 kpc 处的速率均为 200 km/s。求各半径内的暗物质质量。</p>
+<li><strong>求总质量</strong>：$M(10)\approx9.3\times10^{10}M_\odot$，$M(40)\approx3.72\times10^{11}M_\odot$。</li>
+<li><strong>扣除可见质量</strong>：暗物质分别约为 $4.3\times10^{10}M_\odot$ 和 $3.22\times10^{11}M_\odot$。</li>
+<li><strong>比较比值</strong>：暗物质与可见物质之比由约 0.9 升至 6.4，可见外围越大，暗物质越占主导。</li>
+<li><strong>检验假设</strong>：若只有可见物质，40 kpc 处应有 $v=\sqrt{GM_{\text{可见}}/40}\approx73\ \text{km/s}$，远低于观测值。</li>
+<p><strong>推理边界。</strong> 旋转曲线本身只表明“可见质量加现有引力理论”无法解释观测。修改引力理论（如 MOND）是另一种思路。暗物质之所以是主流解释，还因为它能与引力透镜、子弹星系团和宇宙微波背景等多类独立证据相互印证。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

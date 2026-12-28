@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transverse Em Wave | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="transverse-em-wave">Transverse Em Wave</h2>
+<p><strong>定义。</strong> 电磁波是横波：电场 $\vec E$ 与磁场 $\vec B$ 的振动方向都垂直于传播方向 $\hat k$，且两者互相垂直。</p>
+<p><strong>为什么必然如此。</strong> 考虑真空中沿 $+x$ 方向传播的平面波，场量只依赖 $x$ 和 $t$。由高斯定律 $\nabla\cdot\vec E=0$ 得 $\partial E_x/\partial x=0$；再由安培–麦克斯韦定律的 $x$ 分量得 $\partial E_x/\partial t=0$。因此 $E_x$ 只能是与波无关的均匀静场，可取为零。对 $\vec B$ 同理（利用 $\nabla\cdot\vec B=0$ 与法拉第定律），故 $B_x=0$。</p>
+<p>再取 $E_y=E_0\cos(kx-\omega t)$。由法拉第定律 $\partial E_y/\partial x=-\partial B_z/\partial t$，积分得</p>
+$$B_z=\frac{k}{\omega}E_0\cos(kx-\omega t)=\frac{E_y}{c}$$
+<p>所以 $\vec E\perp\vec B$，两者同相，$B_0=E_0/c$，并且 $\vec E\times\vec B$ 指向传播方向。</p>
+<p><strong>例题。</strong> 某真空电磁波沿 $+z$ 方向传播，某点某时刻 $\vec E=300\,\hat x\ \text{V/m}$。求该处的 $\vec B$。</p>
+<li>大小：$B=E/c=300/(3.0\times10^8)=1.0\times10^{-6}\ \text{T}$。</li>
+<li>方向：需满足 $\hat E\times\hat B=\hat k$。因为 $\hat x\times\hat y=\hat z$，所以 $\hat B=\hat y$。</li>
+<p>故 $\vec B=1.0\,\hat y\ \mu\text{T}$。</p>
+<p><strong>解题应用：偏振片与天线。</strong> 横波才有偏振现象。偏振方向指 $\vec E$ 的振动方向。</p>
+<p>问题：一束沿 $z$ 轴传播、沿 $x$ 方向偏振的光，强度为 $I_0$，射向透振轴与 $x$ 轴成 $60^\circ$ 的偏振片。求透射强度。</p>
+<p>分析：只有 $\vec E$ 沿透振轴的分量能通过，即 $E'=E\cos60^\circ$。强度正比于振幅的平方，因此</p>
+$$I=I_0\cos^2 60^\circ=\frac{I_0}{4}$$
+<p>这就是马吕斯定律。同样的道理，直线接收天线应与 $\vec E$ 平行；若天线沿传播方向放置，$\vec E$ 沿天线没有分量，理想情况下收不到信号。</p>
+<p><strong>解题步骤小结：</strong> 先确定 $\hat k$，再用 $\hat k=\hat E\times\hat B$ 判断方向，最后用 $E=cB$ 求大小。注意，这些结论适用于真空中的平面波；在波导内或强聚焦光束中，场可能出现沿传播方向的分量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

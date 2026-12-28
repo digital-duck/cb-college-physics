@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birefringence | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="birefringence">Birefringence</h2>
+<p><strong>定义。</strong> 双折射（birefringence）是指光进入某些各向异性晶体（如方解石、石英）后，分成两束偏振方向相互垂直的折射光的现象。单轴晶体中有一个特殊方向，称为<strong>光轴</strong>：光沿此方向传播时不发生分裂。</p>
+<li><strong>寻常光（o 光）</strong>：折射率 $n_o$ 与传播方向无关，遵守通常的斯涅尔定律。</li>
+<li><strong>非常光（e 光）</strong>：有效折射率随传播方向与光轴的夹角 $\theta$ 变化：</li>
+$$\frac{1}{n_e^2(\theta)}=\frac{\cos^2\theta}{n_o^2}+\frac{\sin^2\theta}{n_e^2}$$
+<p>根源在于晶体结构的各向异性：电场沿不同方向振动时，电子的响应不同，波速 $v=c/n$ 也就不同。双折射率定义为 $\Delta n=n_e-n_o$。厚度为 $d$ 的晶片（光轴平行于表面，光垂直入射）使两束光产生相位差：</p>
+$$\delta=\frac{2\pi}{\lambda}\,|\Delta n|\,d$$
+<p>其中 $\lambda$ 为真空波长。</p>
+<p><strong>例题。</strong> 方解石的 $n_o=1.658$，$n_e=1.486$。一束非偏振光以 $45^\circ$ 角从空气射入，设光轴垂直于入射面。求两束折射光的夹角。</p>
+<p>此时两束光都在垂直于光轴的平面内传播（$\theta=90^\circ$），e 光折射率恒为 $n_e$，可直接用斯涅尔定律：</p>
+$$\sin r_o=\frac{\sin45^\circ}{1.658}\Rightarrow r_o\approx25.2^\circ,\qquad \sin r_e=\frac{\sin45^\circ}{1.486}\Rightarrow r_e\approx28.4^\circ$$
+<p>夹角约为 $3.2^\circ$。o 光的电场垂直于光轴，e 光的电场平行于光轴，二者偏振正交。注意：在一般取向下，e 光的能量传播方向未必满足斯涅尔定律，不能套用上述算法。</p>
+<p><strong>解题应用：设计四分之一波片。</strong> 要把线偏振光变为圆偏振光，需满足两个条件：</p>
+<li>两个正交分量振幅相等：入射偏振方向与光轴成 $45^\circ$。</li>
+<li>相位差 $\delta=\pi/2$（或其加 $2\pi$ 整数倍）。</li>
+<p>用石英（$\Delta n=0.0091$），波长 $\lambda=589\ \text{nm}$，最小厚度为</p>
+$$d=\frac{\lambda}{4|\Delta n|}=\frac{589\ \text{nm}}{4\times0.0091}\approx16.2\ \mu\text{m}$$
+<p>这样薄的晶片很难加工，实际中常取 $\delta=2\pi m+\pi/2$（$m$ 为整数，称为多级波片），代价是对波长和温度更敏感。</p>
+<p><strong>自测：</strong> 若把上述晶片厚度加倍，出射光是什么偏振态？（提示：$\delta=\pi$，出射光仍为线偏振，但偏振方向旋转了 $90^\circ$。）</p>
+<pre class="mermaid">flowchart LR
+    A["非偏振光"] --> B["双折射晶体"]
+    B --> C["寻常光（o 光）<br/>折射率恒定"]
+    B --> D["非常光（e 光）<br/>折射率随方向变化"]
+    C -.偏振相互垂直.- D</pre>
+<p><em>图：非偏振光在双折射晶体中分成偏振正交的寻常光与非常光。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

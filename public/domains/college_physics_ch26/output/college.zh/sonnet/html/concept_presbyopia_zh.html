@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presbyopia | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="presbyopia">Presbyopia</h2>
+<p><strong>定义。</strong> 老视（presbyopia，俗称"老花眼"）是指眼的<strong>调节能力</strong>随年龄增长而逐渐丧失。看近物时，睫状肌收缩，悬韧带放松，有弹性的晶状体随之变凸，屈光力增大。老视的主要原因是晶状体硬化：即使睫状肌仍在收缩，晶状体也难以变凸。</p>
+<p>用薄透镜模型描述，屈光力 $P$ 以屈光度（$\mathrm{D}=\mathrm{m^{-1}}$）为单位。设远点距离为 $d_f$，近点距离为 $d_n$（均以米计），则调节幅度为</p>
+$$A=\frac{1}{d_n}-\frac{1}{d_f}$$
+<p>正视眼的 $d_f\to\infty$，故 $A=1/d_n$。调节幅度在儿童期可超过 $10\,\mathrm{D}$，到 60 岁左右仅剩约 $1\,\mathrm{D}$ 或更少。通常在 40 多岁时，近点远到影响阅读。</p>
+<p><strong>例题。</strong> 一位正视者的近点为 $50\,\mathrm{cm}$，希望看清 $25\,\mathrm{cm}$ 处的书。求所需眼镜度数（忽略镜片与眼的间距）。</p>
+<p>镜片应把书成一个位于近点的正立虚像。取物距 $d_o=0.25\,\mathrm{m}$，像距 $d_i=-0.50\,\mathrm{m}$：</p>
+$$P=\frac{1}{d_o}+\frac{1}{d_i}=4.0-2.0=+2.0\,\mathrm{D}$$
+<p>因此需要 $+2.0\,\mathrm{D}$ 的凸透镜，即俗称的"200 度"老花镜。</p>
+<p><strong>问题解决应用。</strong> 上述患者戴着这副眼镜，能看清的范围是多少？</p>
+<p>眼睛自身的调节幅度为 $A=1/0.50=2.0\,\mathrm{D}$。戴镜后，设物距为 $d_o$，眼睛需要提供的调节量为 $1/d_o-P$，它必须满足</p>
+$$0\le \frac{1}{d_o}-2.0\le 2.0$$
+<p>解得 $2.0\le 1/d_o\le 4.0$，即</p>
+$$0.25\,\mathrm{m}\le d_o\le 0.50\,\mathrm{m}$$
+<p>可见老花镜让近处变清楚，却使 $50\,\mathrm{cm}$ 以外变模糊。这正是看远时需要摘镜，或改用双焦点、渐进多焦点镜片的原因。</p>
+<p><strong>自测。</strong> 若此人几年后近点退到 $1.0\,\mathrm{m}$，仍要在 $25\,\mathrm{cm}$ 处阅读，应配多少度？清晰范围如何变化？（答案：$+3.0\,\mathrm{D}$；清晰范围缩小为 $25$–$33\,\mathrm{cm}$。）</p>
+<p><strong>注意区分。</strong> 远视通常源于眼轴过短或角膜、晶状体屈光力不足；老视则是调节能力下降。两者都可用凸透镜矫正，也可能同时存在。近视者同样会发生老视。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

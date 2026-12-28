@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inductor Energy | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inductor-energy">Inductor Energy</h2>
+<p><strong>定义</strong>：电感为 $L$ 的电感器通有电流 $I$ 时，其磁场中储存的能量为</p>
+$$E=\frac{1}{2}LI^2$$
+<p>单位为焦耳（J），其中 $L$ 以亨利（H）计，$I$ 以安培（A）计。</p>
+<p><strong>推导</strong>：电流变化时，电感两端电压为 $v=L\,\dfrac{di}{dt}$（取无源符号约定）。外电路向电感输入的瞬时功率为</p>
+$$p=vi=Li\frac{di}{dt}$$
+<p>假设 $L$ 为常数（线性电感，无磁饱和），电流从 $0$ 增至 $I$ 时，外界做的总功为</p>
+$$E=\int p\,dt=\int_0^I Li\,di=\frac{1}{2}LI^2$$
+<p>能量只取决于最终电流，与电流如何达到该值无关。理想电感不消耗能量，电流减小时能量会返还给电路。</p>
+<p><strong>例题</strong>：一个 $L=0.20\ \text{H}$ 的电感通有 $3.0\ \text{A}$ 电流，则</p>
+$$E=\tfrac12(0.20)(3.0)^2=0.90\ \text{J}$$
+<p>若电流加倍至 $6.0\ \text{A}$，能量变为 $3.6\ \text{J}$，即原来的 <strong>4 倍</strong>，因为 $E\propto I^2$。</p>
+<p><strong>解题应用</strong>：上述 $0.20\ \text{H}$、$3.0\ \text{A}$ 的电感突然与电源断开，同时接入一个 $R=10\ \Omega$ 的电阻构成回路。求：(a) 断开瞬间电阻两端电压；(b) 电阻最终产生的热量；(c) 能量降至一半所需时间。</p>
+<p><strong>(a)</strong> 电感电流不能突变，故瞬间电流仍为 $3.0\ \text{A}$，电压大小为 $V=IR=30\ \text{V}$。</p>
+<p><strong>(b)</strong> 电流最终衰减为零。忽略其他损耗，由能量守恒得 $Q=0.90\ \text{J}$。无需积分即可求解。</p>
+<p><strong>(c)</strong> 回路方程 $L\dfrac{di}{dt}+Ri=0$ 的解为 $i(t)=I_0e^{-t/\tau}$，其中 $\tau=L/R=0.020\ \text{s}$。因此</p>
+$$E(t)=E_0e^{-2t/\tau}$$
+<p>令 $E(t)=E_0/2$，得</p>
+$$t=\frac{\tau}{2}\ln 2\approx 6.9\ \text{ms}$$
+<p>注意：能量的衰减速度是电流的两倍，其时间常数为 $\tau/2$。</p>
+<p><strong>解题要点</strong>：先利用“电感电流连续”确定初始状态，再用 $\frac12LI^2$ 做能量核算。若断开电源时没有提供放电回路，电流被迫急剧下降，$L\,di/dt$ 会产生很高的电压，可能引起电弧或损坏开关器件。因此实际电路中常并联续流二极管。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boiling | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="boiling">Boiling</h2>
+<p><strong>Boiling</strong> is vaporization that occurs throughout a liquid's volume, through the formation and growth of vapor bubbles. A bubble can survive only if the vapor pressure inside it can push back against its surroundings. The boiling temperature $T_b$ therefore satisfies</p>
+$$P_{\text{vap}}(T_b) = P_{\text{ext}}$$
+<p>This neglects the small extra pressure from liquid depth and surface tension. Evaporation, by contrast, occurs only at the surface and at any temperature where the liquid exists.</p>
+<p>Because vapor pressure rises with temperature, lowering $P_{\text{ext}}$ lowers $T_b$. The <strong>Clausius–Clapeyron relation</strong> quantifies this. Assuming the vapor is an ideal gas, the liquid's volume is negligible, and the molar enthalpy of vaporization $\Delta H_{\text{vap}}$ is constant,</p>
+$$\frac{dP}{dT} = \frac{P\,\Delta H_{\text{vap}}}{RT^2} \quad\Longrightarrow\quad \ln\frac{P_2}{P_1} = -\frac{\Delta H_{\text{vap}}}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)$$
+<p>While a pure liquid boils at constant pressure, its temperature stays fixed. Added heat goes into the phase change: $Q = mL_v$, where $L_v$ is the latent heat of vaporization.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>At what temperature does water boil on a mountain where $P = 70.0$ kPa?</strong></p>
+<p>Use $P_1 = 101.3$ kPa, $T_1 = 373.15$ K, and $\Delta H_{\text{vap}} = 40.7$ kJ/mol. Solving for $T_2$:</p>
+$$\frac{1}{T_2} = \frac{1}{373.15} - \frac{8.314}{40{,}700}\ln\frac{70.0}{101.3} = 2.755\times10^{-3}\ \text{K}^{-1}$$
+<p>So $T_2 \approx 363$ K, or about $90^\circ$C. Food cooks more slowly there because the boiling water is cooler.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>A pressure cooker operates at 100 kPa above atmospheric pressure (sea level). Find $T_b$, then the time a 2.0 kW heater needs to boil away 0.50 kg of water at that temperature.</strong></p>
+<p><em>Step 1: Use absolute pressure.</em> $P_2 = 101.3 + 100 = 201.3$ kPa.</p>
+<p><em>Step 2: Apply Clausius–Clapeyron.</em></p>
+$$\frac{1}{T_2} = \frac{1}{373.15} - \frac{8.314}{40{,}700}\ln\frac{201.3}{101.3} = 2.540\times10^{-3}\ \text{K}^{-1}$$
+<p>This gives $T_b \approx 394$ K, or $121^\circ$C.</p>
+<p><em>Step 3: Balance energy.</em> At this temperature, $L_v \approx 2.20\times10^6$ J/kg, slightly lower than at $100^\circ$C. Assuming all the heater's power enters the water and vapor escapes through the regulating valve,</p>
+$$t = \frac{mL_v}{\mathcal{P}} = \frac{(0.50)(2.20\times10^6)}{2000} = 550\ \text{s} \approx 9.2\ \text{min}$$
+<p><strong>Check your reasoning:</strong> Turning up the heater makes the water boil away faster, but does not raise $T_b$ as long as the valve holds the pressure constant.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

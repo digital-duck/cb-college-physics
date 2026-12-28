@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boson | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="boson">Boson</h2>
+<p><strong>定义</strong>：玻色子（boson）是内禀自旋量子数为零或正整数（$s=0,1,2,\dots$）的粒子。所有传递基本相互作用的粒子都是玻色子，例如光子、胶子、$W^\pm$ 和 $Z^0$（$s=1$）；假设中的引力子应有 $s=2$。希格斯玻色子（$s=0$）也是玻色子。</p>
+<p><strong>自旋–统计定理</strong>（证明需用相对论量子场论，此处从略）：全同玻色子的总波函数在交换任意两个粒子时保持不变，费米子（半整数自旋）则变号：</p>
+$$\psi(1,2)=\pm\,\psi(2,1)$$
+<p>设两个粒子可处于单粒子态 $\phi_a$、$\phi_b$，则</p>
+$$\psi_\pm\propto\phi_a(1)\phi_b(2)\pm\phi_b(1)\phi_a(2)$$
+<p>令 $a=b$，则 $\psi_-=0$，而 $\psi_+\neq 0$。因此费米子受泡利不相容原理限制，玻色子却可以任意多个占据同一量子态。</p>
+<h3 id="例题-数一数量子态">例题：数一数量子态</h3>
+<p><strong>问题</strong>：两个粒子分配到两个单粒子态 $a$、$b$ 中。假设每个允许的双粒子态等概率，求两粒子处于同一状态的概率。</p>
+<p><strong>解</strong>：</p>
+<p>| 粒子类型 | 允许的状态 | 概率 | |---|---|---| | 可区分（经典） | $aa,\ ab,\ ba,\ bb$ | $2/4=1/2$ | | 全同玻色子 | $aa,\ bb,\ (ab+ba)$ | $2/3$ | | 全同费米子 | $(ab-ba)$ | $0$ |</p>
+<p>可见玻色子比经典粒子更倾向于“聚在一起”。这种倾向来自波函数的对称性，而不是某种吸引力。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>1. 判断复合粒子。</strong> 由偶数个费米子组成的束缚体系是玻色子，奇数个则是费米子。中性 $^4\text{He}$ 原子含 2 个质子、2 个中子和 2 个电子，共 6 个费米子，所以是玻色子；$^3\text{He}$ 含 5 个，所以是费米子。这正是两者低温行为截然不同的根源。</p>
+<p><strong>2. 计算平均占据数。</strong> 热平衡下，理想玻色气体中能量为 $E$ 的单个量子态，平均粒子数服从玻色–爱因斯坦分布：</p>
+$$\bar n(E)=\frac{1}{e^{(E-\mu)/k_BT}-1},\qquad E>\mu$$
+<p>其中 $\mu$ 为化学势。当 $E-\mu=k_BT$ 时，$\bar n=1/(e-1)\approx 0.58$；当 $E-\mu=0.1\,k_BT$ 时，$\bar n\approx 9.5$。占据数可以远大于 1，而费米子永远不超过 1。当大量玻色子集中到最低能态时，就形成<strong>玻色–爱因斯坦凝聚</strong>。</p>
+<p><strong>自测</strong>：氘原子（1 个质子、1 个中子、1 个电子）是玻色子吗？氘核呢？（答：原子含 3 个费米子，是费米子；氘核含 2 个，是玻色子。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

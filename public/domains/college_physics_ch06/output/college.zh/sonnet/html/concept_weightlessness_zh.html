@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weightlessness | College Physics Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="weightlessness">Weightlessness</h2>
+<h3 id="定义-失重">定义：失重</h3>
+<p><strong>失重</strong>（weightlessness）是指物体的<strong>视重</strong>为零或接近零的状态。视重是支撑物对物体的支持力（或悬绳拉力），也就是体重秤的读数。失重并不意味着引力消失。</p>
+<p>设质量为 $m$ 的物体站在秤上，取竖直向下为正方向，加速度为 $a$。由牛顿第二定律：</p>
+$$mg - N = ma \quad\Longrightarrow\quad N = m(g-a)$$
+<p>当 $a=g$，即物体只受引力、做<strong>自由落体</strong>运动时，$N=0$。更一般地，若用矢量表示，视重对应 $\vec N = m(\vec a - \vec g)$；只要 $\vec a=\vec g$，无论速度方向如何，物体都处于失重状态。</p>
+<h3 id="例题-空间站里还有引力吗">例题：空间站里还有引力吗？</h3>
+<p>国际空间站轨道高度约 $h=400\ \text{km}$，地球半径 $R=6371\ \text{km}$，地表 $g_0=9.81\ \text{m/s}^2$。</p>
+<p><strong>第一步：求轨道处的引力加速度。</strong></p>
+$$g=g_0\left(\frac{R}{R+h}\right)^2=9.81\left(\frac{6371}{6771}\right)^2\approx 8.69\ \text{m/s}^2$$
+<p>这仍约为地表值的 89%。</p>
+<p><strong>第二步：求圆轨道速率。</strong> 引力全部用来提供向心加速度：</p>
+$$g=\frac{v^2}{R+h}\quad\Longrightarrow\quad v=\sqrt{g(R+h)}\approx 7.67\ \text{km/s}$$
+<p>所以宇航员“飘浮”，是因为他们和空间站以相同的加速度持续向地球下落；水平速度足够大，使地面不断“弯离”他们。</p>
+<p>实际空间站中仍有微小的残余加速度（来自稀薄大气阻力、潮汐效应等），因此常称为<strong>微重力</strong>环境。</p>
+<h3 id="解题应用-抛物线飞行">解题应用：抛物线飞行</h3>
+<p><strong>问题：</strong> 训练飞机以 $150\ \text{m/s}$ 的速率、$45^\circ$ 仰角进入抛物线轨迹。若机上人员在飞机回到同一高度前一直处于失重状态，这段时间有多长？</p>
+<p><strong>思路：</strong> 飞行员调节推力抵消空气阻力，使飞机的加速度恰为 $\vec g$。因此可按抛体运动处理。</p>
+<p>竖直初速度为 $v_y=150\sin45^\circ\approx106\ \text{m/s}$。回到同一高度时，竖直速度变为 $-v_y$，故</p>
+$$t=\frac{2v_y}{g_0}=\frac{2\times106}{9.81}\approx 21.6\ \text{s}$$
+<p><strong>注意：</strong> 失重从抛物线的<strong>上升段</strong>就开始了，并非只在下落时出现。判断依据是加速度，而不是运动方向。</p>
+<p><strong>自测：</strong> 电梯以 $2\ \text{m/s}^2$ 向下加速时，$60\ \text{kg}$ 的人视重是多少？他失重了吗？（答：$N=60\times(9.81-2)\approx469\ \text{N}$；只是部分失重，并未完全失重。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch6: Uniform Circular Motion and Gravitation (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Field Straight Wire | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-field-straight-wire">Magnetic Field Straight Wire</h2>
+<p>A long, straight wire carrying a steady current $I$ produces a magnetic field whose field lines are circles centered on the wire, in planes perpendicular to it. At perpendicular distance $r$, the magnitude is</p>
+$$B = \frac{\mu_0 I}{2\pi r}$$
+<p>where $\mu_0 \approx 4\pi \times 10^{-7}\ \mathrm{T\cdot m/A}$. To find the direction, use the <strong>right-hand rule</strong>: point your right thumb along the conventional current, and your fingers curl in the direction of $\vec{B}$.</p>
+<p><strong>Where the formula comes from.</strong> Ampère's law for steady currents states</p>
+$$\oint \vec{B}\cdot d\vec{\ell} = \mu_0 I_{\text{enc}}$$
+<p>Choose a circular path of radius $r$ centered on the wire. By symmetry, $B$ has the same magnitude everywhere on this circle, and for an infinite wire $\vec{B}$ is tangent to it. The integral becomes $B(2\pi r) = \mu_0 I$, which gives the result above. The formula is a good approximation for a finite wire when $r$ is much smaller than the distance to either end.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Find the field $2.0\ \mathrm{cm}$ from a wire carrying $10\ \mathrm{A}$.</p>
+$$B = \frac{(4\pi\times10^{-7})(10)}{2\pi(0.020)} = 1.0\times10^{-4}\ \mathrm{T}$$
+<p>This is about twice Earth's magnetic field, enough to deflect a nearby compass noticeably. Because $B \propto 1/r$, moving to $4.0\ \mathrm{cm}$ halves the field.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> Two long parallel wires are $12\ \mathrm{cm}$ apart and carry currents $I_1 = 5.0\ \mathrm{A}$ and $I_2 = 15\ \mathrm{A}$ in the same direction. Where is the net field zero?</p>
+<p><strong>Strategy:</strong> Fields add as vectors. For cancellation, they must be opposite in direction and equal in magnitude. The right-hand rule shows that for parallel currents, the fields oppose each other <em>between</em> the wires.</p>
+<p>Let $x$ be the distance from wire 1:</p>
+$$\frac{\mu_0 I_1}{2\pi x} = \frac{\mu_0 I_2}{2\pi (0.12 - x)}$$
+$$5.0(0.12 - x) = 15x \quad\Rightarrow\quad x = 0.030\ \mathrm{m}$$
+<p>The field vanishes $3.0\ \mathrm{cm}$ from wire 1. This makes sense: the null point must lie closer to the weaker current.</p>
+<p><strong>Try the variation:</strong> If the currents are <em>opposite</em>, the fields reinforce between the wires, so the null point moves outside, on the weaker-current side. Now wire 2 is $x + 0.12$ away:</p>
+$$\frac{5.0}{x} = \frac{15}{x+0.12} \quad\Rightarrow\quad x = 0.060\ \mathrm{m}$$
+<p>The field is zero $6.0\ \mathrm{cm}$ beyond wire 1. In any multi-wire problem, determine directions first, then compare magnitudes.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

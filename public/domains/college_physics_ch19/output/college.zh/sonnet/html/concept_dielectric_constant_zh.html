@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dielectric Constant | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dielectric-constant-介电常数">Dielectric Constant（介电常数）</h2>
+<h3 id="定义">定义</h3>
+<p>设电容器极板上的<strong>自由电荷保持不变</strong>，真空时板间电场大小为 $E_0$，充满电介质后减为 $E$，则相对介电常数定义为</p>
+$$\kappa=\frac{E_0}{E}\ge 1$$
+<p>$\kappa$ 无量纲。电场减弱的原因是电介质发生<strong>极化</strong>：分子偶极子取向或被拉开，在介质表面形成束缚电荷，其电场与 $E_0$ 方向相反。</p>
+<p>由于 $V=Ed$，电压降为 $V=V_0/\kappa$；又因 $C=Q/V$，所以</p>
+$$C=\kappa C_0,\qquad C_{\text{平行板}}=\frac{\kappa\varepsilon_0 A}{d}$$
+<p>设束缚电荷面密度为 $\sigma_b$、自由电荷面密度为 $\sigma_f$，由高斯定律得 $E=(\sigma_f-\sigma_b)/\varepsilon_0$，而 $E_0=\sigma_f/\varepsilon_0$，因此</p>
+$$\sigma_b=\sigma_f\left(1-\frac{1}{\kappa}\right)$$
+<p>以上关系适用于线性、各向同性且充满整个电场区域的电介质。</p>
+<h3 id="例题">例题</h3>
+<p>平行板电容器 $A=0.020\ \text{m}^2$，$d=1.0\ \text{mm}$，接 $12\ \text{V}$ 电池充电后<strong>断开</strong>，再插入 $\kappa=3.0$ 的塑料板。</p>
+<li>$C_0=\dfrac{\varepsilon_0 A}{d}=\dfrac{(8.85\times10^{-12})(0.020)}{1.0\times10^{-3}}\approx 177\ \text{pF}$</li>
+<li>$C=\kappa C_0\approx 531\ \text{pF}$</li>
+<li>电荷守恒：$Q=C_0V_0\approx 2.12\ \text{nC}$</li>
+<li>新电压：$V=V_0/\kappa=4.0\ \text{V}$</li>
+<li>储能：$U=Q^2/2C$，由约 $12.7\ \text{nJ}$ 降至 $4.25\ \text{nJ}$</li>
+<p>减少的能量用于电场力将介质板吸入时对外做功。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>解题第一步是判断<strong>什么量保持不变</strong>：</p>
+<p>| 条件 | 不变量 | $C$ | $Q$ | $V$ | $E$ | $U$ | |---|---|---|---|---|---|---| | 断开电池 | $Q$ | $\times\kappa$ | 不变 | $\div\kappa$ | $\div\kappa$ | $\div\kappa$ | | 保持连接 | $V$ | $\times\kappa$ | $\times\kappa$ | 不变 | 不变 | $\times\kappa$ |</p>
+<p><strong>练习：</strong> 上例中若电池始终连接，求插入介质后电池额外输送的电荷。</p>
+<p><strong>解：</strong> $\Delta Q=(\kappa-1)C_0V=2\times177\ \text{pF}\times12\ \text{V}\approx 4.25\ \text{nC}$。</p>
+<p>注意：此时 $E=V/d$ 不变，并不与 $\kappa=E_0/E$ 矛盾，因为该定义要求自由电荷相同；电池补充的电荷恰好抵消了束缚电荷的削弱作用。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

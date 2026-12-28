@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boltzmann Constant | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="boltzmann-constant">Boltzmann Constant</h2>
+<p>The <strong>Boltzmann constant</strong>, $k$ (or $k_B$), converts absolute temperature into energy per particle. Its SI value is exactly $k = 1.380649 \times 10^{-23}\ \text{J/K}$, usually rounded to $1.38 \times 10^{-23}\ \text{J/K}$. For particles in an ideal gas in thermal equilibrium, the average translational kinetic energy is</p>
+$$\langle K \rangle = \tfrac{1}{2}m\langle v^2\rangle = \tfrac{3}{2}kT$$
+<p>where $m$ is the mass of one particle, $\langle v^2\rangle$ is the average of its squared speed, and $T$ is in kelvins.</p>
+<p><strong>Where this comes from.</strong> Kinetic theory models a gas as $N$ particles colliding elastically with the walls of a volume $V$. Summing their momentum transfers gives the pressure $P$ through</p>
+$$PV = \tfrac{1}{3}Nm\langle v^2\rangle = \tfrac{2}{3}N\langle K\rangle$$
+<p>The ideal gas law, written per particle, is $PV = NkT$. Equating the two expressions yields $\langle K\rangle = \tfrac{3}{2}kT$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find the typical speed, $\sqrt{\langle v^2\rangle}$, of a nitrogen molecule at 300 K.</strong></p>
+<p>One $\text{N}_2$ molecule has mass $m = (28.0)(1.66\times10^{-27}\ \text{kg}) = 4.65\times10^{-26}\ \text{kg}$. Solving the energy relation for speed:</p>
+$$\sqrt{\langle v^2\rangle} = \sqrt{\frac{3kT}{m}} = \sqrt{\frac{3(1.38\times10^{-23})(300)}{4.65\times10^{-26}}} \approx 517\ \text{m/s}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A 2.0 L vacuum chamber at 300 K is pumped down to $1.0\times10^{-4}$ Pa. (a) How many gas molecules remain? (b) What temperature would double their typical speed?</strong></p>
+<p><strong>Strategy:</strong> Part (a) asks for a particle count, so use $PV = NkT$. Convert the volume to $2.0\times10^{-3}\ \text{m}^3$.</p>
+<p><strong>(a)</strong></p>
+$$N = \frac{PV}{kT} = \frac{(1.0\times10^{-4})(2.0\times10^{-3})}{(1.38\times10^{-23})(300)} \approx 4.8\times10^{13}$$
+<p>Even a "vacuum" this good still holds tens of trillions of molecules.</p>
+<p><strong>(b)</strong> Since $\sqrt{\langle v^2\rangle} \propto \sqrt{T}$, doubling the speed requires quadrupling the absolute temperature: $T = 1200\ \text{K}$.</p>
+<p><strong>Check your reasoning:</strong> Always use kelvins. Going from $27^\circ\text{C}$ to $54^\circ\text{C}$ does <em>not</em> double the average kinetic energy, because it changes $T$ only from 300 K to 327 K, an increase of 9%. Also note that at equal temperatures, light and heavy molecules have the same average kinetic energy, but the lighter ones move faster.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

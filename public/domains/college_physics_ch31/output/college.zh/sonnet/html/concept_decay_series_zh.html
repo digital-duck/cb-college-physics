@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decay Series | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="decay-series">Decay Series</h2>
+<p><strong>衰变系</strong>（衰变链）是指不稳定的母核经过一连串衰变，依次生成中间子核，直到得到稳定核素为止。其中 $\alpha$ 衰变使 $(A,Z)\to(A-4,\,Z-2)$，$\beta^-$ 衰变使 $(A,Z)\to(A,\,Z+1)$，$\gamma$ 衰变两者都不改变。因此同一衰变系中 $A \bmod 4$ 保持不变。</p>
+<p><strong>两级衰变定律。</strong> 设链的前两步为 $1\to2\to3$，衰变常数为 $\lambda_1\neq\lambda_2$，且 $N_2(0)=0$，则</p>
+$$\frac{dN_1}{dt}=-\lambda_1N_1,\qquad \frac{dN_2}{dt}=\lambda_1N_1-\lambda_2N_2$$
+<p><strong>证明：</strong> 由第一式得 $N_1=N_{10}e^{-\lambda_1t}$。代入第二式，两边乘以积分因子 $e^{\lambda_2t}$：</p>
+$$\frac{d}{dt}\left(N_2e^{\lambda_2t}\right)=\lambda_1N_{10}e^{(\lambda_2-\lambda_1)t}$$
+<p>积分并代入初始条件，得<strong>贝特曼（Bateman）解</strong>：</p>
+$$N_2(t)=\frac{\lambda_1N_{10}}{\lambda_2-\lambda_1}\left(e^{-\lambda_1t}-e^{-\lambda_2t}\right)\qquad\blacksquare$$
+<p>若 $\lambda_1\ll\lambda_2$，且经过时间 $t\gg1/\lambda_2$，则有 $\lambda_2N_2\approx\lambda_1N_1$，即子体与母体的活度相等，称为<strong>长期平衡</strong>。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问：</strong> $^{238}_{92}\text{U}$ 最终衰变为 $^{206}_{82}\text{Pb}$，共经历几次 $\alpha$ 和 $\beta^-$ 衰变？</p>
+<p><strong>解：</strong> 质量数只因 $\alpha$ 衰变而改变，故 $n_\alpha=(238-206)/4=8$。再由电荷守恒：$92-2(8)+n_\beta=82$，得 $n_\beta=6$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>1. 矿石中有多少镭？</strong> 古老且封闭的铀矿中含 1 吨 $^{238}\text{U}$。已知半衰期 $T_{\text U}=4.47\times10^9$ 年，$T_{\text{Ra}}=1600$ 年。求 $^{226}\text{Ra}$ 的质量。</p>
+<p>长期平衡沿链逐级成立，且 $\lambda=\ln2/T$，所以</p>
+$$\frac{N_{\text{Ra}}}{N_{\text U}}=\frac{T_{\text{Ra}}}{T_{\text U}}\approx3.58\times10^{-7}$$
+$$m_{\text{Ra}}=10^6\ \text{g}\times3.58\times10^{-7}\times\frac{226}{238}\approx0.34\ \text{g}$$
+<p><strong>2. 何时提取子体最合适？</strong> 医用发生器中，$^{99}\text{Mo}$（$T=66$ h）衰变产生 $^{99m}\text{Tc}$（$T=6.0$ h）。令 $dN_2/dt=0$，得</p>
+$$t_{\max}=\frac{\ln(\lambda_2/\lambda_1)}{\lambda_2-\lambda_1}\approx22.8\ \text{h}$$
+<p>这说明大约每天提取一次是合理的。（实际上只有部分 $^{99}\text{Mo}$ 衰变到 $^{99m}\text{Tc}$，但这一分支比只改变产量，不改变 $t_{\max}$。）</p>
+<p><strong>解题提示：</strong> 先用守恒律确定衰变次数，再比较半衰期，判断能否使用长期平衡近似；若不能，就应使用贝特曼解。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

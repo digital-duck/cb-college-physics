@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Lenses | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="contact-lenses">Contact Lenses</h2>
+<p><strong>Definition.</strong> A <em>contact lens</em> is a corrective lens that rests on the tear film covering the cornea. It changes the eye's total refracting power so that distant objects focus on the retina. <em>Soft</em> lenses drape to the corneal shape. <em>Rigid gas-permeable</em> (RGP) lenses keep their own shape, leaving a layer of tears that acts as a second lens.</p>
+<p><strong>Vertex correction.</strong> A spectacle lens of power $F_s$ sits a distance $d$ (in metres) in front of the cornea. A contact lens must bring light to the same far point from a position $d$ closer. The spectacle lens's focal length $1/F_s$ therefore becomes $1/F_s - d$, giving</p>
+$$F_c=\frac{F_s}{1-dF_s}$$
+<p>Powers are in diopters ($\text{D}=\text{m}^{-1}$). The difference matters mainly beyond about $\pm 4$ D.</p>
+<p><strong>Irregular corneas.</strong> The refractive indices of tears (1.336) and cornea (1.376) are close. When tears fill the hollows under an RGP lens, the optical effect of front-surface irregularities falls to roughly $(1.376-1.336)/(1.376-1)\approx 11\%$ of its value in air. This is why rigid lenses can sharpen vision in conditions such as keratoconus, where spectacles often cannot.</p>
+<p><strong>Worked example.</strong> A spectacle prescription is $-8.00$ D at $d=12$ mm. Then</p>
+$$F_c=\frac{-8.00}{1-(0.012)(-8.00)}=\frac{-8.00}{1.096}=-7.30\text{ D}$$
+<p>The nearest standard step is $-7.25$ D. A nearsighted wearer needs <em>less</em> minus power in a contact lens. A farsighted wearer needs <em>more</em> plus power.</p>
+<p><strong>Problem-solving application.</strong> An RGP lens with back-surface radius $7.70$ mm is fitted to a spherical cornea of radius $7.80$ mm. The spectacle prescription is $-3.00$ D at 12 mm. What lens power is needed?</p>
+<li><strong>Vertex-correct:</strong> $F_c=-3.00/1.036=-2.90$ D.</li>
+<li><strong>Find the tear-lens power.</strong> Treating it as a thin lens in air,</li>
+$$F_t=(1.336-1)\left(\frac{1}{0.00770}-\frac{1}{0.00780}\right)=+0.56\text{ D}$$
+<li><strong>Solve for the contact lens.</strong> The lens and tears must together supply $F_c$:</li>
+$$F_{\text{lens}}=F_c-F_t=-2.90-0.56=-3.46\text{ D}$$
+<p>Order $-3.50$ D.</p>
+<p><strong>Check your reasoning.</strong> A lens steeper than the cornea creates a plus tear lens, so you add minus power. A flatter lens does the reverse. Optometrists remember this as <strong>SAM–FAP</strong>: <em>steeper add minus, flatter add plus</em>. A real fitting must also confirm lens movement, oxygen supply and corneal health, because a lens with correct optics can still injure the eye.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

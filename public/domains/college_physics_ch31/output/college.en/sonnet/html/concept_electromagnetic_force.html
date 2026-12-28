@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electromagnetic Force | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electromagnetic-force">Electromagnetic Force</h2>
+<p>The <strong>electromagnetic force</strong> is the interaction between particles that carry electric charge. This section focuses on charges at rest, where it is described by <strong>Coulomb's law</strong>. The force on charge $q_2$ due to charge $q_1$ is</p>
+$$\vec F_{12} = k\frac{q_1 q_2}{r^2}\,\hat r_{12}, \qquad k \approx 8.99\times10^9\ \mathrm{N\,m^2/C^2},$$
+<p>where $r$ is their separation and $\hat r_{12}$ is the unit vector pointing from $q_1$ to $q_2$. Like charges repel and opposite charges attract. The force is <strong>long-range</strong>: it weakens as $1/r^2$ but never cuts off. When several charges are present, the net force on one of them is the vector sum of the separate Coulomb forces acting on it.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the repulsion between two protons ($e = 1.60\times10^{-19}$ C) whose centers are $2.0$ fm apart.</p>
+$$F = \frac{ke^2}{r^2} = \frac{(8.99\times10^9)(1.60\times10^{-19})^2}{(2.0\times10^{-15})^2} \approx 58\ \mathrm{N}$$
+<p>This is roughly the weight of a 6 kg object, acting on a particle of mass $1.67\times10^{-27}$ kg. The gravitational attraction between the protons is only about $5\times10^{-35}$ N, some $10^{36}$ times weaker. Gravity therefore cannot be what holds nuclei together against this repulsion. A much stronger attraction must be at work.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1: Why are heavy nuclei fragile?</strong> Compare the number of repelling proton pairs in helium ($Z=2$) and uranium ($Z=92$).</p>
+<p>Every proton repels every other, so the number of pairs is $Z(Z-1)/2$. Helium has 1 pair, while uranium has 4186. Uranium has 46 times as many protons but thousands of times as many repelling pairs. The attraction that binds nuclei reaches only neighboring particles, so it cannot keep pace. This is why heavy nuclei need extra neutrons and can undergo fission.</p>
+<p><strong>Problem 2: Where do the forces cancel?</strong> Charges $+Q$ and $+4Q$ are fixed a distance $d$ apart. Where can a third charge $q$ sit and feel zero net force?</p>
+<p>The two forces must point in opposite directions, so $q$ must lie on the line between the fixed charges. Let $x$ be its distance from $+Q$. Setting the magnitudes equal gives</p>
+$$\frac{kQ|q|}{x^2} = \frac{k(4Q)|q|}{(d-x)^2}.$$
+<p>Taking the positive square root of both sides gives $d - x = 2x$, so $x = d/3$. The balance point is closer to the smaller charge. It does not depend on the size or sign of $q$.</p>
+<p><strong>Strategy:</strong> Draw the direction of each force first, then use Coulomb's law for each magnitude. Add the forces as vectors, never as unsigned numbers.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

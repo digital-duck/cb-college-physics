@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base Of Support | College Physics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="base-of-support">Base of Support</h2>
+<p>The <strong>base of support</strong> (BoS) is the region of the ground enclosed by a rubber band stretched around all of a body's contact points. For a person standing, it includes both footprints <em>and the area between them</em>.</p>
+<p><strong>Theorem.</strong> A body resting on level ground under gravity can be in static equilibrium only if its center of gravity (COG) lies vertically above the BoS.</p>
+<p><strong>Proof.</strong> Let the ground push upward with normal forces $N_i \ge 0$ at positions $\vec r_i$. Force balance gives $\sum N_i = Mg$. Friction forces act in the ground plane, so they exert no torque about horizontal axes in that plane. Torque balance therefore gives $\sum N_i \vec r_i = Mg\,\vec r_{\text{cg}}$, where $\vec r_{\text{cg}}$ is the point on the ground directly below the COG. Dividing by $Mg$,</p>
+$$\vec r_{\text{cg}} = \sum_i \left(\frac{N_i}{\sum_j N_j}\right)\vec r_i .$$
+<p>This is a weighted average of the contact positions, with nonnegative weights that sum to 1. Such an average cannot fall outside the rubber-band outline. $\qquad\blacksquare$</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A uniform crate is $0.60$ m wide and $1.60$ m tall. How far can it be tilted before it topples?</p>
+<p>The COG is $h = 0.80$ m above the base and $d = 0.30$ m horizontally from either bottom edge. When the crate is tilted about one edge, the BoS shrinks to that edge. The crate reaches the tipping point when the COG is directly above it:</p>
+$$\tan\theta_c = \frac{d}{h} = \frac{0.30}{0.80} \quad\Rightarrow\quad \theta_c \approx 20.6^\circ$$
+<p>Below this angle, gravity pulls the crate back; beyond it, the crate falls over. A wider base or a lower COG increases $\theta_c$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>A $60$ kg person's feet provide support from the heels $(x=0)$ to the toes $(x=0.25\text{ m})$. Their COG is at $x=0.10$ m. They hold a load of mass $m$ at $x = 0.60$ m. Assuming their posture does not change, what is the largest load they can hold without tipping forward?</p>
+<p><strong>Strategy:</strong> find the combined COG, then place it at the edge of the BoS.</p>
+$$x_{\text{cg}} = \frac{60(0.10) + m(0.60)}{60 + m} \le 0.25$$
+$$6 + 0.60m \le 15 + 0.25m \quad\Rightarrow\quad m \le 25.7 \text{ kg}$$
+<p>Real people can handle more by leaning backward, which moves their own COG toward the heels. Widening the stance front to back also helps by enlarging the BoS.</p>
+<p><strong>Try it:</strong> The crate above rides in a braking truck and cannot slide. What deceleration tips it? At the threshold, the ground's forces act entirely at the front bottom edge. The upward force is $Mg$ and the backward force is $Ma$. Balancing their torques about the COG gives $Mg\,d = Ma\,h$, so $a = g\,d/h \approx 3.7 \text{ m/s}^2$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch9: Statics and Torque (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphical Vector Addition | College Physics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="graphical-vector-addition">Graphical Vector Addition</h2>
+<p><strong>Graphical vector addition</strong> (the <strong>head-to-tail method</strong>) finds the sum of vectors by drawing them as arrows, with length proportional to magnitude and orientation matching direction. To form $\vec{R} = \vec{A} + \vec{B}$:</p>
+<li>Choose a scale (such as $1\text{ cm} = 1\text{ km}$) and reference axes.</li>
+<li>Draw $\vec{A}$ with a ruler and protractor.</li>
+<li>Draw $\vec{B}$ starting at the head of $\vec{A}$.</li>
+<li>Draw $\vec{R}$ from the <strong>tail of the first</strong> vector to the <strong>head of the last</strong>.</li>
+<li>Measure the length and angle of $\vec{R}$, then convert back using the scale.</li>
+<p>A vector may be slid anywhere without changing it, provided its length and direction stay fixed. The order of addition also does not matter: $\vec{A} + \vec{B} = \vec{B} + \vec{A}$, since the two paths trace opposite sides of a parallelogram.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A hiker walks $4.0$ km east, then $3.0$ km at $60^\circ$ north of east. What is the hiker's total displacement?</p>
+<p>Using $1\text{ cm} = 1\text{ km}$, draw a $4.0$ cm arrow east. From its head, draw a $3.0$ cm arrow at $60^\circ$ north of east. The arrow from the start of the first to the end of the second measures about $6.1$ cm at $25^\circ$, so the displacement is <strong>$6.1$ km, $25^\circ$ north of east</strong>.</p>
+<p>Notice that the hiker walked $7.0$ km but ended only $6.1$ km from the start. Because the two legs point in different directions, the straight line between the endpoints is shorter than the path walked.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A boat moves at $5.0$ m/s relative to the water. A river flows east at $3.0$ m/s. What heading takes the boat due north across the river?</p>
+<p>Here the resultant's <em>direction</em> is known, but one vector's direction is not. The boat's velocity over the ground is the sum of the current's velocity and the boat's velocity relative to the water.</p>
+<li>Draw the current: $3.0$ cm east (using $1\text{ cm} = 1\text{ m/s}$).</li>
+<li>Draw a line due north from the current's <strong>tail</strong>. The resultant must lie on it.</li>
+<li>Set a compass to $5.0$ cm, center it on the current's <strong>head</strong>, and mark where the arc crosses the northward line.</li>
+<li>The arrow from the current's head to that mark is the boat's velocity.</li>
+<p>Measurement gives a heading of about $37^\circ$ <strong>west of north</strong> and a ground speed of $4.0$ m/s. The right triangle verifies it: $\sin\theta = 3/5$, and $v_{\text{ground}} = \sqrt{5^2 - 3^2} = 4.0$ m/s.</p>
+<p><strong>Strategy:</strong> Sketch what you know first, then let geometry locate the unknown. Even a rough head-to-tail sketch helps you catch wrong directions and impossible magnitudes.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch3: Two-Dimensional Kinematics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

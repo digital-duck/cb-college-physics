@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Graphical Vector Addition | College Physics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="graphical-vector-addition-向量加法的图解法">Graphical Vector Addition（向量加法的图解法）</h2>
+<p><strong>定义</strong></p>
+<p><strong>首尾相接法</strong>用作图求向量和。选定比例尺，按各向量的大小和方向画出有向线段，让后一个向量的<strong>尾</strong>接在前一个向量的<strong>头</strong>上。从第一个向量的尾指向最后一个向量的头的有向线段，就是<strong>合向量</strong>：</p>
+$$\vec R=\vec A+\vec B+\vec C+\cdots$$
+<p>向量可以平移，但长度和方向不能改变。加法满足交换律 $\vec A+\vec B=\vec B+\vec A$，所以相加顺序不影响结果。一般情况下 $|\vec R|\neq|\vec A|+|\vec B|$，只有各非零向量同向时，大小才能直接相加。</p>
+<p><strong>例题</strong></p>
+<p>两个力作用于同一点：$\vec A$ 大小为 40 N，方向正东；$\vec B$ 大小为 30 N，方向东偏北 $60^\circ$。求合力。</p>
+<li><strong>定比例尺</strong>：1 cm 代表 10 N。</li>
+<li><strong>画 $\vec A$</strong>：从原点向东画 4.0 cm。</li>
+<li><strong>画 $\vec B$</strong>：从 $\vec A$ 的头部出发，沿东偏北 $60^\circ$ 画 3.0 cm。</li>
+<li><strong>画合向量</strong>：连接原点与 $\vec B$ 的头部。</li>
+<li><strong>测量</strong>：长约 6.1 cm，即约 61 N，方向约为东偏北 $25^\circ$。</li>
+<p><strong>验算</strong>：两向量方向的夹角 $\phi=60^\circ$，由余弦定理得</p>
+$$R=\sqrt{A^2+B^2+2AB\cos\phi}=\sqrt{3700}\approx 60.8\ \text{N}$$
+<p>注意：首尾相接所成三角形的内角是 $180^\circ-\phi$，因此根号内取正号。</p>
+<p><strong>解题应用：反求未知方向</strong></p>
+<p>飞机相对空气的速率为 200 km/h，风以 50 km/h 吹向正东。飞行员想让飞机相对地面向正北飞行，机头应指向何方？</p>
+<p>这里已知合速度的<strong>方向</strong>，以及分速度 $\vec v_{\text{空}}$ 的<strong>大小</strong>：</p>
+$$\vec v_{\text{地}}=\vec v_{\text{风}}+\vec v_{\text{空}}$$
+<p>取 1 cm 代表 50 km/h：</p>
+<li>从原点 $O$ 向东画 1 cm 表示风速，终点记为 $P$。</li>
+<li>过 $O$ 向北画一条射线，合速度必在此线上。</li>
+<li>以 $P$ 为圆心、4 cm 为半径画弧，交射线于 $Q$。</li>
+<li>$\overrightarrow{PQ}$ 即飞机相对空气的速度，$\overrightarrow{OQ}$ 即地速。</li>
+<p>量得机头应指向北偏西约 $14^\circ$–$15^\circ$，$OQ\approx 3.9$ cm。计算可得 $\sin\theta=50/200$，故 $\theta\approx14.5^\circ$；地速为 $\sqrt{200^2-50^2}\approx194$ km/h。</p>
+<p><strong>解题要点</strong>：先分清哪些量的大小或方向已知，再决定作图顺序。图解法的精度受限于直尺和量角器，适合估算和检查；需要高精度时，应改用分量法或三角学计算。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch3: Two-Dimensional Kinematics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

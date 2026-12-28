@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesla | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="tesla">Tesla</h2>
+<p><strong>Definition.</strong> The <strong>tesla</strong> (T) is the SI unit of magnetic field strength $B$ (formally, magnetic flux density). It is defined through the magnetic force on a moving charge:</p>
+$$\vec F = q\,\vec v \times \vec B, \qquad |F| = |q|\,vB\sin\theta$$
+<p>where $\theta$ is the angle between $\vec v$ and $\vec B$. A field is $1\ \text{T}$ if a $1\ \text{C}$ charge moving at $1\ \text{m/s}$ perpendicular to it feels a $1\ \text{N}$ force. Solving for $B$ gives the unit's composition:</p>
+$$1\ \text{T} = 1\ \frac{\text{N}}{\text{C}\cdot\text{m/s}} = 1\ \frac{\text{N}}{\text{A}\cdot\text{m}} = 1\ \frac{\text{kg}}{\text{A}\cdot\text{s}^2}$$
+<p>Equivalently, $1\ \text{T} = 1\ \text{Wb/m}^2$ (weber per square meter). One tesla is a strong field. Earth's field is about $50\ \mu\text{T}$, while many MRI scanners use $1.5$ or $3\ \text{T}$. The older CGS unit, the gauss, satisfies $1\ \text{T} = 10^4\ \text{G}$.</p>
+<p><strong>Worked example.</strong> A proton ($q = 1.60\times10^{-19}\ \text{C}$) moves at $3.0\times10^{6}\ \text{m/s}$ at $30^\circ$ to a $0.50\ \text{T}$ field. Find the force.</p>
+$$F = qvB\sin\theta = (1.60\times10^{-19})(3.0\times10^{6})(0.50)(0.50) = 1.2\times10^{-13}\ \text{N}$$
+<p>The direction is perpendicular to both $\vec v$ and $\vec B$, given by the right-hand rule. For a negative charge, reverse it.</p>
+<p><strong>Problem-solving application.</strong> A proton ($m = 1.67\times10^{-27}\ \text{kg}$) enters a uniform field perpendicularly at $3.0\times10^{6}\ \text{m/s}$. What field keeps it on a circle of radius $0.10\ \text{m}$?</p>
+<li><strong>Identify the physics.</strong> The magnetic force is always perpendicular to the velocity, so it does no work. The speed stays constant and the force acts as the centripetal force.</li>
+<li><strong>Set up the equation.</strong></li>
+$$qvB = \frac{mv^2}{r} \quad\Rightarrow\quad B = \frac{mv}{qr}$$
+<li><strong>Substitute.</strong></li>
+$$B = \frac{(1.67\times10^{-27})(3.0\times10^{6})}{(1.60\times10^{-19})(0.10)} \approx 0.31\ \text{T}$$
+<li><strong>Check units.</strong></li>
+$$\frac{\text{kg}\cdot\text{m/s}}{\text{C}\cdot\text{m}} = \frac{\text{kg}}{\text{C}\cdot\text{s}} = \frac{\text{kg}}{\text{A}\cdot\text{s}^2} = \text{T}$$
+<li><strong>Interpret.</strong> Since $r = mv/(qB)$, doubling $B$ halves the radius, while doubling the speed doubles it. Particle accelerators therefore need stronger fields to hold faster particles on the same circular path (at speeds near light, replace $mv$ with the relativistic momentum).</li>
+<p><strong>Try it.</strong> A straight $0.20\ \text{m}$ wire carries $5.0\ \text{A}$ perpendicular to a field and feels a $0.30\ \text{N}$ force. Using $F = ILB$, you should find $B = 0.30\ \text{T}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

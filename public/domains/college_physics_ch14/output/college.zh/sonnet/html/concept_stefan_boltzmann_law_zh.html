@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stefan Boltzmann Law | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="stefan-boltzmann-law">Stefan Boltzmann Law</h2>
+<p><strong>定义</strong></p>
+<p>斯特藩–玻尔兹曼定律指出：物体表面因热辐射而发射能量的功率，与其绝对温度的四次方成正比：</p>
+$$
+P=\frac{Q}{t}=\sigma e A T^4
+$$
+<p>其中 $\sigma = 5.67\times10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$ 为斯特藩–玻尔兹曼常数；$e$ 为发射率（$0\le e\le 1$，理想黑体 $e=1$）；$A$ 为表面积；$T$ 必须用开尔文。</p>
+<p>物体在发射的同时，也在吸收环境的辐射。若它被温度为 $T_s$ 的环境完全包围，则净散热功率为</p>
+$$
+P_{\text{net}}=\sigma e A\,(T^4-T_s^4)
+$$
+<p><strong>理论来源</strong></p>
+<p>对黑体的普朗克光谱 $M_\lambda(T)=\dfrac{2\pi hc^2}{\lambda^5\left(e^{hc/\lambda k_BT}-1\right)}$ 按全部波长积分，令 $x=hc/(\lambda k_BT)$：</p>
+$$
+\int_0^\infty M_\lambda\,d\lambda=\frac{2\pi k_B^4T^4}{h^3c^2}\int_0^\infty\frac{x^3}{e^x-1}dx=\frac{2\pi^5k_B^4}{15h^3c^2}\,T^4
+$$
+<p>其中定积分等于 $\pi^4/15$。可见 $T^4$ 并非经验巧合，$\sigma$ 也可由基本常数算出。</p>
+<p><strong>例题</strong></p>
+<p>某人皮肤面积 $A=1.5\ \mathrm{m^2}$，温度 $33^\circ\mathrm{C}$，发射率 $e=0.97$，房间温度 $20^\circ\mathrm{C}$。求净辐射散热功率。</p>
+<p>先换算温度：$T=306\ \mathrm{K}$，$T_s=293\ \mathrm{K}$。</p>
+$$
+P_{\text{net}}=(5.67\times10^{-8})(0.97)(1.5)(306^4-293^4)\approx 1.15\times10^{2}\ \mathrm{W}
+$$
+<p>约 $115\ \mathrm{W}$，与人体静息代谢功率同一量级，所以穿衣保暖很重要。</p>
+<p><strong>解题应用</strong></p>
+<p><em>问题</em>：真空中一根灯丝（$e=0.35$）以 $60\ \mathrm{W}$ 稳定工作，温度为 $2500\ \mathrm{K}$。忽略环境辐射和导热。(a) 求表面积；(b) 若功率加倍，温度变为多少？</p>
+<p><em>思路</em>：稳态时，输入电功率等于辐射功率。</p>
+<p>(a)</p>
+$$
+A=\frac{P}{\sigma eT^4}=\frac{60}{(5.67\times10^{-8})(0.35)(2500)^4}\approx 7.7\times10^{-5}\ \mathrm{m^2}
+$$
+<p>(b) 用比例法，常数全部约去：</p>
+$$
+\frac{T'}{T}=\left(\frac{P'}{P}\right)^{1/4}\Rightarrow T'=2500\times 2^{1/4}\approx 2973\ \mathrm{K}
+$$
+<p>功率加倍，温度只升高约 $19\%$。</p>
+<p><strong>常见错误</strong></p>
+<li>把摄氏温度直接代入公式。</li>
+<li>将 $T^4-T_s^4$ 误写成 $(T-T_s)^4$。</li>
+<li>忘记 $A$ 是全部辐射表面积，例如球体应取 $4\pi r^2$。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

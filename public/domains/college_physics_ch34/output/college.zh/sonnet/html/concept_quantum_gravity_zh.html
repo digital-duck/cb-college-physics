@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Gravity | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quantum-gravity">Quantum Gravity</h2>
+<p><strong>量子引力</strong>（quantum gravity）是试图统一广义相对论与量子力学的理论框架，目前<strong>尚未完成</strong>。广义相对论把引力描述为时空弯曲。最直接的量子化方法是将度规写成平直背景加微扰，$g_{\mu\nu}=\eta_{\mu\nu}+\kappa h_{\mu\nu}$，其中 $\kappa=\sqrt{32\pi G}$（取 $\hbar=c=1$）。$h_{\mu\nu}$ 的量子称为<strong>引力子</strong>（graviton），理论预言它无质量、自旋为 2，但尚未被实验探测到。</p>
+<p>困难在于，$G$ 的量纲是能量的 $-2$ 次方，所以散射过程的有效无量纲耦合随能量增长：</p>
+$$\alpha_G(E)=\frac{GE^2}{\hbar c^5}=\left(\frac{E}{E_P}\right)^2,\qquad E_P=\sqrt{\frac{\hbar c^5}{G}}$$
+<p>当 $E\ll E_P$ 时，量子修正很小，可以作为有效场论计算。当 $E\sim E_P$ 时，各阶修正同等重要；而且该理论<strong>不可重整化</strong>，需要无穷多个待定参数，因而失去预言力。弦论、圈量子引力等是超越这一局限的候选方案。</p>
+<h3 id="例题-量子引力在多小的尺度上起作用">例题：量子引力在多小的尺度上起作用？</h3>
+<p>质量为 $m$ 的粒子，量子效应的特征长度是约化康普顿波长 $\lambda=\hbar/(mc)$，引力的特征长度是史瓦西半径 $r_s=2Gm/c^2$。令二者相等：</p>
+$$\frac{\hbar}{mc}=\frac{2Gm}{c^2}\;\Rightarrow\; m=\sqrt{\frac{\hbar c}{2G}},\qquad \lambda=\sqrt{\frac{2\hbar G}{c^3}}=\sqrt2\,\ell_P$$
+<p>其中<strong>普朗克长度</strong> $\ell_P=\sqrt{\hbar G/c^3}\approx1.6\times10^{-35}\ \text{m}$。在此尺度附近，量子效应与时空弯曲都不可忽略。</p>
+<h3 id="解题应用-能用对撞机检验吗">解题应用：能用对撞机检验吗？</h3>
+<p><strong>问题：</strong> 大型强子对撞机（LHC）的质心能量为 $13.6\ \text{TeV}$，半径约 $4.3\ \text{km}$。已知 $E_P\approx1.22\times10^{19}\ \text{GeV}$。(a) 求 $\alpha_G$；(b) 若磁场强度不变，达到 $E_P$ 需要多大的环？</p>
+<p><strong>解：</strong></p>
+<p>(a) 统一单位，$E=1.36\times10^{4}\ \text{GeV}$：</p>
+$$\alpha_G=\left(\frac{1.36\times10^4}{1.22\times10^{19}}\right)^2\approx1.2\times10^{-30}$$
+<p>引力量子效应完全可以忽略。（实际参与碰撞的夸克和胶子能量更低。）</p>
+<p>(b) 极端相对论粒子满足 $E\approx qBR$，所以 $R\propto E$：</p>
+$$R=4.3\ \text{km}\times\frac{1.22\times10^{19}}{1.36\times10^4}\approx3.9\times10^{18}\ \text{m}\approx410\ \text{光年}$$
+<p><strong>结论：</strong> 直接用对撞机检验并不现实。研究者因此转向间接线索，例如早期宇宙遗留的原初引力波，以及黑洞物理。解这类问题的通用步骤是：先找出无量纲比值 $E/E_P$ 或 $\ell_P/L$（$L$ 为系统尺度），再判断量子引力是否重要。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

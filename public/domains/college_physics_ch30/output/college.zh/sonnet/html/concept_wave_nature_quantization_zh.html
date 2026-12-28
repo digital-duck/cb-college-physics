@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wave Nature Quantization | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="wave-nature-quantization">Wave Nature Quantization</h2>
+<p><strong>波动性导致的量子化</strong>是指：束缚在有限区域内的粒子具有波动性，只有能与自身相长干涉的波长才能稳定存在，因此轨道半径和能量只能取分立值。</p>
+<p>德布罗意关系给出动量为 $p$ 的粒子的波长 $\lambda = h/p$。设电子沿半径为 $r$ 的圆轨道运动，波函数沿圆周形如 $\psi(\theta)\propto e^{ikr\theta}$，其中 $k=2\pi/\lambda$。绕行一周后回到同一点，波函数必须取同一个值：</p>
+$$\psi(\theta+2\pi)=\psi(\theta)\;\Rightarrow\; e^{i2\pi kr}=1\;\Rightarrow\; 2\pi r=n\lambda,\quad n=1,2,3,\dots$$
+<p>若圆周长不是波长的整数倍，各圈的波相位错开，叠加后相互抵消。代入 $\lambda=h/(mv)$ 得</p>
+$$mvr=n\hbar$$
+<p>即玻尔的角动量量子化条件。再结合库仑力提供向心力 $mv^2/r=ke^2/r^2$，可得氢原子的</p>
+$$r_n=n^2a_0,\qquad E_n=-\frac{13.6\ \text{eV}}{n^2},$$
+<p>其中 $a_0=\hbar^2/(mke^2)\approx 0.0529\ \text{nm}$。</p>
+<p>需要注意，这是一个半经典模型。它给出了正确的氢原子能级，但真实的电子并不沿确定轨道运动；薛定谔方程表明基态的轨道角动量为零，而非 $\hbar$。</p>
+<h3 id="例题">例题</h3>
+<p><strong>求氢原子 $n=3$ 轨道上电子的德布罗意波长。</strong></p>
+<p>轨道半径为 $r_3=9a_0\approx 0.476\ \text{nm}$。由驻波条件：</p>
+$$\lambda_3=\frac{2\pi r_3}{3}\approx 0.997\ \text{nm}$$
+<p>即圆周上恰好容纳 3 个完整波长。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>某氢原子中电子的德布罗意波长为 $1.33\ \text{nm}$。它跃迁回基态时，发出的光子波长是多少？</strong></p>
+<p><strong>第一步：找出波长与量子数的关系。</strong></p>
+$$\lambda_n=\frac{2\pi r_n}{n}=2\pi a_0 n\approx (0.332\ \text{nm})\,n$$
+<p><strong>第二步：确定量子数。</strong> $n=1.33/0.332\approx 4$。</p>
+<p><strong>第三步：计算能级差。</strong></p>
+$$\Delta E=13.6\left(1-\frac{1}{4^2}\right)\text{eV}=12.75\ \text{eV}$$
+<p><strong>第四步：换算光子波长。</strong></p>
+$$\lambda_\gamma=\frac{hc}{\Delta E}\approx\frac{1240\ \text{eV·nm}}{12.75\ \text{eV}}\approx 97.3\ \text{nm}$$
+<p>该光子位于紫外区，属于莱曼系。注意区分两种波长：$\lambda_n$ 描述电子的物质波，$\lambda_\gamma$ 描述发出的光。</p>
+<p><strong>通用思路：</strong> 先由几何边界写出驻波条件，再用 $p=h/\lambda$ 求动量，最后代入能量表达式。这一方法同样适用于一维无限深势阱：边界条件变为 $L=n\lambda/2$，于是 $E_n=n^2h^2/(8mL^2)$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

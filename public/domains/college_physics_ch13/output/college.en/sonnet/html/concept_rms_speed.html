@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rms Speed | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rms-speed">Rms Speed</h2>
+<p>The <strong>root-mean-square (rms) speed</strong> is the square root of the average of the squared molecular speeds:</p>
+$$v_{\text{rms}}=\sqrt{\langle v^2\rangle}=\sqrt{\frac{v_1^2+v_2^2+\cdots+v_N^2}{N}}$$
+<p>It is not the same as the average speed. For two molecules moving at 300 and 500 m/s, the average is 400 m/s, but $v_{\text{rms}}\approx 412$ m/s, because squaring gives faster molecules more weight.</p>
+<p><strong>Theorem.</strong> For an ideal gas in equilibrium at absolute temperature $T$, with molecules of mass $m$,</p>
+$$v_{\text{rms}}=\sqrt{\frac{3kT}{m}}=\sqrt{\frac{3RT}{M}}$$
+<p>where $k$ is Boltzmann's constant, $R$ is the gas constant, and $M$ is the molar mass in kg/mol.</p>
+<p><strong>Proof.</strong> Kinetic theory, which averages the momentum that molecules transfer to the container walls, gives $PV=\tfrac13 Nm\langle v^2\rangle$. The ideal gas law states $PV=NkT$. Equating the two gives $\langle v^2\rangle = 3kT/m$, and taking the square root completes the proof. $\blacksquare$</p>
+<p>Equivalently, the average translational kinetic energy per molecule is $\tfrac12 m v_{\text{rms}}^2=\tfrac32 kT$, which depends only on temperature.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find $v_{\text{rms}}$ for nitrogen ($\text{N}_2$) at 300 K.</p>
+<p>Convert the molar mass to SI units: $M=0.0280$ kg/mol. Then</p>
+$$v_{\text{rms}}=\sqrt{\frac{3(8.314)(300)}{0.0280}}\approx 517\ \text{m/s}$$
+<p>Using grams instead of kilograms would make the answer too small by a factor of $\sqrt{1000}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> At what temperature does helium ($M=4.00$ g/mol) have the same rms speed as nitrogen at 300 K?</p>
+<p><strong>Strategy.</strong> Use a ratio so that constants cancel. Equal speeds require equal values of $T/M$:</p>
+$$\frac{T_{\text{He}}}{M_{\text{He}}}=\frac{T_{\text{N}_2}}{M_{\text{N}_2}}$$
+$$T_{\text{He}}=300\left(\frac{4.00}{28.0}\right)\approx 42.9\ \text{K}$$
+<p><strong>Check.</strong> Helium molecules are lighter, so they need less thermal energy to move equally fast. A lower temperature makes sense.</p>
+<p><strong>Try it.</strong> By what factor must the Kelvin temperature increase to double $v_{\text{rms}}$? Since $v_{\text{rms}}\propto\sqrt{T}$, the answer is 4, not 2. Heating a gas from 300 K to 1200 K doubles its rms speed. Note that going from $27^\circ$C to $54^\circ$C does <em>not</em> double $T$: always convert to kelvin first.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

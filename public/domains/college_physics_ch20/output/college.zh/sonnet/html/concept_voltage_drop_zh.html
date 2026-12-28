@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltage Drop | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="电压降">电压降</h2>
+<p><strong>定义。</strong> 电流流过电阻时，电势沿电流方向降低，降低的量称为<strong>电压降</strong>。对于欧姆电阻（阻值 $R$ 不随电流变化），若电流 $I$ 从 $a$ 端流向 $b$ 端，则</p>
+$$V_{ab}=V_a-V_b=IR$$
+<p>电压的单位是伏特：$1\ \text{V}=1\ \text{J/C}$。因此，电压降表示每库仑电荷通过电阻时，有多少电势能转化为热能等其他形式。</p>
+<p>由能量守恒可得<strong>基尔霍夫电压定律</strong>：沿任一闭合回路，电势变化的代数和为零，即 $\sum \Delta V=0$。对于由一个理想电源（电动势 $\mathcal{E}$）和若干电阻组成的串联电路，有</p>
+$$\mathcal{E}=\sum_k IR_k$$
+<p><strong>例题。</strong> $12\ \text{V}$ 理想电源与 $R_1=2.0\ \Omega$、$R_2=4.0\ \Omega$ 串联，求各电阻上的电压降。</p>
+<p>串联电路中电流处处相等：</p>
+$$I=\frac{\mathcal{E}}{R_1+R_2}=\frac{12}{6.0}=2.0\ \text{A}$$
+<p>所以 $V_1=IR_1=4.0\ \text{V}$，$V_2=IR_2=8.0\ \text{V}$。检验：$V_1+V_2=12\ \text{V}$。可见串联时，电压降按电阻大小成比例分配。注意，电流经过电阻后并没有被“消耗”，降低的是电势。</p>
+<p><strong>解题应用：导线应该选多粗？</strong> $12\ \text{V}$ 电源向 $10\ \text{m}$ 外的 $2.0\ \Omega$ 负载供电。要求负载电压不低于 $11.4\ \text{V}$（线路压降不超过 $5\%$）。铜的电阻率 $\rho=1.7\times10^{-8}\ \Omega\cdot\text{m}$，求导线的最小横截面积。</p>
+<p><strong>第一步：建立模型。</strong> 导线电阻 $R_w$ 与负载 $R_L$ 串联。电流去程和回程都要经过导线，所以导线总长是 $20\ \text{m}$。</p>
+<p><strong>第二步：列出约束。</strong> 串联电路的电压降之比等于电阻之比：</p>
+$$\frac{R_w}{R_L}=\frac{V_w}{V_L}\le\frac{0.6}{11.4}\quad\Rightarrow\quad R_w\le 0.105\ \Omega$$
+<p><strong>第三步：求横截面积。</strong> 由 $R_w=\rho\ell/A$ 得</p>
+$$A\ge\frac{\rho\ell}{R_{w,\max}}=\frac{(1.7\times10^{-8})(20)}{0.105}\approx 3.2\times10^{-6}\ \text{m}^2=3.2\ \text{mm}^2$$
+<p>若可选规格为 $2.5\ \text{mm}^2$ 和 $4\ \text{mm}^2$，应选 $4\ \text{mm}^2$。此时 $R_w=0.085\ \Omega$，负载电压为 $12\times\dfrac{2.0}{2.085}\approx 11.5\ \text{V}$，满足要求。（实际布线还须另行核对导线的安全载流量。）</p>
+<p><strong>解题要点：</strong> 先确定电流路径，再判断哪些元件串联，最后对每一段使用 $V=IR$，并用回路电压之和进行检验。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

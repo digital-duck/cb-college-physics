@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solid State Detector | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="solid-state-detector">Solid State Detector</h2>
+<p><strong>Definition.</strong> A solid-state detector is a semiconductor device, usually a reverse-biased p–n or p–i–n junction, that converts ionization produced by radiation into an electrical pulse. Reverse bias creates a <em>depletion region</em> that has almost no free carriers and a strong electric field. Radiation depositing energy $E$ there creates, on average,</p>
+$$N = \frac{E}{w}$$
+<p>electron–hole pairs, where $w$ is the mean energy per pair ($3.6$ eV in Si, $2.96$ eV in Ge). The field sweeps the carriers to the electrodes, inducing a charge $Q = Ne$ that is proportional to $E$ if collection is complete.</p>
+<p>Because $w$ is roughly a tenth of the value for gases (about $30$ eV), a semiconductor produces about ten times more carriers, and so has smaller relative statistical fluctuations. These set the intrinsic energy resolution:</p>
+$$\sigma_N = \sqrt{FN}, \qquad \Delta E_{\text{FWHM}} = 2.355\sqrt{FwE}$$
+<p>Here $F \approx 0.1$ is the <em>Fano factor</em>. It reflects the fact that pair-creation events are not independent, so the variance is smaller than the Poisson value $N$.</p>
+<pre class="mermaid">flowchart LR
+    A[Radiation deposits energy E] --> B[Electron-hole pairs in depletion region]
+    B --> C[Electric field separates carriers]
+    C --> D[Induced current pulse]
+    D --> E[Charge-sensitive preamplifier]
+    E --> F[Pulse height proportional to E]</pre>
+<p><em>Signal chain from energy deposit to measured pulse height.</em></p>
+<p><strong>Worked example.</strong> A $5.49$ MeV alpha particle stops completely in a silicon detector. The preamplifier has feedback capacitance $C_f = 1$ pF. Find the output step.</p>
+<li>Pairs: $N = 5.49\times10^6 / 3.6 = 1.53\times10^6$</li>
+<li>Charge: $Q = Ne = (1.53\times10^6)(1.60\times10^{-19}\ \text{C}) = 2.44\times10^{-13}$ C</li>
+<li>Voltage: $V = Q/C_f = 0.244$ V</li>
+<p><strong>Problem-solving application.</strong> Can a germanium detector ($F \approx 0.1$) separate gamma rays at $1173$ and $1183$ keV, if electronic noise contributes $1.2$ keV FWHM?</p>
+<p><em>Statistical width:</em></p>
+$$\Delta E_{\text{stat}} = 2.355\sqrt{(0.1)(2.96\ \text{eV})(1.173\times10^6\ \text{eV})} \approx 1.39\ \text{keV}$$
+<p><em>Total width:</em> independent noise sources add in quadrature:</p>
+$$\Delta E = \sqrt{1.39^2 + 1.2^2} \approx 1.84\ \text{keV}$$
+<p>The $10$ keV separation is more than five times the FWHM, so the peaks are clearly resolved. A typical NaI scintillator, with about $6\%$ resolution (roughly $70$ keV here), would merge them.</p>
+<p><strong>Design check.</strong> Germanium's small band gap ($0.67$ eV) allows large thermally generated leakage current at room temperature, so Ge detectors are cooled to about $77$ K. Silicon ($1.12$ eV) can often operate near room temperature, but its lower atomic number ($Z = 14$ versus $32$) makes it much less efficient at absorbing high-energy gamma rays. Choose the material by weighing resolution, stopping power, and cooling requirements.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

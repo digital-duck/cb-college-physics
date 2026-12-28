@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beta Minus Decay | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="beta-minus-decay">Beta Minus Decay</h2>
+<p><strong>Beta minus ($\beta^-$) decay</strong> is a radioactive process in which a neutron in a nucleus converts into a proton, emitting an electron and an antineutrino (a neutral, nearly massless particle, written $\bar{\nu}_e$):</p>
+$${}^{A}_{Z}X \rightarrow {}^{A}_{Z+1}Y + e^- + \bar{\nu}_e$$
+<p>The electron is <em>created</em> during the decay; it was not previously inside the nucleus. The process typically occurs in nuclei with too many neutrons for stability.</p>
+<p>The familiar conservation rules still apply:</p>
+<li><strong>Mass number:</strong> $A$ is unchanged.</li>
+<li><strong>Charge:</strong> $Z = (Z+1) + (-1)$.</li>
+<p>The energy released, $E$, follows from mass–energy equivalence. Using <em>atomic</em> masses $M$,</p>
+$$E = \left[M(X) - M(Y)\right]c^2$$
+<p>No separate electron mass appears: the daughter atom's extra orbital electron accounts for the emitted one. (This neglects tiny electron binding energy differences and the antineutrino mass.) The decay can occur spontaneously only if $E>0$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the energy released in the decay of carbon-14, given $M({}^{14}\text{C}) = 14.003242\ \text{u}$, $M({}^{14}\text{N}) = 14.003074\ \text{u}$, and $1\ \text{u} = 931.5\ \text{MeV}/c^2$.</p>
+<p>The daughter has $Z = 7$, so it is nitrogen:</p>
+$${}^{14}_{6}\text{C} \rightarrow {}^{14}_{7}\text{N} + e^- + \bar{\nu}_e$$
+$$E = (14.003242 - 14.003074)(931.5\ \text{MeV}) \approx 0.156\ \text{MeV}$$
+<p>Since $E>0$, the decay is allowed.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Phosphorus-32 $(M = 31.973908\ \text{u})$ decays to sulfur-32 $(M = 31.972071\ \text{u})$. In one event, the electron has $0.70\ \text{MeV}$ of kinetic energy. How much energy does the antineutrino carry?</p>
+<p><strong>Step 1: Find the total energy released.</strong></p>
+$$E = (31.973908 - 31.972071)(931.5\ \text{MeV}) \approx 1.71\ \text{MeV}$$
+<p><strong>Step 2: Share the energy.</strong> The sulfur nucleus is so massive that its recoil energy is negligible, so</p>
+$$E \approx K_e + E_{\bar{\nu}}$$
+$$E_{\bar{\nu}} \approx 1.71 - 0.70 = 1.01\ \text{MeV}$$
+<p><strong>Interpretation:</strong> Because three bodies share the energy, the electron's kinetic energy $K_e$ can take any value from $0$ to about $1.71\ \text{MeV}$. A two-body decay would instead give every electron the same energy. The observed continuous range of electron energies led Wolfgang Pauli to propose this unseen neutral particle in 1930.</p>
+<p><strong>Problem-solving check:</strong> First balance $A$ and $Z$, then calculate $E$, and finally divide the energy among the products. An electron kinetic energy greater than $E$ signals an error.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

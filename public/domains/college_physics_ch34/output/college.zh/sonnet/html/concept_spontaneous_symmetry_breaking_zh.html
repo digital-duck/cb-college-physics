@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spontaneous Symmetry Breaking | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spontaneous-symmetry-breaking">Spontaneous Symmetry Breaking</h2>
+<p><strong>定义。</strong> 当物理系统的运动定律（拉格朗日量）具有某种对称性，而它的最低能量态（真空）却不具有该对称性时，称为<strong>自发对称性破缺</strong>。以复标量场 $\phi$ 为例：</p>
+$$V(\phi)=-\mu^2|\phi|^2+\lambda|\phi|^4,\qquad \lambda>0$$
+<p>$V$ 在相位旋转 $\phi\to e^{i\alpha}\phi$ 下不变。若 $\mu^2<0$，唯一的最小值在 $\phi=0$，真空保持对称。若 $\mu^2>0$，$\phi=0$ 变成极大值，最小值构成一个圆（“墨西哥帽”的帽檐）。系统必须停在圆上某一点，对称性由此被“选择”打破。</p>
+<p>早期宇宙中，高温给 $\mu^2$ 项附加了热修正，有效势近似为</p>
+$$V_{\text{eff}}(\phi,T)=(cT^2-\mu^2)|\phi|^2+\lambda|\phi|^4,\qquad c>0$$
+<p>宇宙冷却到临界温度以下时，对称真空失稳，发生相变。在电弱相变中（约 $160\ \text{GeV}$，大爆炸后约 $10^{-11}$ 秒），希格斯场获得非零真空值，电磁力与弱力从此表现为两种不同的力。</p>
+<p><strong>例题。</strong> 设 $\mu^2>0$，求 $T=0$ 时的真空值。</p>
+<p>令 $r=|\phi|\ge 0$，则 $V=-\mu^2r^2+\lambda r^4$。求导得</p>
+$$V'(r)=2r(2\lambda r^2-\mu^2)=0$$
+<p>解为 $r=0$ 或 $r=v=\mu/\sqrt{2\lambda}$。由 $V''(r)=-2\mu^2+12\lambda r^2$ 可知：$V''(0)<0$，为极大值；$V''(v)=4\mu^2>0$，为极小值。因此真空是圆 $\phi=ve^{i\theta}$，$\theta$ 任意。</p>
+<p><strong>解题应用。</strong> 对上述有效势，求临界温度 $T_c$ 及 $T<T_c$ 时的真空值 $v(T)$。</p>
+<p><em>思路：</em> 相变发生在 $|\phi|^2$ 的系数变号处。</p>
+$$cT_c^2-\mu^2=0\ \Rightarrow\ T_c=\frac{\mu}{\sqrt{c}}$$
+<p>当 $T<T_c$ 时，仿照例题，将 $\mu^2$ 换成 $\mu^2-cT^2$：</p>
+$$v(T)=\sqrt{\frac{\mu^2-cT^2}{2\lambda}}=v(0)\sqrt{1-\frac{T^2}{T_c^2}}$$
+<p>例如 $T=0.6\,T_c$ 时，$v=0.8\,v(0)$。$v(T)$ 从零连续增长，在此简化模型中属于<strong>二级相变</strong>。</p>
+<p><strong>进一步思考。</strong> 沿帽檐方向移动不耗能量，对应一个无质量模式（戈德斯通定理：整体连续对称性自发破缺时，必出现无质量玻色子）。若对称性是规范对称性，该模式会被规范场“吸收”，使规范玻色子获得质量。这就是希格斯机制，也是 $W^\pm$、$Z$ 玻色子有质量而光子无质量的原因。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

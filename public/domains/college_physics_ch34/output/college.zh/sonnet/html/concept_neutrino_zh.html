@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neutrino | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="neutrino">Neutrino</h2>
+<p><strong>定义。</strong> 中微子（neutrino, $\nu$）是不带电、自旋为 $\tfrac12$、质量极小的费米子，属于轻子。它不参与强相互作用和电磁相互作用，只参与弱相互作用和引力；在粒子尺度上引力可忽略。中微子有三种“味”：$\nu_e,\ \nu_\mu,\ \nu_\tau$。中微子振荡实验表明，它们的质量并不全为零。</p>
+<p>在 $\beta^-$ 衰变中放出的是<strong>反</strong>电子中微子：</p>
+$$n \to p + e^- + \bar{\nu}_e$$
+<p>它的存在可由守恒定律推知。假如末态只有 $p$ 和 $e^-$，那么对静止中子而言，两体衰变的能量和动量守恒会要求电子能量为<strong>唯一确定值</strong>。实验测得的却是连续能谱，因此必定有第三个粒子带走了部分能量和动量。泡利于1930年据此提出了中微子假说。</p>
+<p><strong>例题。</strong> 已知 $m_nc^2=939.565\ \text{MeV}$，$m_pc^2=938.272\ \text{MeV}$，$m_ec^2=0.511\ \text{MeV}$。静止中子衰变后，若电子动能 $K_e=0.300\ \text{MeV}$，求反中微子的能量。</p>
+<p>衰变释放的总动能为</p>
+$$Q=(m_n-m_p-m_e)c^2=0.782\ \text{MeV}$$
+<p>（中微子质量可忽略。）质子很重，反冲动能不到 $1\ \text{keV}$，也可忽略，所以</p>
+$$E_{\bar\nu}\approx Q-K_e=0.482\ \text{MeV}$$
+<p>由此可见，$K_e$ 可在约 $0$ 到 $Q$ 之间连续取值，这正对应观测到的连续能谱。</p>
+<p><strong>解题应用：中微子为何难以探测？</strong> 粒子在介质中的平均自由程为</p>
+$$\lambda=\frac{1}{n\sigma}$$
+<p>其中 $n$ 为靶粒子数密度，$\sigma$ 为相互作用截面。取 MeV 量级中微子的截面数量级 $\sigma\approx10^{-43}\ \text{cm}^2$，估算它在铅（密度 $11.34\ \text{g/cm}^3$）中的 $\lambda$。</p>
+<p>把每个核子当作一个靶：</p>
+$$n\approx 11.34\times6.02\times10^{23}\approx6.8\times10^{24}\ \text{cm}^{-3}$$
+$$\lambda\approx\frac{1}{(6.8\times10^{24})(10^{-43})}\approx1.5\times10^{18}\ \text{cm}\approx1.6\ \text{光年}$$
+<p>对厚度 $L\ll\lambda$ 的探测器，单个中微子发生反应的概率为 $P\approx L/\lambda$。即使 $L=10\ \text{m}$，按同一数密度估算，也只有 $P\approx7\times10^{-16}$。因此实验必须同时利用<strong>极强的中微子源</strong>（如核反应堆）和<strong>巨大的靶体积</strong>：事件数等于入射中微子数乘以 $P$，单个概率虽小，足够多的中微子仍能产生可测量的信号。</p>
+<p><strong>自测：</strong> 若要在上述 $10\ \text{m}$ 铅靶中平均记录到 $1$ 次反应，需要约多少个中微子入射？（答案：$1/P\approx1.5\times10^{15}$ 个。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

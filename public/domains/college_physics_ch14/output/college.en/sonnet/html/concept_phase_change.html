@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase Change | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="phase-change">Phase Change</h2>
+<p><strong>Definition.</strong> A <em>phase change</em> is a transition of matter among solid, liquid and gas, driven by changes in temperature or pressure: melting/freezing (solid ↔ liquid), vaporization/condensation (liquid ↔ gas), and sublimation/deposition (solid ↔ gas).</p>
+<p>At constant pressure, a pure substance changes phase at a fixed temperature. Added heat does not raise that temperature; it goes into overcoming intermolecular attractions. The heat required is</p>
+$$Q = mL,$$
+<p>where $m$ is mass and $L$ is the <strong>latent heat</strong> ($L_f$ for fusion, $L_v$ for vaporization). Within a single phase, heat changes temperature instead:</p>
+$$Q = mc\,\Delta T,$$
+<p>where $c$ is the specific heat of that phase.</p>
+<pre class="mermaid">flowchart LR
+    S[Solid] -->|melting| L[Liquid]
+    L -->|freezing| S
+    L -->|vaporization| G[Gas]
+    G -->|condensation| L
+    S -->|sublimation| G
+    G -->|deposition| S</pre>
+<p><em>The six transitions among the three phases. Rightward changes (melting, vaporization, sublimation) absorb heat; their reverses release it.</em></p>
+<p><strong>Worked example.</strong> How much heat turns $0.200\ \text{kg}$ of ice at $-10\,^\circ\text{C}$ into water at $20\,^\circ\text{C}$ at 1 atm? Use $c_{ice} = 2100$ and $c_w = 4186\ \text{J/(kg·K)}$, and $L_f = 3.34\times10^5\ \text{J/kg}$.</p>
+<p>Split the path into stages:</p>
+<li>Warm the ice to $0\,^\circ\text{C}$: $Q_1 = (0.200)(2100)(10) = 4.20\ \text{kJ}$</li>
+<li>Melt it: $Q_2 = (0.200)(3.34\times10^5) = 66.8\ \text{kJ}$</li>
+<li>Warm the water: $Q_3 = (0.200)(4186)(20) = 16.7\ \text{kJ}$</li>
+<p>The total is $Q \approx 87.7\ \text{kJ}$. Melting accounts for about three quarters of it.</p>
+<p><strong>Problem-solving application.</strong> Drop $0.050\ \text{kg}$ of ice at $0\,^\circ\text{C}$ into $0.200\ \text{kg}$ of water at $25\,^\circ\text{C}$ in an insulated cup. What is the final state?</p>
+<p>Do not assume all the ice melts; test it first.</p>
+<li>Heat needed to melt all the ice: $(0.050)(3.34\times10^5) = 16.7\ \text{kJ}$</li>
+<li>Heat available from cooling the water to $0\,^\circ\text{C}$: $(0.200)(4186)(25) = 20.9\ \text{kJ}$</li>
+<p>Since $20.9 > 16.7$, all the ice melts. Energy conservation then gives</p>
+$$16{,}700 + (0.050)(4186)T_f = (0.200)(4186)(25 - T_f),$$
+<p>so $T_f \approx 4.0\,^\circ\text{C}$.</p>
+<p>Had the available heat been smaller than $16.7\ \text{kJ}$, the final temperature would be $0\,^\circ\text{C}$, with melted mass $Q_{\text{available}}/L_f$.</p>
+<p><strong>Pressure matters too.</strong> Lowering the pressure lowers the boiling point, so water boils below $100\,^\circ\text{C}$ at high altitude. Before applying a tabulated transition temperature, check the pressure.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

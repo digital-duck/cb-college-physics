@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joules Law | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="joules-law">Joules Law</h2>
+<p><strong>定义。</strong> 电流通过电阻时，电能转化为内能，这称为<strong>焦耳热效应</strong>。电荷 $dq$ 经过电压降 $V$ 时释放能量 $dU = V\,dq$。由于 $I = dq/dt$，功率为</p>
+$$P=\frac{dU}{dt}=VI$$
+<p>此式适用于任何二端元件（直流或瞬时值）。若元件是满足欧姆定律 $V=IR$ 的电阻，代入可得</p>
+$$P = I^2R = \frac{V^2}{R}$$
+<p>其中 $V$ 必须是<strong>该电阻两端</strong>的电压。在时间 $t_1$ 到 $t_2$ 内产生的热量为</p>
+$$Q=\int_{t_1}^{t_2} I(t)^2R\,dt$$
+<p>当 $I$ 和 $R$ 恒定时，简化为 $Q=I^2Rt$。</p>
+<p><strong>例题。</strong> 将 $4\,\Omega$ 电阻接在 $12\,\text{V}$ 理想电源上，求功率和 5 分钟内产生的热量。</p>
+$$I=\frac{V}{R}=3\,\text{A},\qquad P=I^2R=36\,\text{W}$$
+$$Q=Pt=36\times 300=1.08\times10^4\,\text{J}$$
+<p>可用 $V^2/R = 144/4 = 36\,\text{W}$ 验算。</p>
+<p><strong>解题应用：为什么要高压输电？</strong> 电站需输送 $P_0=100\,\text{kW}$ 的功率，输电线总电阻 $r=2\,\Omega$。比较送电端电压为 $2\,\text{kV}$ 和 $20\,\text{kV}$ 时的线路损耗。</p>
+<p><em>思路：</em> 输电线与负载串联，先由送电功率求电流 $I=P_0/V$，再用 $P_\text{损}=I^2r$。</p>
+<p>| 送电电压 | 电流 | 线路损耗 | 损耗比例 | |---|---|---|---| | $2\,\text{kV}$ | $50\,\text{A}$ | $5000\,\text{W}$ | $5\%$ | | $20\,\text{kV}$ | $5\,\text{A}$ | $50\,\text{W}$ | $0.05\%$ |</p>
+<p>电压提高到 10 倍，损耗降为原来的 $1/100$。</p>
+<p><em>常见错误：</em> 写成 $P_\text{损}=V^2/r$。这里的 $2\,\text{kV}$ 是送电端电压，并非输电线两端的电压。线路实际压降是 $Ir=100\,\text{V}$，因此正确结果为 $100^2/2=5000\,\text{W}$。</p>
+<p><strong>选公式的方法。</strong> 串联电路中各电阻<strong>电流相同</strong>，用 $P=I^2R$，可知电阻越大，功率越大。并联电路中各电阻<strong>电压相同</strong>，用 $P=V^2/R$，可知电阻越小，功率越大。</p>
+<p><strong>练习。</strong> 将 $3\,\Omega$ 与 $6\,\Omega$ 电阻接到 $18\,\text{V}$ 理想电源上，分别求串联和并联时各电阻的功率。（答案：串联时为 $12\,\text{W}$、$24\,\text{W}$；并联时为 $108\,\text{W}$、$54\,\text{W}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grounding | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="grounding">Grounding</h2>
+<p><strong>接地（grounding）</strong>是指用导电路径把导体与地球相连，使电荷可以在两者之间自由流动。静电平衡时，相连的导体电势相等。地球极大，得失少量电荷时电势几乎不变，因此通常取为电势零点：</p>
+$$V_{\text{导体}} = V_{\text{地}} = 0$$
+<p><strong>为什么地球能“吸走”电荷？</strong> 把半径 $R$、带电 $Q$ 的导体球用长导线接到地球（视为半径 $R_E$ 的导体球，并忽略两球间的相互感应）。电势相等要求</p>
+$$\frac{kq_{\text{球}}}{R}=\frac{kq_E}{R_E},\qquad q_{\text{球}}+q_E=Q$$
+<p>解得</p>
+$$q_{\text{球}} = Q\,\frac{R}{R+R_E}$$
+<p>取 $R=0.10\ \text{m}$、$R_E=6.4\times10^6\ \text{m}$，球上仅剩约 $1.6\times10^{-8}\,Q$，几乎为零。</p>
+<p>注意：<strong>接地意味着电势为零，不一定意味着电荷为零。</strong> 若附近有其他电荷，接地导体会保留感应电荷。</p>
+<h3 id="例题">例题</h3>
+<p>半径 $R=0.10\ \text{m}$ 的接地导体球，球心与点电荷 $q=+6.0\ \text{nC}$ 相距 $d=0.30\ \text{m}$。求球上的感应电荷 $q'$。</p>
+<p><strong>解：</strong> 导体内各点电势相等，故球心电势为零。感应电荷都分布在球面上，到球心的距离均为 $R$，因此</p>
+$$V_{\text{心}}=\frac{kq}{d}+\frac{kq'}{R}=0$$
+$$q'=-q\,\frac{R}{d}=-2.0\ \text{nC}$$
+<p>负电荷从大地流入球体。</p>
+<h3 id="解题应用-感应起电">解题应用：感应起电</h3>
+<p>接上题，<strong>先断开接地线，再移走</strong> $q$。球已被绝缘，$-2.0\ \text{nC}$ 无法离开，并在球面上重新均匀分布。球的电势为</p>
+$$V=\frac{kq'}{R}=\frac{(9.0\times10^9)(-2.0\times10^{-9})}{0.10}=-180\ \text{V}$$
+<pre class="mermaid">flowchart LR
+    A["中性绝缘导体球"] --> B["移近正电荷"]
+    B --> C["接地：电子从大地流入"]
+    C --> D["断开接地线"]
+    D --> E["移走正电荷"]
+    E --> F["球带净负电"]</pre>
+<p><em>感应起电的操作顺序：必须先断开接地线，再移走外部电荷。</em></p>
+<p>若顺序颠倒，先移走 $q$ 而保持接地，感应电荷会流回大地，球最终不带电。</p>
+<p><strong>解题步骤：</strong></p>
+<li>判断导体此刻是否接地。</li>
+<li>若接地，令 $V=0$，电荷量作为未知数。</li>
+<li>若绝缘，令总电荷守恒，电势作为未知数。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

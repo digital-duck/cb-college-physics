@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electron Configuration | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electron-configuration">Electron Configuration</h2>
+<p>An <strong>electron configuration</strong> describes how an atom's electrons are distributed among its orbitals. In subshell notation such as $2p^4$, the number $2$ is the energy level (shell), the letter $p$ is the subshell type, and the superscript $4$ is the number of electrons in that subshell. The $s$, $p$, $d$ and $f$ subshells hold at most 2, 6, 10 and 14 electrons.</p>
+<p>Three rules determine the lowest-energy (ground-state) arrangement:</p>
+<li><strong>Aufbau principle:</strong> fill lower-energy subshells first, in the order $1s, 2s, 2p, 3s, 3p, 4s, 3d, 4p, 5s, \ldots$</li>
+<li><strong>Pauli exclusion principle:</strong> an orbital holds at most two electrons, with opposite spins.</li>
+<li><strong>Hund's rule:</strong> within a subshell, electrons occupy separate orbitals with parallel spins before pairing.</li>
+<h3 id="worked-example-iron">Worked Example: Iron</h3>
+<p>A neutral iron atom ($Z = 26$) has 26 electrons. Filling in order gives:</p>
+$$1s^2\,2s^2\,2p^6\,3s^2\,3p^6\,4s^2\,3d^6$$
+<p>The first 18 electrons match argon, so the shorthand is $[\text{Ar}]\,3d^6\,4s^2$.</p>
+<p>To count unpaired electrons, place the six $3d$ electrons into five orbitals. The first five go in singly, and the sixth pairs with one of them. Iron therefore has <strong>4 unpaired electrons</strong> and is attracted to a magnetic field (paramagnetic).</p>
+<h3 id="problem-solving-application-ions">Problem-Solving Application: Ions</h3>
+<p><strong>Problem:</strong> Which ion has more unpaired electrons, $\text{Fe}^{2+}$ or $\text{Fe}^{3+}$?</p>
+<p><strong>Strategy:</strong> Write the neutral atom first, then remove electrons from the highest shell number first. For transition metals, $4s$ electrons leave <strong>before</strong> $3d$ electrons, even though $4s$ filled first.</p>
+<li>Neutral Fe: $[\text{Ar}]\,3d^6\,4s^2$</li>
+<li>$\text{Fe}^{2+}$: remove both $4s$ electrons, giving $[\text{Ar}]\,3d^6$, with 4 unpaired electrons.</li>
+<li>$\text{Fe}^{3+}$: remove one more from $3d$, giving $[\text{Ar}]\,3d^5$, with 5 unpaired electrons.</li>
+<p><strong>Answer:</strong> $\text{Fe}^{3+}$ has more. Its half-filled $3d$ subshell also helps explain why $\text{Fe}^{2+}$ is readily oxidized to $\text{Fe}^{3+}$.</p>
+<p><strong>Watch for exceptions.</strong> Chromium is $[\text{Ar}]\,3d^5\,4s^1$ and copper is $[\text{Ar}]\,3d^{10}\,4s^1$. Half-filled and filled $d$ subshells provide extra stability when $3d$ and $4s$ energies are close.</p>
+<p><strong>Check your work:</strong> the superscripts, plus any noble-gas core, must add up to $Z$ minus the ion's charge. For $\text{Fe}^{3+}$, $18 + 5 = 23 = 26 - 3$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

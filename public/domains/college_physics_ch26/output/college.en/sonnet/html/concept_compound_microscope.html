@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compound Microscope | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="compound-microscope">Compound Microscope</h2>
+<p>A <strong>compound microscope</strong> magnifies in two stages using two converging lenses. The specimen sits just beyond the focal point of the short-focal-length <strong>objective</strong>, which forms an enlarged, inverted, real image inside the tube. The <strong>eyepiece</strong> then acts as a magnifying glass: with that intermediate image at its focal point, it produces a virtual image at infinity that a relaxed eye can view.</p>
+<p>The total magnification is the product of the two stages:</p>
+$$M = m_o M_e = \left(-\frac{d_i}{d_o}\right)\left(\frac{N}{f_e}\right)$$
+<p>Here $d_o$ and $d_i$ are the objective's object and image distances, $f_e$ is the eyepiece focal length, and $N \approx 250$ mm is the standard near-point distance. The objective obeys the thin-lens equation, $1/f_o = 1/d_o + 1/d_i$.</p>
+<p>If $L$ is the <strong>tube length</strong>, measured between the inner focal points of the two lenses, then $d_i = f_o + L$, and the lens equation gives</p>
+$$M = -\frac{L}{f_o}\cdot\frac{N}{f_e}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A microscope has $f_o = 4.0$ mm and $f_e = 25$ mm. The specimen is 4.1 mm from the objective. Find the total magnification and the lens separation.</p>
+<li><strong>Intermediate image:</strong> $\dfrac{1}{d_i} = \dfrac{1}{4.0} - \dfrac{1}{4.1} = \dfrac{1}{164}$, so $d_i = 164$ mm.</li>
+<li><strong>Objective:</strong> $m_o = -164/4.1 = -40$.</li>
+<li><strong>Eyepiece:</strong> $M_e = 250/25 = 10$.</li>
+<li><strong>Total:</strong> $M = (-40)(10) = -400$. The negative sign means the image is inverted.</li>
+<li><strong>Separation:</strong> $d_i + f_e = 164 + 25 = 189$ mm.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Redesign this microscope to give $M = -600$ using the same two lenses. Where must the lenses and specimen be?</strong></p>
+<p>With both focal lengths fixed, the tube length is the quantity to change. Work backward from the target magnification.</p>
+<li><strong>Tube length:</strong> $-600 = -\dfrac{L}{4.0}(10)$, so $L = 240$ mm.</li>
+<li><strong>Image distance:</strong> $d_i = f_o + L = 4.0 + 240 = 244$ mm.</li>
+<li><strong>Specimen position:</strong> $\dfrac{1}{d_o} = \dfrac{1}{4.0} - \dfrac{1}{244}$, so $d_o \approx 4.067$ mm.</li>
+<li><strong>Lens separation:</strong> $d_i + f_e = 244 + 25 = 269$ mm.</li>
+<p><strong>Check:</strong> $m_o = -244/4.067 \approx -60$, and $(-60)(10) = -600$, as required.</p>
+<p>The tube must be 80 mm longer, while the specimen moves only about 0.033 mm closer to the objective. This contrast shows why focusing a microscope requires fine mechanical control: a tiny change in $d_o$ produces a large change in where the intermediate image forms.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

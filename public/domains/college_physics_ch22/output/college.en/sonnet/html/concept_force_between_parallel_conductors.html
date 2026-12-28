@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Force Between Parallel Conductors | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="force-between-parallel-conductors">Force Between Parallel Conductors</h2>
+<p>Two long, straight, parallel wires carrying steady currents $I_1$ and $I_2$, separated by distance $d$ in vacuum (or, to good approximation, air), exert on each other a force per unit length</p>
+$$\frac{F}{\ell}=\frac{\mu_0 I_1 I_2}{2\pi d},\qquad \mu_0\approx 4\pi\times10^{-7}\ \text{T·m/A}$$
+<p>Currents in the <strong>same</strong> direction <strong>attract</strong>; currents in <strong>opposite</strong> directions <strong>repel</strong>.</p>
+<p>The result follows in two steps. By Ampère's law, wire 1 produces a field circling it, with magnitude $B_1=\mu_0 I_1/(2\pi d)$ at wire 2. A length $\ell$ of wire 2 then feels $\vec F = I_2\,\vec\ell\times\vec B_1$. Since $\vec\ell \perp \vec B_1$, the magnitude is $F=I_2\ell B_1$. The right-hand rule gives the direction. By Newton's third law, wire 1 feels an equal and opposite force, even if $I_1\neq I_2$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Two power cables $5.0\ \text{cm}$ apart each carry $200\ \text{A}$ in opposite directions. Find the force on a $3.0\ \text{m}$ span.</p>
+$$\frac{F}{\ell}=\frac{(4\pi\times10^{-7})(200)(200)}{2\pi(0.050)}=0.16\ \text{N/m}$$
+$$F=(0.16)(3.0)=0.48\ \text{N}$$
+<p>The currents are opposite, so the cables <strong>repel</strong>. During a short circuit at $20{,}000\ \text{A}$, the force grows by a factor of $100^2$, to $4800\ \text{N}$. This is why high-current conductors need strong bracing.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> Long wires A and B are fixed $12\ \text{cm}$ apart, carrying $6.0\ \text{A}$ and $3.0\ \text{A}$ in the same direction. Where can a third parallel wire C, in the same plane, experience zero net force?</p>
+<p><strong>Strategy.</strong> The force on C vanishes where the net magnetic field of A and B is zero, whatever C's current.</p>
+<li><strong>Choose the region.</strong> Between A and B, their fields point in opposite directions and can cancel. Outside the pair, the fields point the same way and cannot.</li>
+<li><strong>Set magnitudes equal</strong>, with $x$ the distance from A:</li>
+$$\frac{\mu_0(6.0)}{2\pi x}=\frac{\mu_0(3.0)}{2\pi(12-x)}$$
+<li><strong>Solve:</strong> $6(12-x)=3x$, so $x=8.0\ \text{cm}$.</li>
+<p><strong>Check.</strong> The balance point lies closer to the weaker current, as it should.</p>
+<p><strong>Extend it.</strong> Is the equilibrium stable? Suppose C's current is parallel to the others, so both attract it. Nudging C toward A strengthens A's pull and weakens B's, so C moves farther away: unstable. Reversing C's current makes both forces repulsive, and C is then pushed back: stable for displacements within the plane along the line joining A and B.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

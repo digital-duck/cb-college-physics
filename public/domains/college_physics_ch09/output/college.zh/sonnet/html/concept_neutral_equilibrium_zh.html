@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neutral Equilibrium | College Physics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="neutral-equilibrium-随遇平衡">Neutral Equilibrium（随遇平衡）</h2>
+<p><strong>定义</strong>：系统处于平衡状态，受到微小位移后，在新位置<strong>仍然平衡</strong>，既没有返回原位置的趋势，也没有进一步远离的趋势，这种平衡称为随遇平衡。</p>
+<p>对于一个自由度的保守系统，设势能为 $U(q)$，广义力为 $Q=-\dfrac{dU}{dq}$。随遇平衡要求在 $q_0$ 的某个邻域内处处有 $Q=0$，即</p>
+$$U(q)=\text{常数},\qquad |q-q_0|<\delta$$
+<p>注意：仅有 $U'(q_0)=U''(q_0)=0$ <strong>并不足够</strong>。例如 $U=q^4$ 在原点是稳定平衡，$U=-q^4$ 则是不稳定平衡。</p>
+<p>另外，“随遇平衡”不代表物体一定静止：若给它一个微小初速度且没有摩擦，它会持续运动、逐渐远离原位置。</p>
+<h3 id="例题-圆柱体放在水平面上">例题：圆柱体放在水平面上</h3>
+<p>半径为 $R$、质量为 $m$ 的圆柱体，质心到几何轴的距离为 $d$。设 $\theta$ 为从“质心位于最低处”起转过的角度，则</p>
+$$U(\theta)=mg(R-d\cos\theta),\qquad U'(\theta)=mgd\sin\theta$$
+<li>若 $d=0$（均匀圆柱）：$U=mgR$ 为常数，任意角度都平衡，属于<strong>随遇平衡</strong>。</li>
+<li>若 $d>0$：只有 $\theta=0$（稳定）和 $\theta=\pi$（不稳定）两个平衡位置。</li>
+<h3 id="解题应用-设计一盏-停在哪都行-的台灯臂">解题应用：设计一盏“停在哪都行”的台灯臂</h3>
+<p><strong>问题</strong>：长 $L$、质量 $m$ 的均匀杆，下端铰接于 $O$。一根弹簧连接杆的上端与 $O$ 正上方高 $h$ 处的固定点。弹簧为理想零原长弹簧（弹力大小等于 $k$ 乘以弹簧总长）。$k$ 取何值时，杆可停在任意角度？</p>
+<p><strong>第一步：写出总势能。</strong> 设杆与竖直向上方向的夹角为 $\theta$。由余弦定理，弹簧长度满足 $s^2=L^2+h^2-2Lh\cos\theta$，故</p>
+$$U=mg\frac{L}{2}\cos\theta+\frac12ks^2=\frac{k}{2}(L^2+h^2)+L\left(\frac{mg}{2}-kh\right)\cos\theta$$
+<p><strong>第二步：令势能与 $\theta$ 无关。</strong> $\cos\theta$ 的系数必须为零：</p>
+$$\boxed{k=\frac{mg}{2h}}$$
+<p><strong>第三步：检验偏差的影响。</strong> 若 $k>\dfrac{mg}{2h}$，$\theta=0$ 处势能极小，杆会趋向竖直向上；若 $k<\dfrac{mg}{2h}$，该处势能极大，杆稍有偏离就会倒下。可见随遇平衡是稳定与不稳定之间的<strong>临界情形</strong>，实际装置通常依靠少量摩擦来容忍参数误差。</p>
+<p><strong>解题要诀</strong>：选取坐标 → 写出 $U(q)$ → 要求 $U(q)$ 对一段连续的 $q$ 值恒为常数 → 解出参数条件。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch9: Statics and Torque (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

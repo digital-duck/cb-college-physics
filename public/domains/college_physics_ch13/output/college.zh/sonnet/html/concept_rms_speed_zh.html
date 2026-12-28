@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rms Speed | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="方均根速率">方均根速率</h2>
+<h3 id="定义">定义</h3>
+<p>气体分子朝各个方向运动，速度矢量的平均值为零，无法反映运动的剧烈程度。因此我们先将速率平方，再取平均，最后开方，得到<strong>方均根速率</strong>：</p>
+$$v_{\text{rms}}=\sqrt{\langle v^2\rangle}=\sqrt{\frac{3kT}{m}}=\sqrt{\frac{3RT}{M}}$$
+<p>其中 $k$ 为玻尔兹曼常量，$T$ 为热力学温度（开尔文），$m$ 为单个分子质量，$M$ 为摩尔质量（kg/mol）。</p>
+<p><strong>推导要点（理想气体）：</strong> 分子与器壁做弹性碰撞，对所有分子的动量传递求平均，可得 $PV=Nm\langle v_x^2\rangle$。由各向同性知 $\langle v_x^2\rangle=\tfrac13\langle v^2\rangle$。再与 $PV=NkT$ 比较，即得 $\langle v^2\rangle=3kT/m$。等价地，</p>
+$$\tfrac12 m\langle v^2\rangle=\tfrac32 kT$$
+<p>即温度直接度量分子的平均平动动能。</p>
+<h3 id="例题">例题</h3>
+<p><strong>求 300 K 时氮气分子的方均根速率。</strong></p>
+<p>氮气的 $M=0.028\ \text{kg/mol}$（注意不能直接代入 28），因此</p>
+$$v_{\text{rms}}=\sqrt{\frac{3(8.314)(300)}{0.028}}\approx 517\ \text{m/s}$$
+<p>这与空气中的声速（约 347 m/s）同一数量级。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 氧气需加热到多高温度，其分子的方均根速率才能等于 300 K 时的氢气分子？</p>
+<p><strong>思路：</strong> 不必先算出速率。两者 $v_{\text{rms}}$ 相等，意味着 $T/M$ 相等：</p>
+$$\frac{T_{\text{O}_2}}{32}=\frac{300}{2.0}\quad\Rightarrow\quad T_{\text{O}_2}=4800\ \text{K}$$
+<p>（实际上，在如此高温下部分氧分子会解离，这一结果只是理想模型的预测。）</p>
+<p><strong>比例法则：</strong> $v_{\text{rms}}\propto\sqrt{T/M}$。所以温度加倍，速率只增至 $\sqrt2$ 倍；同温下，氢气的速率是氧气的 4 倍。</p>
+<p><strong>常见误区：</strong></p>
+<li>把摄氏温度代入公式。</li>
+<li>混淆 $m$ 与 $M$：$m$ 要配 $k$，$M$ 要配 $R$。</li>
+<li>把 $v_{\text{rms}}$ 当作平均速率。在麦克斯韦分布中，最概然速率、平均速率与方均根速率之比为 $\sqrt2:\sqrt{8/\pi}:\sqrt3$，方均根速率最大。</li>
+<p><strong>自测：</strong> 要使某气体的 $v_{\text{rms}}$ 变为原来的 3 倍，热力学温度应变为原来的几倍？（答案：9 倍）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

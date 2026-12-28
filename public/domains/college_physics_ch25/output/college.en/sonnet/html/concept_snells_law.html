@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Snells Law | College Physics Ch25</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="snells-law">Snells Law</h2>
+<p>When light crosses the boundary between two transparent media, its speed changes, and a ray striking at an angle bends. <strong>Snell's law</strong> states that</p>
+$$n_1 \sin\theta_1 = n_2 \sin\theta_2$$
+<p>Here $n = c/v$ is a medium's <strong>refractive index</strong> ($c$ is the speed of light in vacuum, $v$ its speed in the medium). Both angles are measured from the <strong>normal</strong>, the line perpendicular to the boundary. Light entering a higher-index medium bends toward the normal; light entering a lower-index medium bends away.</p>
+<h3 id="why-it-holds">Why it holds</h3>
+<p><strong>Fermat's principle</strong> says that here, light takes the path of least travel time. Let a ray go from a point a height $a$ above a flat boundary to a point a depth $b$ below it, with horizontal separation $d$. If it crosses at horizontal position $x$, the travel time is</p>
+$$t(x) = \frac{n_1}{c}\sqrt{a^2 + x^2} + \frac{n_2}{c}\sqrt{b^2 + (d-x)^2}$$
+<p>Setting the derivative to zero gives</p>
+$$\frac{dt}{dx} = \frac{n_1}{c}\cdot\frac{x}{\sqrt{a^2+x^2}} - \frac{n_2}{c}\cdot\frac{d-x}{\sqrt{b^2+(d-x)^2}} = 0$$
+<p>The two fractions containing $x$ are $\sin\theta_1$ and $\sin\theta_2$, which yields Snell's law. Since $t''(x) > 0$, this path is a minimum.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A ray in air $(n_1 = 1.00)$ strikes water $(n_2 = 1.33)$ at $45.0^\circ$. Then</p>
+$$\sin\theta_2 = \frac{1.00 \sin 45.0^\circ}{1.33} = 0.532 \quad\Rightarrow\quad \theta_2 = 32.1^\circ$$
+<p>The ray bends toward the normal, as expected.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A small lamp sits $2.00\ \text{m}$ below the surface of a still pool. What is the radius of the circle of surface through which its light escapes?</p>
+<p><strong>Strategy:</strong> Going from water to air, light bends away from the normal. The edge of the circle occurs where the refracted ray skims the surface $(\theta_2 = 90^\circ)$. The corresponding incident angle is the <strong>critical angle</strong> $\theta_c$:</p>
+$$1.33 \sin\theta_c = 1.00 \sin 90^\circ \quad\Rightarrow\quad \theta_c = 48.8^\circ$$
+<p>At steeper angles from the normal, Snell's law would require $\sin\theta_2 > 1$, which is impossible. The light is then entirely reflected, called <strong>total internal reflection</strong>.</p>
+<p><strong>Geometry:</strong> The lamp's depth $h$ and the radius $r$ form a right triangle, so</p>
+$$r = h\tan\theta_c = (2.00\ \text{m})\tan 48.8^\circ = 2.28\ \text{m}$$
+<p><strong>Check your reasoning:</strong> A deeper lamp gives a proportionally wider circle, while a higher-index liquid gives a smaller $\theta_c$ and a narrower circle.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch25: Geometric Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

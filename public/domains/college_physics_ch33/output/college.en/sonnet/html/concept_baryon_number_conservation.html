@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baryon Number Conservation | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="baryon-number-conservation">Baryon Number Conservation</h2>
+<p><strong>Definition.</strong> Every particle carries a <strong>baryon number</strong> $B$: $+1$ for baryons (such as $p$, $n$, $\Lambda^0$), $-1$ for antibaryons, and $0$ for mesons, leptons and photons. In terms of quark content,</p>
+$$B = \tfrac{1}{3}\left(n_q - n_{\bar q}\right),$$
+<p>where $n_q$ and $n_{\bar q}$ count quarks and antiquarks. The conservation law states that for any observed reaction,</p>
+$$\sum_{\text{initial}} B_i = \sum_{\text{final}} B_f .$$
+<p>$B$ is additive, like electric charge. In quantum field theory, it follows via Noether's theorem from the invariance of the equations under a common phase change of all quark fields, $q \to e^{i\theta/3}q$. This symmetry is "accidental": the Standard Model's ingredients permit it without its being imposed. Subtle quantum effects called <em>sphalerons</em> can break it at extremely high temperatures, changing $B$ by multiples of 3, but no violation has ever been observed.</p>
+<p><strong>Worked example.</strong> What is the simplest way to create an antiproton $\bar p$ in a proton–proton collision?</p>
+<p>The reaction $p + p \to p + p + \bar p$ conserves neither charge nor baryon number. Adding one more proton fixes both:</p>
+$$p + p \to p + p + p + \bar p$$
+$$B:\; 1+1 = 1+1+1-1 = 2 \qquad Q:\; +2 = +2$$
+<p>The antiproton must be created along with a new baryon. For a stationary target, relativistic kinematics gives a minimum beam kinetic energy of $6m_pc^2 \approx 5.6$ GeV. The Bevatron accelerator was designed to reach this range, and antiprotons were discovered there in 1955.</p>
+<p><strong>Problem-solving application.</strong> Identify the unknown particle $X$ in</p>
+$$\pi^- + p \to K^0 + X .$$
+<p>This is a strong interaction, so apply each conserved quantity in turn:</p>
+<li><strong>Baryon number:</strong> $0 + 1 = 0 + B_X$, so $B_X = 1$.</li>
+<li><strong>Charge:</strong> $-1 + 1 = 0 + Q_X$, so $Q_X = 0$.</li>
+<li><strong>Strangeness:</strong> $0 + 0 = +1 + S_X$, so $S_X = -1$.</li>
+<p>$X$ is therefore a neutral baryon with one strange quark, such as $\Lambda^0$ (or, at higher energy, $\Sigma^0$).</p>
+<p><strong>Try the same test on proton decay.</strong> The process $p \to e^+ + \pi^0$ conserves charge and is energetically allowed, but $B$ changes from $1$ to $0$. Baryon number therefore forbids it. Some Grand Unified Theories predict that it happens very rarely. Experiments such as Super-Kamiokande have found no events, placing the lifetime for this decay channel above $10^{34}$ years.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

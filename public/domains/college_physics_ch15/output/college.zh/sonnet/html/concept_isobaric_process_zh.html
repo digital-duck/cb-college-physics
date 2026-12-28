@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Isobaric Process | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="isobaric-process">Isobaric Process</h2>
+<p><strong>等压过程</strong>是系统压强保持恒定的热力学过程。对准静态过程，气体<strong>对外</strong>做功为</p>
+$$W=\int_{V_i}^{V_f}P\,dV=P\,\Delta V$$
+<p>在 $P$–$V$ 图上，它是一条水平线，功就是线下矩形的面积。膨胀时 $W>0$，压缩时 $W<0$。</p>
+<p>热力学第一定律写作 $Q=\Delta U+W$。对理想气体，$P\Delta V=nR\Delta T$，$\Delta U=nC_V\Delta T$，因此</p>
+$$Q=n(C_V+R)\Delta T=nC_P\Delta T,\qquad C_P=C_V+R$$
+<p>$C_P>C_V$ 的原因是：等压加热时，气体除了升高内能，还要分出一部分热量用于膨胀做功。更一般地，定义焓 $H=U+PV$，则在只有体积功时，等压过程满足 $Q=\Delta H$。</p>
+<h3 id="例题">例题</h3>
+<p>$2.0\ \text{mol}$ 单原子理想气体在 $1.0\times10^5\ \text{Pa}$ 下从 $300\ \text{K}$ 加热到 $400\ \text{K}$。求 $W$、$\Delta U$ 和 $Q$。</p>
+<p><strong>解：</strong></p>
+<li>做功：$W=P\Delta V=nR\Delta T=2.0\times8.314\times100\approx1.66\times10^3\ \text{J}$</li>
+<li>内能变化：$\Delta U=\frac{3}{2}nR\Delta T\approx2.49\times10^3\ \text{J}$</li>
+<li>吸热：$Q=\Delta U+W\approx4.16\times10^3\ \text{J}$</li>
+<p>可见单原子气体等压吸收的热量中，$40\%$ 用于做功，$60\%$ 用于增加内能。</p>
+<h3 id="解题应用-活塞能升高多少">解题应用：活塞能升高多少？</h3>
+<p>竖直气缸内装有双原子理想气体（$C_P=\frac72R$），活塞质量 $m=20\ \text{kg}$，面积 $A=0.010\ \text{m}^2$，可无摩擦滑动。外界大气压 $P_0=1.013\times10^5\ \text{Pa}$。缓慢供热 $700\ \text{J}$，求活塞上升高度 $h$。</p>
+<p><strong>第一步：识别过程。</strong> 活塞缓慢移动，始终受力平衡，所以气体压强恒定：</p>
+$$P=P_0+\frac{mg}{A}\approx1.21\times10^5\ \text{Pa}$$
+<p><strong>第二步：分配热量。</strong></p>
+$$\frac{W}{Q}=\frac{nR\Delta T}{nC_P\Delta T}=\frac{2}{7}\quad\Rightarrow\quad W=200\ \text{J}$$
+<p><strong>第三步：联系几何量。</strong> 由 $W=PA h$ 得</p>
+$$h=\frac{W}{PA}=\frac{200}{1.21\times10^5\times0.010}\approx0.17\ \text{m}$$
+<p><strong>方法总结：</strong> 先由受力条件确认压强恒定并求出 $P$，再用 $W=P\Delta V$ 和 $Q=nC_P\Delta T$ 建立联系。注意温度必须用开尔文（温差则与摄氏度数值相同），并且不要把 $Q$ 全部当作功。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

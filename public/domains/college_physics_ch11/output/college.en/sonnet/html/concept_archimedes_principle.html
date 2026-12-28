@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Archimedes Principle | College Physics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="archimedes-principle">Archimedes Principle</h2>
+<p><strong>Definition.</strong> A body wholly or partly immersed in a fluid at rest experiences an upward <strong>buoyant force</strong> equal in magnitude to the weight of the fluid it displaces:</p>
+$$F_b = \rho_{fl}\,V_{disp}\,g$$
+<p>Here $\rho_{fl}$ is the density of the <em>fluid</em> (not the object) and $V_{disp}$ is the submerged volume.</p>
+<p><strong>Why it is true.</strong> Imagine replacing the submerged part of the object with fluid of exactly the same shape. That parcel stays at rest, so the surrounding pressure forces must balance its weight, giving an upward force of $\rho_{fl}V_{disp}\,g$. The surrounding pressure acts on the boundary in the same way whatever is inside it, so the real object feels the identical force.</p>
+<p><strong>Using the principle.</strong> Compare $F_b$ with the object's weight. For a fully submerged object of uniform density $\rho_{obj}$ and volume $V$, the net upward force is</p>
+$$F_{net} = F_b - mg = (\rho_{fl} - \rho_{obj})Vg$$
+<p>So if released, the object rises when $\rho_{obj} < \rho_{fl}$, sinks when $\rho_{obj} > \rho_{fl}$, and can remain at rest when the two are equal. For an object floating at rest, $F_b = mg$, so $\rho_{fl}V_{disp}\,g = \rho_{obj}Vg$, or</p>
+$$\frac{V_{disp}}{V} = \frac{\rho_{obj}}{\rho_{fl}}$$
+<h3 id="worked-example">Worked example</h3>
+<p>What fraction of an iceberg $(\rho = 917\ \text{kg/m}^3)$ lies below seawater $(\rho = 1025\ \text{kg/m}^3)$?</p>
+$$\frac{V_{disp}}{V} = \frac{917}{1025} \approx 0.895$$
+<p>About 89.5% is submerged, leaving only 10.5% visible.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> A metal object weighs $7.84\ \text{N}$ in air. Fully submerged in water $(\rho_w = 1000\ \text{kg/m}^3)$, it hangs from a spring scale that reads $6.86\ \text{N}$. Find its density.</p>
+<p><strong>Strategy.</strong> The drop in the scale reading is the buoyant force (neglecting buoyancy in air). Use it to find the volume, then combine volume with mass.</p>
+<li>The scale's tension $T$ and the buoyant force together support the weight $w$: $T + F_b = w$, so $F_b = 7.84 - 6.86 = 0.98\ \text{N}$.</li>
+<li>Since the object is fully submerged, $V = V_{disp}$:</li>
+$$V = \frac{F_b}{\rho_w g} = \frac{0.98}{(1000)(9.80)} = 1.00\times10^{-4}\ \text{m}^3$$
+<li>The mass is $m = w/g = 0.800\ \text{kg}$.</li>
+<li>Therefore</li>
+$$\rho_{obj} = \frac{m}{V} = 8.00\times10^{3}\ \text{kg/m}^3$$
+<p>This density is consistent with some steels. In general, $\rho_{obj} = \rho_{fl}\,\dfrac{w}{w - T}$, so you can find density without measuring the object's dimensions.</p>
+<p><strong>Check yourself.</strong> If the object hung at a greater depth, would the scale reading change? For an incompressible fluid and object, no: pressure increases on both top and bottom equally, leaving their difference, and hence $F_b$, unchanged.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch11: Fluid Statics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

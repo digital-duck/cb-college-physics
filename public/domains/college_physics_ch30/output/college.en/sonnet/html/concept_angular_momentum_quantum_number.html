@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angular Momentum Quantum Number | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="angular-momentum-quantum-number">Angular Momentum Quantum Number</h2>
+<p><strong>Definition.</strong> The angular momentum quantum number, $l$, is an integer that specifies the <strong>shape</strong> of an atomic orbital. Its allowed values depend on the principal quantum number $n$:</p>
+$$l = 0, 1, 2, \dots, n-1$$
+<p>All orbitals in an atom that share the same $n$ and $l$ form a <strong>subshell</strong>, named by $n$ followed by a letter:</p>
+<p>| $l$ | Letter | Typical shape | Orbitals ($2l+1$) | Max electrons $2(2l+1)$ | |---|---|---|---|---| | 0 | s | sphere | 1 | 2 | | 1 | p | dumbbell (two lobes) | 3 | 6 | | 2 | d | mostly four lobes | 5 | 10 | | 3 | f | complex, multilobed | 7 | 14 |</p>
+<p>The value of $l$ also equals the number of <strong>angular nodes</strong>, which are planes or cones where the probability of finding the electron is zero. The number of <strong>radial nodes</strong> is $n - l - 1$. In atoms with more than one electron, $l$ affects energy too: within one shell, the order is $s < p < d < f$, because lower-$l$ electrons penetrate closer to the nucleus and are shielded less.</p>
+<pre class="mermaid">graph TD
+    N["Shell n = 3"] --> S["l = 0: 3s (1 orbital)"]
+    N --> P["l = 1: 3p (3 orbitals)"]
+    N --> D["l = 2: 3d (5 orbitals)"]</pre>
+<p><em>The third shell splits into three subshells, one for each allowed value of $l$.</em></p>
+<p><strong>Worked example.</strong> <em>Describe the $4d$ subshell.</em></p>
+<li>The letter d means $l = 2$. This is allowed because $2 \le n - 1 = 3$.</li>
+<li>It contains $2(2) + 1 = 5$ orbitals and holds up to $10$ electrons.</li>
+<li>Each orbital has $2$ angular nodes and $4 - 2 - 1 = 1$ radial node.</li>
+<p><strong>Problem-solving application.</strong> <em>Which of these subshells can exist: $1p$, $2s$, $3f$, $5d$? How many electrons can the entire $n = 3$ shell hold?</em></p>
+<p>Apply the test $l \le n - 1$:</p>
+<li>$1p$: $l = 1$, but the maximum is $0$. <strong>Impossible.</strong></li>
+<li>$2s$: $l = 0 \le 1$. <strong>Exists.</strong></li>
+<li>$3f$: $l = 3$, but the maximum is $2$. <strong>Impossible.</strong></li>
+<li>$5d$: $l = 2 \le 4$. <strong>Exists.</strong></li>
+<p>For $n = 3$, add the capacities of $3s$, $3p$, and $3d$:</p>
+$$2 + 6 + 10 = 18 = 2n^2$$
+<p><strong>Strategy.</strong> For any subshell question, first translate the letter into $l$, then check it against $n$, and only then count orbitals, electrons, or nodes. Keep in mind that $l$ sets the shape, while the orbital's orientation in space is given by a separate number, the magnetic quantum number $m_l$, which runs from $-l$ to $+l$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

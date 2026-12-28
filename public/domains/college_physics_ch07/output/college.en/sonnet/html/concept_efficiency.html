@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Efficiency | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="efficiency">Efficiency</h2>
+<p><strong>Efficiency</strong>, $\eta$ (Greek "eta"), is the fraction of the total energy input that a device or process converts into useful output:</p>
+$$\eta = \frac{W_{\text{useful}}}{E_{\text{in}}} = \frac{P_{\text{useful}}}{P_{\text{in}}}$$
+<p>The power form applies when energy flows steadily. Efficiency is dimensionless and often quoted as a percentage. Conservation of energy requires</p>
+$$E_{\text{in}} = W_{\text{useful}} + E_{\text{wasted}},$$
+<p>so $\eta = 1 - E_{\text{wasted}}/E_{\text{in}}$. Energy is never destroyed, but in real mechanical devices and engines some is inevitably converted to less useful forms, usually thermal energy, so $\eta < 1$. "Useful" depends on purpose: the heat from a lamp is waste, while the same heat from a space heater is the desired output.</p>
+<pre class="mermaid">flowchart LR
+    A["Energy input"] --> B["Device or process"]
+    B --> C["Useful output"]
+    B --> D["Wasted energy, mostly thermal"]</pre>
+<p><em>Input energy splits into a useful part and a wasted part, and the two add up to the input.</em></p>
+<h3 id="worked-example">Worked example</h3>
+<p>An electric motor draws $500\ \text{W}$ and lifts a $20\ \text{kg}$ crate at a constant $2.0\ \text{m/s}$. Find its efficiency. Take $g = 9.8\ \text{m/s}^2$.</p>
+<p>At constant speed, the lifting force equals the weight, so the useful power is</p>
+$$P_{\text{useful}} = mgv = (20)(9.8)(2.0) = 392\ \text{W}.$$
+<p>Therefore</p>
+$$\eta = \frac{392}{500} = 0.784 \approx 78\%.$$
+<p>The remaining $108\ \text{W}$ is dissipated, mainly through winding resistance and friction.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> A pump with efficiency $0.60$ is powered by a motor with efficiency $0.85$. How much electrical energy is needed to raise $1000\ \text{kg}$ of water by $12\ \text{m}$?</p>
+<p><strong>Strategy.</strong> For stages in series, each stage's useful output is the next stage's input, so efficiencies multiply:</p>
+$$\eta_{\text{total}} = \eta_1 \eta_2 = (0.85)(0.60) = 0.51$$
+<p><strong>Solve.</strong> The useful output is the gain in gravitational potential energy:</p>
+$$W_{\text{useful}} = mgh = (1000)(9.8)(12) = 1.18 \times 10^5\ \text{J}$$
+<p>Rearranging the definition gives</p>
+$$E_{\text{in}} = \frac{W_{\text{useful}}}{\eta_{\text{total}}} = \frac{1.176 \times 10^5}{0.51} \approx 2.3 \times 10^5\ \text{J}.$$
+<p><strong>Check.</strong> The input must exceed the useful output, and it is nearly double, as expected for $\eta \approx 0.5$. A common error is to multiply by $\eta$ instead of dividing, which would give an impossible input smaller than the output. Another is to average the two efficiencies rather than multiply them.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

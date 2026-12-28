@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point Mass | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="point-mass">Point Mass</h2>
+<p>A <strong>point mass</strong> is an idealized object that has mass $m > 0$ but no size, shape, or internal parts. To describe it at time $t$, you need only its position $\mathbf{r}(t) = (x, y)$ and velocity $\mathbf{v}(t) = \dot{\mathbf{r}}$. There is no orientation or spin to track.</p>
+<p>The momentum and kinetic energy you already know therefore describe its motion completely:</p>
+$$\mathbf{p} = m\mathbf{v}, \qquad K = \tfrac{1}{2}m|\mathbf{v}|^2,$$
+<p>with no extra energy from spinning. The model works well when an object's size is small compared with the distances of interest and its spin carries negligible energy or does not affect the motion you care about.</p>
+<p>So when two point masses collide in an isolated system, the familiar law of momentum conservation involves only their masses and velocities:</p>
+$$m_1\mathbf{u}_1 + m_2\mathbf{u}_2 = m_1\mathbf{v}_1 + m_2\mathbf{v}_2,$$
+<p>where $\mathbf{u}$ and $\mathbf{v}$ denote velocities before and after. Recall that in an <strong>elastic</strong> collision, total kinetic energy is also conserved.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $2.0$ kg point mass moving at $(3.0, 0)$ m/s strikes a $1.0$ kg point mass at rest. Afterward, the $1.0$ kg mass moves at $(2.0, 2.0)$ m/s. Find $\mathbf{v}_1$ and classify the collision.</p>
+<p><strong>Momentum:</strong></p>
+$$(6.0,\ 0) = 2.0\,\mathbf{v}_1 + (2.0,\ 2.0) \;\Rightarrow\; \mathbf{v}_1 = (2.0,\ -1.0)\ \text{m/s}$$
+<p><strong>Energy:</strong> Initially, $K_i = \tfrac12(2.0)(9.0) = 9.0$ J. Finally,</p>
+$$K_f = \tfrac12(2.0)(5.0) + \tfrac12(1.0)(8.0) = 9.0\ \text{J}.$$
+<p>Since $K_f = K_i$, the collision is elastic.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A two-dimensional collision has four unknowns ($v_{1x}, v_{1y}, v_{2x}, v_{2y}$). Momentum gives two equations and elasticity gives a third, leaving <strong>one unknown undetermined</strong>. Point masses have no shape to fix the direction in which they push each other, so you need one extra piece of information, such as a measured deflection angle.</p>
+<p><strong>Try this:</strong> Two equal point masses collide elastically, one initially at rest. Show that if both move afterward, their paths are perpendicular.</p>
+<p><strong>Solution:</strong> Canceling $m$ gives $\mathbf{u}_1 = \mathbf{v}_1 + \mathbf{v}_2$ and $|\mathbf{u}_1|^2 = |\mathbf{v}_1|^2 + |\mathbf{v}_2|^2$. Squaring the first equation:</p>
+$$|\mathbf{u}_1|^2 = |\mathbf{v}_1|^2 + |\mathbf{v}_2|^2 + 2\,\mathbf{v}_1\cdot\mathbf{v}_2.$$
+<p>Comparing the two shows $\mathbf{v}_1 \cdot \mathbf{v}_2 = 0$, so the velocities are at $90^\circ$. Real billiard balls only approximate this result because friction and spin violate the point-mass assumptions.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equation Of Continuity | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="equation-of-continuity">Equation Of Continuity</h2>
+<p>The <strong>equation of continuity</strong> expresses conservation of mass for a moving fluid: in steady flow, mass cannot accumulate or vanish between two cross-sections of a pipe, so it must leave one end as fast as it enters the other.</p>
+<p><strong>Derivation.</strong> In a short time $\Delta t$, fluid with density $\rho_1$ and speed $v_1$ crossing area $A_1$ carries mass $\Delta m_1 = \rho_1 A_1 v_1 \Delta t$. At a second cross-section, $\Delta m_2 = \rho_2 A_2 v_2 \Delta t$. Steady flow with no leaks or sources requires $\Delta m_1 = \Delta m_2$, so</p>
+$$\rho_1 A_1 v_1 = \rho_2 A_2 v_2$$
+<p>If the fluid is also incompressible, $\rho_1 = \rho_2$, giving</p>
+$$A_1 v_1 = A_2 v_2 = Q$$
+<p>where $Q$ is the <strong>volume flow rate</strong> in $\text{m}^3/\text{s}$. Here $v$ is the average speed over the cross-section.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Water moves at $1.5\ \text{m/s}$ through a pipe of diameter $4.0\ \text{cm}$ that narrows to $2.0\ \text{cm}$. Find the speed in the narrow section and the flow rate.</p>
+<p>Since $A = \pi d^2/4$,</p>
+$$v_2 = v_1\frac{A_1}{A_2} = v_1\left(\frac{d_1}{d_2}\right)^2 = (1.5)(2)^2 = 6.0\ \text{m/s}$$
+$$Q = A_1 v_1 = \pi (0.020\ \text{m})^2 (1.5\ \text{m/s}) \approx 1.9\times10^{-3}\ \text{m}^3/\text{s}$$
+<p>Halving the diameter <em>quadruples</em> the speed, because area scales with diameter squared.</p>
+<h3 id="problem-solving-application-branching-flow">Problem-Solving Application: Branching Flow</h3>
+<p>When a pipe splits, the total flow entering a junction equals the total flow leaving it. For $N$ identical outlets of area $a$,</p>
+$$A_1 v_1 = N a v_2$$
+<p><strong>Problem.</strong> A shower head is fed by a $1.6\ \text{cm}$ diameter pipe carrying water at $1.2\ \text{m/s}$. Its holes are $1.0\ \text{mm}$ in diameter. What is the minimum number of holes that keeps the exit speed at or below $8.0\ \text{m/s}$?</p>
+<p><strong>Solve.</strong> Rearrange for $N$, using diameters in the same units:</p>
+$$N = \left(\frac{D}{d}\right)^2 \frac{v_1}{v_2} = \left(\frac{16\ \text{mm}}{1.0\ \text{mm}}\right)^2 \frac{1.2}{8.0} = 38.4$$
+<p>Holes come in whole numbers, and fewer holes mean faster jets, so round <strong>up</strong>: $N = 39$.</p>
+<p><strong>Check.</strong> Each outlet is tiny, but what matters is the <em>combined</em> outlet area. Narrowing increases speed only when the total area decreases. This is also why blood slows in capillaries: each one is microscopic, but their total cross-sectional area far exceeds that of the aorta.</p>
+<p><strong>Strategy:</strong> identify the cross-sections, sum the areas of parallel branches, confirm that incompressibility is reasonable, and then equate flow rates.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

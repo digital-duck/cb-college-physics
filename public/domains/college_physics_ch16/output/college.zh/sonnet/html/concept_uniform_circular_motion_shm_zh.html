@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uniform Circular Motion Shm | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="uniform-circular-motion-shm">Uniform Circular Motion Shm</h2>
+<h3 id="定义">定义</h3>
+<p>设质点 $P$ 沿半径为 $A$ 的圆周，以恒定角速度 $\omega$ 逆时针运动，初始角位置为 $\varphi$。$P$ 在水平直径（$x$ 轴）上的投影点 $Q$ 的坐标为</p>
+$$x(t)=A\cos(\omega t+\varphi)$$
+<p>对时间求导两次：</p>
+$$v(t)=-A\omega\sin(\omega t+\varphi),\qquad a(t)=-A\omega^2\cos(\omega t+\varphi)=-\omega^2x$$
+<p>加速度与位移成正比且方向相反，这正是<strong>简谐运动</strong>的判据。因此，匀速圆周运动在直径上的投影是简谐运动。圆的半径对应振幅 $A$，角速度对应角频率 $\omega$，转一圈对应一次全振动：</p>
+$$T=\frac{2\pi}{\omega},\qquad f=\frac{1}{T}=\frac{\omega}{2\pi}$$
+<p>对弹簧振子，由 $-kx=ma$ 得 $\omega=\sqrt{k/m}$。这个“参考圆”能把<strong>求时间</strong>的问题转化为<strong>求转角</strong>的问题：$\Delta t=\Delta\theta/\omega$。</p>
+<h3 id="例题">例题</h3>
+<p>某简谐运动的振幅为 $0.10\ \text{m}$，周期为 $2.0\ \text{s}$。$t=0$ 时 $x=+0.050\ \text{m}$，且向负方向运动。求运动方程及首次到达平衡位置的时刻。</p>
+<p><strong>解：</strong> $\omega=2\pi/T=\pi\ \text{rad/s}$。由 $\cos\varphi=0.5$ 得 $\varphi=\pm\pi/3$。由于 $v(0)<0$，需 $\sin\varphi>0$，故 $\varphi=+\pi/3$：</p>
+$$x=0.10\cos\left(\pi t+\frac{\pi}{3}\right)\ \text{(m)}$$
+<p>首次到达平衡位置时，相位为 $\pi/2$，所以</p>
+$$t=\frac{\pi/2-\pi/3}{\pi}=\frac{1}{6}\ \text{s}$$
+<p>此时速率最大：$v_{\max}=A\omega\approx0.31\ \text{m/s}$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> $m=0.50\ \text{kg}$ 的物体连在 $k=50\ \text{N/m}$ 的弹簧上，振幅 $A=0.20\ \text{m}$。从平衡位置运动到 $x=A/2$，与从 $x=A/2$ 运动到 $x=A$，各需多长时间？</p>
+<p><strong>思路：</strong> 两段路程相等，但速率不同，不能简单地平分时间，应改看参考圆上的转角。</p>
+<li>$\omega=\sqrt{50/0.50}=10\ \text{rad/s}$。</li>
+<li>取向正方向运动的阶段。三个位置 $x=0,\ A/2,\ A$ 对应的相位依次为 $-\pi/2,\ -\pi/3,\ 0$。</li>
+<li>两段转角分别为 $\pi/6$ 和 $\pi/3$，因此</li>
+$$t_1=\frac{\pi}{60}\approx0.052\ \text{s}\ (=T/12),\qquad t_2=\frac{\pi}{30}\approx0.105\ \text{s}\ (=T/6)$$
+<p>后半段耗时是前半段的两倍，因为物体越靠近端点运动越慢。</p>
+<p><strong>自测：</strong> 求物体经过 $x=A/2$ 时的速率。提示：由 $\sin^2\theta+\cos^2\theta=1$ 可得 $|v|=\omega\sqrt{A^2-x^2}$。（答案：约 $1.7\ \text{m/s}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

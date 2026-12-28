@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bohr Radius | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="bohr-radius">Bohr Radius</h2>
+<p><strong>Definition.</strong> The <strong>Bohr radius</strong>, $a_B = 0.529\times10^{-10}\ \text{m}$, is the radius of the lowest electron orbit in hydrogen in the Bohr model. It sets the natural length scale for atoms.</p>
+<p>It follows from two conditions on an electron (mass $m_e$, charge $-e$) circling a nucleus of charge $+Ze$. First, the Coulomb force supplies the centripetal force, with $k = 1/(4\pi\varepsilon_0)$:</p>
+$$\frac{kZe^2}{r^2}=\frac{m_ev^2}{r}$$
+<p>Second, Bohr postulated that angular momentum is quantized:</p>
+$$m_evr=n\hbar,\qquad n=1,2,3,\dots$$
+<p>Solving the second equation for $v$ and substituting into the first gives</p>
+$$r_n=\frac{n^2\hbar^2}{Zkm_ee^2}=\frac{n^2}{Z}a_B,\qquad a_B=\frac{\hbar^2}{km_ee^2}$$
+<p>Radii grow as $n^2$ and shrink as $1/Z$. The formula applies to <strong>one-electron</strong> systems such as H, He$^+$, and Li$^{2+}$.</p>
+<p>In full quantum mechanics, the electron has no sharp orbit. However, $a_B$ remains meaningful: it is the <em>most probable</em> electron–nucleus distance in hydrogen's ground state.</p>
+<p><strong>Worked example.</strong> Find the orbit radius for He$^+$ in the $n=3$ state.</p>
+<p>Here $Z=2$, so</p>
+$$r_3=\frac{3^2}{2}(0.529\times10^{-10}\ \text{m})=2.38\times10^{-10}\ \text{m}$$
+<p><strong>Problem-solving application.</strong></p>
+<p><em>Problem 1: Matching orbits.</em> Which state of Be$^{3+}$ $(Z=4)$ has the same radius as hydrogen's $n=2$ state?</p>
+<p>Set the radii equal:</p>
+$$\frac{n^2}{4}a_B=\frac{2^2}{1}a_B\quad\Rightarrow\quad n^2=16\quad\Rightarrow\quad n=4$$
+<p>The radii match, but the energies do not. Since $E_n\propto -Z^2/n^2$, the Be$^{3+}$ electron is bound four times as tightly.</p>
+<p><em>Problem 2: Giant atoms.</em> What is the smallest $n$ for which a hydrogen atom is at least $1.00\ \mu\text{m}$ in diameter?</p>
+<p>We need $r_n\ge5.00\times10^{-7}\ \text{m}$:</p>
+$$n\ge\sqrt{\frac{5.00\times10^{-7}}{0.529\times10^{-10}}}=97.2$$
+<p>Because $n$ must be an integer, round <strong>up</strong> to $n=98$. Such highly excited <em>Rydberg atoms</em> are very large and easily disturbed by weak electric fields.</p>
+<p><strong>Strategy.</strong> For ratio problems, work in units of $a_B$ and use $r\propto n^2/Z$. If the orbiting particle is not an electron, also account for mass: $r\propto 1/m$. A muon about 207 times heavier than an electron orbits much closer to a proton. Using the reduced mass (about $186\,m_e$), which includes the proton's motion, the ground-state radius is $a_B/186\approx2.84\times10^{-13}\ \text{m}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instantaneous Speed | College Physics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="instantaneous-speed">Instantaneous Speed</h2>
+<p><strong>Instantaneous speed</strong> is how fast an object is moving at one particular moment. It builds on a quantity you already know, instantaneous velocity, the derivative of position:</p>
+$$\vec{v}(t)=\lim_{\Delta t\to 0}\frac{\vec{r}(t+\Delta t)-\vec{r}(t)}{\Delta t}$$
+<p>Speed is the magnitude, or size, of that velocity:</p>
+$$\text{speed}=|\vec{v}(t)|$$
+<p>The limit still matters: a finite time interval gives only an average, while shrinking the interval toward zero isolates a single instant. Unlike velocity, speed carries no direction and is never negative. In one dimension it is $|dx/dt|$. In two dimensions, with velocity components $v_x$ and $v_y$,</p>
+$$\text{speed}=\sqrt{v_x^2+v_y^2}.$$
+<p>A car's speedometer displays approximately this quantity.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A particle moves along a line with $x(t)=t^3-6t^2+9t$ (meters, seconds). Find its speed at $t=2\ \text{s}$.</p>
+<p><strong>Step 1: Differentiate to get velocity.</strong></p>
+$$v(t)=3t^2-12t+9$$
+<p><strong>Step 2: Evaluate at the instant.</strong></p>
+$$v(2)=12-24+9=-3\ \text{m/s}$$
+<p><strong>Step 3: Take the magnitude.</strong></p>
+$$\text{speed}=|-3|=3\ \text{m/s}$$
+<p>The negative sign says the particle is moving in the $-x$ direction. It does not make the speed negative. Note also that $v=0$ at $t=1$ and $t=3$, the instants when the particle is momentarily at rest and reverses direction.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A ball's position is $x=3t$, $y=20t-5t^2$. When is it moving slowest, and when is its speed $5\ \text{m/s}$?</p>
+<p><strong>Plan:</strong> Find each velocity component, then combine them.</p>
+$$v_x=3,\qquad v_y=20-10t$$
+$$\text{speed}(t)=\sqrt{9+(20-10t)^2}$$
+<p><strong>Slowest moment:</strong> The squared term cannot be less than zero, so the minimum occurs when $20-10t=0$, or $t=2\ \text{s}$. The speed there is $3\ \text{m/s}$. The ball is at the top of its path but is <em>not</em> at rest, because it still moves horizontally.</p>
+<p><strong>Target speed:</strong> Set the speed equal to 5 and square both sides:</p>
+$$9+(20-10t)^2=25\;\Rightarrow\;20-10t=\pm 4$$
+<p>This gives $t=1.6\ \text{s}$ (rising) and $t=2.4\ \text{s}$ (falling). The speeds match, but the velocities differ: $(3,4)$ versus $(3,-4)\ \text{m/s}$.</p>
+<p><strong>Strategy to remember:</strong> differentiate first, substitute second, and take the magnitude last. Substituting a time into $x(t)$ before differentiating leaves only a constant, and all information about motion is lost.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch2: Kinematics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

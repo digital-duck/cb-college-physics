@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Right Hand Rule 1 | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="right-hand-rule-1">Right Hand Rule 1</h2>
+<p><strong>定义。</strong> 电荷 $q$ 以速度 $\vec v$ 在磁场 $\vec B$ 中运动时，所受磁力（洛伦兹力的磁场部分）为</p>
+$$\vec F = q\,\vec v\times\vec B,\qquad F=|q|vB\sin\theta$$
+<p>其中 $\theta$ 是 $\vec v$ 与 $\vec B$ 的夹角。<strong>右手定则一</strong>用来判断<strong>正电荷</strong>受力的方向：伸平右手，拇指指向 $\vec v$，其余四指指向 $\vec B$，掌心向外“推”的方向就是 $\vec F$。</p>
+<p>使用时注意三点：</p>
+<li>$\vec F$ 总是同时垂直于 $\vec v$ 和 $\vec B$。</li>
+<li>若 $q<0$，先按正电荷判断，再把方向<strong>反过来</strong>。</li>
+<li>若 $\vec v\parallel\vec B$，则 $\sin\theta=0$，没有磁力。</li>
+<p>由于 $\vec F\perp\vec v$，功率 $P=\vec F\cdot\vec v=0$。因此磁力只改变速度方向，不改变速率。</p>
+<p><strong>例题。</strong> 质子以 $v=2.0\times10^6\ \text{m/s}$ 向右运动，进入垂直纸面向里、$B=0.50\ \text{T}$ 的匀强磁场。求磁力和轨道半径。</p>
+<p><strong>方向：</strong> 拇指向右，四指指向纸内，掌心朝上，所以力<strong>向上</strong>。</p>
+<p><strong>大小：</strong> $\theta=90^\circ$，故</p>
+$$F=qvB=(1.60\times10^{-19})(2.0\times10^6)(0.50)=1.6\times10^{-13}\ \text{N}$$
+<p><strong>半径：</strong> 磁力充当向心力，$qvB=mv^2/r$，因此</p>
+$$r=\frac{mv}{qB}=\frac{(1.67\times10^{-27})(2.0\times10^6)}{(1.60\times10^{-19})(0.50)}\approx 4.2\ \text{cm}$$
+<p>力向上，所以质子进入磁场时向上偏转，沿逆时针方向做圆周运动。</p>
+<p><strong>解题应用：速度选择器。</strong> 在上题的区域中再加一个匀强电场，要让质子沿直线通过，电场应如何设置？</p>
+<li><strong>分析磁力：</strong> 由右手定则，磁力向上。</li>
+<li><strong>平衡条件：</strong> 电场力必须向下。质子带正电，所以 $\vec E$ 向下。</li>
+<li><strong>列方程：</strong> $qE=qvB$，得 $E=vB=1.0\times10^6\ \text{V/m}$。</li>
+<li><strong>推广检验：</strong> 若换成同速度的电子，磁力和电场力<strong>同时</strong>反向，仍然平衡。可见选择器筛选的是速率 $v=E/B$，与电荷正负无关。</li>
+<p><strong>自测。</strong> 电子在纸面内向上运动，磁场垂直纸面向外，受力朝哪边？（提示：对正电荷，掌心朝右；电子带负电，所以答案是<strong>向左</strong>。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Physics | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="physics">Physics</h2>
+<p><strong>Physics</strong> is the science that describes how energy and matter interact in space and time, seeking a few fundamental laws that explain many phenomena. A physical law is a mathematical relation among measurable quantities, tested by experiment and trusted only within the conditions where it has held up.</p>
+<p>Two kinds of law do much of the work in mechanics. <strong>Equations of motion</strong>, such as Newton's second law,</p>
+$$\sum \vec{F} = m\vec{a} = m\frac{d^2\vec{x}}{dt^2},$$
+<p>predict how a system changes from moment to moment (here for constant mass). <strong>Conservation laws</strong> state that certain totals, such as the energy of an isolated system, do not change. They often connect a starting state to a final state without tracking what happens in between.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A ball is released from rest at height $h = 20\ \text{m}$. Ignoring air resistance, how fast is it moving just before it lands? Take $g = 9.8\ \text{m/s}^2$.</p>
+<p>Choose the ball and Earth as the system. Gravitational potential energy converts to kinetic energy:</p>
+$$mgh = \tfrac{1}{2}mv^2 \quad\Rightarrow\quad v = \sqrt{2gh} = \sqrt{2(9.8)(20)} \approx 19.8\ \text{m/s}.$$
+<p>The mass cancels, so light and heavy balls land at the same speed in this model.</p>
+<p><strong>Check:</strong> Under constant acceleration, $h = \tfrac{1}{2}gt^2$ gives $t \approx 2.02\ \text{s}$, and $v = gt \approx 19.8\ \text{m/s}$. Two independent routes agree.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>A sled starts from rest, descends a hill of vertical height $5.0\ \text{m}$, then slides on level snow with kinetic friction coefficient $\mu_k = 0.10$. The hill is frictionless. How far does the sled travel on the flat?</p>
+<li><strong>Model:</strong> Treat the sled as a point mass and neglect air resistance.</li>
+<li><strong>Choose a principle:</strong> We know heights and want a distance, not a time, so use energy.</li>
+<li><strong>Set up:</strong> All the initial potential energy is eventually dissipated by friction, of magnitude $\mu_k mg$:</li>
+$$mgh = \mu_k mg\,d.$$
+<li><strong>Solve:</strong> $d = h/\mu_k = 5.0/0.10 = 50\ \text{m}$.</li>
+<li><strong>Test the result:</strong> The units are meters. Less friction gives a longer slide, and $d \to \infty$ as $\mu_k \to 0$, as expected.</li>
+<p>This routine of choosing a system, stating assumptions, applying a law, and checking limits carries over to circuits, orbits, and atoms. When a prediction disagrees with a careful measurement, first examine the assumptions. If they survive, the law itself may need revision, as happened when Newtonian mechanics gave way to relativity at speeds near that of light.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

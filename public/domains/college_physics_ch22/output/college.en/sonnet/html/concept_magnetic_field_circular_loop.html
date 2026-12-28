@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Field Circular Loop | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-field-circular-loop">Magnetic Field Circular Loop</h2>
+<p>A circular loop of radius $R$ carrying a steady current $I$ produces a magnetic field whose value <strong>at the center</strong> is</p>
+$$B = \frac{\mu_0 I}{2R}, \qquad \mu_0 \approx 4\pi \times 10^{-7}\ \text{T·m/A}.$$
+<p>To find the direction, curl your right-hand fingers along the current; your thumb points along $\vec{B}$. The face where field lines emerge acts like the north pole of a bar magnet.</p>
+<p><strong>Derivation.</strong> The Biot–Savart law gives the field from a small current element:</p>
+$$d\vec{B} = \frac{\mu_0}{4\pi}\frac{I\,d\vec{\ell}\times\hat{r}}{r^2}.$$
+<p>At the center, every element is a distance $r = R$ away, is perpendicular to $\hat{r}$, and contributes in the same direction. The magnitudes therefore add directly:</p>
+$$B = \frac{\mu_0 I}{4\pi R^2}\oint d\ell = \frac{\mu_0 I}{4\pi R^2}(2\pi R) = \frac{\mu_0 I}{2R}.$$
+<p>On the axis, a distance $x$ from the center, components perpendicular to the axis cancel by symmetry, leaving</p>
+$$B(x) = \frac{\mu_0 I R^2}{2(R^2+x^2)^{3/2}}.$$
+<p>Far away ($x \gg R$), $B \approx \mu_0 m/(2\pi x^3)$, where $m = I\pi R^2$ is the <strong>magnetic dipole moment</strong>. This inverse-cube behavior matches that of a small bar magnet.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A thin coil has $N = 50$ turns, radius $0.10\ \text{m}$, and current $2.0\ \text{A}$. Each turn contributes equally, so</p>
+$$B = \frac{\mu_0 N I}{2R} = \frac{(4\pi\times10^{-7})(50)(2.0)}{2(0.10)} \approx 6.3\times10^{-4}\ \text{T}.$$
+<p>This is roughly ten times Earth's magnetic field.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A compass sits at the center of a 10-turn coil of radius $0.10\ \text{m}$. The plane of the coil is vertical and aligned north–south. Earth's horizontal field is $B_E = 20\ \mu\text{T}$. What current deflects the needle $45^\circ$?</p>
+<p><strong>Strategy.</strong> The coil's field points east–west, perpendicular to $B_E$. The needle aligns with the vector sum, so</p>
+$$\tan\theta = \frac{B_{\text{coil}}}{B_E}.$$
+<p><strong>Solution.</strong> At $45^\circ$, $B_{\text{coil}} = B_E$. Solving for current:</p>
+$$I = \frac{2R\,B_E}{\mu_0 N} = \frac{2(0.10)(20\times10^{-6})}{(4\pi\times10^{-7})(10)} \approx 0.32\ \text{A}.$$
+<p>This device, a <strong>tangent galvanometer</strong>, measures current using only geometry and a known field.</p>
+<p><strong>Try it.</strong> At what axial distance does $B$ fall to half its central value? Set $B(x)/B(0) = \tfrac{1}{2}$ and show that $x = R\sqrt{2^{2/3}-1} \approx 0.77R$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

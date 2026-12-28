@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inelastic Collision | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inelastic-collision">Inelastic Collision</h2>
+<h3 id="定义">定义</h3>
+<p><strong>非弹性碰撞</strong>（inelastic collision）是指系统总动量守恒、但总动能不守恒的碰撞。减少的动能转化为热、声音和形变等其他形式的能量，总能量仍然守恒。</p>
+<p>当碰撞时间极短、外力冲量可忽略时，一维碰撞满足</p>
+$$m_1v_1+m_2v_2=m_1v_1'+m_2v_2'$$
+<p>碰后两物体粘在一起，称为<strong>完全非弹性碰撞</strong>，共同速度为</p>
+$$V=\frac{m_1v_1+m_2v_2}{m_1+m_2}$$
+<p>此时动能损失为</p>
+$$K_i-K_f=\frac12\mu(v_1-v_2)^2,\qquad \mu=\frac{m_1m_2}{m_1+m_2}$$
+<p>这是动量守恒所允许的最大损失。质心运动的动能 $\frac12(m_1+m_2)V^2$ 无法被消耗，只有两物体相对运动的动能可以转化掉。</p>
+<h3 id="例题">例题</h3>
+<p>质量 $2.0\ \text{kg}$ 的小车以 $6.0\ \text{m/s}$ 撞向静止的 $4.0\ \text{kg}$ 小车，碰后两车粘在一起。求共同速度和动能损失。</p>
+<p><strong>动量守恒：</strong></p>
+$$V=\frac{(2.0)(6.0)+0}{6.0}=2.0\ \text{m/s}$$
+<p><strong>比较动能：</strong></p>
+$$K_i=\frac12(2.0)(6.0)^2=36\ \text{J},\qquad K_f=\frac12(6.0)(2.0)^2=12\ \text{J}$$
+<p>损失了 $24\ \text{J}$，占初动能的三分之二。</p>
+<h3 id="解题应用-冲击摆">解题应用：冲击摆</h3>
+<p>质量 $m=0.010\ \text{kg}$ 的子弹水平射入悬挂着的静止木块（$M=1.99\ \text{kg}$）并留在其中，二者一起上升 $h=0.10\ \text{m}$。求子弹初速 $v$（取 $g=9.8\ \text{m/s}^2$）。</p>
+<p><strong>关键策略：分阶段选择守恒定律。</strong></p>
+<p><strong>第一阶段（碰撞）：</strong> 动能不守恒，只能用动量守恒：</p>
+$$mv=(m+M)V$$
+<p><strong>第二阶段（摆动）：</strong> 忽略空气阻力，绳的拉力不做功，机械能守恒：</p>
+$$\frac12(m+M)V^2=(m+M)gh$$
+<p>由第二式得 $V=\sqrt{2gh}=1.4\ \text{m/s}$，代入第一式：</p>
+$$v=\frac{m+M}{m}V=\frac{2.00}{0.010}(1.4)=280\ \text{m/s}$$
+<p><strong>检验：</strong> 子弹初动能为 $392\ \text{J}$，碰后系统动能仅 $1.96\ \text{J}$，约 $99.5\%$ 被转化掉。若错误地对全过程使用机械能守恒，会得到 $v\approx 19.8\ \text{m/s}$，严重偏小。</p>
+<p><strong>解题要诀：</strong> 先判断过程中什么守恒。碰撞瞬间用动量守恒；碰撞前后的无耗散运动阶段，才可使用机械能守恒。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complexity | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="complexity">Complexity</h2>
+<p><strong>Definition.</strong> <em>Complexity</em> arises when many interacting components, following local rules, produce global behavior that is hard to infer from any component alone. The study of complex adaptive systems looks for patterns shared by ant colonies, markets, immune systems, and brains: nonlinearity, feedback, self-organization, emergence, and adaptation.</p>
+<p>No single number captures complexity. One formal measure, <strong>Shannon entropy</strong>, quantifies unpredictability:</p>
+$$H = -\sum_i p_i \log_2 p_i \quad \text{(bits)}$$
+<p>Here $p_i$ is the probability of state $i$. Entropy alone is not complexity: a fair coin has high entropy but no organization. Interesting systems typically mix order and randomness.</p>
+<p><strong>Worked example.</strong> The <em>logistic map</em> models a population with limited resources:</p>
+$$x_{n+1} = r x_n (1 - x_n), \qquad x_n \in [0,1],\ 0 \le r \le 4$$
+<p>A fixed point satisfies $x^<em> = r x^</em>(1-x^<em>)$, so $x^</em> = 0$ or $x^<em> = 1 - 1/r$. It is stable if $|f'(x^</em>)| < 1$, where $f'(x) = r(1-2x)$, because a small error $e_n$ evolves as $e_{n+1} \approx f'(x^*)\,e_n$.</p>
+<p>At the nonzero point, $f'(x^*) = 2 - r$, so it is stable for $1 < r < 3$.</p>
+<li>$r = 2.5$: the population settles at $x^* = 0.6$.</li>
+<li>$r = 3.2$: it oscillates between two values, about $0.513$ and $0.799$.</li>
+<li>$r = 4$: it is chaotic, and tiny initial differences grow roughly twofold per step on average.</li>
+<p>A simple deterministic rule can therefore generate highly unpredictable behavior.</p>
+<p><strong>Problem-solving application.</strong> You measure a population with error $10^{-6}$ and model it with $r=4$. How long are forecasts useful if the tolerable error is $0.1$?</p>
+<li>Model error growth as $e_n \approx e_0 \cdot 2^n$.</li>
+<li>Set $10^{-6} \cdot 2^n = 0.1$.</li>
+<li>Solve: $n = \log_2(10^5) \approx 16.6$.</li>
+<p>Expect reliability for roughly 16 steps. Improving measurement a thousandfold, to $10^{-9}$, adds only $\log_2 1000 \approx 10$ steps. The practical lesson is to forecast statistics, such as long-run frequencies, rather than exact distant states.</p>
+<p><strong>Try it.</strong> For $r = 2.8$, find $x^<em>$ and decide whether it is stable. </em>(Answer: $x^<em> \approx 0.643$; $f'(x^</em>) = -0.8$, so it is stable, with deviations alternating in sign as they shrink.)*</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

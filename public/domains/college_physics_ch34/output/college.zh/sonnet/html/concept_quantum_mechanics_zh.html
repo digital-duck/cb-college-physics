@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Mechanics | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quantum-mechanics">Quantum Mechanics</h2>
+<p><strong>量子力学</strong>是描述原子与亚原子尺度上物质和能量的理论。粒子的状态由<strong>波函数</strong> $\psi(x,t)$ 描述，它给出的是概率，而不是确定的轨迹。</p>
+<p><strong>基本规则（一维）：</strong></p>
+<li><strong>玻恩定则</strong>：$|\psi(x,t)|^2\,dx$ 是在 $[x,x+dx]$ 内测到粒子的概率，因此须满足归一化条件 $\int_{-\infty}^{\infty}|\psi|^2dx=1$。</li>
+<li><strong>薛定谔方程</strong>决定波函数的演化：</li>
+$$i\hbar\frac{\partial\psi}{\partial t}=-\frac{\hbar^2}{2m}\frac{\partial^2\psi}{\partial x^2}+V(x)\,\psi$$
+<p>当 $V$ 不随时间变化时，能量确定的定态满足 $-\frac{\hbar^2}{2m}\psi''+V\psi=E\psi$。</p>
+<h3 id="例题-一维无限深势阱">例题：一维无限深势阱</h3>
+<p>电子被限制在 $0<x<L$ 内，阱内 $V=0$，阱外 $V=\infty$。求能级和波函数。</p>
+<p><strong>解</strong>：阱内方程为 $\psi''=-k^2\psi$，其中 $k=\sqrt{2mE}/\hbar$，通解为 $\psi=A\sin kx+B\cos kx$。</p>
+<li>由 $\psi(0)=0$ 得 $B=0$。</li>
+<li>由 $\psi(L)=0$ 得 $kL=n\pi$，$n=1,2,3,\dots$</li>
+<li>由归一化条件得 $A=\sqrt{2/L}$。</li>
+<p>因此</p>
+$$\psi_n=\sqrt{\frac{2}{L}}\sin\frac{n\pi x}{L},\qquad E_n=\frac{n^2h^2}{8mL^2}$$
+<p>可见<strong>能量量子化来自边界条件</strong>。当 $L=1.0\ \text{nm}$ 时，$E_1\approx 0.376\ \text{eV}$。最低能量不为零，称为零点能。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题1</strong>：基态电子出现在势阱中间三分之一区域的概率是多少？</p>
+$$P=\int_{L/3}^{2L/3}\frac{2}{L}\sin^2\frac{\pi x}{L}\,dx=\frac13+\frac{\sqrt3}{2\pi}\approx 0.61$$
+<p>经典粒子匀速往返时，这一概率仅为 $1/3$。</p>
+<p><strong>问题2</strong>：己三烯分子有6个 $\pi$ 电子，可近似看作在长 $L\approx0.87\ \text{nm}$ 的势阱中运动。它吸收的最长波长是多少？</p>
+<p><strong>思路</strong>：根据泡利不相容原理，每个能级最多容纳两个自旋相反的电子，所以 $n=1,2,3$ 被填满。能量最低的激发是 $3\to4$：</p>
+$$\Delta E=(4^2-3^2)E_1(L)=7\times\frac{0.376}{0.87^2}\ \text{eV}\approx3.48\ \text{eV}$$
+$$\lambda=\frac{hc}{\Delta E}\approx\frac{1240\ \text{eV·nm}}{3.48\ \text{eV}}\approx 356\ \text{nm}$$
+<p>实验值约为 $258\ \text{nm}$。这个简单模型给出了正确的数量级，偏差来自它忽略了电子间相互作用和原子核的周期性势场。它还能预言一个重要趋势：共轭链越长，吸收波长越长。</p>
+<p><strong>练习</strong>：若 $L$ 加倍而电子数不变，$\lambda$ 如何变化？（答案：$\Delta E\propto L^{-2}$，故 $\lambda$ 变为原来的4倍。实际分子链变长时，电子数也会增加，需重新确定最高占据能级。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

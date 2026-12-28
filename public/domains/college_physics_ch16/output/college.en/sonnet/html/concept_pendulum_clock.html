@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pendulum Clock | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pendulum-clock">Pendulum Clock</h2>
+<p>A <strong>pendulum clock</strong> keeps time by counting the swings of a pendulum. An <em>escapement</em> lets the gear train advance one step per swing and gives the pendulum a small push to replace energy lost to friction.</p>
+<p>For a simple pendulum of length $L$, the tangential equation of motion is $\ddot\theta = -(g/L)\sin\theta$. For small angles $\sin\theta \approx \theta$, giving simple harmonic motion with period</p>
+$$T = 2\pi\sqrt{\frac{L}{g}}$$
+<p>The period does not depend on mass, and depends only weakly on amplitude: $T(\theta_0) \approx T\,(1+\theta_0^2/16)$, with $\theta_0$ in radians. Clocks therefore use small, steady swings, and are regulated by adjusting $L$, usually with a screw that raises or lowers the bob.</p>
+<pre class="mermaid">flowchart LR
+    A["Falling weight or spring"] --> B["Gear train"]
+    B --> C["Escapement"]
+    C -->|small push| D["Pendulum"]
+    D -->|sets the rate| C
+    B --> E["Clock hands"]</pre>
+<p><em>The weight or spring supplies energy, while the pendulum controls how fast it is released.</em></p>
+<h3 id="worked-example">Worked example</h3>
+<p>A "seconds pendulum" ticks once per second, so its full period is $T_0 = 2.000$ s. With $g = 9.81\ \text{m/s}^2$,</p>
+$$L_0 = \frac{gT_0^2}{4\pi^2} = \frac{9.81(2.000)^2}{4\pi^2} \approx 0.994\ \text{m}$$
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A clock built around this pendulum loses 2 minutes per day. How should its length change?</p>
+<p><strong>Solution:</strong> A slow clock has a period that is too long, so the bob must be raised. In one true day (86,400 s) the clock registers only 86,280 s. The number of swings is inversely proportional to the period, so</p>
+$$\frac{T_0}{T} = \frac{86{,}280}{86{,}400}$$
+<p>Since $L \propto T^2$,</p>
+$$\frac{L_0}{L} = \left(\frac{T_0}{T}\right)^2 \approx 0.99722$$
+<p>The current length is $L = 0.994/0.99722 \approx 0.9995$ m, so <strong>shorten it by about 5.5 mm</strong>.</p>
+<p><strong>Extension:</strong> Heat expands a metal rod. Differentiating $\ln T = \tfrac12 \ln L + \text{const}$ gives</p>
+$$\frac{\Delta T}{T} \approx \frac12\frac{\Delta L}{L} = \frac12\alpha\,\Delta\Theta$$
+<p>where $\alpha$ is the expansion coefficient and $\Delta\Theta$ is the temperature change. For steel ($\alpha = 1.2\times10^{-5}\ {}^\circ\text{C}^{-1}$) warmed by $10\,^\circ$C, $\Delta T/T = 6\times10^{-5}$, so the clock loses about $86{,}400 \times 6\times10^{-5} \approx 5$ s per day. Precision clocks counter this with compensating pendulums, in which different materials expand in opposing directions.</p>
+<p><strong>Try it:</strong> If $g$ is $0.2\%$ smaller on a mountaintop, does the clock gain or lose time, and how should $L$ change? (It loses about 86 s per day; shorten $L$ by $0.2\%$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

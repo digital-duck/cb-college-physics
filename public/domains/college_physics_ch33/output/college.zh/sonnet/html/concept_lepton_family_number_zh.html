@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lepton Family Number | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="lepton-family-number">Lepton Family Number</h2>
+<p><strong>定义。</strong> 轻子分为三代（族）：$(e^-,\nu_e)$、$(\mu^-,\nu_\mu)$、$(\tau^-,\nu_\tau)$。每一族对应一个量子数 $L_e$、$L_\mu$、$L_\tau$，定义为</p>
+$$L_\ell = N(\ell^-)+N(\nu_\ell)-N(\ell^+)-N(\bar\nu_\ell),\qquad \ell=e,\mu,\tau$$
+<p>即该族粒子记 $+1$，反粒子记 $-1$，其他一切粒子记 $0$。总轻子数为 $L=L_e+L_\mu+L_\tau$。</p>
+<p><strong>守恒律。</strong> 在标准模型中（中微子视为无质量），任一过程 $i\to f$ 都满足</p>
+$$\sum_i L_\ell=\sum_f L_\ell \quad(\ell=e,\mu,\tau)$$
+<p>三个族数<strong>各自独立</strong>守恒。其根源是拉格朗日量在三个独立相位变换 $\psi_\ell\to e^{i\alpha_\ell}\psi_\ell$ 下不变（其中 $\psi_\ell$ 同时代表带电轻子与同族中微子）。</p>
+<p><strong>例题。</strong> μ子衰变 $\mu^-\to e^-+\bar\nu_e+\nu_\mu$ 是否允许？</p>
+<p>| | $\mu^-$ | $e^-$ | $\bar\nu_e$ | $\nu_\mu$ | |---|---|---|---|---| | $L_e$ | 0 | +1 | −1 | 0 | | $L_\mu$ | +1 | 0 | 0 | +1 |</p>
+<p>初态 $(L_e,L_\mu)=(0,1)$，末态 $(1-1,\ 1)=(0,1)$，两者相等，因此允许。</p>
+<p><strong>解题应用。</strong></p>
+<p><strong>问题一：</strong> 判断 $\mu^-\to e^-+\gamma$。初态 $(L_e,L_\mu)=(0,1)$，末态 $(1,0)$。虽然总轻子数 $L$ 守恒，电荷与能量也允许，但族数不守恒，故在上述模型中禁戒。实验上也从未观测到此衰变。</p>
+<p><strong>问题二：</strong> 补全 $\tau^+\to\mu^++X+Y$，其中 $X,Y$ 为中微子或反中微子。</p>
+<li>初态：$L_\tau=-1$，$L_\mu=0$。</li>
+<li>$\mu^+$ 贡献 $L_\mu=-1$。</li>
+<li>因此 $X+Y$ 必须提供 $L_\tau=-1$、$L_\mu=+1$。</li>
+<p>所以 $X=\bar\nu_\tau$，$Y=\nu_\mu$。</p>
+<p><strong>守恒的破坏：中微子振荡。</strong> 实验发现，飞行中的中微子会改变“味”，例如 $\nu_\mu\to\nu_\tau$。原因是味本征态是质量本征态的叠加：$|\nu_\ell\rangle=\sum_k U^*_{\ell k}|\nu_k\rangle$。在两味近似下，</p>
+$$P(\nu_\mu\to\nu_\tau)=\sin^2 2\theta\,\sin^2\!\left(\frac{1.27\,\Delta m^2[\mathrm{eV}^2]\,L[\mathrm{km}]}{E[\mathrm{GeV}]}\right)$$
+<p>（此处 $L$ 是传播距离，不是轻子数。）取 $\sin^22\theta\approx1$、$\Delta m^2=2.5\times10^{-3}\,\mathrm{eV}^2$、$E=1\,\mathrm{GeV}$、$L=295\,\mathrm{km}$，相位约为 $0.94$，故 $P\approx0.65$。可见族数破坏在长距离上十分显著。而在 $\mu\to e\gamma$ 这类带电轻子过程中，中微子质量引起的破坏极其微小（分支比低于 $10^{-50}$），所以做反应配平题时，仍可放心使用族数守恒。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

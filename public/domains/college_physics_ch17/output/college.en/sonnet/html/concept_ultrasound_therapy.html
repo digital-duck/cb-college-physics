@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultrasound Therapy | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ultrasound-therapy">Ultrasound Therapy</h2>
+<p><strong>Ultrasound therapy</strong> uses acoustic energy to deliberately change tissue. In <strong>high-intensity focused ultrasound (HIFU)</strong>, waves converge onto a small spot, much as a magnifying glass concentrates sunlight. The key idea is <strong>acoustic heating</strong>: tissue absorbs sound and converts it to heat. Mild heating gives deep-heat physiotherapy (usually unfocused), while temperatures near $60\,^\circ\text{C}$ destroy tissue within about a second.</p>
+<p>Recall that intensity decays with depth $z$ as $I(z)=I_0e^{-\mu z}$. In soft tissue, $\mu \approx \mu_1 f$, with $\mu_1 = 0.115\ \text{cm}^{-1}\text{MHz}^{-1}$ and $f$ the frequency. Assuming all lost energy is absorbed, and neglecting conduction and blood flow, the initial heating rate is</p>
+$$\frac{dT}{dt}=\frac{\mu I}{\rho c}$$
+<p>where $\rho c$ is the tissue's heat capacity per unit volume.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A $1$ MHz transducer emits $100$ W through a $50\ \text{cm}^2$ skin window, focusing onto $0.05\ \text{cm}^2$ at depth $10$ cm. Take $\rho c = 3.78\ \text{J cm}^{-3}\text{K}^{-1}$.</p>
+<p><strong>Power reaching the focus:</strong> $100e^{-1.15}\approx 31.6$ W.</p>
+<p><strong>Focal intensity:</strong> $31.6/0.05 = 632\ \text{W/cm}^2$.</p>
+<p><strong>Heating rate:</strong> $(0.115)(632)/3.78 \approx 19\ \text{K/s}$.</p>
+<p>At the skin, $I=2\ \text{W/cm}^2$ gives only $0.06$ K/s. Focusing lets the target reach $60\,^\circ\text{C}$ from $37\,^\circ\text{C}$ in about $1.2$ s while the skin barely warms.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Which frequency heats this target fastest?</strong> Higher frequency permits a tighter focus (focal area $\propto 1/f^2$) and increases absorption ($\propto f$), but less power survives the trip. Therefore the heat deposited per unit volume each second is</p>
+$$q(f)=\mu I_{\text{focus}} \propto f^3 e^{-\mu_1 f z}$$
+<p>Setting $dq/df=0$:</p>
+$$3f^2e^{-\mu_1 fz}-\mu_1 z f^3e^{-\mu_1 fz}=0 \;\Rightarrow\; f^*=\frac{3}{\mu_1 z}$$
+<p>For $z=10$ cm, $f^*\approx 2.6$ MHz. A target half as deep doubles the optimum frequency.</p>
+<p>This is a first estimate only. A real treatment plan must also account for effects this model leaves out, such as blood flow carrying heat away.</p>
+<p><strong>Try it:</strong> For a $6$ cm target, find $f^*$. Then explain why a surgeon might still choose a lower frequency if ribs or a large blood vessel lie nearby.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

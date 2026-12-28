@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superposition Of Electric Fields | College Physics Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="superposition-of-electric-fields">Superposition Of Electric Fields</h2>
+<p><strong>定义。</strong> <strong>电场叠加原理</strong>指出：多个点电荷在某点产生的总电场，等于各电荷<strong>单独存在时</strong>在该点产生的电场的矢量和：</p>
+$$\vec E(\vec r)=\sum_{i=1}^{N}\vec E_i=\sum_{i=1}^{N}k\,\frac{q_i}{|\vec r-\vec r_i|^{2}}\,\hat r_i$$
+<p>其中 $k\approx 8.99\times10^9\ \mathrm{N\cdot m^2/C^2}$，$\hat r_i$ 是从电荷 $q_i$ 指向场点的单位矢量。</p>
+<p><strong>推导。</strong> 实验表明，试探电荷 $q_0$ 受到的合库仑力是各个力的矢量和：$\vec F=\sum\vec F_i$。两边除以 $q_0$，由 $\vec E=\vec F/q_0$ 即得 $\vec E=\sum\vec E_i$。可见叠加原理的根基是实验事实，而非纯数学推论。注意：相加的是<strong>矢量</strong>，不能直接把大小相加。对连续分布的电荷，求和变为积分 $\vec E=\int d\vec E$。</p>
+<p><strong>例题。</strong> 求原点处的电场：$q_1=+4.0\ \mathrm{nC}$ 位于 $(-0.30\ \mathrm{m},0)$，$q_2=+5.0\ \mathrm{nC}$ 位于 $(0,-0.40\ \mathrm{m})$。</p>
+<li>$q_1$ 的场沿 $+x$ 方向：$E_1=\dfrac{kq_1}{(0.30)^2}\approx 400\ \mathrm{N/C}$</li>
+<li>$q_2$ 的场沿 $+y$ 方向：$E_2=\dfrac{kq_2}{(0.40)^2}\approx 281\ \mathrm{N/C}$</li>
+<li>合成：$E=\sqrt{E_1^2+E_2^2}\approx 4.9\times10^2\ \mathrm{N/C}$</li>
+<li>方向：与 $+x$ 轴夹角 $\theta=\arctan(E_2/E_1)\approx 35^\circ$</li>
+<p><strong>解题应用：场强何处最大？</strong> 两个电荷 $+q$ 分别固定在 $(\pm a,0)$。求 $y$ 轴正半轴上场强的最大值。</p>
+<p><em>利用对称性：</em> 两个场的 $x$ 分量相互抵消，$y$ 分量相等。每个电荷到场点的距离为 $\sqrt{a^2+y^2}$，投影因子为 $y/\sqrt{a^2+y^2}$，因此</p>
+$$E(y)=\frac{2kqy}{(a^2+y^2)^{3/2}}$$
+<p><em>求极值：</em> 令 $dE/dy=0$，化简得 $a^2-2y^2=0$，故</p>
+$$y=\frac{a}{\sqrt2},\qquad E_{\max}=\frac{4kq}{3\sqrt3\,a^2}$$
+<p><em>检验极限：</em> $y=0$ 时 $E=0$，两场恰好抵消；$y\gg a$ 时 $E\approx k(2q)/y^2$，等同于一个电荷量为 $2q$ 的点电荷。两者都符合物理直觉。</p>
+<p><strong>解题策略：</strong> ① 画图标出每个 $\vec E_i$ 的方向（背离正电荷，指向负电荷）；② 利用对称性消去分量；③ 分量分别求和；④ 用特殊情形检验结果。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch18: Electric Charge and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

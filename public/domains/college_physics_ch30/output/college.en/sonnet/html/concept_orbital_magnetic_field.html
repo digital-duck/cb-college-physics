@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbital Magnetic Field | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orbital-magnetic-field">Orbital Magnetic Field</h2>
+<p>The <strong>orbital magnetic field</strong> is the magnetic field produced by an electron's motion around a nucleus. In the semiclassical picture, an electron (charge $-e$, mass $m_e$) moving at speed $v$ in a circle of radius $r$ acts as a current loop. It passes any point once per period $T = 2\pi r/v$, so the average current is</p>
+$$I = \frac{e}{T} = \frac{ev}{2\pi r}.$$
+<p>The Biot–Savart law gives the field at the center of a circular loop as $B = \mu_0 I/2r$. Using the angular momentum $L = m_e v r$,</p>
+$$\vec{B}_{\text{center}} = -\frac{\mu_0 e}{4\pi m_e r^3}\,\vec{L}.$$
+<p>The minus sign arises because the electron is negative: conventional current flows <em>opposite</em> to its motion. The loop also has a magnetic dipole moment $\vec{\mu} = -(e/2m_e)\vec{L}$. Far away along the loop's axis ($z \gg r$), the field is that of a dipole, $\vec{B} \approx \mu_0\vec{\mu}/2\pi z^3$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find the field at the nucleus of ground-state hydrogen in the Bohr model</strong>, with $r = 5.29\times10^{-11}$ m and $v = 2.19\times10^{6}$ m/s.</p>
+<li>Current: $I = \dfrac{(1.60\times10^{-19})(2.19\times10^{6})}{2\pi(5.29\times10^{-11})} \approx 1.05\times10^{-3}$ A</li>
+<li>Field: $B = \dfrac{(4\pi\times10^{-7})(1.05\times10^{-3})}{2(5.29\times10^{-11})} \approx 12.5$ T</li>
+<p>A single electron produces about 1 mA of current and a field stronger than that of a typical 1.5–3 T MRI magnet, because the loop is so small.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>How does this field change for an orbit with principal quantum number $n$ in a one-electron ion of nuclear charge $Z$?</strong></p>
+<p>Rather than recalculating from scratch, use scaling. The Bohr model gives $r \propto n^2/Z$ and $v \propto Z/n$. Since $B \propto v/r^2$,</p>
+$$B_n \approx (12.5\ \text{T})\,\frac{Z^3}{n^5}.$$
+<p>For hydrogen with $n=2$, $B \approx 0.39$ T. For He⁺ ($Z=2$) in its ground state, $B \approx 100$ T.</p>
+<p><strong>Check the model's limits.</strong> Quantum mechanics replaces definite orbits with wavefunctions, and $L = \sqrt{l(l+1)}\,\hbar$. An $s$ state ($l=0$), including hydrogen's true ground state, has no orbital current and therefore no orbital field. The Bohr result is an order-of-magnitude guide; for $l>0$, quantitative work averages $1/r^3$ over the wavefunction.</p>
+<p><strong>Watch the reference frame.</strong> The field above acts on the <em>nucleus</em>. In spin–orbit coupling, you need the field felt by the <em>electron</em>, which in its rest frame sees the nucleus circling it. That field points along $+\vec{L}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

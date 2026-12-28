@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Back Emf | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="back-emf">Back Emf</h2>
+<p><strong>Back emf</strong> is the voltage a motor's rotating coil induces in itself, opposing the voltage that drives it. As the coil turns in a magnetic field, the magnetic flux through it changes. By Faraday's law, a changing flux induces an emf, and by Lenz's law, that emf opposes the change producing it.</p>
+<p>How large is it? Spinning the coil faster changes the flux faster. In a DC motor, the commutator and multiple windings yield a nearly steady value proportional to the angular speed $\omega$:</p>
+$$\mathcal{E}_b = k\omega,$$
+<p>where the constant $k$ depends on the motor's construction: its magnetic field, coil area, and number of turns.</p>
+<p>At steady speed, the current is essentially constant, so Kirchhoff's loop rule for a supply voltage $V$ and armature resistance $R$ gives</p>
+$$V - IR - k\omega = 0 \quad\Longrightarrow\quad I = \frac{V - k\omega}{R}.$$
+<p>Back emf therefore reduces the current a spinning motor draws.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A motor has $V = 12\ \text{V}$, $R = 2.0\ \Omega$, and $k = 0.050\ \text{V·s/rad}$. Compare the current at startup and at $\omega = 200\ \text{rad/s}$.</p>
+<p><strong>Startup</strong> ($\omega = 0$): there is no back emf, so $I = 12/2.0 = 6.0\ \text{A}$.</p>
+<p><strong>Running:</strong> $\mathcal{E}_b = (0.050)(200) = 10\ \text{V}$, so $I = (12-10)/2.0 = 1.0\ \text{A}$.</p>
+<p>The running motor draws only one-sixth of its startup current.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Under load, the same motor draws a steady $3.0\ \text{A}$. Find its speed and the fraction of the supplied electrical power available for mechanical work.</p>
+<p><strong>Strategy:</strong> Current fixes the resistive voltage drop, the remaining voltage is back emf, and back emf fixes speed.</p>
+<li>$\mathcal{E}_b = V - IR = 12 - (3.0)(2.0) = 6.0\ \text{V}$</li>
+<li>$\omega = \mathcal{E}_b/k = 6.0/0.050 = 120\ \text{rad/s}$</li>
+<li>Supplied power: $VI = (12)(3.0) = 36\ \text{W}$</li>
+<li>Resistive heating: $I^2R = (3.0)^2(2.0) = 18\ \text{W}$</li>
+<li>Mechanical fraction: $(36 - 18)/36 = 50\%$</li>
+<p><strong>Interpretation:</strong> Loading the motor slows it, which reduces back emf and lets more current flow. The motor therefore draws more power when its job gets harder, without any external adjustment.</p>
+<p><strong>Check the extreme:</strong> If the shaft jams, $\omega = 0$ and the current returns to $6.0\ \text{A}$. Resistive heating is then $(6.0)^2(2.0) = 72\ \text{W}$, four times the heating under the load above. All the supplied power becomes heat, which is why stalled motors can overheat and burn out.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

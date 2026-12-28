@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rlc Series Circuit | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rlc-series-circuit">Rlc Series Circuit</h2>
+<p>An <strong>RLC series circuit</strong> connects a resistor $R$, inductor $L$, and capacitor $C$ in one loop with an AC source. All three carry the same current, but their voltages peak at different times. With angular frequency $\omega = 2\pi f$, Kirchhoff's voltage law gives</p>
+$$L\frac{di}{dt} + Ri + \frac{q}{C} = v(t), \qquad i = \frac{dq}{dt}$$
+<p>For a sinusoidal steady state, write the current as the phasor $I e^{j\omega t}$, where $j^2=-1$. Differentiation becomes multiplication by $j\omega$ and integration becomes division by $j\omega$, so $V = IZ$ with <strong>impedance</strong></p>
+$$Z = R + j(X_L - X_C), \qquad X_L = \omega L, \quad X_C = \frac{1}{\omega C}$$
+<p>Its magnitude and phase angle are</p>
+$$|Z| = \sqrt{R^2 + (X_L-X_C)^2}, \qquad \tan\phi = \frac{X_L - X_C}{R}$$
+<p><strong>Resonance</strong> occurs when $X_L = X_C$, at $f_0 = 1/(2\pi\sqrt{LC})$. There $|Z|=R$ is minimal and current is maximal. Average power is $P = V_{\text{rms}}I_{\text{rms}}\cos\phi$, where $\cos\phi = R/|Z|$ is the <strong>power factor</strong>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $R = 50\ \Omega$, $L = 0.20$ H, $C = 50\ \mu$F, with a 120 V (rms), 60 Hz source.</p>
+<li><strong>Reactances:</strong> $X_L = 75.4\ \Omega$ and $X_C = 53.1\ \Omega$.</li>
+<li><strong>Impedance:</strong> $|Z| = \sqrt{50^2 + 22.3^2} = 54.8\ \Omega$.</li>
+<li><strong>Current:</strong> $I_{\text{rms}} = 120/54.8 = 2.19$ A.</li>
+<li><strong>Phase:</strong> $\phi = +24.1^\circ$, so current <em>lags</em> voltage (the circuit is inductive).</li>
+<li><strong>Power:</strong> $\cos\phi = 0.913$ and $P = I_{\text{rms}}^2R = 240$ W.</li>
+<p>The inductor voltage is $I_{\text{rms}}X_L = 165$ V, which exceeds the source voltage. This is possible because inductor and capacitor voltages are $180^\circ$ out of phase and partly cancel.</p>
+<h3 id="problem-solving-application-radio-tuning">Problem-Solving Application: Radio Tuning</h3>
+<p><strong>Problem:</strong> A receiver has $L = 200\ \mu$H and $R = 10\ \Omega$. Tune it to 1000 kHz and test how well it rejects a 1010 kHz station of equal signal strength.</p>
+<p><strong>Tune:</strong> Solving the resonance condition for capacitance,</p>
+$$C = \frac{1}{(2\pi f_0)^2 L} \approx 127\ \text{pF}$$
+<p><strong>Test:</strong> At 1010 kHz, the net reactance is</p>
+$$X = 2\pi f_0 L\left(\frac{f}{f_0} - \frac{f_0}{f}\right) \approx 25.0\ \Omega$$
+<p>so $|Z| = \sqrt{10^2 + 25.0^2} = 26.9\ \Omega$. The unwanted current is $10/26.9 \approx 37\%$ of the resonant current.</p>
+<p><strong>Interpret:</strong> Selectivity is measured by the quality factor $Q = 2\pi f_0L/R \approx 126$, giving a half-power bandwidth $f_0/Q \approx 8$ kHz. Reducing $R$ sharpens the peak and improves rejection, but too narrow a bandwidth would cut off part of the desired station's audio signal.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

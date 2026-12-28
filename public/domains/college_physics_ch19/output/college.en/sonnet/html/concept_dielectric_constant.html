@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dielectric Constant | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dielectric-constant">Dielectric Constant</h2>
+<p><strong>Definition.</strong> A dielectric is an insulating material that polarizes in an electric field. Its molecules stretch or rotate, leaving bound charge on the surfaces that partly cancels the applied field. The <strong>dielectric constant</strong> $\kappa$ (also called relative permittivity) measures the strength of this effect:</p>
+$$\kappa = \frac{E_0}{E}$$
+<p>Here $E_0$ is the field in vacuum and $E$ is the field inside the dielectric, <strong>for the same free charge</strong> $Q$ on the plates. For a parallel-plate capacitor, $V = Ed$, so the voltage also drops by a factor of $\kappa$, and</p>
+$$C = \frac{Q}{V} = \kappa C_0 = \frac{\kappa \varepsilon_0 A}{d}.$$
+<p>Since $\kappa$ is a ratio, it is dimensionless. Vacuum has $\kappa = 1$, air about $1.0006$, paper roughly $3.5$, and water about $80$ at room temperature. These relations assume a linear, isotropic dielectric that fills the gap.</p>
+<p><strong>Worked example.</strong> A capacitor with $C_0 = 20\ \text{pF}$ is charged to $120\ \text{V}$ and then disconnected. A slab with $\kappa = 4$ is inserted, filling the gap.</p>
+<p>The isolated plates keep their charge:</p>
+$$Q = C_0V_0 = (20\ \text{pF})(120\ \text{V}) = 2.4\ \text{nC}$$
+<p>The new values are $C = \kappa C_0 = 80\ \text{pF}$ and $V = V_0/\kappa = 30\ \text{V}$.</p>
+<p>The stored energy, $U = Q^2/2C$, falls from $144\ \text{nJ}$ to $36\ \text{nJ}$. The missing $108\ \text{nJ}$ goes into work done on the slab, which the fringing field pulls into the gap.</p>
+<p><strong>Problem-solving application.</strong> First ask what is held constant.</p>
+<p>| Condition | Constant | $C$ | $Q$ | $V$ | $E$ | $U$ | |---|---|---|---|---|---|---| | Disconnected | $Q$ | $\times\kappa$ | same | $\div\kappa$ | $\div\kappa$ | $\div\kappa$ | | Battery connected | $V$ | $\times\kappa$ | $\times\kappa$ | same | same | $\times\kappa$ |</p>
+<p>Now suppose the battery stays connected in the example. Then $V$ remains $120\ \text{V}$, the charge rises to $9.6\ \text{nC}$, and the energy rises to $576\ \text{nJ}$. The field $E = V/d$ is unchanged because the battery supplies extra free charge to offset the polarization.</p>
+<p><strong>Try it.</strong> A slab with constant $\kappa$ fills only half the plate <em>area</em>. Treat the two halves as capacitors in parallel, since they share the same voltage:</p>
+$$C = \frac{C_0}{2} + \frac{\kappa C_0}{2} = \frac{1+\kappa}{2}\,C_0$$
+<p>For $\kappa = 4$, $C = 2.5C_0$. If the slab instead filled half the plate <em>separation</em>, the two layers would be in series, giving $C = \frac{2\kappa}{1+\kappa}C_0 = 1.6C_0$. Geometry matters as much as material.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

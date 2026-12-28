@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pauli Exclusion Principle | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pauli-exclusion-principle">Pauli Exclusion Principle</h2>
+<p><strong>Definition.</strong> No two electrons in an atom can share the same four quantum numbers $(n, l, m_l, m_s)$. The deeper statement is that the total wavefunction of identical fermions (half-integer spin) is <em>antisymmetric</em> under exchange:</p>
+$$\Psi(1,2) = -\Psi(2,1)$$
+<p>For two electrons occupying single-particle states $a$ and $b$ (each state specifying all four quantum numbers), an antisymmetric combination is</p>
+$$\Psi(1,2) = \frac{1}{\sqrt{2}}\big[\psi_a(1)\psi_b(2) - \psi_b(1)\psi_a(2)\big].$$
+<p><strong>Why exclusion follows.</strong> Set $a = b$. The two terms cancel, so $\Psi = 0$ everywhere. A zero wavefunction has zero probability, so that state cannot exist. Exclusion is therefore a consequence of antisymmetry.</p>
+<p><strong>Worked example: capacity of a shell.</strong> How many electrons fit in $n = 3$?</p>
+<p>The allowed values are $l = 0, \dots, n-1$; $m_l = -l, \dots, +l$; and $m_s = \pm\tfrac12$. Each subshell thus holds $2(2l+1)$ electrons:</p>
+<p>| $l$ | subshell | capacity | |---|---|---| | 0 | $3s$ | 2 | | 1 | $3p$ | 6 | | 2 | $3d$ | 10 |</p>
+<p>The total is $18$. In general,</p>
+$$\sum_{l=0}^{n-1} 2(2l+1) = 2n^2.$$
+<p><strong>Problem-solving application.</strong> <em>Carbon has 6 electrons. Write its ground-state configuration and count its unpaired electrons.</em></p>
+<li><strong>Fill the lowest energies first (Aufbau), respecting exclusion.</strong> $1s$ takes 2, $2s$ takes 2, and the last 2 go into $2p$, giving $1s^2\,2s^2\,2p^2$.</li>
+<li><strong>Check the pairs.</strong> In $1s^2$, both electrons have $(n,l,m_l) = (1,0,0)$, so their $m_s$ values <em>must</em> be $+\tfrac12$ and $-\tfrac12$. The same holds for $2s^2$.</li>
+<li><strong>Place the $2p$ electrons.</strong> There are three orbitals, $m_l = -1, 0, +1$. Pauli permits any two distinct $(m_l, m_s)$ states, giving $\binom{6}{2} = 15$ possibilities. <strong>Hund's rule</strong>, a separate principle, picks out the lowest-energy arrangements: different orbitals with parallel spins.</li>
+<p>Carbon therefore has <strong>2 unpaired electrons</strong>.</p>
+<p><strong>Common pitfall.</strong> Pauli tells you which states are <em>allowed</em>, not which has the lowest energy. A configuration such as $1s^2\,2s^1\,2p^3$ obeys exclusion but is an excited state. By contrast, $1s^3$ is impossible, because only two distinct states exist in the $1s$ orbital.</p>
+<p><strong>Try it.</strong> Can two electrons in an atom both have $n=2$, $l=1$, $m_l=0$? Yes, but only if their spins $m_s$ differ. A third such electron is forbidden.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

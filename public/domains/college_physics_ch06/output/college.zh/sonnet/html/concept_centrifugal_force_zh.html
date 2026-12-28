@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centrifugal Force | College Physics Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="centrifugal-force">Centrifugal Force</h2>
+<p><strong>离心力</strong>是在旋转参考系中观察物体时，为了让牛顿第二定律形式上仍然成立而引入的一种<strong>惯性力</strong>（虚拟力）。它不来自任何物体的相互作用，因此没有对应的反作用力。</p>
+<p>设参考系以恒定角速度 $\boldsymbol{\omega}$ 旋转，原点位于转轴上，则质量为 $m$ 的物体满足</p>
+$$m\mathbf{a}_{\text{转}} = \mathbf{F}_{\text{真实}} - 2m\,\boldsymbol{\omega}\times\mathbf{v}_{\text{转}} - m\,\boldsymbol{\omega}\times(\boldsymbol{\omega}\times\mathbf{r})$$
+<p>右边第二项是科里奥利力，第三项就是离心力。它垂直于转轴向外，大小为</p>
+$$F_{\text{离}} = m\omega^2 r = \frac{mv^2}{r}$$
+<p>其中 $r$ 是物体到转轴的距离，$v=\omega r$ 是随参考系一起转动的点的速率。</p>
+<h3 id="例题">例题</h3>
+<p>汽车以 $15\ \text{m/s}$ 的速率沿半径 $50\ \text{m}$ 的弯道左转。车内 $60\ \text{kg}$ 的乘客为何感觉被“甩向右侧”？</p>
+$$F = \frac{60\times 15^2}{50} = 270\ \text{N}$$
+<li><strong>车内（旋转系）：</strong> 乘客静止，向外的离心力 $270\ \text{N}$ 与座椅向内的力平衡。</li>
+<li><strong>地面（惯性系）：</strong> 不存在离心力。乘客因惯性趋于沿直线前进，座椅必须施加 $270\ \text{N}$ 的向心力，才能使乘客随车转弯。</li>
+<p>两种描述给出相同的座椅作用力，但<strong>不能混用</strong>：在惯性系的受力图上，不应画出离心力。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>解题步骤：</strong> ① 选定参考系；② 画出真实力；③ 仅在旋转系中添加离心力（若物体相对该系运动，还要考虑科里奥利力）；④ 列方程。</p>
+<p><strong>问题1：</strong> 硬币放在转盘上，距轴 $0.10\ \text{m}$，静摩擦系数 $\mu_s=0.40$。转多快时硬币开始滑动？</p>
+<p>在转盘系中，静摩擦力须平衡离心力：</p>
+$$m\omega^2 r \le \mu_s mg \;\Rightarrow\; \omega_{\max}=\sqrt{\frac{\mu_s g}{r}}=\sqrt{\frac{0.40\times 9.8}{0.10}}\approx 6.3\ \text{rad/s}$$
+<p>约为每分钟 $60$ 转。结果与质量无关。硬币一旦滑出并脱离转盘，在地面系中将沿切线方向作水平直线运动（同时因重力下落），而不是沿半径向外飞出。</p>
+<p><strong>问题2：</strong> 半径 $100\ \text{m}$ 的空间站应如何旋转，才能在外缘模拟地球重力？</p>
+<p>令 $\omega^2 r = g$，得 $\omega=\sqrt{9.8/100}\approx 0.31\ \text{rad/s}$，即周期 $T=2\pi/\omega\approx 20\ \text{s}$。宇航员感受到的“重量”，实际来自舱壁提供的向心支持力。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch6: Uniform Circular Motion and Gravitation (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

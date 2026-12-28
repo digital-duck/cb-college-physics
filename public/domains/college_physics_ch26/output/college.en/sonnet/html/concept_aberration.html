@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aberration | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="aberration">Aberration</h2>
+<p>An <strong>aberration</strong> is a failure of a real optical system to send all rays from one object point to one image point. This section examines one kind, <strong>chromatic aberration</strong>, which occurs because a material's refractive index $n$ depends on the color of light.</p>
+<p>Recall the lensmaker's equation for a thin lens in air:</p>
+$$\phi = \frac{1}{f} = (n-1)\left(\frac{1}{R_1}-\frac{1}{R_2}\right)$$
+<p>Here $\phi$ is the lens power, $f$ is the focal length, and $R_1$ and $R_2$ are the surface radii. Glass typically has a larger $n$ for blue light than for red, so blue light focuses closer to the lens.</p>
+<h3 id="worked-example-color-spread">Worked Example: Color Spread</h3>
+<p>A biconvex lens has $R_1 = +20$ cm and $R_2 = -20$ cm, with $n_{\text{blue}} = 1.530$ and $n_{\text{red}} = 1.514$. Find the separation of the two focal points.</p>
+$$f_{\text{blue}} = \frac{10\ \text{cm}}{0.530} = 18.87\ \text{cm}, \qquad f_{\text{red}} = \frac{10\ \text{cm}}{0.514} = 19.46\ \text{cm}$$
+<p>The separation is <strong>0.59 cm</strong>. No single screen position focuses both colors sharply, so images show colored fringes.</p>
+<h3 id="problem-solving-application-design-a-color-corrected-lens">Problem-Solving Application: Design a Color-Corrected Lens</h3>
+<p>Cementing two thin lenses of different glasses can cancel this error. Applying the lensmaker's equation to blue and red light, then subtracting, shows how much a lens's power changes between them:</p>
+$$\Delta\phi = \phi_{\text{blue}}-\phi_{\text{red}} = s\,\phi, \qquad s=\frac{n_{\text{blue}}-n_{\text{red}}}{n_{\text{yellow}}-1}$$
+<p>Here $\phi$ is the power for yellow light, midway in the visible range, and $s$ depends only on the glass. Powers of thin lenses in contact add, so we need the correct total power and zero total color change:</p>
+$$\phi_1+\phi_2=\phi, \qquad s_1\phi_1+s_2\phi_2=0$$
+<p><strong>Problem:</strong> Build a lens with $f = 20$ cm ($\phi = 5.0$ diopters) from crown glass ($s_1 = 1/60$) and flint glass ($s_2 = 1/36$).</p>
+<p>The color condition gives $\phi_2 = -(s_1/s_2)\,\phi_1 = -0.60\,\phi_1$. Substituting into the total power gives $0.40\,\phi_1 = 5.0$ D, so</p>
+$$\phi_1 = +12.5\ \text{D}, \qquad \phi_2=-7.5\ \text{D}$$
+<p>Thus $f_1 = +8.0$ cm (converging crown) and $f_2 = -13.3$ cm (diverging flint).</p>
+<p><strong>Check:</strong> $12.5/60 - 7.5/36 = 0$. Red and blue now share a focal length, although intermediate colors may still differ slightly.</p>
+<p><strong>Think further:</strong> The two lenses must have powers of opposite sign, because both values of $s$ are positive. Their glasses must also have <em>different</em> values of $s$. If $s_1=s_2$, canceling the color change forces $\phi_1+\phi_2=0$, leaving no focusing power at all.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

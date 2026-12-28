@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distance Traveled | College Physics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="distance-traveled-路程">Distance Traveled（路程）</h2>
+<p><strong>路程</strong>是物体在两个位置之间实际走过的路径总长度。它是标量，且永不为负。<strong>位移</strong> $\Delta\vec r=\vec r(t_2)-\vec r(t_1)$ 则是矢量，只取决于起点和终点。</p>
+<p>把运动切成许多极短的时间段，每段路径长度约为 $|\vec v|\,\Delta t$。求和并取极限，得到</p>
+$$s=\int_{t_1}^{t_2}|\vec v(t)|\,dt$$
+<p>在平面运动中，$|\vec v|=\sqrt{\left(\frac{dx}{dt}\right)^2+\left(\frac{dy}{dt}\right)^2}$。由积分的三角不等式可得</p>
+$$s=\int_{t_1}^{t_2}|\vec v|\,dt\ \ge\ \left|\int_{t_1}^{t_2}\vec v\,dt\right|=|\Delta\vec r|$$
+<p>当速度不为零时方向始终不变（沿直线且不折返），等号成立；路径弯曲或折返时，$s>|\Delta\vec r|$。</p>
+<h3 id="例题">例题</h3>
+<p>质点沿 $x$ 轴运动，$x(t)=t^3-6t^2+9t$（单位：m，时间单位：s）。求 $0\le t\le 4$ 内的路程。</p>
+<p><strong>解：</strong> 速度为 $v=3t^2-12t+9=3(t-1)(t-3)$，在 $t=1$ 和 $t=3$ 处变号，说明质点两次掉头。因此须分段计算。各关键时刻的位置为：</p>
+$$x(0)=0,\quad x(1)=4,\quad x(3)=0,\quad x(4)=4$$
+$$s=|4-0|+|0-4|+|4-0|=12\ \text{m}$$
+<p>而位移只有 $x(4)-x(0)=4\ \text{m}$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 以 $20\ \text{m/s}$ 竖直上抛一个小球，取 $g=10\ \text{m/s}^2$，忽略空气阻力。求前 $3\ \text{s}$ 内的平均速率和平均速度。</p>
+<p><strong>思路：</strong> 先找折返点，再分段求长度。</p>
+<li>令 $v=20-10t=0$，得 $t=2\ \text{s}$ 时到达最高点。</li>
+<li>上升段高度为 $20(2)-5(2^2)=20\ \text{m}$。</li>
+<li>$t=3\ \text{s}$ 时高度为 $20(3)-5(3^2)=15\ \text{m}$，故下落了 $5\ \text{m}$。</li>
+<li>路程 $s=20+5=25\ \text{m}$，位移 $\Delta y=+15\ \text{m}$。</li>
+<p>因此：</p>
+<li>平均速率 $=s/\Delta t\approx 8.3\ \text{m/s}$</li>
+<li>平均速度 $=\Delta y/\Delta t=5\ \text{m/s}$，方向向上</li>
+<p><strong>常见错误：</strong> 直接计算 $\left|\int v\,dt\right|$。这只能得到位移的大小，正负路段会相互抵消。正确做法是计算 $\int |v|\,dt$：先解 $v=0$，检查速度是否变号，再将各段长度的绝对值相加。</p>
+<p><strong>自测：</strong> 跑者沿半径为 $R$ 的圆形跑道跑了四分之三圈。其路程和位移大小各是多少？（答案：$\tfrac{3}{2}\pi R$；$\sqrt2 R$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch2: Kinematics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

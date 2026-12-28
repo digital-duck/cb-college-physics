@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Static Friction | College Physics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="static-friction">Static Friction</h2>
+<p><strong>Static friction</strong> is the contact force, parallel to two surfaces, that opposes the <em>tendency</em> to slide while the surfaces are not moving relative to each other. It obeys an inequality:</p>
+$$0 \le f_s \le \mu_s N$$
+<p>Here $N$ is the normal force and $\mu_s$ is the <strong>coefficient of static friction</strong>, which depends on the pair of surfaces. The product $\mu_s N$ is only the <em>maximum</em> available. The actual value of $f_s$ is whatever Newton's laws require to prevent slipping, so find it from $\sum F = ma$. Set $f_s = \mu_s N$ only when the object is on the verge of slipping.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $20\ \text{kg}$ crate rests on a level floor with $\mu_s = 0.50$. You push horizontally. What is the friction force for a push of (a) $60\ \text{N}$ and (b) $120\ \text{N}$?</p>
+<p>Vertically, $N = mg = (20)(9.8) = 196\ \text{N}$, so $f_{s,\max} = (0.50)(196) = 98\ \text{N}$.</p>
+<p><strong>(a)</strong> Since $60 < 98$, the crate stays at rest and $f_s = 60\ \text{N}$, <em>not</em> $98\ \text{N}$.</p>
+<p><strong>(b)</strong> Since $120 > 98$, static friction cannot balance the push. The crate slides, and <strong>kinetic</strong> friction, $f_k = \mu_k N$, now applies.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A $5.0\ \text{kg}$ block sits on a $35^\circ$ incline with $\mu_s = 0.50$. What force $F$, directed up along the incline, will keep it at rest?</p>
+<p><strong>Step 1: Find the forces.</strong></p>
+$$mg\sin 35^\circ = 28.1\ \text{N (down the incline)}$$
+$$N = mg\cos 35^\circ = 40.1\ \text{N}, \qquad f_{s,\max} = \mu_s N = 20.1\ \text{N}$$
+<p>Because $28.1 > 20.1$, the block will slide if unaided.</p>
+<p><strong>Step 2: Check both limits.</strong> Friction opposes the impending motion, so its direction depends on $F$.</p>
+<li><em>Smallest $F$</em> (block about to slip down, friction acts up):</li>
+$$F_{\min} = 28.1 - 20.1 = 8.0\ \text{N}$$
+<li><em>Largest $F$</em> (block about to slip up, friction acts down):</li>
+$$F_{\max} = 28.1 + 20.1 = 48.2\ \text{N}$$
+<p>The block remains at rest for $8.0\ \text{N} \le F \le 48.2\ \text{N}$. At $F = 28.1\ \text{N}$, friction is zero.</p>
+<p><strong>Generalize.</strong> With no applied force, a block stays put if $mg\sin\theta \le \mu_s mg\cos\theta$, or</p>
+$$\tan\theta \le \mu_s$$
+<p>Mass cancels. You can therefore measure $\mu_s$ by tilting a surface until an object just begins to slide, then taking the tangent of that angle.</p>
+<p><strong>Strategy:</strong> draw a free-body diagram, decide which way the object <em>would</em> slide, solve for the required $f_s$, and verify that $|f_s| \le \mu_s N$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch5: Further Applications of Newton's Laws: Friction, Drag, and Elasticity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

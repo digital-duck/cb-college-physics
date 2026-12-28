@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Momentum Relation | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="energy-momentum-relation">Energy Momentum Relation</h2>
+<p><strong>Definition.</strong> For a free particle, total energy $E$, momentum magnitude $p$, and rest mass $m$ satisfy</p>
+$$E^2 = (pc)^2 + (mc^2)^2$$
+<p>where $c$ is the speed of light. For $m>0$, this follows from the relativistic expressions $E=\gamma mc^2$ and $p=\gamma mv$, with $\gamma = 1/\sqrt{1-v^2/c^2}$:</p>
+$$E^2-(pc)^2=\gamma^2m^2c^4\left(1-\frac{v^2}{c^2}\right)=(mc^2)^2$$
+<p>The right side is <strong>invariant</strong>: all inertial observers agree on it, even though they measure different values of $E$ and $p$.</p>
+<p>Two limits are especially useful:</p>
+<li><strong>At rest</strong> ($p=0$): $E=mc^2$.</li>
+<li><strong>Massless</strong> ($m=0$): $E=pc$, so $p=E/c$.</li>
+<p>The massless case cannot be derived from $\gamma mv$, which is undefined at $v=c$. Instead, the energy-momentum relation extends consistently to particles such as photons. Since $v = pc^2/E$, a massless particle must travel at $c$.</p>
+<p><strong>Worked example.</strong> An electron ($mc^2 = 0.511$ MeV) has momentum $p = 1.00$ MeV/$c$. Find its kinetic energy and speed.</p>
+<p>Here $pc = 1.00$ MeV, so</p>
+$$E=\sqrt{(1.00)^2+(0.511)^2}=1.123\ \text{MeV}$$
+<p>The kinetic energy is $K=E-mc^2=0.612$ MeV, and the speed is $v/c=pc/E=0.890$. The classical formula $v=p/m$ would give $1.96c$, which is impossible.</p>
+<p><strong>Problem-solving application.</strong> A pion at rest ($Mc^2=139.57$ MeV) decays into a muon ($mc^2=105.66$ MeV) and a neutrino, whose tiny mass we neglect. How is the energy shared?</p>
+<p><em>Strategy:</em> conserve momentum, then energy.</p>
+<li>The initial momentum is zero, so the muon and neutrino have equal and opposite momenta of magnitude $p$.</li>
+<li>Conserving energy gives</li>
+$$Mc^2=\sqrt{(pc)^2+(mc^2)^2}+pc$$
+<li>Isolate the square root and square both sides. The $(pc)^2$ terms cancel, leaving</li>
+$$pc=\frac{(Mc^2)^2-(mc^2)^2}{2Mc^2}=29.79\ \text{MeV}$$
+<p>The neutrino therefore carries $29.79$ MeV. The muon's kinetic energy is $139.57-105.66-29.79=4.12$ MeV. The lighter particle receives most of the released energy.</p>
+<p><strong>Try it:</strong> A $1.0$ W laser beam is fully reflected by a mirror. Each photon's momentum changes by $2E/c$, so the force is $F=2P/c$, where $P$ is the beam power. Evaluate it. (Answer: $6.7\times10^{-9}$ N.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

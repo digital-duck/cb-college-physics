@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Elastic Collision | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="elastic-collision">Elastic Collision</h2>
+<p><strong>Definition.</strong> An <strong>elastic collision</strong> is one in which the total momentum and the total kinetic energy of an isolated system are each the same before and after the interaction. For two bodies moving along a line, with initial velocities $u_1, u_2$ and final velocities $v_1, v_2$:</p>
+$$m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2$$
+$$\tfrac12 m_1u_1^2 + \tfrac12 m_2u_2^2 = \tfrac12 m_1v_1^2 + \tfrac12 m_2v_2^2$$
+<p>Kinetic energy may be stored temporarily as deformation <em>during</em> contact, but all of it is returned.</p>
+<p>These two equations have a useful consequence. Group each by mass:</p>
+$$m_1(u_1 - v_1) = m_2(v_2 - u_2)$$
+$$m_1(u_1 - v_1)(u_1 + v_1) = m_2(v_2 - u_2)(v_2 + u_2)$$
+<p>If a collision actually occurs, $u_1 \neq v_1$, so we may divide the second equation by the first. This gives $u_1 + v_1 = u_2 + v_2$, or</p>
+$$u_1 - u_2 = -(v_1 - v_2)$$
+<p>Thus, in one dimension, the relative velocity of the bodies reverses. Combining this linear equation with momentum conservation yields</p>
+$$v_1 = \frac{(m_1 - m_2)u_1 + 2m_2u_2}{m_1 + m_2}, \qquad v_2 = \frac{(m_2 - m_1)u_2 + 2m_1u_1}{m_1 + m_2}$$
+<p><strong>Worked example.</strong> A $2.0$ kg cart moving at $6.0$ m/s strikes a $4.0$ kg cart at rest.</p>
+$$v_1 = \frac{(2-4)(6)}{6} = -2.0 \text{ m/s}, \qquad v_2 = \frac{2(2)(6)}{6} = 4.0 \text{ m/s}$$
+<p>The light cart rebounds. Check the energy: initially $\tfrac12(2)(6^2) = 36$ J; finally $\tfrac12(2)(2^2) + \tfrac12(4)(4^2) = 4 + 32 = 36$ J.</p>
+<p><strong>Problem-solving application.</strong> A neutron (mass $m$) hits a stationary nucleus (mass $M$) head-on. What mass of nucleus slows it most effectively?</p>
+<p><em>Strategy:</em> find how much of the neutron's kinetic energy the nucleus receives. With $u_2 = 0$, $v_2 = \dfrac{2mu_1}{m+M}$, so</p>
+$$\frac{\tfrac12 Mv_2^2}{\tfrac12 mu_1^2} = \frac{4mM}{(m+M)^2}$$
+<p>Taking $M$ in units of $m$, hydrogen ($M=1$) receives all of the energy, carbon ($M=12$) about $28\%$, and lead ($M=207$) only about $2\%$. Matching masses maximizes transfer, which is why nuclear reactors use light nuclei to slow neutrons.</p>
+<p><strong>Problem-solving habits:</strong> choose a positive direction, keep velocity signs, and use the linear relative-velocity equation instead of the quadratic energy equation. In two dimensions, conserve each momentum component separately; the one-dimensional formulas do not apply directly.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

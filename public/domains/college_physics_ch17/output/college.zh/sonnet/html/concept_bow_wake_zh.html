@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bow Wake | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="bow-wake">Bow Wake</h2>
+<p><strong>定义</strong>：当波源的运动速度 $v$ 大于波在介质中的传播速度 $c$ 时，各时刻发出的波前会叠加成一个V形（三维中为锥形）扰动，称为<strong>艏波</strong>（bow wake）。声学中的对应现象是激波锥，也叫马赫锥。</p>
+<p><strong>定理（马赫角）</strong>：在无色散的均匀介质中，匀速直线运动的波源所形成的尾迹，其半张角 $\theta$ 满足</p>
+$$\sin\theta=\frac{c}{v}=\frac{1}{M},\qquad M=\frac{v}{c}>1$$
+<p><strong>证明</strong>：设波源在 $t=0$ 时位于 $A$ 点，在时刻 $t$ 到达 $B$ 点，则 $AB=vt$。$A$ 点发出的波此时是半径为 $ct$ 的圆。尾迹是所有这类圆的包络线，它从 $B$ 出发，与该圆相切于 $P$ 点。切线垂直于半径，故三角形 $APB$ 在 $P$ 处为直角，于是 $\sin\theta=AP/AB=c/v$。结果与 $t$ 无关，所以包络是一条直线。$\qquad\blacksquare$</p>
+<p><strong>例题</strong>：浅水槽水深 $h=0.40\ \text{m}$，浅水波速 $c=\sqrt{gh}$。一个小模型船划出的尾迹半张角为 $30^\circ$，求船速。</p>
+<p><strong>解</strong>：$c=\sqrt{9.8\times0.40}\approx1.98\ \text{m/s}$，因此</p>
+$$v=\frac{c}{\sin30^\circ}\approx3.96\ \text{m/s}$$
+<p><strong>解题应用</strong>：一架飞机以 $M=2$ 在 $H=10\ \text{km}$ 高空水平飞行，声速取恒定值 $340\ \text{m/s}$。飞机经过你头顶后，多久你才会听到音爆？</p>
+<li><strong>求角度</strong>：$\sin\theta=1/2$，所以 $\theta=30^\circ$。</li>
+<li><strong>画几何关系</strong>：激波锥扫到你时，飞机已飞过头顶的水平距离为 $d$，且 $\tan\theta=H/d$。</li>
+<li><strong>求距离</strong>：$d=H/\tan30^\circ\approx17.3\ \text{km}$。</li>
+<li><strong>求时间</strong>：$t=d/v=17320/680\approx25.5\ \text{s}$。</li>
+<p>注意，常见错误是直接用 $H/c\approx29.4\ \text{s}$。这个算法忽略了一点：你听到的声音并不是飞机在你正上方时发出的。</p>
+<p><strong>适用条件</strong>：深水中的船波是<strong>色散波</strong>，不同波长的波速不同，不能直接套用马赫角公式。理想情况下，深水船波形成开尔文尾迹，半张角约为 $19.47^\circ$，与船速无关。因此解题时应先判断介质是否无色散。</p>
+<p><strong>自测</strong>：若上述飞机提速到 $M=3$，尾迹会变宽还是变窄？听到音爆的延迟是多少？（答案：变窄；约 $27.7\ \text{s}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

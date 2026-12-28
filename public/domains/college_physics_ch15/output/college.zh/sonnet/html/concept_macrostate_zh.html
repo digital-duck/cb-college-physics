@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Macrostate | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="macrostate-宏观态">Macrostate（宏观态）</h2>
+<p><strong>定义</strong>：宏观态是用少数宏观变量（如压强 $P$、体积 $V$、温度 $T$、总能量 $U$、粒子数 $N$）描述的系统整体状态，不指明每个粒子的位置和速度。相对地，<strong>微观态</strong>是对所有组分具体排布的完整指定。</p>
+<p>一个宏观态通常对应大量微观态，其数目称为<strong>多重度</strong> $\Omega$。统计力学的基本假设是：处于平衡态的孤立系统，各个可及微观态出现的概率相等。因此某宏观态的概率正比于 $\Omega$，其熵为</p>
+$$S = k_B \ln \Omega$$
+<h3 id="例题">例题</h3>
+<p>抛掷 4 枚可区分的硬币，以“正面总数 $n$”定义宏观态，则</p>
+$$\Omega(n)=\binom{4}{n},\qquad P(n)=\frac{\Omega(n)}{2^4}$$
+<p>| $n$ | 0 | 1 | 2 | 3 | 4 | |---|---|---|---|---|---| | $\Omega$ | 1 | 4 | 6 | 4 | 1 |</p>
+<p>“正反正反”是一个微观态；“两正两反”是一个宏观态，包含 6 个微观态，概率为 $6/16=37.5\%$，是最可能的宏观态。</p>
+<h3 id="解题应用-能量如何分配">解题应用：能量如何分配？</h3>
+<p><strong>问题</strong>：两个爱因斯坦固体 A、B 各有 3 个振子，共享 6 份能量量子。能量均分的概率是多少？</p>
+<p><strong>第一步：确定宏观态。</strong> 用 A 的能量份数 $q_A$ 标记，则 $q_B=6-q_A$。</p>
+<p><strong>第二步：计算多重度。</strong> $N$ 个振子分配 $q$ 份能量的方式数为</p>
+$$\Omega(N,q)=\binom{q+N-1}{q}$$
+<p>两固体相互独立，故 $\Omega_{\text{总}}=\Omega_A\,\Omega_B$。</p>
+<p>| $q_A$ | 0 | 1 | 2 | 3 | 4 | 5 | 6 | |---|---|---|---|---|---|---|---| | $\Omega_{\text{总}}$ | 28 | 63 | 90 | 100 | 90 | 63 | 28 |</p>
+<p><strong>第三步：求概率。</strong> 微观态总数为 $462$，所以</p>
+$$P(q_A=3)=\frac{100}{462}\approx 21.6\%,\qquad P(q_A=6)=\frac{28}{462}\approx 6.1\%$$
+<p><strong>第四步：解释结果。</strong> 均分时熵最大（$S=k_B\ln 100\approx 4.61\,k_B$）。若初始时能量全在 A 中，热接触后系统很可能演化到能量更均匀的宏观态，这正是热传导方向的统计起源。</p>
+<p>当粒子数达到 $10^{23}$ 量级时，概率分布极其尖锐，相对涨落约为 $1/\sqrt{N}$。因此我们实际观测到的几乎总是最可能的宏观态及其极邻近的状态。</p>
+<p><strong>解题要诀</strong>：先明确哪些宏观量定义宏观态，再数出每个宏观态包含的微观态，最后比较 $\Omega$ 或 $S$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

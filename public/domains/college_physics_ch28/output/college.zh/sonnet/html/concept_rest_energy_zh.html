@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rest Energy | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rest-energy-静止能量">Rest Energy（静止能量）</h2>
+<p><strong>定义</strong>：质量为 $m$ 的物体即使静止，也具有能量</p>
+$$E_0 = mc^2,\qquad c \approx 2.998\times10^8\ \mathrm{m/s}$$
+<p>这里的 $m$ 是不随参考系改变的静质量。该式表明质量本身就是能量的一种形式。</p>
+<p><strong>从相对论总能量理解</strong>：狭义相对论给出，以速度 $v$ 运动的自由粒子总能量为</p>
+$$E=\gamma mc^2,\qquad \gamma=\frac{1}{\sqrt{1-v^2/c^2}}$$
+<p>令 $v=0$，则 $\gamma=1$，得 $E=E_0=mc^2$。当 $v\ll c$ 时，作二项式展开：</p>
+$$E = mc^2+\frac12 mv^2+\frac38\frac{mv^4}{c^2}+\cdots$$
+<p>第一项是静止能量，第二项正是经典动能，其余是相对论修正。因此动能应定义为 $K=(\gamma-1)mc^2$。</p>
+<p>更一般地，能量与动量 $p$ 满足 $E^2=(pc)^2+(mc^2)^2$。对一个总动量为零的<strong>系统</strong>，其质量为 $M=E_{\text{总}}/c^2$，内部的动能和相互作用能都计入其中。所以系统质量一般不等于各组成部分质量之和。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问</strong>：$1.00\ \mathrm{g}$ 物质的静止能量是多少？</p>
+<p><strong>解</strong>：</p>
+$$E_0=(1.00\times10^{-3})(2.998\times10^8)^2\approx 8.99\times10^{13}\ \mathrm{J}$$
+<p>这约相当于 2.1 万吨 TNT 释放的能量。注意，这是静止能量的总量；普通化学反应只能释放其中极小的一部分。</p>
+<h3 id="解题应用-氘核的结合能">解题应用：氘核的结合能</h3>
+<p><strong>问</strong>：质子、中子和氘核的静止能量分别为 $938.272$、$939.565$、$1875.613\ \mathrm{MeV}$。把氘核拆开至少需要多少能量？</p>
+<p><strong>思路</strong>：比较反应前后的静止能量。分离后的粒子若恰好静止，所需输入的能量最小。</p>
+$$B=(m_p+m_n-m_d)c^2$$
+$$B=938.272+939.565-1875.613=2.224\ \mathrm{MeV}$$
+<p><strong>结论</strong>：氘核比自由的质子与中子“轻”，质量亏损约占总质量的 $0.12\%$。反过来，当质子与中子结合成氘核时，会释放同样多的能量（以 γ 光子为主）。</p>
+<p><strong>通用步骤</strong>：① 确定系统的初态与末态；② 计算 $\Delta m=m_{\text{初}}-m_{\text{末}}$；③ 由 $Q=\Delta mc^2$ 求释放的能量。$Q>0$ 表示放能，$Q<0$ 表示需要输入能量。</p>
+<p><strong>自测</strong>：太阳的辐射功率约为 $3.83\times10^{26}\ \mathrm{W}$，它每秒因辐射损失多少质量？（提示：$\Delta m/\Delta t=P/c^2$；答案约 $4.26\times10^9\ \mathrm{kg/s}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

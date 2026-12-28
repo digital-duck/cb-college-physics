@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tesla | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="tesla">Tesla</h2>
+<p><strong>特斯拉</strong>（符号 $\mathrm{T}$）是磁感应强度 $\mathbf{B}$ 的国际单位。磁场对运动电荷的作用力（洛伦兹力的磁场部分）为</p>
+$$\mathbf{F}=q\,\mathbf{v}\times\mathbf{B},\qquad F=|q|vB\sin\theta$$
+<p>其中 $\theta$ 是速度与磁场的夹角。若 $1\ \mathrm{C}$ 的电荷以 $1\ \mathrm{m/s}$ 垂直于磁场运动时受力 $1\ \mathrm{N}$，则该处磁感应强度为 $1\ \mathrm{T}$：</p>
+$$1\ \mathrm{T}=1\ \frac{\mathrm{N}}{\mathrm{C\cdot m/s}}=1\ \frac{\mathrm{N}}{\mathrm{A\cdot m}}=1\ \frac{\mathrm{kg}}{\mathrm{A\cdot s^2}}$$
+<p>特斯拉是较大的单位：地磁场约为 $5\times10^{-5}\ \mathrm{T}$，医用磁共振成像常用 $1.5$ 至 $3\ \mathrm{T}$。另一常见单位是高斯，$1\ \mathrm{G}=10^{-4}\ \mathrm{T}$。</p>
+<h3 id="例题">例题</h3>
+<p>质子以 $v=2.0\times10^{6}\ \mathrm{m/s}$ 垂直射入 $B=0.50\ \mathrm{T}$ 的匀强磁场，求受力和轨道半径。</p>
+<p><strong>受力：</strong></p>
+$$F=qvB=(1.60\times10^{-19})(2.0\times10^{6})(0.50)=1.6\times10^{-13}\ \mathrm{N}$$
+<p><strong>半径：</strong> 磁力始终垂直于速度，只改变运动方向而不做功，因此质子做匀速圆周运动，磁力提供向心力：</p>
+$$qvB=\frac{mv^2}{r}\ \Rightarrow\ r=\frac{mv}{qB}=\frac{(1.67\times10^{-27})(2.0\times10^{6})}{(1.60\times10^{-19})(0.50)}\approx 4.2\ \mathrm{cm}$$
+<h3 id="解题应用-测量磁场并悬浮导线">解题应用：测量磁场并悬浮导线</h3>
+<p>导线中的电流是大量运动电荷，因此长 $L$ 的直导线在匀强磁场中受力 $F=BIL\sin\theta$。</p>
+<p><strong>第一步：由受力反推磁场。</strong> 长 $0.20\ \mathrm{m}$ 的导线通以 $5.0\ \mathrm{A}$ 电流，与磁场成 $30^\circ$ 角，测得受力 $0.15\ \mathrm{N}$。于是</p>
+$$B=\frac{F}{IL\sin\theta}=\frac{0.15}{(5.0)(0.20)(0.50)}=0.30\ \mathrm{T}$$
+<p><strong>第二步：设计悬浮条件。</strong> 将这根导线水平放置，使其质量为 $6.0\ \mathrm{g}$，并置于同样大小、方向水平且垂直于导线的磁场中。要使它悬浮，磁力须向上并与重力平衡：</p>
+$$BIL=mg\ \Rightarrow\ I=\frac{mg}{BL}=\frac{(6.0\times10^{-3})(9.8)}{(0.30)(0.20)}=0.98\ \mathrm{A}$$
+<p>电流方向由右手定则确定：$I\mathbf{L}\times\mathbf{B}$ 必须竖直向上。若电流反向，磁力会与重力同向。</p>
+<p><strong>解题要点：</strong> 先确认角度 $\theta$，再将所有量换成国际单位（高斯换为特斯拉，克换为千克），最后单独判断力的方向；对负电荷，力的方向与 $\mathbf{v}\times\mathbf{B}$ 相反。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

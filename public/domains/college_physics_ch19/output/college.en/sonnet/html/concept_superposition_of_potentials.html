@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superposition Of Potentials | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="superposition-of-potentials">Superposition Of Potentials</h2>
+<p><strong>Definition.</strong> The electric potential at a point $P$ due to several point charges is the algebraic sum of the potentials each charge would produce there by itself. Taking $V = 0$ at infinity,</p>
+$$V(P) = \sum_{i=1}^{N} V_i = k\sum_{i=1}^{N} \frac{q_i}{r_i}, \qquad k \approx 8.99\times10^9\ \text{N·m}^2/\text{C}^2,$$
+<p>where $r_i$ is the distance from charge $q_i$ to $P$.</p>
+<p><strong>Why it holds.</strong> Electric fields superpose: $\vec E = \sum_i \vec E_i$. Because integration is linear,</p>
+$$V(P) = -\int_\infty^P \vec E\cdot d\vec\ell = \sum_i \left(-\int_\infty^P \vec E_i\cdot d\vec\ell\right) = \sum_i V_i(P).$$
+<p>Potential is a scalar, so there are no components to resolve. However, the <strong>sign</strong> of each charge must be kept, while each $r_i$ is always positive.</p>
+<p><strong>Worked example.</strong> Let $q_1 = +3.0$ nC sit at the origin and $q_2 = -2.0$ nC at $(0.40, 0)$ m. Find $V$ at $P = (0, 0.30)$ m.</p>
+<p>The distances are $r_1 = 0.30$ m and $r_2 = \sqrt{0.40^2 + 0.30^2} = 0.50$ m.</p>
+$$V_1 = \frac{(8.99\times10^9)(3.0\times10^{-9})}{0.30} = 89.9\ \text{V}$$
+$$V_2 = \frac{(8.99\times10^9)(-2.0\times10^{-9})}{0.50} = -36.0\ \text{V}$$
+$$V(P) = V_1 + V_2 \approx 54\ \text{V}$$
+<p><strong>Problem-solving application.</strong> <em>Where on the $x$-axis, at a finite distance, is $V = 0$?</em></p>
+<p>Setting the sum to zero gives</p>
+$$\frac{3}{|x|} = \frac{2}{|x - 0.40|} \quad\Longrightarrow\quad 3|x-0.40| = 2|x|.$$
+<p>Squaring is one way to solve this, but checking regions keeps the geometry visible:</p>
+<li><strong>Between the charges</strong> $(0<x<0.40)$: $3(0.40-x) = 2x$, so $x = 0.24$ m.</li>
+<li><strong>Right of $q_2$</strong> $(x>0.40)$: $3(x-0.40) = 2x$, so $x = 1.20$ m.</li>
+<li><strong>Left of $q_1$</strong> $(x<0)$: $3(0.40-x) = -2x$ gives $x = 1.20$ m, which is outside this region, so there is no solution.</li>
+<p>Note that $V = 0$ does <strong>not</strong> imply $\vec E = 0$. At $x = 0.24$ m, both fields point in the $+x$ direction and reinforce each other.</p>
+<p><strong>Connecting to energy.</strong> The work an external agent must do to bring a charge $q_0$ slowly from infinity to $P$ is $W = q_0V(P)$. For $q_0 = +1.0$ nC in the example above, $W \approx 5.4\times10^{-8}$ J. No path integral over vector forces is needed.</p>
+<p><strong>Strategy:</strong> find each distance, add the signed values of $kq_i/r_i$, and then use the total potential to get energy or work.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

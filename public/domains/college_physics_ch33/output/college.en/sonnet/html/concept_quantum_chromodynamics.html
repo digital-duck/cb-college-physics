@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantum Chromodynamics | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quantum-chromodynamics">Quantum Chromodynamics</h2>
+<p><strong>Quantum chromodynamics (QCD)</strong> is the quantum field theory of the strong force. It is a gauge theory with symmetry group $SU(3)$. Each quark carries one of three <strong>color charges</strong> (red, green, blue), and the force is carried by eight massless <strong>gluons</strong>. Color is a label for a charge, not a visual property. Its Lagrangian is</p>
+$$\mathcal{L}=\sum_f \bar q_f\,(i\gamma^\mu D_\mu - m_f)\,q_f-\tfrac14 G^a_{\mu\nu}G^{a\,\mu\nu},\qquad G^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+g_s f^{abc}A^b_\mu A^c_\nu$$
+<p>where $f$ labels quark flavor, $D_\mu = \partial_\mu - ig_sT^aA^a_\mu$, and $a=1,\dots,8$. The $f^{abc}$ term means gluons carry color and interact with <em>each other</em>, unlike photons.</p>
+<p>This self-interaction makes the coupling $\alpha_s=g_s^2/4\pi$ depend on momentum transfer $Q$. At lowest order, with $n_f$ active quark flavors,</p>
+$$\alpha_s(Q^2)=\frac{\alpha_s(\mu^2)}{1+\dfrac{\alpha_s(\mu^2)}{4\pi}\left(11-\dfrac{2}{3}n_f\right)\ln(Q^2/\mu^2)}$$
+<p>For $n_f\le 16$, $\alpha_s$ <em>decreases</em> as $Q$ grows (<strong>asymptotic freedom</strong>). At low $Q$ it becomes large, consistent with <strong>confinement</strong>: only color-neutral hadrons are observed in isolation.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Given $\alpha_s=0.118$ at $\mu=91.2$ GeV, estimate $\alpha_s$ at $Q=10$ GeV with $n_f=5$.</p>
+<li>Coefficient: $11-\tfrac{10}{3}=7.667$.</li>
+<li>Logarithm: $\ln(10^2/91.2^2)=-4.42$.</li>
+<li>Denominator: $1+\dfrac{0.118}{4\pi}(7.667)(-4.42)=0.682$.</li>
+<li>Result: $\alpha_s\approx 0.118/0.682=0.173$.</li>
+<p>The coupling is about 47% stronger at the lower energy.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> The $\Delta^{++}$ baryon is $uuu$, with all spins parallel and zero orbital angular momentum. How can this satisfy the Pauli principle?</p>
+<p><strong>Strategy:</strong> Quarks are fermions, so the total wavefunction must be antisymmetric under exchange:</p>
+$$\Psi=\psi_{\text{space}}\,\chi_{\text{spin}}\,\phi_{\text{flavor}}\,\xi_{\text{color}}$$
+<p>The space, spin, and flavor factors are all symmetric here. Therefore color must supply the antisymmetry:</p>
+$$\xi_{\text{color}}=\frac{1}{\sqrt6}\sum_{i,j,k}\epsilon_{ijk}\,q_iq_jq_k$$
+<p>Swapping any two quarks flips the sign of $\epsilon_{ijk}$, as required. This state is also a color singlet (neutral). It needs at least three colors, which explains why this puzzle motivated the concept.</p>
+<p><strong>Your turn:</strong> Repeat the worked example for $Q=1000$ GeV, keeping $n_f=5$ (ignore the top-quark threshold). You should get $\alpha_s\approx 0.0875$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

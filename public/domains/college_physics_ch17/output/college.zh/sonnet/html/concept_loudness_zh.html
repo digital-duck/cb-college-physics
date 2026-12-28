@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loudness | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="loudness">Loudness</h2>
+<p><strong>响度</strong>（loudness）是人耳对声音强弱的主观感受。它与声强有关，但不等同于声强，因为人耳对不同频率的灵敏度不同。</p>
+<p>客观量是<strong>声强级</strong>（单位 dB）：</p>
+$$\beta = 10\log_{10}\frac{I}{I_0},\qquad I_0 = 10^{-12}\ \mathrm{W/m^2}$$
+<p>主观上的<strong>响度级</strong>以<strong>方</strong>（phon）为单位：如果某个声音听起来与声强级为 $P$ dB 的 1000 Hz 纯音一样响，它的响度级就是 $P$ 方。把不同频率下听起来一样响的点连起来，就得到<strong>等响曲线</strong>（国际标准 ISO 226）。</p>
+<p>方只能表示“与谁一样响”，不能表示“响几倍”。为此引入单位<strong>宋</strong>（sone）。当 $P \ge 40$ 时，有经验公式</p>
+$$S = 2^{(P-40)/10}$$
+<p>即响度级每增加 10 方，主观响度约增大一倍。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问：</strong> 要让 100 Hz 纯音与 40 dB 的 1000 Hz 纯音一样响，其声强应是后者的多少倍？已知等响曲线给出 100 Hz 处所需声强级约为 64 dB。</p>
+<p><strong>解：</strong> 两者的响度级都是 40 方，但声强级相差 $64-40=24$ dB，因此</p>
+$$\frac{I_{100}}{I_{1000}} = 10^{24/10} \approx 251$$
+<p>可见人耳对低频声远不如对中频声敏感：响度相同，声强却相差约 250 倍。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问：</strong> 一把小提琴在听者处产生 1000 Hz、60 dB 的声音。需要多少把同样的小提琴齐奏，听起来才能响一倍？（将琴声简化为互不相干的纯音。）</p>
+<p><strong>解题思路：</strong></p>
+<li><strong>把主观要求换成响度级。</strong> 原来是 60 方，$S=4$ 宋。响一倍即 $S=8$ 宋，对应 70 方。</li>
+<li><strong>把响度级换成声强级。</strong> 频率为 1000 Hz，所以 70 方就是 70 dB。</li>
+<li><strong>叠加声强。</strong> 非相干声源相加的是声强，而不是分贝数：</li>
+$$70 = 60 + 10\log_{10} n \;\Rightarrow\; n = 10$$
+<p>因此需要 <strong>10 把</strong>，而不是 2 把。2 把琴只能使声强级增加 $10\log_{10}2 \approx 3$ dB，响度约为原来的 $2^{0.3}\approx 1.23$ 倍。</p>
+<p><strong>易错提醒：</strong> 第 2 步中“方数等于分贝数”只在 1000 Hz 处按定义成立。其他频率必须查等响曲线。</p>
+<p><strong>自测：</strong> 80 方的声音听起来是 50 方声音的几倍响？（答案：$2^{(80-50)/10}=8$ 倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

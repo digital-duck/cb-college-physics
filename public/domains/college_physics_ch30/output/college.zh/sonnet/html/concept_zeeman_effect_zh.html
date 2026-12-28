@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zeeman Effect | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="zeeman-effect">Zeeman Effect</h2>
+<p>（塞曼效应）</p>
+<p><strong>定义</strong>：原子处于外磁场中时，一条光谱线分裂成多条靠得很近的谱线，这一现象称为塞曼效应。它源于电子的轨道磁矩与磁场的相互作用。</p>
+<p>电子的轨道磁矩为 $\vec{\mu}_L=-\dfrac{e}{2m_e}\vec{L}$。取磁场 $\vec{B}$ 沿 $z$ 轴，相互作用能为</p>
+$$\Delta E=-\vec{\mu}_L\cdot\vec{B}=\frac{e}{2m_e}L_zB$$
+<p>量子力学要求 $L_z=m_l\hbar$，其中 $m_l=-l,\dots,+l$，因此</p>
+$$\Delta E=m_l\,\mu_B B,\qquad \mu_B=\frac{e\hbar}{2m_e}\approx 5.79\times10^{-5}\ \text{eV/T}$$
+<p>可见，一个能级分裂为 $2l+1$ 个等间距子能级。（严格地说，这是弱场下一阶微扰论的结果。）</p>
+<p>电偶极跃迁服从选择定则 $\Delta m_l=0,\pm1$。当总自旋 $S=0$ 时，上下能级的子能级间距相同，所以无论 $l$ 多大，谱线都只分裂成三条：</p>
+$$\Delta\nu=0,\ \pm\frac{\mu_B B}{h}$$
+<p>这称为<strong>正常塞曼效应</strong>。若 $S\neq0$，自旋也参与作用，分裂图样更复杂，称为<strong>反常塞曼效应</strong>。</p>
+<p><strong>例题</strong>：镉的 $643.8\ \text{nm}$ 谱线（$^1D_2\to{}^1P_1$，$S=0$）处于 $B=1.00\ \text{T}$ 的磁场中。求相邻谱线的波长间隔。</p>
+<p>能量间隔为 $\mu_BB=5.79\times10^{-5}\ \text{eV}$。由 $E=hc/\lambda$ 微分得</p>
+$$|\Delta\lambda|=\frac{\lambda^2}{hc}\,\Delta E=\frac{(643.8)^2}{1240}\times5.79\times10^{-5}\ \text{nm}\approx0.0193\ \text{nm}$$
+<p>初末态分别有5个和3个子能级，共有9种允许跃迁，但只形成<strong>三条</strong>谱线。</p>
+<p><strong>解题应用</strong>：天文学家观测太阳黑子中某条正常塞曼谱线，中心波长 $\lambda=600\ \text{nm}$，相邻分量相距 $0.0050\ \text{nm}$。磁场多强？</p>
+<p>思路是由波长差反推能量差，再求 $B$：</p>
+$$B=\frac{hc\,\Delta\lambda}{\lambda^2\mu_B}=\frac{1240\times0.0050}{600^2\times5.79\times10^{-5}}\ \text{T}\approx0.30\ \text{T}$$
+<p><strong>解题步骤小结</strong>：</p>
+<li>判断是否 $S=0$，确定能否使用正常塞曼公式。</li>
+<li>用 $\Delta E=\mu_BB$ 求能量间隔。</li>
+<li>用 $|\Delta\lambda|=\lambda^2\Delta E/(hc)$ 换算成波长。</li>
+<p>注意：真实的太阳谱线多为反常塞曼效应，此时须引入朗德 $g$ 因子，直接套用上式会得出错误的场强。</p>
+<p><strong>练习</strong>：要分辨上述镉线的分裂，光谱仪的分辨本领 $\lambda/\Delta\lambda$ 至少应为多少？（答案：约 $3.3\times10^4$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

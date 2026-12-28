@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Adhesive Forces | College Physics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="adhesive-forces">Adhesive Forces</h2>
+<p><strong>Adhesive forces</strong> are attractive forces between molecules of <em>different</em> substances, such as water and glass. <strong>Cohesive forces</strong> act between molecules of the <em>same</em> substance. The competition between them determines whether a liquid spreads over a surface or beads up.</p>
+<p>We measure the outcome with the <strong>contact angle</strong> $\theta$, taken through the liquid where it meets the solid. The <em>work of adhesion</em> $W_a$ is the energy per unit area needed to pull the liquid cleanly off the solid. It is given by the Young–Dupré equation:</p>
+$$W_a = \gamma(1+\cos\theta)$$
+<p>Here $\gamma$ is the liquid's surface tension. Separating a liquid from <em>itself</em> creates two new surfaces, so the work of cohesion is $W_c = 2\gamma$. Therefore $\theta < 90^\circ$ (wetting) exactly when $W_a > W_c/2$.</p>
+<h3 id="worked-example-capillary-rise">Worked Example: Capillary Rise</h3>
+<p>How high does water ($\gamma = 0.0728\ \text{N/m}$, $\rho = 1000\ \text{kg/m}^3$) climb in a clean glass tube of radius $r = 0.50\ \text{mm}$? Take $\theta \approx 0^\circ$.</p>
+<p>The wall pulls the liquid column upward around the circumference, and this force balances the column's weight:</p>
+$$2\pi r\,\gamma\cos\theta = \rho(\pi r^2 h)g \quad\Longrightarrow\quad h = \frac{2\gamma\cos\theta}{\rho g r}$$
+<p>Substituting:</p>
+$$h = \frac{2(0.0728)(1)}{(1000)(9.81)(5.0\times10^{-4})} \approx 0.030\ \text{m} = 3.0\ \text{cm}$$
+<p>Because $h \propto 1/r$, halving the radius doubles the height.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Mercury ($\gamma = 0.485\ \text{N/m}$, $\rho = 13{,}534\ \text{kg/m}^3$, $\theta = 140^\circ$ on glass) fills the same size of tube. What happens, and how strongly does mercury adhere to glass?</p>
+<p><strong>Step 1: Find the height.</strong></p>
+$$h = \frac{2(0.485)\cos 140^\circ}{(13{,}534)(9.81)(5.0\times10^{-4})} \approx -0.011\ \text{m}$$
+<p>The negative sign means the mercury is <em>depressed</em> about $1.1\ \text{cm}$ below the surrounding level.</p>
+<p><strong>Step 2: Compare adhesion with cohesion.</strong></p>
+$$W_a = 0.485(1+\cos 140^\circ) \approx 0.11\ \text{J/m}^2, \qquad W_c = 2(0.485) = 0.97\ \text{J/m}^2$$
+<p>Adhesion is only about 12% of cohesion, so mercury pulls itself into rounded beads and its meniscus bulges upward.</p>
+<p><strong>Watch out:</strong> Weak wetting does not mean zero adhesion. Mercury still attracts glass, but far less than it attracts itself. When solving problems, always judge adhesion <em>relative to</em> cohesion.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch11: Fluid Statics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

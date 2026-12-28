@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Charges | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="free-charges">Free Charges</h2>
+<p><strong>定义。</strong> 在金属中，原子的部分外层电子不再束缚于某个特定原子，而是可以在整个晶格中运动，称为<strong>自由电荷</strong>（自由电子）。铜的每个原子大约贡献一个自由电子。无外电场时，电子的无规则运动速率很大（铜中约 $10^6\ \mathrm{m/s}$），但平均速度为零，没有净电流。施加电场 $\vec E$ 后，电子受力 $\vec F=-e\vec E$，在不断碰撞中叠加出一个逆着电场方向的平均<strong>漂移速度</strong> $v_d$。</p>
+<p>设自由电子数密度为 $n$，导线横截面积为 $A$。在时间 $\Delta t$ 内，通过某截面的电子占据长度为 $v_d\Delta t$ 的一段导线，电荷量大小为 $\Delta Q=neAv_d\Delta t$，因此</p>
+$$I=\frac{\Delta Q}{\Delta t}=neAv_d$$
+<p><strong>例题。</strong> 铜导线的横截面积为 $1.0\ \mathrm{mm^2}$，电流为 $3.0\ \mathrm{A}$。铜的密度 $\rho=8.96\times10^3\ \mathrm{kg/m^3}$，摩尔质量 $M=0.0635\ \mathrm{kg/mol}$。求漂移速度。</p>
+$$n=\frac{\rho N_A}{M}\approx 8.5\times10^{28}\ \mathrm{m^{-3}}$$
+$$v_d=\frac{I}{neA}=\frac{3.0}{(8.5\times10^{28})(1.60\times10^{-19})(1.0\times10^{-6})}\approx 2.2\times10^{-4}\ \mathrm{m/s}$$
+<p>电子每秒仅前进约 $0.22\ \mathrm{mm}$。电灯却能瞬间点亮，是因为电场沿电路以接近光速的量级建立，各处的自由电子几乎同时开始漂移。</p>
+<p><strong>解题应用：静电平衡。</strong> 将一块大金属板垂直放入匀强外电场 $E_0=1.0\times10^5\ \mathrm{N/C}$ 中，求两表面的感应电荷面密度。</p>
+<p><strong>关键推理：</strong> 静电平衡时，导体内部必有 $\vec E=0$。否则自由电荷会受力并继续移动，与“平衡”矛盾。</p>
+<p>因此电子向一侧表面聚集，另一侧留下等量正电荷，面密度为 $\pm\sigma$。感应电荷在板内产生大小为 $\sigma/\varepsilon_0$、方向与外场相反的电场，故</p>
+$$E_0-\frac{\sigma}{\varepsilon_0}=0\quad\Rightarrow\quad\sigma=\varepsilon_0E_0\approx 8.9\times10^{-7}\ \mathrm{C/m^2}$$
+<p>对应每平方米仅需聚集 $\sigma/e\approx5.5\times10^{12}$ 个电子。铜表面一个原子层每平方米约有 $10^{19}$ 个自由电子，可见极微小的电荷重新分布就足以抵消很强的外场。</p>
+<p><strong>方法小结：</strong> 遇到载流导线，用 $I=neAv_d$；遇到静电平衡的导体，从内部 $\vec E=0$ 出发。注意，有电流时导体并未处于静电平衡，其内部电场一般不为零。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

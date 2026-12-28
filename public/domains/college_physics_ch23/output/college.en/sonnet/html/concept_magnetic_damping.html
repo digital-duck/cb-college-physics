@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Damping | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-damping">Magnetic Damping</h2>
+<p><strong>Magnetic damping</strong> is the drag on a conductor moving relative to a magnetic field, caused by the eddy currents that the motion induces. A changing flux through loops in the metal creates an emf, $\mathcal{E} = -d\Phi_B/dt$. The resulting currents experience a force $\vec F = I\vec L\times\vec B$ which, by Lenz's law, opposes the relative motion.</p>
+<p>For a flat conducting sheet moving with velocity $v$ perpendicular to a uniform field $B$ that covers only part of it, the motional emf scales as $vB$. The current scales as $\sigma vB$ (where $\sigma$ is conductivity), and the force on that current brings in another factor of $B$:</p>
+$$F = -bv, \qquad b = k\,\sigma B^2 V$$
+<p>Here $V$ is the volume of conductor in the field and $k$ is a dimensionless geometric factor ($0<k\le 1$) that accounts for the return path of the currents. This linear law holds at low speeds, where the field created by the eddy currents is small compared with $B$.</p>
+<p>The drag vanishes when $v=0$, so it cannot hold an object at rest. The lost kinetic energy becomes heat in the conductor at the rate $P = bv^2$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $0.20\ \text{kg}$ aluminum glider ($\sigma = 3.5\times10^7\ \text{S/m}$) moves on a frictionless track at $v_0 = 2.0\ \text{m/s}$. A plate on it passes between magnets with $B = 0.25\ \text{T}$. Take $V = 2.0\times10^{-6}\ \text{m}^3$ and $k=0.5$, and assume the field region stays filled with plate.</p>
+<p><strong>Damping coefficient:</strong></p>
+$$b = (0.5)(3.5\times10^7)(0.25)^2(2.0\times10^{-6}) \approx 2.19\ \text{kg/s}$$
+<p><strong>Motion:</strong> Newton's second law gives $m\,dv/dt = -bv$, so</p>
+$$v(t) = v_0e^{-t/\tau}, \qquad \tau = \frac{m}{b} \approx 0.091\ \text{s}$$
+<p><strong>Stopping distance:</strong></p>
+$$d=\int_0^\infty v\,dt = v_0\tau \approx 0.18\ \text{m}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A magnet brake must cut the glider's stopping distance to $0.080\ \text{m}$. What field is needed?</p>
+<p><strong>Strategy:</strong> Since $d = mv_0/b$ and $b\propto B^2$, we have $d \propto 1/B^2$. Therefore</p>
+$$B_{\text{new}} = B\sqrt{\frac{d}{d_{\text{new}}}} = 0.25\sqrt{\frac{0.183}{0.080}} \approx 0.38\ \text{T}$$
+<p>A modest increase in field has a large effect because $B$ enters twice: once to induce the current and once to push on it.</p>
+<p><strong>Check your reasoning:</strong> Cutting slots in the plate breaks up large current loops. This lowers $k$, weakens the drag, and lengthens the stopping distance. Transformer cores are laminated for a related reason: to suppress eddy-current heating.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

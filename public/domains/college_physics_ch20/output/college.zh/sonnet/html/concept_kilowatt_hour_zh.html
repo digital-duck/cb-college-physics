@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kilowatt Hour | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="kilowatt-hour">Kilowatt Hour</h2>
+<p><strong>定义</strong></p>
+<p>千瓦时（kilowatt hour，符号 $\mathrm{kW\cdot h}$，俗称"度"）是<strong>能量</strong>单位，等于功率为 $1\ \mathrm{kW}$ 的装置持续工作 $1\ \mathrm{h}$ 所消耗的能量：</p>
+$$1\ \mathrm{kW\cdot h} = (1000\ \mathrm{J/s})\times(3600\ \mathrm{s}) = 3.6\times10^{6}\ \mathrm{J}$$
+<p>功率恒定时，$E = Pt$；功率随时间变化时，</p>
+$$E=\int_{t_1}^{t_2} P(t)\,dt$$
+<p>即能量是 $P$–$t$ 图线下的面积。</p>
+<p>注意区分：$\mathrm{kW}$ 是功率（能量转化的快慢），$\mathrm{kW\cdot h}$ 是能量（功率乘以时间）。它不是"千瓦每小时"。电力公司采用它计费，是因为焦耳太小，日常用量会变成很大的数字。</p>
+<p><strong>例题</strong></p>
+<p>一台 $1500\ \mathrm{W}$ 的电热水壶每天工作 $20$ 分钟，电价为每度 $0.60$ 元。求 $30$ 天的耗电量与电费。</p>
+<p>先统一单位：$P = 1.5\ \mathrm{kW}$，$t = \dfrac{20}{60}\times 30 = 10\ \mathrm{h}$。</p>
+$$E = Pt = 1.5\times10 = 15\ \mathrm{kW\cdot h}$$
+$$\text{电费} = 15\times0.60 = 9.0\ \text{元}$$
+<p>换算为焦耳：$E = 15\times3.6\times10^6 = 5.4\times10^7\ \mathrm{J}$。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 某电热水器效率为 $90\%$，功率为 $2.0\ \mathrm{kW}$。要把 $50\ \mathrm{kg}$ 水从 $20\,^\circ\mathrm{C}$ 加热到 $60\,^\circ\mathrm{C}$，需要多少度电？多长时间？水的比热容 $c = 4186\ \mathrm{J/(kg\cdot K)}$。</p>
+<p><strong>步骤 1：</strong> 求水吸收的热量。</p>
+$$Q = mc\,\Delta T = 50\times4186\times40 \approx 8.37\times10^6\ \mathrm{J}$$
+<p><strong>步骤 2：</strong> 考虑效率，求输入的电能。</p>
+$$E = \frac{Q}{\eta} = \frac{8.37\times10^6}{0.90} \approx 9.30\times10^6\ \mathrm{J}$$
+<p><strong>步骤 3：</strong> 换算单位并求时间。</p>
+$$E = \frac{9.30\times10^6}{3.6\times10^6}\approx 2.58\ \mathrm{kW\cdot h},\qquad t=\frac{E}{P}=\frac{2.58}{2.0}\approx 1.29\ \mathrm{h}$$
+<p>即约 $77$ 分钟。</p>
+<p><strong>解题策略：</strong> 计算电费时，直接用 $\mathrm{kW}$ 和 $\mathrm{h}$；涉及热学或力学时，先用焦耳计算，最后除以 $3.6\times10^6$。</p>
+<p><strong>自测：</strong> 一台 $100\ \mathrm{W}$ 的灯与一台 $2\ \mathrm{kW}$ 的空调，耗 $1$ 度电各能工作多久？（答案：$10\ \mathrm{h}$ 与 $0.5\ \mathrm{h}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

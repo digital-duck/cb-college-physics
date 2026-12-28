@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series Parallel Combination | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="series-parallel-combination">Series Parallel Combination</h2>
+<p><strong>Series–parallel combination</strong> reduces a resistor network to a single equivalent resistance, $R_{\text{eq}}$, by repeatedly replacing a series or parallel group with one resistor that behaves identically at its two terminals.</p>
+<li><strong>Series</strong> resistors are joined end to end with no branch between them, so they carry the <em>same current</em>. Their voltages add:</li>
+$$R_{\text{eq}} = R_1 + R_2 + \cdots + R_n$$
+<li><strong>Parallel</strong> resistors connect across the same two nodes, so they share the <em>same voltage</em>. Their currents add:</li>
+$$\frac{1}{R_{\text{eq}}} = \frac{1}{R_1} + \frac{1}{R_2} + \cdots + \frac{1}{R_n}$$
+<p>Both rules follow from Ohm's law ($V = IR$) and Kirchhoff's laws. For two parallel resistors, $R_{\text{eq}} = \dfrac{R_1R_2}{R_1+R_2}$. A useful check is that a parallel equivalent is always smaller than its smallest resistor.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $24\ \text{V}$ source drives $R_1 = 4\ \Omega$ in series with the parallel pair $R_2 = 6\ \Omega$ and $R_3 = 12\ \Omega$. Find every current.</p>
+<p><strong>Reduce</strong> from the inside out:</p>
+$$R_{23} = \frac{(6)(12)}{6+12} = 4\ \Omega, \qquad R_{\text{eq}} = R_1 + R_{23} = 8\ \Omega$$
+<p><strong>Expand</strong> back to the original circuit. The source current is $I = 24/8 = 3\ \text{A}$, which flows through $R_1$. The voltage across the parallel pair is $V_{23} = IR_{23} = 12\ \text{V}$, so $I_2 = 12/6 = 2\ \text{A}$ and $I_3 = 12/12 = 1\ \text{A}$. As a check, $I_2 + I_3 = 3\ \text{A}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Reduction also works backward. An $8\ \Omega$ resistor is in series with a parallel combination: one branch is $3\ \Omega$, and the other is $2\ \Omega$ in series with an unknown $R$. What value of $R$ gives $R_{\text{eq}} = 10\ \Omega$, and what power does it absorb from a $20\ \text{V}$ source?</p>
+<p>The parallel block must contribute $10 - 8 = 2\ \Omega$:</p>
+$$\frac{1}{3} + \frac{1}{2+R} = \frac{1}{2} \;\Rightarrow\; 2 + R = 6 \;\Rightarrow\; R = 4\ \Omega$$
+<p>The source current is $20/10 = 2\ \text{A}$, leaving $2 \times 2 = 4\ \text{V}$ across the parallel block. The current through $R$ is $4/6 = \tfrac{2}{3}\ \text{A}$, so</p>
+$$P = I^2R = \left(\tfrac{2}{3}\right)^2(4) \approx 1.78\ \text{W}$$
+<p><strong>Know the limit:</strong> some networks, such as an unbalanced Wheatstone bridge, contain no series or parallel pair. These require Kirchhoff's laws, nodal analysis, or a delta–wye transformation.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

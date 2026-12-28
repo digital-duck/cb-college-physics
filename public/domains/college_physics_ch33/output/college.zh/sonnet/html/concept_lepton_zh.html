@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lepton | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="lepton">Lepton</h2>
+<p><strong>轻子</strong>（lepton）是自旋为 $\tfrac12$、不参与强相互作用的基本粒子。它们参与弱相互作用和引力作用，带电轻子还参与电磁相互作用。轻子分为三代，每代含一个带电轻子和一个中微子：</p>
+<p>| 代 | 粒子（电荷 $-1$，$0$） | 带电轻子质量（MeV/$c^2$） | 轻子数 | |---|---|---|---| | 电子 | $e^-,\ \nu_e$ | 0.511 | $L_e=+1$ | | μ子 | $\mu^-,\ \nu_\mu$ | 105.7 | $L_\mu=+1$ | | τ子 | $\tau^-,\ \nu_\tau$ | 1777 | $L_\tau=+1$ |</p>
+<p>反粒子的电荷与轻子数均取相反值，非轻子的轻子数为零。</p>
+<p><strong>守恒定律</strong>：在粒子反应中，总电荷守恒；总轻子数 $L=L_e+L_\mu+L_\tau$ 在所有已观测到的反应中守恒。各代轻子数在通常的衰变和碰撞中也分别守恒，但中微子振荡表明它们并非严格守恒。</p>
+<h3 id="例题-补全衰变方程">例题：补全衰变方程</h3>
+<p>求 $\mu^- \to e^- + \nu_\mu + X$ 中的未知粒子 $X$。</p>
+<li><strong>电荷</strong>：$-1 = -1 + 0 + q_X$，故 $q_X=0$。</li>
+<li><strong>μ子数</strong>：$1 = 0 + 1 + L_\mu(X)$，故 $L_\mu(X)=0$。</li>
+<li><strong>电子数</strong>：$0 = 1 + 0 + L_e(X)$，故 $L_e(X)=-1$。</li>
+<p>因此 $X=\bar\nu_e$（反电子中微子）。</p>
+<h3 id="解题应用-衰变中的能量分配">解题应用：衰变中的能量分配</h3>
+<p>静止的 $\pi^-$ 衰变为 $\mu^- + \bar\nu_\mu$。已知 $m_\pi c^2=139.57$ MeV，$m_\mu c^2=105.66$ MeV，忽略中微子质量，求两个产物的能量。</p>
+<p><strong>建立方程</strong>：初动量为零，所以两产物动量大小均为 $p$。由能量守恒：</p>
+$$m_\pi c^2 = E_\mu + E_\nu,\qquad E_\nu=pc,\qquad E_\mu^2=(pc)^2+(m_\mu c^2)^2$$
+<p>将 $E_\mu = m_\pi c^2 - E_\nu$ 代入第三式，解得：</p>
+$$E_\nu=\frac{(m_\pi^2-m_\mu^2)c^2}{2m_\pi}\approx 29.8\ \text{MeV}$$
+<p>于是 $E_\mu \approx 109.8$ MeV，μ子动能为 $E_\mu - m_\mu c^2\approx 4.1$ MeV。质量较小的中微子带走了大部分动能。</p>
+<p><strong>解题策略</strong>：先用守恒量确定粒子种类，再用能量与动量守恒计算运动学量。</p>
+<p><strong>自测</strong>：反应 $\tau^- \to \mu^- + \gamma$ 能否在上述各代轻子数守恒规则下发生？（答：不能，因为 $L_\tau$ 和 $L_\mu$ 都不守恒，尽管电荷与总轻子数守恒。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

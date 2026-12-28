@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refractive Index | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="refractive-index">Refractive Index</h2>
+<p><strong>Definition.</strong> The refractive index $n$ of a medium is the ratio of the speed of light in vacuum to the phase speed of light in that medium:</p>
+$$n = \frac{c}{v}, \qquad c \approx 3.00\times10^8\ \text{m/s}$$
+<p>It is dimensionless. Typical values are about 1.00 for air, 1.33 for water, 1.50 for crown glass and 2.42 for diamond. A larger $n$ means slower light. The frequency $f$ is fixed by the source and does not change at a boundary, so the wavelength must shrink: $\lambda = \lambda_0/n$, where $\lambda_0$ is the vacuum wavelength.</p>
+<p><strong>Why light bends.</strong> Wavefronts must stay continuous across a boundary. If one side of a tilted wavefront enters the slower medium first, it falls behind, and the wavefront pivots. Matching the wave spacing along the boundary, $\lambda_1/\sin\theta_1 = \lambda_2/\sin\theta_2$, gives <strong>Snell's law</strong>:</p>
+$$n_1\sin\theta_1 = n_2\sin\theta_2$$
+<p>Angles are measured from the normal (the line perpendicular to the surface). Entering a higher index bends light toward the normal, while entering a lower index bends it away.</p>
+<pre class="mermaid">flowchart LR
+    A["Incident ray in medium 1"] --> B{"Boundary: compare n1 and n2"}
+    B -->|"n2 > n1"| C["Slows, bends toward normal"]
+    B -->|"n2 < n1"| D["Speeds up, bends away from normal"]
+    D -->|"incidence beyond critical angle"| E["Total internal reflection"]</pre>
+<p><em>How the two indices determine what happens to a ray at a boundary.</em></p>
+<p><strong>Worked example.</strong> Light in air strikes water ($n = 1.33$) at $45.0^\circ$. Find the refraction angle and the speed in water.</p>
+$$\sin\theta_2 = \frac{(1.00)\sin 45.0^\circ}{1.33} = 0.532 \;\Rightarrow\; \theta_2 = 32.1^\circ$$
+$$v = \frac{c}{n} = \frac{3.00\times10^8}{1.33} = 2.26\times10^8\ \text{m/s}$$
+<p>The ray bends toward the normal, as expected.</p>
+<p><strong>Problem-solving application.</strong> An optical fiber has a core with $n_1 = 1.48$ and a surrounding cladding with $n_2 = 1.46$. Which rays stay trapped?</p>
+<p><em>Strategy:</em> Light heading into a lower index bends away from the normal. At the <strong>critical angle</strong> $\theta_c$, the refracted ray skims the boundary ($\theta_2 = 90^\circ$):</p>
+$$\sin\theta_c = \frac{n_2}{n_1} = \frac{1.46}{1.48} \;\Rightarrow\; \theta_c = 80.6^\circ$$
+<p>Rays striking the cladding at more than $80.6^\circ$ from the normal undergo total internal reflection. They must therefore travel within $9.4^\circ$ of the fiber's axis.</p>
+<p><strong>Check yourself:</strong> Green light with $\lambda_0 = 532$ nm enters the water above. Its wavelength becomes $532/1.33 = 400$ nm, yet it still looks green to a submerged detector. Why? Color response depends on frequency (photon energy), which is unchanged.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

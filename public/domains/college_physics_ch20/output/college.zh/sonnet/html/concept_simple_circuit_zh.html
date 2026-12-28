@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simple Circuit | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="simple-circuit-简单电路">Simple Circuit（简单电路）</h2>
+<p><strong>定义</strong>：简单电路由一个电压源（电动势 $\varepsilon$，视为理想电源，内阻为零）和一个电阻 $R$ 用理想导线连成单一闭合回路。由基尔霍夫电压定律（能量守恒），沿回路一周电势变化之和为零：</p>
+$$\varepsilon - V_R = 0 \quad\Longrightarrow\quad V_R = \varepsilon$$
+<p>即电源提供的电压全部降落在电阻上。对欧姆电阻有 $V_R = IR$，因此</p>
+$$I = \frac{\varepsilon}{R}$$
+<p>单一回路没有分支，由电荷守恒，电路各处电流相等。电阻消耗的功率等于电源输出的功率：</p>
+$$P = \varepsilon I = I^2R = \frac{\varepsilon^2}{R}$$
+<pre class="mermaid">flowchart LR
+    A["电源正极（高电势）"] -->|"导线"| B["电阻上端"]
+    B -->|"电压降 IR"| C["电阻下端"]
+    C -->|"导线"| D["电源负极（低电势）"]
+    D -->|"电源升压 ε"| A</pre>
+<p><em>图：沿电流方向绕回路一周，电源抬升的电势恰好在电阻上降完。</em></p>
+<p><strong>例题</strong>：$9.0\ \text{V}$ 电池接 $180\ \Omega$ 电阻，求电流、功率，以及 $5$ 分钟内电阻放出的热量。</p>
+<li>电阻电压：$V_R = 9.0\ \text{V}$</li>
+<li>电流：$I = 9.0/180 = 0.050\ \text{A}$</li>
+<li>功率：$P = 9.0 \times 0.050 = 0.45\ \text{W}$</li>
+<li>热量：$Q = Pt = 0.45 \times 300 = 135\ \text{J}\approx 1.4\times10^2\ \text{J}$</li>
+<p><strong>解题应用：选择限流电阻</strong></p>
+<p>某指示灯正常工作时可视为 $R = 240\ \Omega$ 的电阻，额定功率为 $0.60\ \text{W}$。它能直接接到多大的理想电源上？</p>
+<p>思路：由功率限制反推电压。</p>
+$$\frac{\varepsilon^2}{R}\le P_{\max} \Rightarrow \varepsilon \le \sqrt{0.60\times 240} = 12\ \text{V}$$
+<p>此时 $I = 12/240 = 0.050\ \text{A}$。若误接 $24\ \text{V}$，电压加倍，功率变为原来的<strong>四倍</strong>（$2.4\ \text{W}$），指示灯很可能烧毁。</p>
+<p><strong>解题步骤</strong>：先确认是单一回路；再写出 $V_R=\varepsilon$；然后用欧姆定律求 $I$；最后求功率或能量，并检查单位。</p>
+<p><strong>注意</strong>：实际电池有内阻 $r$，此时 $I = \varepsilon/(R+r)$，电阻两端电压 $V_R = \varepsilon R/(R+r) < \varepsilon$。只有当 $r \ll R$ 时，理想模型才是好的近似。</p>
+<p><strong>自测</strong>：若 $\varepsilon$ 不变而 $R$ 减半，$I$ 和 $P$ 如何变化？（答：均变为原来的两倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

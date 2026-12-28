@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Em Wave Intensity | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="em-wave-intensity">Em Wave Intensity</h2>
+<p><strong>电磁波强度</strong> $I$ 是电磁波在单位时间内通过垂直于传播方向的单位面积的平均能量，即平均功率面密度，单位为 $\text{W/m}^2$。对真空中的正弦平面波：</p>
+$$I_{\text{avg}}=\frac{c\varepsilon_0}{2}E_0^2$$
+<p>其中 $E_0$ 是电场<strong>峰值</strong>，$c$ 是光速，$\varepsilon_0$ 是真空介电常数。</p>
+<p><strong>推导</strong>：设 $E=E_0\cos(kx-\omega t)$。真空电磁波满足 $B=E/c$ 且 $c^2=1/(\mu_0\varepsilon_0)$，因此磁能密度等于电能密度，总能量密度为</p>
+$$u=\frac{1}{2}\varepsilon_0E^2+\frac{B^2}{2\mu_0}=\varepsilon_0E^2$$
+<p>在时间 $\Delta t$ 内，长度为 $c\,\Delta t$、截面积为 $A$ 的柱体中的能量全部穿过该截面，所以瞬时强度为 $S=uc=c\varepsilon_0E^2$。由于 $\cos^2$ 在一个周期内的平均值为 $\tfrac12$，取时间平均即得上式。</p>
+<p>关键结论是 $I\propto E_0^2$：场强加倍，强度变为四倍。</p>
+<h3 id="例题">例题</h3>
+<p>一个 $100\ \text{W}$ 的点光源向各方向均匀辐射（假设电功率全部转化为电磁波）。求 $2.0\ \text{m}$ 处的 $E_0$ 和 $B_0$。</p>
+<p><strong>第一步</strong>：功率均匀分布在球面上。</p>
+$$I=\frac{P}{4\pi r^2}=\frac{100}{4\pi(2.0)^2}\approx 1.99\ \text{W/m}^2$$
+<p><strong>第二步</strong>：反解电场峰值。</p>
+$$E_0=\sqrt{\frac{2I}{c\varepsilon_0}}=\sqrt{\frac{2(1.99)}{(3.00\times10^8)(8.85\times10^{-12})}}\approx 38.7\ \text{V/m}$$
+<p><strong>第三步</strong>：$B_0=E_0/c\approx 1.29\times10^{-7}\ \text{T}$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：一支 $1.0\ \text{mW}$ 激光笔的光斑直径为 $2.0\ \text{mm}$。它的电场峰值比上述 $100\ \text{W}$ 光源在 $2.0\ \text{m}$ 处的大还是小？</p>
+<p><strong>分析</strong>：比较场强要看功率的集中程度，而不只是总功率。假设光束强度均匀：</p>
+$$I=\frac{P}{\pi r^2}=\frac{1.0\times10^{-3}}{\pi(1.0\times10^{-3})^2}\approx 318\ \text{W/m}^2$$
+$$E_0=\sqrt{\frac{2I}{c\varepsilon_0}}\approx 490\ \text{V/m}$$
+<p>激光笔的功率只有该光源的十万分之一，电场峰值却约为其 $12.7$ 倍。</p>
+<p><strong>解题要点</strong>：</p>
+<li>先判断几何形状：点光源用 $4\pi r^2$，光束用截面积。</li>
+<li>点光源满足 $I\propto 1/r^2$，故 $E_0\propto 1/r$：距离加倍，强度降为四分之一，场强降为一半。</li>
+<li>若题目给出均方根值 $E_{\text{rms}}=E_0/\sqrt2$，则应写成 $I=c\varepsilon_0E_{\text{rms}}^2$，不再有因子 $\tfrac12$。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

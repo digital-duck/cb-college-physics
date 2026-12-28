@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltage Sources In Combination | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="voltage-sources-in-combination">Voltage Sources In Combination</h2>
+<p>A real source can be modeled as an ideal EMF $\mathcal{E}$ in series with an internal resistance $r$. Any combination of such sources can be replaced by a single equivalent source $(\mathcal{E}_{eq}, r_{eq})$.</p>
+<p><strong>Series.</strong> The same current passes through every source, so Kirchhoff's voltage law gives $V=\sum(\mathcal{E}_i - Ir_i)$. Therefore</p>
+$$\mathcal{E}_{eq}=\sum \mathcal{E}_i,\qquad r_{eq}=\sum r_i$$
+<p>The EMF sum is algebraic: a source connected backward counts as negative, but its internal resistance still adds.</p>
+<p><strong>Parallel.</strong> All sources share the same terminal voltage $V$, and by Kirchhoff's current law their currents add:</p>
+$$I=\sum\frac{\mathcal{E}_i-V}{r_i}$$
+<p>Solving for $V$ and matching it to $V=\mathcal{E}_{eq}-Ir_{eq}$ gives</p>
+$$\frac{1}{r_{eq}}=\sum\frac{1}{r_i},\qquad \mathcal{E}_{eq}=r_{eq}\sum\frac{\mathcal{E}_i}{r_i}$$
+<p>For $n$ identical sources, this reduces to $\mathcal{E}_{eq}=\mathcal{E}$ and $r_{eq}=r/n$, with each source supplying $I/n$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Four cells, each with $\mathcal{E}=1.5\ \text{V}$ and $r=0.40\ \Omega$, power a $5.0\ \Omega$ load.</p>
+<p>| Arrangement | $\mathcal{E}_{eq}$ | $r_{eq}$ | $I=\dfrac{\mathcal{E}_{eq}}{R+r_{eq}}$ | $P=I^2R$ | |---|---|---|---|---| | Series | $6.0$ V | $1.6\ \Omega$ | $0.91$ A | $4.1$ W | | Parallel | $1.5$ V | $0.10\ \Omega$ | $0.29$ A | $0.43$ W |</p>
+<p>Series wins here because the load resistance is large compared with the internal resistance. For a very small load, parallel would deliver more current. If one series cell were reversed, $\mathcal{E}_{eq}$ would drop to $3.0\ \text{V}$ while $r_{eq}$ stayed at $1.6\ \Omega$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Batteries A $(12.6\ \text{V},\ 0.020\ \Omega)$ and B $(12.0\ \text{V},\ 0.030\ \Omega)$ are connected in parallel across a $1.0\ \Omega$ load. Is B helping?</p>
+<li><strong>Reduce:</strong> $r_{eq}=0.012\ \Omega$ and $\mathcal{E}_{eq}=0.012\left(\frac{12.6}{0.020}+\frac{12.0}{0.030}\right)=12.36\ \text{V}$.</li>
+<li><strong>Find the terminal voltage:</strong> $V=\mathcal{E}_{eq}\dfrac{R}{R+r_{eq}}=12.21\ \text{V}$.</li>
+<li><strong>Return to each branch:</strong></li>
+$$I_A=\frac{12.6-V}{0.020}=19.3\ \text{A},\qquad I_B=\frac{12.0-V}{0.030}=-7.1\ \text{A}$$
+<p>The negative sign shows that B is being <em>charged</em> by A. The load receives only $19.3-7.1=12.2\ \text{A}$. Even with the load removed, a circulating current of $(12.6-12.0)/0.050=12\ \text{A}$ would flow, wasting energy as heat.</p>
+<p><strong>Strategy:</strong> reduce the sources, solve for the load, then go back to check each branch. Never assume that parallel sources share current equally unless they are identical.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal Speed | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="terminal-speed">Terminal Speed</h2>
+<p><strong>Terminal speed</strong> $v_t$ is the constant speed a falling object approaches when the upward viscous drag $F_d$ and buoyant force $F_B$ together balance its weight, so its acceleration is zero.</p>
+<p>For a small sphere of radius $r$ and density $\rho_s$, moving slowly through a fluid of density $\rho_f$ and viscosity $\eta$, drag follows <strong>Stokes' law</strong>, $F_d = 6\pi\eta r v$. Taking downward as positive, Newton's second law gives</p>
+$$m\frac{dv}{dt} = \underbrace{\tfrac{4}{3}\pi r^3\rho_s g}_{\text{weight}} - \underbrace{\tfrac{4}{3}\pi r^3\rho_f g}_{F_B} - \underbrace{6\pi\eta r v}_{F_d}$$
+<p>Setting $dv/dt = 0$ and solving for $v$:</p>
+$$v_t = \frac{2r^2(\rho_s-\rho_f)g}{9\eta}$$
+<p>The equation of motion can be rewritten as $dv/dt = (v_t - v)/\tau$, where $\tau = m/(6\pi\eta r)$. For release from rest,</p>
+$$v(t) = v_t\left(1-e^{-t/\tau}\right)$$
+<p>so the speed approaches $v_t$ asymptotically, reaching about 99% of it after $5\tau$. (This model neglects the smaller unsteady forces on an accelerating sphere, which affect the approach but not $v_t$.)</p>
+<p>Stokes' law is valid only when the Reynolds number $\text{Re} = 2\rho_f v r/\eta$ is much less than 1.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A steel ball ($r = 1.00$ mm, $\rho_s = 7800\ \text{kg/m}^3$) falls through glycerin ($\rho_f = 1260\ \text{kg/m}^3$, $\eta = 1.41\ \text{Pa·s}$).</p>
+$$v_t = \frac{2(1.00\times10^{-3})^2(7800-1260)(9.81)}{9(1.41)} = 1.01\times10^{-2}\ \text{m/s}$$
+<p><strong>Check:</strong> $\text{Re} \approx 0.018 \ll 1$, so Stokes' law applies.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> The same ball falls through an oil ($\rho_f = 900\ \text{kg/m}^3$), covering $0.200$ m in $8.00$ s at constant speed. Find the oil's viscosity.</p>
+<p><strong>Solution:</strong> The measured terminal speed is $v_t = 0.200/8.00 = 0.0250$ m/s. Rearrange for $\eta$:</p>
+$$\eta = \frac{2r^2(\rho_s-\rho_f)g}{9v_t} = \frac{2(10^{-6})(6900)(9.81)}{9(0.0250)} = 0.602\ \text{Pa·s}$$
+<p><strong>Verify:</strong> $\text{Re} = 2(900)(0.0250)(0.001)/0.602 \approx 0.075$, so the assumption is reasonable.</p>
+<p><strong>Extend it:</strong> Since $v_t \propto r^2$, doubling the radius would predict a speed four times larger, $0.100$ m/s. Re grows eightfold to about $0.60$, which is no longer much less than 1, so that prediction would noticeably overestimate the speed. Always check Re <em>after</em> calculating. At large Re, such as for a skydiver, drag scales roughly as $v^2$ and a different terminal-speed formula is needed.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

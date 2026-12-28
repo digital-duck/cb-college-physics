@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Net Radiative Heat Transfer | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="net-radiative-heat-transfer">Net Radiative Heat Transfer</h2>
+<p>Every object above absolute zero emits thermal radiation while also absorbing radiation from its surroundings. <strong>Net radiative heat transfer</strong> is the difference between these two rates. For an object at absolute temperature $T_1$ in surroundings at $T_2$,</p>
+$$\frac{Q_{\text{net}}}{t} = \sigma e A\,(T_2^4 - T_1^4)$$
+<p>where $\sigma = 5.67\times10^{-8}\ \text{W m}^{-2}\text{K}^{-4}$ is the Stefan–Boltzmann constant, $e$ is the emissivity ($0 \le e \le 1$), and $A$ is the object's surface area. A positive result means the object gains energy, and a negative result means it loses energy.</p>
+<p><strong>Where it comes from.</strong> The Stefan–Boltzmann law gives the emitted power as $P_{\text{out}} = \sigma e A T_1^4$. The power absorbed from large surroundings is $P_{\text{in}} = \sigma a A T_2^4$, where $a$ is the absorptivity. Kirchhoff's law sets $a = e$ for a <em>gray body</em>, whose emissivity does not depend on wavelength. Subtracting $P_{\text{out}}$ from $P_{\text{in}}$ gives the formula. It assumes a convex object (one that does not radiate onto itself) that is small compared with its enclosure or is surrounded by a blackbody.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A person with skin temperature $33^\circ\text{C}$ $(306\ \text{K})$, area $1.5\ \text{m}^2$, and $e = 0.97$ stands unclothed in a room with walls at $20^\circ\text{C}$ $(293\ \text{K})$. Then</p>
+$$\frac{Q_{\text{net}}}{t} = (5.67\times10^{-8})(0.97)(1.5)\,(293^4 - 306^4) \approx -115\ \text{W}$$
+<p>The person loses about $115\ \text{W}$ by radiation. Always convert to kelvin first: because the temperatures are raised to the fourth power, using Celsius gives a completely wrong answer.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>An electronic module in a vacuum chamber dissipates $P = 10\ \text{W}$. It has $A = 0.050\ \text{m}^2$ and $e = 0.80$, and the chamber walls are at $300\ \text{K}$. What temperature does it reach, assuming radiation is its only means of cooling?</p>
+<p><strong>Strategy:</strong> At steady state, the module's temperature is constant, so electrical heating plus net radiative transfer equals zero:</p>
+$$P + \sigma e A\,(T_2^4 - T_1^4) = 0 \quad\Rightarrow\quad T_1 = \left(T_2^4 + \frac{P}{\sigma e A}\right)^{1/4}$$
+<p>Substituting the values:</p>
+$$T_1 = \left(300^4 + \frac{10}{2.27\times10^{-9}}\right)^{1/4} \approx 334\ \text{K} \approx 61^\circ\text{C}$$
+<p><strong>Design check:</strong> If the module must run cooler, you can increase $A$ (add fins that radiate to the walls), raise $e$ (apply a high-emissivity coating), or cool the walls. Fins add less than their full surface area, since facing fins exchange radiation with each other.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

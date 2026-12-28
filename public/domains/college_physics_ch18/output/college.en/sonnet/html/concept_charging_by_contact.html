@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charging By Contact | College Physics Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="charging-by-contact">Charging By Contact</h2>
+<p><strong>Charging by contact</strong> (conduction) is the transfer of charge to a neutral object by touching it with a charged one. The neutral object ends up with charge of the <strong>same sign</strong>. Only electrons move: a negative object pushes some of its excess electrons onto the neutral one, while a positive object pulls electrons off it.</p>
+<p>Two principles let you calculate the result.</p>
+<p><strong>Conservation of charge.</strong> For an isolated pair,</p>
+$$q_1' + q_2' = q_1 + q_2$$
+<p><strong>Equal potential.</strong> Touching conductors form a single conductor, so charge flows until both are at the same electric potential. For conducting spheres of radii $r_1$ and $r_2$, separated far enough afterward that each charge is spread uniformly,</p>
+$$\frac{kq_1'}{r_1} = \frac{kq_2'}{r_2}$$
+<p>Combining the two equations gives</p>
+$$q_1' = (q_1+q_2)\frac{r_1}{r_1+r_2}, \qquad q_2' = (q_1+q_2)\frac{r_2}{r_1+r_2}$$
+<p>Identical spheres therefore split the total charge equally. These formulas do not apply to insulators, where charge cannot move freely and transfers mainly near the contact point.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A metal sphere with charge $+8.0\ \text{nC}$ touches an identical neutral sphere on an insulating stand. How many electrons move, and in which direction?</p>
+<p>Each sphere ends with $q' = (8.0 + 0)/2 = +4.0\ \text{nC}$. The neutral sphere became positive, so it <strong>lost</strong> electrons to the charged sphere. The number transferred is</p>
+$$N = \frac{|\Delta q|}{e} = \frac{4.0\times10^{-9}\ \text{C}}{1.60\times10^{-19}\ \text{C}} = 2.5\times10^{10}$$
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>Sphere A (radius $R$) carries $+16\ \text{nC}$. Sphere B (radius $R$) and sphere C (radius $3R$) are neutral. A touches B, they separate, and then A touches C. Find the final charges.</p>
+<p><strong>Step 1 (A and B).</strong> The radii are equal, so $q_A = q_B = +8\ \text{nC}$.</p>
+<p><strong>Step 2 (A and C).</strong> The total is now $8\ \text{nC}$, shared in the ratio $1:3$:</p>
+$$q_A = 8\left(\tfrac{1}{4}\right) = +2\ \text{nC}, \qquad q_C = 8\left(\tfrac{3}{4}\right) = +6\ \text{nC}$$
+<p><strong>Check:</strong> $2 + 8 + 6 = 16\ \text{nC}$, so charge is conserved.</p>
+<p><strong>Try it:</strong> Reverse the order (A touches C first, then B). You should find $q_A = q_B = +2\ \text{nC}$ and $q_C = +12\ \text{nC}$. Order matters because each contact redistributes only the charge the two touching spheres hold <em>at that moment</em>. To maximize the charge delivered to C, let it touch A while A still has its full charge.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch18: Electric Charge and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

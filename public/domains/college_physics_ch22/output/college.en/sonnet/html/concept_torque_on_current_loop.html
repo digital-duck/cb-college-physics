@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Torque On Current Loop | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="torque-on-current-loop">Torque On Current Loop</h2>
+<p>A flat coil of $N$ turns, each of area $A$, carrying current $I$ in a uniform magnetic field $\vec{B}$ experiences a torque of magnitude</p>
+$$\tau = NIAB\sin\theta$$
+<p>where $\theta$ is the angle between $\vec{B}$ and the <strong>normal</strong> to the loop. The normal's direction follows the right-hand rule: curl your fingers along the current, and your thumb points along it. Defining the <strong>magnetic dipole moment</strong> $\vec{\mu} = NIA\,\hat{n}$ gives the compact form $\vec{\tau} = \vec{\mu}\times\vec{B}$. The torque acts to align $\vec{\mu}$ with $\vec{B}$.</p>
+<h3 id="why-it-works">Why it works</h3>
+<p>Consider a rectangular loop with sides $a$ and $b$, pivoting about an axis through the midpoints of the $b$ sides, with that axis perpendicular to $\vec{B}$. Each side of length $a$ is parallel to the axis and feels a force $F = IaB$. These two forces are equal and opposite, so the net force is zero, but their lines of action are separated by $b\sin\theta$. The forces on the other two sides lie along the axis and produce no torque about it. For $N$ turns,</p>
+$$\tau = N(IaB)(b\sin\theta) = NIAB\sin\theta, \qquad A = ab$$
+<p>The result holds for any flat loop shape, since the loop can be divided into thin rectangular strips.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A $50$-turn coil measuring $10\text{ cm}\times 6.0\text{ cm}$ carries $2.0\text{ A}$ in a $0.40\text{ T}$ field. The <strong>plane</strong> of the coil makes a $60^\circ$ angle with the field. Find the torque.</p>
+<p>The angle in the formula is measured from the normal, so $\theta = 90^\circ - 60^\circ = 30^\circ$.</p>
+$$\tau = (50)(2.0)(6.0\times10^{-3})(0.40)\sin30^\circ = 0.12\ \text{N·m}$$
+<h3 id="problem-solving-application-a-current-meter">Problem-solving application: a current meter</h3>
+<p>In a galvanometer, the same coil is attached to a torsion spring with $\kappa = 0.030\ \text{N·m/rad}$. At zero current, the coil's plane is parallel to the field. What current rotates it by $\phi = 30^\circ$?</p>
+<li><strong>Identify the angle.</strong> Initially $\theta = 90^\circ$. After rotating toward alignment, $\theta = 90^\circ - \phi = 60^\circ$.</li>
+<li><strong>Apply rotational equilibrium.</strong> The magnetic torque balances the spring torque:</li>
+$$NIAB\sin 60^\circ = \kappa\phi$$
+<li><strong>Solve</strong>, with $\phi$ in radians ($\pi/6$):</li>
+$$I = \frac{(0.030)(\pi/6)}{(50)(6.0\times10^{-3})(0.40)(0.866)} \approx 0.15\ \text{A}$$
+<p>Note that $I$ is not exactly proportional to $\phi$, because the torque weakens as the coil turns. Real galvanometers use curved pole pieces to create a radial field, which keeps $\theta = 90^\circ$ over the working range and makes the scale linear.</p>
+<p><strong>Check your reasoning:</strong> torque is maximum when the loop's plane is parallel to $\vec{B}$ and zero when the plane is perpendicular to it. Of the two zero-torque orientations, $\theta = 0^\circ$ is stable and $\theta = 180^\circ$ is unstable.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

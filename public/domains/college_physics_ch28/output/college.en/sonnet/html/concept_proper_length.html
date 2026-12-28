@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proper Length | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="proper-length">Proper Length</h2>
+<p><strong>Definition.</strong> The <strong>proper length</strong> $L_0$ of an object, or of the separation between two points, is the distance measured by an observer at rest relative to both. In any frame moving at speed $v$ parallel to that separation, the measured length is</p>
+$$L = \frac{L_0}{\gamma} = L_0\sqrt{1-\frac{v^2}{c^2}}.$$
+<p>Because $\gamma \ge 1$, the proper length is the longest length any inertial observer measures. This shortening is called <strong>length contraction</strong>.</p>
+<p><strong>Why it follows.</strong> A length measurement in a frame where the object moves requires locating both ends <em>at the same time</em> in that frame. Suppose a rod of proper length $L_0$ passes a single clock at speed $v$. The clock records a time $\Delta t_0$ between the front and back passing, so $L = v\,\Delta t_0$. In the rod's frame, the clock travels the distance $L_0$ in time $\Delta t = L_0/v$. The clock's reading is a proper time, so time dilation gives $\Delta t = \gamma\,\Delta t_0$. Therefore $L_0 = v\gamma\,\Delta t_0 = \gamma L$.</p>
+<pre class="mermaid">flowchart TD
+    A["Rod frame: rod at rest, length L0"] --> C["Clock moves past in time Δt = L0 / v"]
+    B["Clock frame: rod moves, length L"] --> D["Rod passes in proper time Δt0 = L / v"]
+    C --> E["Time dilation: Δt = γ Δt0"]
+    D --> E
+    E --> F["Length contraction: L = L0 / γ"]</pre>
+<p><em>Comparing the two frames turns time dilation into length contraction.</em></p>
+<p><strong>Worked example.</strong> A spaceship with proper length $120\ \text{m}$ flies past a space station at $0.800c$. What length does the station measure?</p>
+<p>The ship's crew is at rest relative to the ship, so $L_0 = 120\ \text{m}$. Then</p>
+$$L = (120\ \text{m})\sqrt{1-0.800^2} = (120)(0.600) = 72.0\ \text{m}.$$
+<p>Only the dimension along the motion contracts. The ship's width and height are unchanged.</p>
+<p><strong>Problem-solving application.</strong> Muons created $10.0\ \text{km}$ above the ground (measured in Earth's frame) head downward at $0.995c$. Their mean proper lifetime is $2.20\ \mu\text{s}$. How far away is the ground in the muon's frame, and what fraction survive the trip?</p>
+<li><strong>Identify $L_0$.</strong> The creation altitude and ground are both at rest relative to Earth, so $L_0 = 10.0\ \text{km}$, even though the muon is the subject of the problem.</li>
+<li><strong>Contract.</strong> $\gamma = 1/\sqrt{1-0.995^2} \approx 10.0$, so $L \approx 1.00\ \text{km}$.</li>
+<li><strong>Find the travel time.</strong> $t = L/v = (999\ \text{m})/(2.985\times10^8\ \text{m/s}) \approx 3.35\ \mu\text{s}$.</li>
+<li><strong>Apply decay.</strong> $N/N_0 = e^{-3.35/2.20} \approx 0.22$.</li>
+<p>Without relativity, the trip would take $33.5\ \mu\text{s}$, and only about $2\times10^{-7}$ of the muons would survive.</p>
+<p><strong>Strategy check:</strong> before using $L = L_0/\gamma$, ask, "Who sees both endpoints at rest?" That observer's value is $L_0$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

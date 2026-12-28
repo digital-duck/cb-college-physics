@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -34,21 +42,32 @@ section:first-of-type{border-top:none;padding-top:0}
 <body>
 <div class="page">
   <main>
-    <h2 id="physical-quantity-物理量">Physical Quantity（物理量）</h2>
-<p><strong>定义</strong></p>
-<p>物理量是物体或系统的某种特征、属性，可以通过直接测量获得数值，也可以通过其他测量值经过计算导出。每一个物理量都包含两个不可分割的部分：数值（大小）与单位。例如"5"本身没有物理意义，但"5 米"就明确表示一段长度。物理量通常分为两类：<strong>基本量</strong>（如长度 $L$、质量 $M$、时间 $T$、电流 $I$，在国际单位制中直接定义）与<strong>导出量</strong>（由基本量通过数学关系组合得到，如速度、密度、力）。理解这一区分,有助于判断某个量是"直接测"还是"算出来"的。</p>
-<p><strong>举例说明</strong></p>
-<p>假设你想知道一辆自行车在平路上骑行的平均速度。速度不能用仪器直接"读出",但可以通过两个基本量导出：</p>
-$$v = \frac{\Delta x}{\Delta t}$$
-<p>若测得位移 $\Delta x = 1500\ \text{m}$，用时 $\Delta t = 300\ \text{s}$，则</p>
-$$v = \frac{1500\ \text{m}}{300\ \text{s}} = 5\ \text{m/s}$$
-<p>这里，长度和时间是直接测量的基本量，速度则是二者的导出量，其单位（m/s）自动由长度单位除以时间单位得出——这正是导出量的关键特征：单位随定义式自动生成，无需另行规定。</p>
-<p><strong>解决问题的应用</strong></p>
-<p>在实际问题中，判断一个物理量是"基本"还是"导出"，以及它由哪些量组合而成，是解决综合测量问题的第一步，也是<strong>量纲分析</strong>（dimensional analysis）的基础。量纲分析的核心思路是：任何物理公式两边的量纲必须一致，这可以用来快速检验一个公式是否可能出错，或反推某个未知量的单位形式。</p>
-<p>例如，已知动能公式 $E_k = \tfrac{1}{2}mv^2$，其中 $m$ 的量纲是 $M$，$v$ 的量纲是 $LT^{-1}$，代入可得能量的量纲为 $ML^2T^{-2}$——这与焦耳（$\text{kg}\cdot\text{m}^2/\text{s}^2$）完全吻合，验证了公式的自洽性。</p>
-<p>因此,在处理任何新的物理关系式时，第一步不是急于代入数字，而是先确认：题目给出的是哪些物理量、它们各自的单位是什么、目标量应通过怎样的组合方式导出。这种"量的分类与追踪"习惯，是贯穿整个物理学习过程中最实用的问题解决技能之一。</p>
+    <h2 id="physical-quantity">Physical Quantity</h2>
+<h3 id="定义">定义</h3>
+<p><strong>物理量</strong>是物体或现象中可以定量描述的属性，它可以直接测量，也可以由其他测量值计算得出。物理量由<strong>数值</strong>和<strong>单位</strong>两部分组成：</p>
+$$Q=\{Q\}\,[Q]$$
+<p>其中 $\{Q\}$ 是数值，$[Q]$ 是单位。更换单位时，数值随之改变，物理量本身不变，例如 $1.5\ \mathrm{m}=150\ \mathrm{cm}$。</p>
+<p>国际单位制（SI）选定七个<strong>基本量</strong>：长度、质量、时间、电流、热力学温度、物质的量和发光强度。其他物理量称为<strong>导出量</strong>，其量纲可由基本量的量纲组合而成。例如速度的量纲为 $\mathsf{L\,T^{-1}}$，力的量纲为 $\mathsf{M\,L\,T^{-2}}$。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 一个长方体金属块的质量为 $54.0\ \mathrm{g}$，边长为 $2.00\ \mathrm{cm}$、$2.00\ \mathrm{cm}$、$5.00\ \mathrm{cm}$。求其密度（用 SI 单位表示）。</p>
+<p><strong>解：</strong> 质量和边长是直接测量量，体积和密度是间接测量量。</p>
+$$V=2.00\times2.00\times5.00=20.0\ \mathrm{cm^3}$$
+$$\rho=\frac{m}{V}=\frac{54.0\ \mathrm{g}}{20.0\ \mathrm{cm^3}}=2.70\ \mathrm{g/cm^3}$$
+<p>换算单位时，数值与单位要一起运算：</p>
+$$\rho=2.70\times\frac{10^{-3}\ \mathrm{kg}}{10^{-6}\ \mathrm{m^3}}=2.70\times10^{3}\ \mathrm{kg/m^3}$$
+<p>该结果与铝的密度相符。</p>
+<h3 id="解题应用-量纲分析">解题应用：量纲分析</h3>
+<p>物理等式两边的量纲必须相同，利用这一点可以检查公式，甚至推测公式的形式。</p>
+<p><strong>问题：</strong> 假设单摆周期 $T$ 只取决于摆球质量 $m$、摆长 $L$ 和重力加速度 $g$。$T$ 与它们是什么关系？</p>
+<p><strong>解：</strong> 设 $T=C\,m^a L^b g^c$，其中 $C$ 是无量纲常数。比较两边量纲：</p>
+$$\mathsf{T}=\mathsf{M}^a\,\mathsf{L}^{b+c}\,\mathsf{T}^{-2c}$$
+<p>于是有 $a=0$，$b+c=0$，$-2c=1$，解得 $b=\tfrac12$，$c=-\tfrac12$。因此</p>
+$$T=C\sqrt{\frac{L}{g}}$$
+<p>可见周期与摆球质量无关；摆长变为原来的 4 倍时，周期变为原来的 2 倍。</p>
+<p>量纲分析无法确定常数 $C$。由动力学推导可知，小角度摆动时 $C=2\pi$。当 $L=1.00\ \mathrm{m}$、$g=9.81\ \mathrm{m/s^2}$ 时，$T\approx2.01\ \mathrm{s}$。</p>
+<p><strong>注意：</strong> 量纲正确只是公式成立的必要条件，而非充分条件。</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

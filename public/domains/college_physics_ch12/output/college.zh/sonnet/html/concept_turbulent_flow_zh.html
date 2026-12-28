@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Turbulent Flow | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="turbulent-flow">Turbulent Flow</h2>
+<p><strong>湍流</strong>（turbulent flow）是速度和压强随时间、空间剧烈且看似随机地脉动的流动。流体中不断生成大小不一的涡旋，使相邻流层强烈混合。流速过高或遇到障碍物，都可能引发湍流。与之相对的是<strong>层流</strong>，即流体分层平稳滑动。</p>
+<p>判断流态要看<strong>雷诺数</strong>，它表示惯性力与黏性力的量级之比：</p>
+$$\mathrm{Re}\sim\frac{\rho v^2/D}{\mu v/D^2}=\frac{\rho vD}{\mu}=\frac{vD}{\nu}$$
+<p>其中 $v$ 为平均流速，$D$ 为管径，$\mu$ 为动力黏度，$\nu=\mu/\rho$ 为运动黏度。对圆管流动，通常 $\mathrm{Re}<2300$ 为层流，$2300$ 至 $4000$ 为过渡区，$\mathrm{Re}>4000$ 多为湍流。这些是经验界限，会受入口扰动和管壁状况影响。</p>
+<p>分析湍流时，常把速度分解为平均值与脉动值：$u=\bar u+u'$，$w=\bar w+w'$（$\overline{u'}=\overline{w'}=0$）。对纳维–斯托克斯方程取平均后，会多出一项<strong>雷诺应力</strong> $-\rho\,\overline{u'w'}$。它描述涡旋对动量的输运，也使方程组未知量多于方程数（<strong>封闭问题</strong>），因此工程计算需要借助经验公式或湍流模型。</p>
+<h3 id="例题">例题</h3>
+<p>水（$\nu=1.0\times10^{-6}\ \mathrm{m^2/s}$）以 $0.50\ \mathrm{m/s}$ 流过直径 $2.0\ \mathrm{cm}$ 的圆管。判断流态。</p>
+$$\mathrm{Re}=\frac{0.50\times0.020}{1.0\times10^{-6}}=1.0\times10^{4}>4000$$
+<p>故为湍流。若要保持层流（$\mathrm{Re}<2300$），流速须低于</p>
+$$v_c=\frac{2300\,\nu}{D}\approx0.12\ \mathrm{m/s}$$
+<h3 id="解题应用-估算压降">解题应用：估算压降</h3>
+<p>上述水管长 $L=10\ \mathrm{m}$，内壁光滑，$\rho=1000\ \mathrm{kg/m^3}$。求压降。</p>
+<p><strong>第一步</strong>：选摩擦因子公式。$4000<\mathrm{Re}<10^5$ 的光滑管可用布拉修斯经验式：</p>
+$$f=0.316\,\mathrm{Re}^{-1/4}=0.0316$$
+<p><strong>第二步</strong>：代入达西–魏斯巴赫公式：</p>
+$$\Delta p=f\,\frac{L}{D}\,\frac{\rho v^2}{2}=0.0316\times500\times125\ \mathrm{Pa}\approx2.0\ \mathrm{kPa}$$
+<p><strong>检验</strong>：若误用层流公式 $f=64/\mathrm{Re}$，只得 $0.40\ \mathrm{kPa}$，约低估到实际估计值的五分之一。可见必须<strong>先判流态，再选公式</strong>。</p>
+<p><strong>推广</strong>：由布拉修斯式可知 $\Delta p\propto v^{1.75}$。流速加倍时（$\mathrm{Re}=2\times10^4$，仍在适用范围内），压降变为原来的 $2^{1.75}\approx3.4$ 倍；而层流中 $\Delta p\propto v$，只会变为 $2$ 倍。湍流强化了传热与混合，代价是消耗更多泵功。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

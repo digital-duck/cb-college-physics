@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nodes And Antinodes | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nodes-and-antinodes">Nodes And Antinodes</h2>
+<p><strong>Definition.</strong> A standing wave forms when two waves with equal amplitude $A$, wavelength $\lambda$ and frequency travel in opposite directions and superpose:</p>
+$$y(x,t) = A\sin(kx-\omega t) + A\sin(kx+\omega t) = 2A\sin(kx)\cos(\omega t),$$
+<p>where $k = 2\pi/\lambda$ and $\omega$ is the angular frequency. Position and time now appear in separate factors, so each point oscillates with a fixed amplitude $|2A\sin kx|$.</p>
+<li><strong>Nodes</strong> are points that never move: $\sin kx = 0$, so $x_n = n\lambda/2$.</li>
+<li><strong>Antinodes</strong> are points of maximum amplitude $2A$: $|\sin kx| = 1$, so $x_n = (n+\tfrac12)\lambda/2$.</li>
+<p>Here $n = 0, 1, 2, \dots$. Adjacent nodes are $\lambda/2$ apart, and a node and its neighboring antinode are $\lambda/4$ apart.</p>
+<pre class="mermaid">flowchart LR
+    N1["Node x = 0"] ---|"λ/4"| A1["Antinode x = λ/4"]
+    A1 ---|"λ/4"| N2["Node x = λ/2"]
+    N2 ---|"λ/4"| A2["Antinode x = 3λ/4"]
+    A2 ---|"λ/4"| N3["Node x = λ"]</pre>
+<p><em>Nodes and antinodes alternate every quarter wavelength.</em></p>
+<p><strong>Worked example.</strong> A 1.20 m string fixed at both ends vibrates in its third harmonic. Where are its nodes and antinodes?</p>
+<p>Both ends must be nodes, so the length holds a whole number of half-wavelengths: $L = m\lambda/2$. With $m = 3$, $\lambda = 2(1.20)/3 = 0.80$ m.</p>
+<li>Nodes, every $0.40$ m: $x = 0,\ 0.40,\ 0.80,\ 1.20$ m.</li>
+<li>Antinodes, midway between nodes: $x = 0.20,\ 0.60,\ 1.00$ m.</li>
+<p><strong>Problem-solving application.</strong> Boundary conditions tell you what must occur at each end. A fixed string end or closed pipe end is a displacement node. An open pipe end is approximately a displacement antinode.</p>
+<p><em>Problem:</em> A pipe closed at one end resonates at 255 Hz, and its next higher resonance is 425 Hz. The speed of sound is 340 m/s. Find the pipe's length, ignoring end corrections.</p>
+<p><em>Solution:</em> A node at one end and an antinode at the other require an odd number of quarter-wavelengths:</p>
+$$L = m\frac{\lambda}{4} \quad\Rightarrow\quad f_m = \frac{mv}{4L}, \qquad m = 1, 3, 5, \dots$$
+<p>Consecutive resonances differ by $\Delta m = 2$, so $\Delta f = v/(2L)$. Therefore</p>
+$$L = \frac{340}{2(425-255)} = 1.00\ \text{m}.$$
+<p><em>Check:</em> The fundamental is $340/4 = 85$ Hz, so 255 Hz and 425 Hz correspond to $m = 3$ and $m = 5$, both odd.</p>
+<p><strong>Try it:</strong> For the 255 Hz mode, locate the displacement nodes, measured from the closed end. (Answer: $x = 0$ and $x = 2/3$ m.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

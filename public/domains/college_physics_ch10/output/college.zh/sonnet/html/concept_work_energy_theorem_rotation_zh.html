@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Energy Theorem Rotation | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="work-energy-theorem-rotation">Work Energy Theorem Rotation</h2>
+<p><strong>定义</strong></p>
+<p>刚体绕固定轴转动时，合外力矩所做的净功等于其转动动能的变化：</p>
+$$W_{\text{net}}=\int_{\theta_i}^{\theta_f}\tau_{\text{net}}\,d\theta=\Delta KE_{\text{rot}}=\tfrac12 I\omega_f^2-\tfrac12 I\omega_i^2$$
+<p><strong>推导</strong>：固定轴下 $I$ 为常量，且 $\tau_{\text{net}}=I\alpha$。由链式法则，</p>
+$$\alpha=\frac{d\omega}{dt}=\frac{d\omega}{d\theta}\frac{d\theta}{dt}=\omega\frac{d\omega}{d\theta}$$
+<p>因此</p>
+$$W_{\text{net}}=\int_{\theta_i}^{\theta_f} I\omega\frac{d\omega}{d\theta}\,d\theta=\int_{\omega_i}^{\omega_f}I\omega\,d\omega=\tfrac12 I(\omega_f^2-\omega_i^2)\qquad\blacksquare$$
+<p>若力矩恒定，则 $W=\tau\,\Delta\theta$，其中 $\Delta\theta$ 必须用弧度。与转动方向相反的力矩（如摩擦力矩）做负功。</p>
+<p><strong>例题</strong></p>
+<p>实心圆盘质量 $M=4.0\ \text{kg}$，半径 $R=0.50\ \text{m}$，从静止开始。在边缘施加 $F=10\ \text{N}$ 的切向力，轴处摩擦力矩为 $1.0\ \text{N·m}$。求转过 5 圈后的角速度。</p>
+<li>转动惯量：$I=\tfrac12MR^2=0.50\ \text{kg·m}^2$</li>
+<li>净力矩：$\tau_{\text{net}}=FR-\tau_f=5.0-1.0=4.0\ \text{N·m}$</li>
+<li>角位移：$\Delta\theta=5\times2\pi=10\pi\ \text{rad}$</li>
+<li>应用定理：$4.0\times10\pi=\tfrac12(0.50)\,\omega_f^2$</li>
+<p>解得 $\omega_f=\sqrt{160\pi}\approx 22.4\ \text{rad/s}$。</p>
+<p><strong>解题应用</strong></p>
+<p>当题目涉及“力矩、转角、角速度”而不问时间时，优先用本定理：它无需先求 $\alpha$，且对变力矩同样适用。</p>
+<p><strong>问题</strong>：上述圆盘达到 $22.4\ \text{rad/s}$ 时撤去拉力，同时加一个随转角增大的制动力矩 $\tau_b=k\theta$（$k=0.50\ \text{N·m/rad}$，$\theta$ 从撤力时起算），摩擦仍存在。圆盘还能转多少弧度？</p>
+<p><strong>分析</strong>：两个力矩都做负功，末动能为零。初动能为 $\tfrac12(0.50)(160\pi)=40\pi\approx125.7\ \text{J}$，故</p>
+$$-\int_0^{\theta}(1.0+0.50\theta')\,d\theta'=0-40\pi$$
+$$0.25\theta^2+\theta-40\pi=0$$
+<p>取正根：$\theta=-2+\sqrt{4+160\pi}\approx 20.5\ \text{rad}$（约 3.3 圈）。</p>
+<p><strong>检查要点</strong>：(1) 功的正负号是否与力矩方向一致；(2) 圈数是否已换算为弧度；(3) 若物体同时平动（如滚动），总动能还须加上 $\tfrac12Mv_{\text{cm}}^2$，并计入合外力对质心平动所做的功。</p>
+<pre class="mermaid">flowchart LR
+    A["各外力矩"] --> B["求净力矩"]
+    B --> C["对转角积分得净功"]
+    C --> D["等于转动动能变化"]
+    E["转动惯量与初角速度"] --> D
+    D --> F["解出末角速度或转角"]</pre>
+<p><em>图：用转动功能定理解题的流程。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

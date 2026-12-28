@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point Charge Potential | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="point-charge-potential">Point Charge Potential</h2>
+<h3 id="定义">定义</h3>
+<p><strong>电势</strong>是单位正试探电荷的电势能。空间某点 $P$ 的电势，等于把试探电荷 $q$ 从无穷远缓慢移到 $P$ 时，外力所做的功与 $q$ 之比：$V = W_{\text{外}}/q$。对于点电荷 $Q$，距离它 $r$ 处的电势为</p>
+$$V(r)=\frac{kQ}{r},\qquad k\approx 8.99\times10^{9}\ \mathrm{N\cdot m^2/C^2}$$
+<p><strong>推导：</strong> 取 $V(\infty)=0$。点电荷的电场沿径向，$E_r=kQ/r'^2$，因此</p>
+$$V(r)=-\int_{\infty}^{r}\frac{kQ}{r'^2}\,dr'=\left[\frac{kQ}{r'}\right]_{\infty}^{r}=\frac{kQ}{r}$$
+<p>注意：</p>
+<li>$V$ 是<strong>标量</strong>，正负由 $Q$ 决定。</li>
+<li>$V\propto 1/r$，而电场大小 $E\propto 1/r^2$。</li>
+<li>多个点电荷的电势直接代数相加（叠加原理）：$V=\sum_i kQ_i/r_i$。</li>
+<h3 id="例题">例题</h3>
+<p>$Q=+4.0\ \mathrm{nC}$。求 $r=0.30\ \mathrm{m}$ 和 $0.60\ \mathrm{m}$ 处的电势，以及将 $q=+2.0\ \mathrm{nC}$ 从远处这一点缓慢移到近处所需的外力功。</p>
+$$V_{0.30}=\frac{(8.99\times10^9)(4.0\times10^{-9})}{0.30}\approx120\ \mathrm{V},\qquad V_{0.60}\approx60\ \mathrm{V}$$
+$$W_{\text{外}}=q\,\Delta V=(2.0\times10^{-9})(120-60)=1.2\times10^{-7}\ \mathrm{J}$$
+<p>功为正，符合直觉：把正电荷推向另一个正电荷，需要克服斥力。</p>
+<h3 id="解题应用-寻找零电势点">解题应用：寻找零电势点</h3>
+<p><strong>问题：</strong> $Q_1=+4.0\ \mathrm{nC}$ 位于 $x=0$，$Q_2=-2.0\ \mathrm{nC}$ 位于 $x=0.60\ \mathrm{m}$。$x$ 轴上何处 $V=0$？</p>
+<p><strong>思路：</strong> 令两个电势之和为零。距离必须用绝对值表示：</p>
+$$\frac{k(4.0\ \mathrm{nC})}{|x|}+\frac{k(-2.0\ \mathrm{nC})}{|x-0.60|}=0\;\Rightarrow\;|x|=2\,|x-0.60|$$
+<p>分两种情况：</p>
+<li>$x=2(x-0.60)$，得 $x=1.20\ \mathrm{m}$；</li>
+<li>$x=-2(x-0.60)$，得 $x=0.40\ \mathrm{m}$。</li>
+<p><strong>检验与反思：</strong> 两个解都有效，一个在两电荷之间，一个在负电荷外侧。但 $V=0$ <strong>并不意味着</strong> $E=0$。例如在 $x=0.40\ \mathrm{m}$ 处，两电荷产生的电场都指向 $+x$ 方向：</p>
+$$E=k\left(\frac{4.0\times10^{-9}}{0.40^2}+\frac{2.0\times10^{-9}}{0.20^2}\right)\approx 6.7\times10^{2}\ \mathrm{V/m}$$
+<p><strong>解题要点：</strong> 先选定零电势参考点，再带符号代入电荷量，距离恒取正值，最后做标量求和。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

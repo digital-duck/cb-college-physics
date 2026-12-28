@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Mirror | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-mirror">Magnetic Mirror</h2>
+<p>A <strong>magnetic mirror</strong> is a region where the magnetic field strength increases along the field lines, so that charged particles moving into it slow their parallel motion and can be reflected. Two facts drive the effect. First, a static magnetic field does no work, so speed $v$ is constant. Second, if $B$ changes only slightly over one gyration, the <strong>magnetic moment</strong> is (approximately) conserved:</p>
+$$\mu = \frac{m v_\perp^2}{2B} = \text{constant}$$
+<p>Here $v_\perp$ is the velocity component perpendicular to $\mathbf{B}$, and $v_\parallel$ is the component along it.</p>
+<p><strong>Why reflection happens.</strong> As $B$ grows, $v_\perp^2$ must grow in proportion. Since $v^2 = v_\perp^2 + v_\parallel^2$ is fixed, $v_\parallel$ must shrink. The particle turns around where $v_\parallel = 0$.</p>
+<p><strong>Mirror condition.</strong> Let a particle start where the field is $B_0$, with <strong>pitch angle</strong> $\theta_0$ between $\mathbf{v}$ and $\mathbf{B}$. Equating $\mu$ at the start and at the turning point, where $v_\perp = v$:</p>
+$$\frac{v^2\sin^2\theta_0}{B_0} = \frac{v^2}{B_m} \quad\Rightarrow\quad B_m = \frac{B_0}{\sin^2\theta_0}$$
+<p>If the maximum field is $B_{\max}$, particles are reflected when $\sin^2\theta_0 > B_0/B_{\max}$. Those with smaller pitch angles escape through the <strong>loss cone</strong>, of half-angle $\theta_L = \arcsin\sqrt{B_0/B_{\max}}$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A magnetic bottle has $B_0 = 1.0\ \text{T}$ at its center and $B_{\max} = 4.0\ \text{T}$ at both ends. Is a proton with $\theta_0 = 45^\circ$ at the center trapped?</p>
+<p>The loss-cone angle is $\theta_L = \arcsin\sqrt{1/4} = 30^\circ$. Since $45^\circ > 30^\circ$, the proton is trapped. It turns around where</p>
+$$B_m = \frac{1.0}{\sin^2 45^\circ} = 2.0\ \text{T}$$
+<p>Neither mass, charge, nor speed affects this result.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> For the same bottle, particles at the center have velocities uniformly distributed in direction (isotropic). What fraction is trapped?</p>
+<p><strong>Strategy:</strong> Find the solid angle occupied by the two loss cones, one toward each end.</p>
+$$f_{\text{lost}} = \frac{2 \cdot 2\pi(1-\cos\theta_L)}{4\pi} = 1-\cos\theta_L$$
+$$f_{\text{trapped}} = \cos\theta_L = \sqrt{1 - \frac{B_0}{B_{\max}}} = \sqrt{0.75} \approx 0.87$$
+<p>About 87% are trapped initially. However, collisions change pitch angles and scatter particles into the loss cone, which is a major limitation of mirror fusion devices. Earth's dipole field also acts as a mirror, trapping particles in the Van Allen belts; those that reach the atmosphere before mirroring are lost and can contribute to aurorae.</p>
+<p><strong>Check yourself:</strong> What ratio $B_{\max}/B_0$ traps 95% of an isotropic population? Set $\sqrt{1-B_0/B_{\max}} = 0.95$ to get a ratio of about $10.3$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

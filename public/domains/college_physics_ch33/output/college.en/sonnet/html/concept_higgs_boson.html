@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Higgs Boson | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="higgs-boson">Higgs Boson</h2>
+<p>The <strong>Higgs boson</strong> $H$ is a neutral, spin-0 particle with mass $m_H \approx 125\ \text{GeV}/c^2$, discovered by the ATLAS and CMS experiments at CERN in 2012. It is a quantized ripple in the <strong>Higgs field</strong>, which has a nonzero value even in empty space. Particles acquire mass by interacting with this background value. The boson's existence is evidence that the field is real.</p>
+<p><strong>Why the field switches on.</strong> In units where $c=1$, the Higgs field $\phi$ (a two-component complex field) has potential energy</p>
+$$V(\phi) = -\mu^2\,\phi^\dagger\phi + \lambda\,(\phi^\dagger\phi)^2, \qquad \mu^2,\lambda>0.$$
+<p><strong>Result.</strong> The minimum is not at $\phi=0$, and the excitation about the minimum has $m_H^2 = 2\lambda v^2$.</p>
+<p><strong>Derivation.</strong> Write $\phi^\dagger\phi = \rho^2/2$, so $V = -\tfrac12\mu^2\rho^2 + \tfrac14\lambda\rho^4$. Setting $dV/d\rho=0$ gives the minimum $\rho = v = \mu/\sqrt{\lambda}$. The mass squared of small oscillations $h=\rho-v$ is the curvature there: $m_H^2 = V''(v) = -\mu^2+3\lambda v^2 = 2\lambda v^2$. $\blacksquare$</p>
+<p>This <strong>spontaneous symmetry breaking</strong> gives the weak force carriers mass, $m_W = gv/2$ and $m_Z = v\sqrt{g^2+g'^2}/2$, while the photon stays massless. Here $g$ and $g'$ are the electroweak coupling constants. At very high energies and temperatures the symmetry is restored, revealing a unified electroweak interaction.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Given $v = 246$ GeV, $g = 0.652$, and $m_H = 125$ GeV, find $m_W$ and $\lambda$.</p>
+$$m_W = \frac{(0.652)(246)}{2} \approx 80.2\ \text{GeV}, \qquad \lambda = \frac{125^2}{2(246)^2} \approx 0.129$$
+<p>The $W$ mass agrees well with measurement (about 80.4 GeV). Note that $\lambda$ comes <em>from</em> the measured $m_H$: the theory does not predict it.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>A detector records two photons with energies $E_1 = 70$ GeV and $E_2 = 60$ GeV, separated by $\theta = 150^\circ$. Are they consistent with a Higgs decay?</p>
+<p><strong>Strategy:</strong> Energy and momentum are conserved, so reconstruct the parent's invariant mass. For massless photons,</p>
+$$m^2 = (E_1+E_2)^2 - |\vec p_1+\vec p_2|^2 = 2E_1E_2(1-\cos\theta).$$
+<p>Substituting,</p>
+$$m^2 = 2(70)(60)(1+0.866) \approx 15{,}674\ \text{GeV}^2, \qquad m \approx 125\ \text{GeV}.$$
+<p>The pair is <strong>consistent</strong> with $H\to\gamma\gamma$, but one event proves nothing, since other processes also produce photon pairs. Discovery required a statistically significant <em>peak</em> at this mass above a smooth background.</p>
+<p><strong>Check your understanding:</strong> Photons are massless and do not couple directly to the Higgs field. The decay proceeds through short-lived loops of charged massive particles, mainly $W$ bosons and top quarks.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

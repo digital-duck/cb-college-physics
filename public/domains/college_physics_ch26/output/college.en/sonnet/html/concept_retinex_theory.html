@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Retinex Theory | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="retinex-theory">Retinex Theory</h2>
+<p><strong>Retinex theory</strong>, developed by Edwin Land (the name blends <em>retina</em> and <em>cortex</em>), proposes that the visual system processes long-, middle-, and short-wavelength signals in three separate systems, or <em>retinexes</em>. Each computes the <strong>lightness</strong> of every surface relative to the rest of the scene, and comparing the three lightnesses determines color. This explains <strong>color constancy</strong>: a banana looks yellow both at noon and under warm indoor light.</p>
+<p>In a simplified model, the signal in channel $k$ at position $x$ is</p>
+$$I_k(x) = E_k(x)\,R_k(x)$$
+<p>where $E_k$ is illumination and $R_k$ is surface reflectance. If two neighboring points $x$ and $y$ receive nearly equal light, illumination cancels:</p>
+$$\frac{I_k(x)}{I_k(y)} \approx \frac{R_k(x)}{R_k(y)}$$
+<p>Multiplying these ratios across successive edges compares distant surfaces. A common anchoring rule assigns lightness $1$ to the highest value in each channel.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A white card and a painted patch are viewed under two lamps. Signals are listed as (long, middle, short).</p>
+<p>| Lamp | White card | Patch | Patch ÷ white | |---|---|---|---| | Reddish | $(90, 54, 27)$ | $(60, 12, 9)$ | $(0.67, 0.22, 0.33)$ | | Bluish | $(36, 54, 81)$ | $(24, 12, 27)$ | $(0.67, 0.22, 0.33)$ |</p>
+<p>The raw patch signals differ greatly, but the lightness triplet is identical. Its dominant long-wavelength value indicates a reddish surface under either lamp.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Three adjacent patches lie under light that gradually dims from left to right. In one channel, the readings are:</p>
+<li>Patch A: $40$ falling smoothly to $38$</li>
+<li>Patch B: $19$ falling to $18$</li>
+<li>Patch C: begins at $54$</li>
+<p>Find their relative reflectances.</p>
+<p><strong>Solution:</strong> Treat small, smooth changes as illumination and abrupt jumps as reflectance edges.</p>
+<li>At the A–B edge: $R_B/R_A = 19/38 = 0.5$</li>
+<li>At the B–C edge: $R_C/R_B = 54/18 = 3$</li>
+<li>Chain the ratios: $R_C/R_A = 0.5 \times 3 = 1.5$</li>
+<li>Anchor the largest value (C) at $1$: $(A, B, C) = (0.67,\ 0.33,\ 1)$</li>
+<p>Directly comparing C's reading with A's first reading gives $54/40 = 1.35$, which underestimates the ratio because C receives less light.</p>
+<p><strong>Check the assumptions.</strong> Retinex estimates can fail. A sharp shadow boundary may be mistaken for a change in paint. If the scene contains no white surface, anchoring each channel's maximum to $1$ can distort colors: a brightest surface that is actually reddish will be treated as white. When applying the model, ask which changes come from surfaces and what serves as the reference.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

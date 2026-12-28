@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gps Relativistic Corrections | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gps-relativistic-corrections">Gps Relativistic Corrections</h2>
+<p><strong>Definition.</strong> GPS relativistic corrections are adjustments that compensate for the different rates of satellite and ground clocks. Two effects compete. To first order, the fractional rate difference is</p>
+$$\frac{\Delta f}{f} \approx \underbrace{\frac{GM}{c^2}\left(\frac{1}{R}-\frac{1}{r}\right)}_{\text{gravitational (general relativity)}} - \underbrace{\frac{v^2}{2c^2}}_{\text{velocity (special relativity)}}$$
+<p>where $R$ is Earth's radius, $r$ is the orbital radius, and $v$ is the satellite's speed. A positive result means the satellite clock runs fast. Weaker gravity speeds it up, while orbital motion slows it down.</p>
+<p><strong>Worked example.</strong> Take $GM = 3.986\times10^{14}\ \text{m}^3/\text{s}^2$, $R = 6.371\times10^6$ m, $r = 2.656\times10^7$ m, and $c = 2.998\times10^8$ m/s.</p>
+<li>For a circular orbit, $v = \sqrt{GM/r} \approx 3874$ m/s.</li>
+<li>Velocity term: $v^2/2c^2 \approx 8.35\times10^{-11}$.</li>
+<li>Gravitational term: $\approx 5.29\times10^{-10}$.</li>
+<li>Net rate: $\Delta f/f \approx +4.46\times10^{-10}$.</li>
+<p>Over one day (86,400 s), the velocity effect is $-7.2\ \mu$s and the gravitational effect is $+45.7\ \mu$s, for a net gain of about $38.5\ \mu$s.</p>
+<p><strong>Problem-solving application.</strong></p>
+<p><em>Problem 1:</em> How quickly would an uncorrected clock accumulate a 10 m ranging error?</p>
+<p>A receiver measures distance as $d = c\,\Delta t$, so the error grows at</p>
+$$c\,\frac{\Delta f}{f} \approx 0.134\ \text{m/s}$$
+<p>It reaches 10 m after $10/0.134 \approx 75$ s. After one day it is about 11.5 km.</p>
+<p>These are errors in each satellite's measured range (pseudorange), not necessarily in final position. A receiver solves for its own clock bias, which absorbs any error common to all satellites. Differences between satellite clocks, which would arise from different switch-on times, do not cancel.</p>
+<p><em>Problem 2:</em> The nominal GPS clock frequency is $f_0 = 10.23$ MHz. To what frequency should it be set before launch?</p>
+<p>The clock must be slowed by the same fraction that relativity will speed it up:</p>
+$$f = f_0\left(1 - 4.46\times10^{-10}\right)$$
+<p>The offset is $f_0 - f \approx 4.6\times10^{-3}$ Hz, giving $f \approx 10.2299999954$ MHz.</p>
+<p><strong>Refinement.</strong> Real orbits are slightly elliptical, so both $r$ and $v$ vary during each orbit. The fixed factory offset cannot remove this variation, so receivers apply an additional periodic correction proportional to $e\sqrt{a}\,\sin E$ (eccentricity $e$, semi-major axis $a$, eccentric anomaly $E$). Its size can reach tens of nanoseconds, equivalent to several meters or more of range.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fuses And Circuit Breakers | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="fuses-and-circuit-breakers">Fuses And Circuit Breakers</h2>
+<p>A <strong>fuse</strong> or <strong>circuit breaker</strong> is a safety device placed <em>in series</em> with a circuit that opens it when current stays above a rated value. It is needed because a wire of resistance $R$ converts electrical energy to heat at the rate</p>
+$$P = I^2R$$
+<p>The wire warms until it loses heat as fast as it produces it. If heat loss is proportional to the temperature rise $\Delta T$, then $I^2R = k\,\Delta T$, where $k$ is a cooling constant. So $\Delta T \propto I^2$: doubling the current roughly quadruples the temperature rise.</p>
+<p>A fuse contains a thin metal link that melts and must be replaced. A breaker can be reset. A typical household breaker uses a bimetallic strip that bends under sustained overload, plus an electromagnet that trips almost instantly during a short circuit.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A 120 V kitchen circuit has a 15 A breaker. You run a 1200 W microwave and a 900 W toaster on it. Will it trip?</p>
+<p>Parallel devices share the voltage, and their currents add. Using $I = P/V$:</p>
+$$I_{\text{total}} = \frac{1200}{120} + \frac{900}{120} = 10 + 7.5 = 17.5\ \text{A}$$
+<p>This exceeds 15 A, so the breaker will trip if the load persists. It may not do so immediately, since the strip takes time to heat. The wire's temperature rise would eventually be $(17.5/15)^2 \approx 1.36$ times its value at 15 A.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1: Load budgeting.</strong> A 1500 W heater runs on the same kind of circuit. How much more power can be added without exceeding the rating?</p>
+$$P_{\max} = VI = (120)(15) = 1800\ \text{W}$$
+<p>That leaves $300$ W. In practice, electricians limit <em>continuous</em> loads to 80% of the rating (12 A here), and the heater alone draws 12.5 A.</p>
+<p><strong>Problem 2: Short-circuit response.</strong> During a very fast fault, the fuse link has no time to lose heat, so it melts after receiving a roughly fixed energy. This gives $I^2t \approx \text{constant}$. For a fuse rated at $100\ \text{A}^2\text{s}$ carrying a 500 A fault:</p>
+$$t = \frac{100}{500^2} = 4\times10^{-4}\ \text{s} = 0.4\ \text{ms}$$
+<p><strong>Design rule.</strong> Choose a rating $I_r$ such that</p>
+$$I_{\text{normal load}} \le I_r \le I_{\text{wire limit}}$$
+<p>Replacing a tripping 15 A breaker with a 20 A one on wire rated for 15 A removes the wire's protection. The correct fix is to move a load to another circuit.</p>
+<p>Note that these devices mainly prevent overheating. A current far below 15 A can kill a person, so shock protection requires a ground-fault circuit interrupter (GFCI).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

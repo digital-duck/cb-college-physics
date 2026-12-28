@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van Allen Radiation Belts | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="van-allen-radiation-belts">Van Allen Radiation Belts</h2>
+<p><strong>Definition.</strong> The Van Allen belts are two doughnut-shaped regions where Earth's magnetic field traps energetic charged particles. The <strong>inner belt</strong> (roughly 1,000–6,000 km altitude) is notable for its high-energy protons. The <strong>outer belt</strong> (roughly 13,000–60,000 km) consists mainly of energetic electrons. Their boundaries shift with solar activity.</p>
+<p>Trapped particles undergo three motions: rapid <strong>gyration</strong> around a field line, <strong>bouncing</strong> between hemispheres, and slow <strong>drift</strong> around Earth (protons westward, electrons eastward).</p>
+<p>Gyration follows from the Lorentz force $\vec F = q\vec v \times \vec B$, giving radius and period</p>
+$$r = \frac{p_\perp}{|q|B}, \qquad T = \frac{2\pi\gamma m}{|q|B}$$
+<p>where $p_\perp$ is the momentum perpendicular to $\vec B$.</p>
+<p>Bouncing occurs because the field strengthens toward the poles. When $B$ changes little during one gyration, the <strong>magnetic moment</strong> $\mu = p_\perp^2/2mB$ is approximately conserved. The magnetic force does no work, so total momentum $p$ is constant. With <strong>pitch angle</strong> $\alpha$ between $\vec v$ and $\vec B$, $p_\perp = p\sin\alpha$, so</p>
+$$\frac{\sin^2\alpha}{B} = \text{constant}$$
+<p>The particle reflects at its <strong>mirror point</strong>, where $\alpha = 90^\circ$ and $B_m = B_{eq}/\sin^2\alpha_{eq}$ (the subscript "eq" means at the magnetic equator).</p>
+<p><strong>Worked example.</strong> Find the gyroradius of a 10 MeV proton ($\alpha = 90^\circ$) at the equator, 1.5 Earth radii from Earth's center, where $B \approx 9.2\times10^{-6}$ T.</p>
+<p>Use relativistic momentum, with proton rest energy 938 MeV:</p>
+$$pc = \sqrt{K^2 + 2Kmc^2} = \sqrt{10^2 + 2(10)(938)} \approx 137\ \text{MeV}$$
+<p>Then $p/q = (137\times10^6)/(3.00\times10^8) \approx 0.458$ T·m, so</p>
+$$r = \frac{0.458}{9.2\times10^{-6}} \approx 5.0\times10^4\ \text{m} = 50\ \text{km}$$
+<p>This is small compared with the thousands of kilometers over which the field changes, so treating $\mu$ as constant is justified.</p>
+<p><strong>Problem-solving application.</strong> <em>Will a particle stay trapped?</em> It is lost if its mirror point lies within the atmosphere. Suppose that on a field line reaching 4 Earth radii at the equator, $B$ at 100 km altitude is about $110\,B_{eq}$.</p>
+<p>The boundary case, called the <strong>loss cone</strong> angle, is</p>
+$$\sin^2\alpha_{lc} = \frac{1}{110} \quad\Rightarrow\quad \alpha_{lc} \approx 5.5^\circ$$
+<li>A particle with $\alpha_{eq} = 30^\circ$ mirrors where $B = 4B_{eq}$, far above the atmosphere. It remains <strong>trapped</strong>.</li>
+<li>A particle with $\alpha_{eq} = 3^\circ$ would need $B \approx 365\,B_{eq}$ to reflect. It reaches the atmosphere first and is <strong>lost</strong> through collisions.</li>
+<p>Notice that the loss cone depends on field geometry, not on the particle's mass or energy. Disturbances such as plasma waves can scatter trapped particles into this cone, draining the belts and contributing to some auroras.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

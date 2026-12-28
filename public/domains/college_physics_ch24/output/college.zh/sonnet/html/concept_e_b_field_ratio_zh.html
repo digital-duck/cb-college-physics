@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E B Field Ratio | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="e-b-field-ratio">E B Field Ratio</h2>
+<p><strong>定义</strong>：在真空中传播的平面电磁波，任意时刻、任意位置的电场与磁场大小之比恒为光速：</p>
+$$\frac{E}{B}=c=\frac{1}{\sqrt{\mu_0\varepsilon_0}}\approx 3.00\times10^{8}\ \text{m/s}$$
+<p>此时 $\vec E$、$\vec B$ 与传播方向两两垂直，$\vec E\times\vec B$ 指向传播方向，且两场同相。注意适用条件：它针对单一方向传播的行波。驻波、天线近场一般不满足此式；在折射率为 $n$ 的均匀线性介质中，比值变为 $c/n$。</p>
+<p><strong>推导</strong>：设波沿 $+x$ 方向传播：</p>
+$$E_y=E_0\sin(kx-\omega t),\qquad B_z=B_0\sin(kx-\omega t)$$
+<p>由法拉第定律，$\dfrac{\partial E_y}{\partial x}=-\dfrac{\partial B_z}{\partial t}$。代入得</p>
+$$kE_0\cos(kx-\omega t)=\omega B_0\cos(kx-\omega t)$$
+<p>因此 $E_0/B_0=\omega/k=c$。结果与频率无关，无线电波和X射线都遵守它。</p>
+<p><strong>例题</strong>：某平面波沿 $+x$ 方向传播，电场振幅 $E_0=300\ \text{V/m}$。某时刻某点的电场指向 $+y$，大小为 $150\ \text{V/m}$。求该处磁场。</p>
+<p><strong>解</strong>：比值对瞬时值同样成立：</p>
+$$B=\frac{E}{c}=\frac{150}{3.00\times10^8}=5.0\times10^{-7}\ \text{T}$$
+<p>由于 $\hat y\times\hat z=\hat x$，磁场指向 $+z$。</p>
+<p><strong>解题应用</strong>：地球大气层外的太阳光强度约为 $I=1360\ \text{W/m}^2$。将其近似为单色平面波，求 $E_0$ 和 $B_0$。</p>
+<p><strong>思路</strong>：光强是能流密度的时间平均值。利用 $B_0=E_0/c$ 消去磁场：</p>
+$$I=\frac{E_0B_0}{2\mu_0}=\frac{E_0^2}{2\mu_0 c}$$
+<p>解得</p>
+$$E_0=\sqrt{2\mu_0 cI}\approx 1.01\times10^{3}\ \text{V/m},\qquad B_0=\frac{E_0}{c}\approx 3.38\times10^{-6}\ \text{T}$$
+<p><strong>延伸思考</strong>：$B_0$ 数值很小，是否说明磁场携带的能量可以忽略？比较两者的能量密度：</p>
+$$u_B=\frac{B^2}{2\mu_0}=\frac{E^2}{2\mu_0c^2}=\frac{1}{2}\varepsilon_0E^2=u_E$$
+<p>两者严格相等。$E$ 与 $B$ 单位不同，不能直接比较数值大小。</p>
+<p>不过，对速度为 $v$ 的带电粒子，磁力与电力之比满足 $F_B/F_E\le vB/E=v/c$。因此在非相对论情形下，光与物质的相互作用通常由电场主导。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

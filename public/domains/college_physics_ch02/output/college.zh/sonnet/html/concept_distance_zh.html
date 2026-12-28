@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Distance | College Physics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="distance">Distance</h2>
+<p><strong>定义。</strong> 两个位置之间的<strong>距离</strong>（distance），是从一个位置指向另一个位置的位移矢量 $\Delta\vec r = \vec r_2-\vec r_1$ 的大小。在三维直角坐标系中：</p>
+$$d=|\Delta\vec r|=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2+(z_2-z_1)^2}$$
+<p>距离是<strong>标量</strong>，只有大小，没有方向，且 $d\ge 0$；当且仅当两位置重合时 $d=0$。交换起点和终点，位移反向，距离不变。在一维情形下，公式简化为 $d=|x_2-x_1|$。</p>
+<p>注意区分距离与<strong>路程</strong>：距离只取决于起点和终点，路程则是实际走过轨迹的总长度。由于两点间直线最短，路程总是大于或等于距离。只有沿直线且不折返时，两者才相等。（日常英语中的 distance 有时指路程，读题时要根据语境判断。）</p>
+<h3 id="例题">例题</h3>
+<p>质点沿 $x$ 轴运动，$x(t)=t^2-4t$（$x$ 以米为单位，$t$ 以秒为单位）。求 $t=0$ 到 $t=5$ 之间初末位置的距离和路程。</p>
+<p><strong>解：</strong> $x(0)=0$，$x(5)=5$，所以距离 $d=|5-0|=5\ \text{m}$。</p>
+<p>求路程须先检查是否折返。速度 $v=2t-4$ 在 $t=2$ 时变号，此时 $x(2)=-4$。因此路程为</p>
+$$s=|-4-0|+|5-(-4)|=13\ \text{m}$$
+<h3 id="解题应用-两个运动物体的最近距离">解题应用：两个运动物体的最近距离</h3>
+<p>甲船从原点以 $3\ \text{m/s}$ 向东行驶；乙船同时从 $(0,10)$（单位：米）以 $4\ \text{m/s}$ 向南行驶。两船何时最近？</p>
+<p><strong>第一步，写出位置：</strong> 甲为 $(3t,\,0)$，乙为 $(0,\,10-4t)$。</p>
+<p><strong>第二步，建立距离函数：</strong></p>
+$$d(t)^2=(3t)^2+(10-4t)^2=25t^2-80t+100$$
+<p><strong>第三步，求最小值。</strong> 因为 $d\ge0$，使 $d^2$ 最小的时刻也使 $d$ 最小，这样可以避开根号。配方得</p>
+$$d^2=25(t-1.6)^2+36$$
+<p>所以当 $t=1.6\ \text{s}$ 时，两船最近，$d_{\min}=6\ \text{m}$。</p>
+<p><strong>检验：</strong> 初始距离为 $10\ \text{m}$，大于 $6\ \text{m}$，且解出的时刻 $t>0$，结果合理。</p>
+<p><strong>解题要诀：</strong> 先分清题目问的是距离还是路程；求距离时用坐标差，求路程时找折返点分段相加；求距离最值时，优先研究 $d^2$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch2: Kinematics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

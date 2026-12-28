@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rc Time Constant | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rc-time-constant">Rc Time Constant</h2>
+<p><strong>Definition.</strong> The time constant of a circuit with resistance $R$ and capacitance $C$ is $\tau = RC$, measured in seconds ($\Omega \cdot \text{F} = \text{s}$). It sets how quickly the capacitor charges or discharges. In a series RC circuit, $R$ is the total resistance in series with the capacitor.</p>
+<p>It follows from Kirchhoff's voltage law. For a source $V_s$ driving a series RC circuit, the current is $i = C\,dV/dt$, where $V$ is the capacitor voltage, so</p>
+$$V_s = RC\frac{dV}{dt} + V.$$
+<p>Separating variables, with initial voltage $V_0$, gives</p>
+$$V(t) = V_s + (V_0 - V_s)\,e^{-t/\tau}.$$
+<p>The remaining gap $V_s - V$ shrinks by a factor of $e^{-1} \approx 0.368$ every $\tau$. So in any interval of length $\tau$, the voltage covers $1 - 1/e \approx 0.632$ of whatever range remains. Discharging is the case $V_s = 0$.</p>
+<p><strong>Worked example.</strong> A $10\ \text{k}\Omega$ resistor charges an initially empty $100\ \mu\text{F}$ capacitor from a $5\ \text{V}$ source.</p>
+$$\tau = (10^4)(10^{-4}) = 1\ \text{s}$$
+<p>| $t$ | Fraction charged | $V(t)$ | |---|---|---| | $\tau$ | 0.632 | 3.16 V | | $2\tau$ | 0.865 | 4.32 V | | $5\tau$ | 0.993 | 4.97 V |</p>
+<p>The capacitor never mathematically reaches $5\ \text{V}$, but after $5\tau$ engineers usually treat it as fully charged.</p>
+<p><strong>Problem-solving application.</strong> <em>A timer must switch on an LED driver when a charging capacitor reaches $3\ \text{V}$. With $V_s = 9\ \text{V}$, $C = 47\ \mu\text{F}$, and $V_0 = 0$, what resistor gives a $2\ \text{s}$ delay?</em></p>
+<li>Write the condition: $3 = 9\left(1 - e^{-t/\tau}\right)$.</li>
+<li>Isolate the exponential: $e^{-t/\tau} = 2/3$.</li>
+<li>Take logarithms: $t = \tau \ln(3/2) \approx 0.405\,\tau$.</li>
+<li>Solve: $\tau = 2/0.405 \approx 4.93\ \text{s}$, so $R = \tau/C \approx 105\ \text{k}\Omega$.</li>
+<p>A standard $100\ \text{k}\Omega$ resistor gives a delay of about $1.91\ \text{s}$. This assumes the driver's input draws negligible current. Otherwise, the simple series model above no longer applies as written.</p>
+<p><strong>Strategy.</strong> For a series RC circuit with a constant source, first identify the initial capacitor voltage $V_0$ and the source voltage $V_s$. Next, compute $\tau = RC$. Then substitute into the voltage equation. If the unknown is a time or a component value, isolate the exponential before taking logarithms, as in the timer problem. Finally, check your answer against the time constant: a charge or discharge that is less than $63.2\%$ complete should take less than one $\tau$. The timer covers only one third of its range, so its $2\ \text{s}$ delay is sensibly shorter than $4.93\ \text{s}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

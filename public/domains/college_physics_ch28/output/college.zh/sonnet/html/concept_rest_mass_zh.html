@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rest Mass | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rest-mass">Rest Mass</h2>
+<p><strong>定义</strong>：静质量（rest mass）$m_0$ 是在与物体相对静止的惯性系中测得的质量。它是<strong>洛伦兹不变量</strong>：所有惯性观察者算出的值都相同。在狭义相对论中，它由能量 $E$ 与动量 $p$ 决定：</p>
+$$E^2 = (pc)^2 + (m_0c^2)^2$$
+<p><strong>定理（不变性）</strong>：$E^2-(pc)^2$ 在任意惯性系中取值相同。</p>
+<p><strong>证明</strong>：设物体沿 $x$ 轴运动。洛伦兹变换给出 $E'=\gamma(E-vp)$，$p'=\gamma(p-vE/c^2)$，其中 $\gamma = 1/\sqrt{1-v^2/c^2}$。代入并展开，交叉项相消：</p>
+$$E'^2-(p'c)^2=\gamma^2\left(1-\frac{v^2}{c^2}\right)\left[E^2-(pc)^2\right]=E^2-(pc)^2$$
+<p>在静止系中 $p=0$，故 $E_0=m_0c^2$。对光子，$E=pc$，所以 $m_0=0$。</p>
+<p><strong>例题</strong>：某粒子总能量 $E=5.00\ \text{GeV}$，动量 $p=4.00\ \text{GeV}/c$。求静质量和速率。</p>
+$$m_0c^2=\sqrt{5.00^2-4.00^2}\ \text{GeV}=3.00\ \text{GeV}$$
+<p>因此 $m_0=3.00\ \text{GeV}/c^2$。速率为 $v=pc^2/E=0.800c$。</p>
+<p><strong>解题应用：系统的不变质量</strong></p>
+<p>对多粒子系统，应先分别把能量和动量<strong>相加</strong>（动量按矢量相加），再代入公式：</p>
+$$(Mc^2)^2=\left(\sum E_i\right)^2-\left|\sum \vec p_i\right|^2c^2$$
+<p><strong>问题</strong>：两个光子各具有能量 $E_\gamma=67.5\ \text{MeV}$，运动方向相反。系统的不变质量是多少？若方向相同呢？</p>
+<p><strong>解</strong>：</p>
+<li>方向相反时，总动量为零，总能量为 $135\ \text{MeV}$，故 $M=135\ \text{MeV}/c^2$。这正是静止的中性 $\pi$ 介子衰变为两个光子的情形。</li>
+<li>方向相同时，总动量为 $2E_\gamma/c$，总能量为 $2E_\gamma$，故 $M=0$。</li>
+<p>可见，<strong>系统的静质量一般不等于各部分静质量之和</strong>。两个无质量的光子可以组成一个有质量的系统。</p>
+<p><strong>解题步骤</strong>：</p>
+<li>列出每个粒子的 $E$ 和 $\vec p$；</li>
+<li>利用能量守恒与动量守恒；</li>
+<li>用不变量 $E^2-(pc)^2$ 在最方便的参考系中求解。</li>
+<p><strong>练习</strong>：一个静止的、静质量为 $M$ 的粒子衰变为两个相同粒子，每个静质量为 $m$。求子粒子的速率。（提示：由对称性，$Mc^2=2\gamma mc^2$。答案：$v=c\sqrt{1-(2m/M)^2}$，要求 $M\ge 2m$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

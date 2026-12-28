@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direct Current | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="direct-current-直流电">Direct Current（直流电）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>直流电</strong>（DC）是电荷只沿一个方向流动的电流。电流定义为单位时间内通过导体截面的电荷量：</p>
+$$I=\frac{dq}{dt}$$
+<p>直流电要求 $I$ 的符号不变。由理想恒压源（如电池的理想模型）和固定电阻组成的电路中，$I$ 的大小也恒定，称为<strong>稳恒直流</strong>，此时 $q=It$。</p>
+<p>习惯上规定电流方向为正电荷的移动方向：在外电路中从电源正极流向负极。金属导线中实际移动的是电子，方向恰好相反。</p>
+<p>分析直流电路主要依靠三条定律：</p>
+<li><strong>欧姆定律</strong>：$V=IR$（适用于欧姆元件）</li>
+<li><strong>基尔霍夫电流定律</strong>（电荷守恒）：$\sum I_{\text{入}}=\sum I_{\text{出}}$</li>
+<li><strong>基尔霍夫电压定律</strong>（能量守恒）：沿任一闭合回路，$\sum \Delta V=0$</li>
+<p>元件消耗的电功率为 $P=VI$，对电阻还可写成 $P=I^2R=V^2/R$。</p>
+<h3 id="例题">例题</h3>
+<p>一节电动势 $\mathcal{E}=12\,\text{V}$、内阻 $r=0.5\,\Omega$ 的电池，接一个 $R=5.5\,\Omega$ 的电阻。求电流、路端电压和 $10$ 分钟内流过的电荷量。</p>
+<p><strong>解：</strong> 由回路电压定律，$\mathcal{E}-Ir-IR=0$，故</p>
+$$I=\frac{\mathcal{E}}{R+r}=\frac{12}{6.0}=2.0\,\text{A}$$
+<p>路端电压 $V=IR=11\,\text{V}$，电荷量 $q=It=2.0\times600=1200\,\text{C}$。</p>
+<p>注意：路端电压小于电动势，差值 $Ir=1\,\text{V}$ 降落在电池内部。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 对上述电池，外电阻 $R$ 取何值时，它获得的功率最大？</p>
+<p><strong>建模：</strong></p>
+$$P(R)=I^2R=\frac{\mathcal{E}^2R}{(R+r)^2}$$
+<p><strong>求极值：</strong></p>
+$$\frac{dP}{dR}=\mathcal{E}^2\,\frac{r-R}{(R+r)^3}=0\;\Rightarrow\; R=r$$
+<p>当 $R<r$ 时导数为正，$R>r$ 时导数为负，因此 $R=r$ 确为最大值点：</p>
+$$P_{\max}=\frac{\mathcal{E}^2}{4r}=\frac{144}{2.0}=72\,\text{W}$$
+<p>这就是<strong>最大功率传输定理</strong>。但此时效率 $\eta=R/(R+r)$ 仅为 $50\%$，另一半能量在电池内部转化为热。因此，追求最大功率（如某些信号电路）与追求高效率（如供电系统，要求 $R\gg r$）是不同的设计目标。</p>
+<p><strong>解题步骤小结：</strong> 画出电路图并标定电流方向；列出基尔霍夫方程；求解未知量；最后用能量守恒检验，即电源提供的功率 $\mathcal{E}I$ 应等于所有电阻（含内阻）消耗的功率之和。例题中 $12\times2.0=24\,\text{W}$，而 $2.0^2\times(5.5+0.5)=24\,\text{W}$，结果一致。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

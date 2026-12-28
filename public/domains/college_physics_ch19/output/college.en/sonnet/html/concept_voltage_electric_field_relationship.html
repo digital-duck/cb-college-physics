@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltage Electric Field Relationship | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="voltage-electric-field-relationship">Voltage Electric Field Relationship</h2>
+<p>Recall that <strong>voltage</strong> (potential difference) is the change in potential energy per unit charge, and the <strong>electric field</strong> is the force per unit charge. This section adds one new idea connecting them: <strong>the field is the negative rate of change of potential with position.</strong></p>
+<p>Work provides the link. For a small displacement $dx$, the field does work $qE_x\,dx$ on a charge $q$, which equals the <em>decrease</em> in potential energy, $-q\,dV$. Therefore</p>
+$$E_x = -\frac{dV}{dx}$$
+<p>The minus sign means the field points toward decreasing potential. A steeper change in $V$ means a stronger field. In three dimensions, the same rule applies along each axis: each field component is the negative rate of change of $V$ in that direction.</p>
+<p>Reading the relationship in reverse, by integrating, gives $V_b - V_a = -\int_a^b E_x\,dx$. If the field is uniform, the potential difference has magnitude</p>
+$$|\Delta V| = Ed$$
+<p>where $d$ is the separation measured <strong>parallel to the field</strong>. Moving perpendicular to a uniform field does not change $V$. The units V/m and N/C are equivalent.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Two parallel plates $12\ \text{mm}$ apart have a $600\ \text{V}$ potential difference. Find the field and the speed of an electron released from rest at the negative plate when it reaches the positive plate.</p>
+<p>The field is</p>
+$$E = \frac{|\Delta V|}{d} = \frac{600}{0.012} = 5.0\times10^4\ \text{V/m}$$
+<p>The electron accelerates toward the positive plate. By energy conservation, $\tfrac12 mv^2 = e|\Delta V|$, so</p>
+$$v = \sqrt{\frac{2(1.60\times10^{-19})(600)}{9.11\times10^{-31}}} \approx 1.45\times10^7\ \text{m/s}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Suppose $V(x) = 3x^2 - 12x$ (volts, with $x$ in meters). A proton is released from rest at $x = 0$. How fast can it go, and where does it turn around?</p>
+<p><strong>1. Find the field.</strong> Because $V$ is not linear, $|\Delta V| = Ed$ does not apply. Differentiate instead:</p>
+$$E_x = -\frac{dV}{dx} = 12 - 6x$$
+<p>At $x=0$, $E_x = +12\ \text{V/m}$, so the proton moves in the $+x$ direction.</p>
+<p><strong>2. Locate the maximum speed.</strong> The proton speeds up while $E_x>0$ and slows once $E_x<0$. The maximum therefore occurs where $E_x = 0$, at $x = 2\ \text{m}$.</p>
+<p><strong>3. Apply energy conservation.</strong> Since $V(0)=0$ and $V(2)=-12\ \text{V}$, the proton gains kinetic energy $e(12\ \text{V})$:</p>
+$$v_{\max} = \sqrt{\frac{2(1.60\times10^{-19})(12)}{1.67\times10^{-27}}} \approx 4.8\times10^4\ \text{m/s}$$
+<p><strong>4. Find the turning point.</strong> The proton stops when $V$ returns to its starting value: $3x^2 - 12x = 0$, giving $x = 4\ \text{m}$.</p>
+<p><strong>Strategy:</strong> differentiate $V$ to get fields and directions, integrate $E_x$ to get potential differences, and use energy conservation to get speeds. Note that $E=0$ does not require $V=0$: at $x=2\ \text{m}$, the field vanishes while the potential is $-12\ \text{V}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nerve Impulse Propagation | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nerve-impulse-propagation">Nerve Impulse Propagation</h2>
+<p><strong>Definition.</strong> Nerve impulse propagation is the regeneration of an action potential along successive patches of axon membrane. At a depolarized patch, voltage-gated $\text{Na}^+$ channels open and $\text{Na}^+$ rushes in. This charge spreads passively inside the axon, raising the neighboring membrane from rest (about $-70$ mV) to threshold (about $-55$ mV), where <em>its</em> $\text{Na}^+$ channels open. The signal is therefore rebuilt at each point and does not fade with distance. It normally travels one way because the patch just behind is <em>refractory</em>: its $\text{Na}^+$ channels are inactivated and its $\text{K}^+$ channels are open.</p>
+<p>The passive spread is what requires mathematics. For a steady voltage applied at $x=0$ on a long passive axon, the cable equation gives</p>
+$$\lambda^2\frac{d^2V}{dx^2}=V,\qquad V(x)=V_0e^{-x/\lambda},\qquad \lambda=\sqrt{\frac{r_m}{r_i}}$$
+<p>Here $V$ is the displacement from rest, $r_m$ is the membrane resistance of a unit length, and $r_i$ is the internal (axial) resistance per unit length. A larger length constant $\lambda$ lets current reach farther ahead, which speeds conduction.</p>
+<p><strong>Worked example.</strong> A patch depolarizes to $V_0=100$ mV above rest, and $\lambda=0.5$ mm. How far ahead can it bring the membrane to threshold, $15$ mV above rest?</p>
+$$15=100e^{-x/0.5}\;\Rightarrow\; x=0.5\ln\frac{100}{15}\approx 0.95\text{ mm}$$
+<p>This steady-state estimate is an upper bound, since membrane capacitance delays charging and the source is brief.</p>
+<p><strong>Problem-solving application.</strong> In a typical unmyelinated axon, speed is about $1$ m/s.</p>
+<p><em>Problem 1:</em> How long does an impulse take to travel $0.8$ m?</p>
+$$t=\frac{d}{v}=\frac{0.8}{1}=0.8\text{ s}$$
+<p>That is slow for pulling your foot off a tack, so fast reflex pathways use myelinated axons (up to about $120$ m/s), where the impulse is regenerated mainly at the gaps called nodes of Ranvier.</p>
+<p><em>Problem 2:</em> For an unmyelinated axon of diameter $d$, how does $\lambda$ change if $d$ is quadrupled?</p>
+<p>Membrane area per unit length grows with $d$, so $r_m\propto 1/d$. Cross-sectional area grows with $d^2$, so $r_i\propto 1/d^2$. Therefore</p>
+$$\lambda\propto\sqrt{\frac{1/d}{1/d^2}}=\sqrt{d}$$
+<p>Quadrupling $d$ doubles $\lambda$. Conduction velocity in unmyelinated axons also scales approximately as $\sqrt{d}$, so speed roughly doubles. This explains why squid evolved giant axons for rapid escape.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

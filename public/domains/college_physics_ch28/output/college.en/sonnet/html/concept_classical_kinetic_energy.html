@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classical Kinetic Energy | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="classical-kinetic-energy">Classical Kinetic Energy</h2>
+<p><strong>Kinetic energy</strong> is the energy an object has because of its motion. For mass $m$ moving at speed $v \ll c$, where $c$ is the speed of light,</p>
+$$KE = \tfrac{1}{2}mv^2$$
+<p>It is a scalar, measured in joules ($1\ \text{J} = 1\ \text{kg·m}^2/\text{s}^2$), and is never negative. Its value depends on the observer's reference frame.</p>
+<p>The formula follows from Newton's second law. For a constant-mass object moving along a line, use $a = v\,\dfrac{dv}{dx}$ to find the work done by the net force:</p>
+$$W_{\text{net}} = \int_{x_i}^{x_f} ma\,dx = \int_{v_i}^{v_f} mv\,dv = \tfrac{1}{2}mv_f^2 - \tfrac{1}{2}mv_i^2$$
+<p>This is the <strong>work–energy theorem</strong>: $W_{\text{net}} = \Delta KE$. It connects forces and distances to speeds without requiring you to solve for time.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A 1200 kg car brakes with a constant net force of 6000 N. How far does it travel before stopping from 15 m/s, and from 30 m/s?</p>
+<p>At 15 m/s, $KE = \tfrac{1}{2}(1200)(15)^2 = 135{,}000\ \text{J}$. The braking force does negative work, so $-Fd = 0 - KE$:</p>
+$$d = \frac{KE}{F} = \frac{135{,}000}{6000} = 22.5\ \text{m}$$
+<p>At 30 m/s, $KE = 540{,}000\ \text{J}$ and $d = 90\ \text{m}$. <strong>Doubling the speed quadruples the stopping distance</strong>, because $KE \propto v^2$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A 2.0 kg block starts from rest, slides 1.5 m vertically down a frictionless ramp, then crosses a rough level floor with friction coefficient $\mu_k = 0.25$. How far does it slide on the floor?</p>
+<p><strong>Strategy:</strong> compare the initial and final states. The block is at rest in both, so $\Delta KE = 0$ and the total work is zero. Gravity does work $mgh$, and friction does work $-\mu_k mgd$:</p>
+$$mgh - \mu_k mgd = 0 \quad\Rightarrow\quad d = \frac{h}{\mu_k} = \frac{1.5}{0.25} = 6.0\ \text{m}$$
+<p>The mass cancels, so a heavier block would slide the same distance.</p>
+<h3 id="when-is-the-formula-valid">When Is the Formula Valid?</h3>
+<p>Special relativity gives $KE = (\gamma - 1)mc^2$, where $\gamma = 1/\sqrt{1 - v^2/c^2}$. Expanding for small $v/c$:</p>
+$$KE = \tfrac{1}{2}mv^2\left(1 + \frac{3}{4}\frac{v^2}{c^2} + \cdots\right)$$
+<p>At $v = 0.1c$, the classical formula is low by only about 0.75%. As $v$ approaches $c$, it fails badly, and you must use the relativistic expression.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

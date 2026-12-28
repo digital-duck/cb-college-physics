@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Charge To Mass Ratio | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="charge-to-mass-ratio">Charge To Mass Ratio</h2>
+<p><strong>定义</strong>：荷质比（比荷）是粒子电荷量的大小与其质量之比 $e/m$，单位为 C/kg。带电粒子在电磁场中的加速度为 $\vec a=\dfrac{q}{m}(\vec E+\vec v\times\vec B)$，因此轨迹测量能给出比值 $q/m$，但无法单独确定 $q$ 或 $m$。1897年，汤姆孙（J. J. Thomson）利用正交的电场和磁场偏转阴极射线，测定了这一比值。</p>
+<p><strong>原理推导</strong>：分两步进行。</p>
+<li><strong>速度选择</strong>：同时施加相互垂直、且都垂直于射线的 $E$ 和 $B$，调节到射线不偏转。此时 $eE=evB$，故 $v=E/B$。</li>
+<li><strong>电场偏转</strong>：撤去磁场，射线通过长为 $L$ 的极板。飞行时间 $t=L/v$，获得横向速度 $v_y=(eE/m)t$。偏转角满足 $\tan\theta=v_y/v=eEL/(mv^2)$。</li>
+<p>小角度下 $\tan\theta\approx\theta$，代入 $v=E/B$ 得</p>
+$$\frac{e}{m}=\frac{E\theta}{B^2L}$$
+<p>右边各量均可直接测量。</p>
+<p><strong>例题</strong>：设 $E=2.0\times10^4\ \text{V/m}$，$L=0.050\ \text{m}$。当 $B=6.6\times10^{-4}\ \text{T}$ 时射线不偏转；撤去磁场后 $\theta=0.20\ \text{rad}$。求 $v$ 和 $e/m$。</p>
+$$v=\frac{E}{B}\approx3.0\times10^7\ \text{m/s}$$
+$$\frac{e}{m}=\frac{(2.0\times10^4)(0.20)}{(6.6\times10^{-4})^2(0.050)}\approx1.8\times10^{11}\ \text{C/kg}$$
+<p>结果接近现代值 $1.76\times10^{11}\ \text{C/kg}$。</p>
+<p><strong>解题应用</strong>：换一种装置。电子从静止经电压 $V=300\ \text{V}$ 加速，垂直进入 $B=1.0\times10^{-3}\ \text{T}$ 的匀强磁场，测得圆轨道半径 $r=5.8\ \text{cm}$。求 $e/m$。</p>
+<p>思路是联立两个方程，消去未知的速度：</p>
+<li>能量守恒：$eV=\tfrac12mv^2$</li>
+<li>圆周运动：$evB=mv^2/r$，即 $v=eBr/m$</li>
+<p>代入得</p>
+$$\frac{e}{m}=\frac{2V}{B^2r^2}=\frac{600}{(1.0\times10^{-3})^2(0.058)^2}\approx1.8\times10^{11}\ \text{C/kg}$$
+<p><strong>结果的意义</strong>：电子的荷质比约为氢离子的 $1836$ 倍。仅凭这一比值，无法判断原因是电荷大还是质量小。汤姆孙推断阴极射线粒子的质量远小于原子；后来密立根油滴实验测出 $e$，于是可由 $m=\dfrac{e}{e/m}$ 算出电子质量约为 $9.11\times10^{-31}\ \text{kg}$。</p>
+<p><strong>易错点</strong>：$v=E/B$ 只在电场力与磁场力反向且相互抵消时成立；第二种装置中没有电场做速度选择，不能套用此式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

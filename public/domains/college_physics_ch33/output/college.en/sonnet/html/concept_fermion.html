@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fermion | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="fermion">Fermion</h2>
+<p>A <strong>fermion</strong> is a particle with half-integer intrinsic spin, $s = \tfrac12, \tfrac32, \dots$, in units of $\hbar$. The many-particle state of identical fermions is <strong>antisymmetric</strong> under exchange:</p>
+$$\Psi(x_1, x_2) = -\Psi(x_2, x_1)$$
+<p>Here $x$ includes both position and spin. The link between half-integer spin and antisymmetry is the <em>spin–statistics theorem</em> of relativistic quantum field theory.</p>
+<p>The <strong>Pauli exclusion principle</strong> follows directly. For two particles occupying orthonormal single-particle states $\phi_a$ and $\phi_b$,</p>
+$$\Psi(x_1,x_2) = \frac{1}{\sqrt2}\big[\phi_a(x_1)\phi_b(x_2) - \phi_b(x_1)\phi_a(x_2)\big]$$
+<p>Setting $a = b$ gives $\Psi = 0$: no such state exists. Thus two identical fermions cannot occupy the same quantum state.</p>
+<p>All quarks and leptons are fermions, as are composites containing an odd number of fermions, such as protons, neutrons, and helium-3 atoms.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>How many electrons fit in the $n = 3$ shell of an atom?</strong></p>
+<p>Each state is labeled by $(n, \ell, m_\ell, m_s)$, and exclusion permits one electron per label.</p>
+<li>$\ell$ runs from $0$ to $n-1$, so $\ell = 0, 1, 2$.</li>
+<li>Each $\ell$ has $2\ell+1$ values of $m_\ell$, giving $1+3+5 = 9$ orbitals.</li>
+<li>Each orbital allows $m_s = \pm\tfrac12$.</li>
+<p>The capacity is $2 \times 9 = 18$. In general it is $2n^2$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Five non-interacting electrons are confined to a one-dimensional box of width $L = 1.0$ nm. Find the ground-state energy.</strong></p>
+<p>The single-particle levels are $E_n = n^2E_1$, where</p>
+$$E_1 = \frac{h^2}{8m_eL^2} \approx 0.376\ \text{eV}$$
+<p><strong>Strategy:</strong> fill levels from the bottom, with at most two electrons (opposite spins) in each.</p>
+<p>The occupancy is two in $n=1$, two in $n=2$, and one in $n=3$. Therefore</p>
+$$E = [2(1^2) + 2(2^2) + 1(3^2)]E_1 = 19E_1 \approx 7.14\ \text{eV}$$
+<p><strong>Compare:</strong> five spin-0 bosons of the same mass could all occupy $n=1$, giving only $5E_1 \approx 1.88$ eV. The extra energy comes from exclusion, not from any repulsive force in the model. The same effect produces the <em>degeneracy pressure</em> that supports white dwarf stars against gravity.</p>
+<p><strong>Check yourself:</strong> adding a sixth electron costs $9E_1$, since $n=3$ has one vacancy. A seventh must go to $n=4$, costing $16E_1$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

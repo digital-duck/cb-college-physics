@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Feynman Diagram | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="feynman-diagram">Feynman Diagram</h2>
+<p>A <strong>Feynman diagram</strong> is a picture that stands for one term in a perturbative calculation of a quantum <strong>amplitude</strong> $\mathcal{M}$, the complex number whose squared magnitude determines a process's probability. External lines are incoming and outgoing particles, internal lines are <strong>virtual particles</strong>, and <strong>vertices</strong> are points of interaction. Although drawn with time and space axes, the lines are not actual trajectories: the calculation includes all possible interaction points.</p>
+<p>The <strong>Feynman rules</strong> turn the picture into algebra. In quantum electrodynamics (QED), using natural units ($\hbar = c = 1$):</p>
+<li>Each vertex contributes a factor proportional to the charge $e$, where $\alpha = e^2/4\pi \approx 1/137$.</li>
+<li>Each internal line contributes a <strong>propagator</strong>, which behaves as $1/(q^2 - m^2)$ for a particle of mass $m$ carrying four-momentum $q$. A virtual particle need not satisfy $q^2 = m^2$.</li>
+<li>Energy and momentum are conserved at every vertex.</li>
+<li>If several diagrams connect the same initial and final states, add their amplitudes <em>before</em> squaring: $P \propto \left|\sum_i \mathcal{M}_i\right|^2$.</li>
+<h3 id="worked-example">Worked example</h3>
+<p>An electron scatters off a muon by exchanging one virtual photon ($m=0$). There are two vertices and one propagator, so, omitting spin factors,</p>
+$$\mathcal{M} \sim \frac{e^2}{q^2}, \qquad |\mathcal{M}|^2 \sim \frac{\alpha^2}{q^4}.$$
+<p>For slow particles in the center-of-momentum frame, each has momentum magnitude $p$ and scatters through angle $\theta$ with no energy transfer, giving $|q^2| = 4p^2\sin^2(\theta/2)$. Therefore</p>
+$$\frac{d\sigma}{d\Omega} \propto \frac{\alpha^2}{p^4 \sin^4(\theta/2)}.$$
+<p>This is the angular dependence of <strong>Rutherford scattering</strong>, obtained from one diagram.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem 1.</strong> How much more likely is scattering into a small solid angle at $60^\circ$ than at $120^\circ$?</p>
+$$\frac{\sin^4 60^\circ}{\sin^4 30^\circ} = \frac{9/16}{1/16} = 9.$$
+<p><strong>Problem 2.</strong> Estimate how strongly $e^+e^- \to \gamma\gamma\gamma$ is suppressed relative to $e^+e^- \to \gamma\gamma$.</p>
+<p>Each emitted photon requires a vertex. The simplest diagrams therefore have $|\mathcal{M}|^2 \propto \alpha^3$ and $\alpha^2$, respectively. The ratio is of order $\alpha \approx 10^{-2}$. This is only an estimate, since numerical factors from integrating over final states also matter.</p>
+<p><strong>Strategy:</strong> identify the external particles, draw the allowed diagrams with the fewest vertices, apply the rules, sum, then square. Diagrams with closed loops supply higher-order corrections. They usually shrink with increasing powers of $\alpha$, which is why a few diagrams can give accurate QED predictions. In the strong interaction at low energies, the coupling is large and this expansion breaks down.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

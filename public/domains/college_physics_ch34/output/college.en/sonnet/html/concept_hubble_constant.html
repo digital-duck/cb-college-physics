@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hubble Constant | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hubble-constant">Hubble Constant</h2>
+<p><strong>Definition.</strong> The Hubble constant, $H_0$, is the present-day expansion rate of the universe. It is the proportionality constant in the Hubble–Lemaître law</p>
+$$v = H_0 d$$
+<p>where $v$ is a galaxy's recession velocity and $d$ is its distance. On a graph of $v$ versus $d$, $H_0$ is the slope of the best-fit line through the origin. It is usually quoted in $\text{km s}^{-1}\,\text{Mpc}^{-1}$, where $1\ \text{Mpc} = 3.086\times10^{19}\ \text{km}$. Both distance units cancel, so $H_0$ has dimensions of inverse time.</p>
+<p>The law describes average expansion. Individual galaxies also have "peculiar velocities" caused by local gravity, so data points scatter about the line, and nearby galaxies can even approach us.</p>
+<p><strong>Worked example.</strong> Three galaxies give these measurements:</p>
+<p>| $d$ (Mpc) | 50 | 100 | 200 | |---|---|---|---| | $v$ (km/s) | 3600 | 6900 | 14100 |</p>
+<p>The least-squares slope for a line through the origin minimizes $\sum (v_i - H_0 d_i)^2$. Setting the derivative with respect to $H_0$ to zero gives</p>
+$$H_0 = \frac{\sum d_i v_i}{\sum d_i^2} = \frac{3.69\times10^6}{5.25\times10^4} \approx 70.3\ \text{km s}^{-1}\,\text{Mpc}^{-1}$$
+<p>The reciprocal, called the <strong>Hubble time</strong>, estimates the age of the universe:</p>
+$$t_H = \frac{1}{H_0} = \frac{3.086\times10^{19}\ \text{km/Mpc}}{70.3\ \text{km s}^{-1}\,\text{Mpc}^{-1}} \approx 4.39\times10^{17}\ \text{s} \approx 13.9\ \text{billion years}$$
+<p>This would be the exact age if the expansion rate of any given galaxy had never changed. In reality, the expansion first decelerated and later accelerated.</p>
+<p><strong>Problem-solving application.</strong> A galaxy's hydrogen line, emitted at $656.3$ nm, is observed at $671.4$ nm. How far away is it?</p>
+<li>Find the redshift: $z = \Delta\lambda/\lambda_{\text{emit}} = 15.1/656.3 = 0.0230$.</li>
+<li>Since $z \ll 1$, use $v \approx cz = (3.00\times10^5)(0.0230) = 6900$ km/s.</li>
+<li>Apply Hubble's law with $H_0 = 70$: $d = v/H_0 \approx 99$ Mpc.</li>
+<p>Now test the sensitivity of the answer. Measurements based on the cosmic microwave background give $H_0 \approx 67$, while those using Cepheid variables and supernovae give $H_0 \approx 73$. These yield distances of about $103$ Mpc and $95$ Mpc, respectively. This disagreement, known as the <strong>Hubble tension</strong>, exceeds the quoted measurement uncertainties and remains an important open problem.</p>
+<p><strong>Check yourself:</strong> If this galaxy had a peculiar velocity of $300$ km/s directly away from us, would you overestimate or underestimate its distance, and by how much? (Overestimate: only $6600$ km/s is due to expansion, so the true distance at $H_0 = 70$ is about $94$ Mpc, roughly $4$ Mpc less.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

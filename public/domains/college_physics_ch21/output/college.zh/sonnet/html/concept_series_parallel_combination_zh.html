@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series Parallel Combination | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="series-parallel-combination">Series Parallel Combination</h2>
+<h3 id="定义">定义</h3>
+<p><strong>串并联化简</strong>（series–parallel combination）是一种求电阻网络等效电阻 $R_{eq}$ 的方法：反复找出纯串联或纯并联的子组合，用一个等效电阻替换它，直到只剩一个电阻。</p>
+<li><strong>串联</strong>：两电阻首尾相接，且公共节点不连接其他支路，因而电流 $I$ 相同。由 $V = IR_1 + IR_2$ 得</li>
+$$R_s = R_1 + R_2 + \cdots + R_n$$
+<li><strong>并联</strong>：各电阻跨接在同一对节点之间，因而电压 $V$ 相同。由节点电流定律 $I = V/R_1 + V/R_2$ 得</li>
+$$\frac{1}{R_p} = \frac{1}{R_1} + \frac{1}{R_2} + \cdots + \frac{1}{R_n}$$
+<p>每次替换都保持该子网络两端的 $V$–$I$ 关系不变，所以外部电路无法察觉差别。注意 $R_s \ge \max R_i$，而 $R_p \le \min R_i$，可用于快速验算。</p>
+<h3 id="例题">例题</h3>
+<p>电源电压 $V = 24\ \text{V}$。$R_1 = 4\ \Omega$ 与一个并联组串联；该并联组有两条支路，一条是 $R_2 = 12\ \Omega$，另一条是 $R_3 = 2\ \Omega$ 与 $R_4 = 4\ \Omega$ 串联。求 $R_{eq}$ 和通过 $R_4$ 的电流。</p>
+<p><strong>由内向外化简：</strong></p>
+<li>串联：$R_{34} = 2 + 4 = 6\ \Omega$</li>
+<li>并联：$R_{234} = \dfrac{12 \times 6}{12 + 6} = 4\ \Omega$</li>
+<li>串联：$R_{eq} = 4 + 4 = 8\ \Omega$</li>
+<p><strong>由外向内回代：</strong></p>
+<p>总电流 $I = 24/8 = 3\ \text{A}$。并联组电压 $V_p = 3 \times 4 = 12\ \text{V}$。因此 $I_4 = V_p / R_{34} = 12/6 = 2\ \text{A}$。</p>
+<p>验算：$I_2 = 12/12 = 1\ \text{A}$，而 $I_2 + I_4 = 3\ \text{A}$，与总电流一致。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>设计问题</strong>：手头只有若干 $12\ \Omega$ 电阻，如何用最少的个数得到 $18\ \Omega$？</p>
+<p><strong>思路</strong>：目标大于 $12\ \Omega$，可先串联一个 $12\ \Omega$，还差 $6\ \Omega$。而两个 $12\ \Omega$ 并联恰为 $6\ \Omega$。所以共需 3 个：</p>
+$$R_{eq} = 12 + \frac{12 \times 12}{12 + 12} = 18\ \Omega$$
+<p>两个电阻只能得到 $24\ \Omega$ 或 $6\ \Omega$，故 3 个确为最少。</p>
+<p><strong>方法的局限</strong>：并非所有网络都能这样化简。例如一般的（不平衡）惠斯通电桥中，没有任何两个电阻满足串联或并联条件，此时需改用基尔霍夫定律、节点电压法或 $\Delta$–Y 变换。因此解题第一步应按<strong>节点</strong>判断连接关系，而不是凭图形上“看起来平行”来判断。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

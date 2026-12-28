@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boltzmann Constant | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="boltzmann-constant">Boltzmann Constant</h2>
+<p><strong>玻尔兹曼常数</strong>（$k_B$ 或 $k$）是联系微观粒子能量与宏观温度的换算常数。自 2019 年国际单位制修订起，它被定义为精确值：</p>
+$$k_B = 1.380649\times10^{-23}\ \mathrm{J/K}$$
+<p>它与气体常数 $R$、阿伏伽德罗常数 $N_A$ 的关系为 $k_B = R/N_A$，因此理想气体定律可以按分子数 $N$ 写成 $PV = Nk_BT$。</p>
+<p><strong>核心结论及推导。</strong> 气体动理论考虑大量分子与器壁的弹性碰撞，得出 $PV=\tfrac13 Nm\langle v^2\rangle$。将它与 $PV=Nk_BT$ 联立，得</p>
+$$\left\langle \tfrac12 mv^2\right\rangle=\tfrac32 k_BT$$
+<p>即理想气体分子的平均平动动能只取决于绝对温度，与分子种类无关。三个运动方向各分得 $\tfrac12 k_BT$。</p>
+<h3 id="例题">例题</h3>
+<p><strong>求 300 K 时氮气分子的平均平动动能和方均根速率。</strong></p>
+<p>平均动能：</p>
+$$\bar E_k=\tfrac32(1.381\times10^{-23})(300)\approx 6.21\times10^{-21}\ \mathrm{J}$$
+<p>单个 $\mathrm{N_2}$ 分子的质量为 $m = 28.0\times1.661\times10^{-27}\approx4.65\times10^{-26}\ \mathrm{kg}$，故</p>
+$$v_{\text{rms}}=\sqrt{\frac{3k_BT}{m}}\approx 517\ \mathrm{m/s}$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：</strong> 某真空腔在 300 K 下的压强为 $1.0\times10^{-7}$ Pa，每立方厘米还剩多少个分子？</p>
+<p>由 $PV=Nk_BT$，数密度为</p>
+$$n=\frac{P}{k_BT}=\frac{1.0\times10^{-7}}{(1.381\times10^{-23})(300)}\approx2.4\times10^{13}\ \mathrm{m^{-3}}$$
+<p>即约 $2.4\times10^{7}\ \mathrm{cm^{-3}}$。可见即使在高真空中，分子数目仍然十分庞大。</p>
+<p><strong>问题二：</strong> 要使气体分子的 $v_{\text{rms}}$ 从 300 K 时的值加倍，温度应升到多少？</p>
+<p>因为 $v_{\text{rms}}\propto\sqrt{T}$，速率加倍要求温度变为 4 倍，即 <strong>1200 K</strong>，而不是 600 K。</p>
+<h3 id="解题检查清单">解题检查清单</h3>
+<li>温度必须用开尔文。</li>
+<li>按<strong>分子个数</strong>计算用 $k_B$，按<strong>物质的量</strong>计算用 $R$。</li>
+<li>$m$ 是单个分子的质量（kg），不是摩尔质量。</li>
+<li>同一温度下，不同气体的平均平动动能相同，但较轻的分子运动更快：$v_{\text{rms}}\propto 1/\sqrt{m}$。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

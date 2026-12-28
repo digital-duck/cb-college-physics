@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latent Heat Of Vaporization | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="latent-heat-of-vaporization">Latent Heat Of Vaporization</h2>
+<p>The <strong>latent heat of vaporization</strong>, $L_v$, is the energy per unit mass needed to turn a liquid into gas at its boiling point, at constant pressure:</p>
+$$Q = \pm m L_v$$
+<p>Use $+$ for vaporization (heat absorbed) and $-$ for condensation (heat released). For water at 1 atm, $L_v \approx 2.256 \times 10^6\ \text{J/kg}$.</p>
+<p>The temperature of a pure substance stays constant while it boils at constant pressure. The added energy separates molecules against their mutual attraction and pushes back the surrounding atmosphere as the volume expands. For water at 1 atm, most of the energy goes into separating the molecules.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How much heat turns $0.500\ \text{kg}$ of water at $20.0^\circ\text{C}$ into steam at $100^\circ\text{C}$?</strong></p>
+<p>The process has two stages. Warming uses the familiar specific heat of liquid water, $c = 4186\ \text{J/(kg·K)}$.</p>
+<li>Warm the liquid: $Q_1 = mc\,\Delta T = (0.500)(4186)(80.0) = 1.67 \times 10^5\ \text{J}$</li>
+<li>Boil it: $Q_2 = mL_v = (0.500)(2.256 \times 10^6) = 1.128 \times 10^6\ \text{J}$</li>
+<p>The total is $Q = Q_1 + Q_2 \approx 1.30 \times 10^6\ \text{J}$. Boiling takes nearly seven times as much energy as warming.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>$0.0200\ \text{kg}$ of steam at $100^\circ\text{C}$ is bubbled into $0.300\ \text{kg}$ of water at $20.0^\circ\text{C}$ in an insulated container. Find the final temperature.</strong></p>
+<p><strong>Step 1: Check whether all the steam condenses.</strong> Condensing it releases $mL_v = 45.1\ \text{kJ}$. Heating the cool water to $100^\circ\text{C}$ would require $100\ \text{kJ}$. All the steam therefore condenses, and $T_f < 100^\circ\text{C}$.</p>
+<p><strong>Step 2: Conserve energy.</strong> Heat lost by the steam equals heat gained by the water. The steam loses energy twice: first by condensing, then by cooling as liquid.</p>
+$$m_s L_v + m_s c\,(100 - T_f) = m_w c\,(T_f - 20.0)$$
+<p><strong>Step 3: Solve.</strong></p>
+$$45{,}120 + 83.72\,(100 - T_f) = 1255.8\,(T_f - 20.0)$$
+$$T_f \approx 58.7^\circ\text{C}$$
+<p>Just $20\ \text{g}$ of steam warms $300\ \text{g}$ of water by almost $39^\circ\text{C}$, which helps explain why steam burns are so severe.</p>
+<p><strong>Strategy:</strong> In any phase-change problem, split the process into stages. Use $mc\,\Delta T$ when temperature changes and $mL$ when phase changes. In mixtures, test which phases survive <em>before</em> solving for $T_f$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

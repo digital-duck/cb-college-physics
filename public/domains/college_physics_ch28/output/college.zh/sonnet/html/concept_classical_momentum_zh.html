@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classical Momentum | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="classical-momentum">Classical Momentum</h2>
+<p><strong>定义</strong>　质量为 $m$、速度为 $\vec v$ 的质点，其经典动量为</p>
+$$\vec p = m\vec v$$
+<p>动量是矢量，方向与速度相同，单位为 $\mathrm{kg\cdot m/s}$。牛顿第二定律的动量形式是 $\vec F_{\text{合}} = \dfrac{d\vec p}{dt}$，积分得<strong>冲量定理</strong> $\Delta\vec p = \int \vec F_{\text{合}}\,dt$。</p>
+<p><strong>定理（动量守恒）</strong>　若系统所受合外力为零，则总动量不变。</p>
+<p><strong>证明</strong>（两质点情形）　由牛顿第三定律 $\vec F_{12} = -\vec F_{21}$，故</p>
+$$\frac{d}{dt}(\vec p_1+\vec p_2)=\vec F_{12}+\vec F_{21}=0 \qquad \blacksquare$$
+<p><strong>适用范围</strong>　相对论动量为 $\vec p=\gamma m\vec v$，其中 $\gamma = (1-v^2/c^2)^{-1/2}$。当 $v\ll c$ 时，$\gamma \approx 1+\dfrac{v^2}{2c^2}$，因此 $m\vec v$ 是很好的近似。即使 $v=0.1c$，经典公式的相对误差也仅约 $0.5\%$。</p>
+<p><strong>例题</strong>　$2.0\ \mathrm{kg}$ 的小车以 $3.0\ \mathrm{m/s}$ 撞上静止的 $1.0\ \mathrm{kg}$ 小车，两车粘在一起。忽略摩擦，求末速度。</p>
+<p>水平方向合外力为零，动量守恒：</p>
+$$(2.0)(3.0)+0=(2.0+1.0)V \;\Rightarrow\; V=2.0\ \mathrm{m/s}$$
+<p>动能由 $9.0\ \mathrm{J}$ 降为 $6.0\ \mathrm{J}$。可见<strong>动量守恒不意味着动能守恒</strong>：减少的 $3.0\ \mathrm{J}$ 转化为内能、声能等。</p>
+<p><strong>解题应用：冲击摆</strong>　质量 $m=0.010\ \mathrm{kg}$ 的子弹水平射入质量 $M=1.99\ \mathrm{kg}$ 的悬挂木块并留在其中，木块上升 $h=0.050\ \mathrm{m}$。求子弹初速 $v$（取 $g=9.8\ \mathrm{m/s^2}$）。</p>
+<p>关键是分阶段选用守恒律。</p>
+<li><strong>碰撞阶段</strong>：时间极短，水平外力的冲量可忽略，动量守恒，但动能不守恒：</li>
+$$mv=(m+M)V$$
+<li><strong>摆动阶段</strong>：绳的拉力不做功，忽略空气阻力，机械能守恒：</li>
+$$\tfrac12(m+M)V^2=(m+M)gh$$
+<p>由第二式得 $V=\sqrt{2gh}\approx 0.990\ \mathrm{m/s}$，代入第一式：</p>
+$$v=\frac{m+M}{m}\sqrt{2gh}\approx 198\ \mathrm{m/s}$$
+<p><strong>检验与方法</strong>　$v\ll c$，使用经典动量完全合理。若直接对全过程用机械能守恒，只能得到 $v\approx 14\ \mathrm{m/s}$，严重错误。解题时应先确定系统和时间段，再判断哪个量守恒。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

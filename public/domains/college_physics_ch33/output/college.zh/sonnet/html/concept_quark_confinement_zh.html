@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quark Confinement | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quark-confinement">Quark Confinement</h2>
+<p><strong>夸克禁闭</strong>是指：带色荷的夸克和胶子无法单独存在，实验中只能观测到总体“无色”（色单态）的强子，例如重子（$qqq$）和介子（$q\bar q$）。描述静态夸克–反夸克对的常用唯象模型是康奈尔势：</p>
+$$V(r)=-\frac{4}{3}\frac{\alpha_s\hbar c}{r}+kr,\qquad F(r)=\left|\frac{dV}{dr}\right|=\frac{4}{3}\frac{\alpha_s\hbar c}{r^2}+k$$
+<p>其中 $\alpha_s$ 是强耦合常数，弦张力 $k\approx 0.9\ \text{GeV/fm}$。注意，常说的“色力随距离增大”并不准确：在大距离处，力趋于<strong>恒定值</strong> $k$，持续增大的是<strong>势能</strong>。色场收缩成一根“色弦”，拉得越长，储能越多。当能量足够时，弦会断裂并产生新的 $q\bar q$ 对，结果得到两个强子，而不是自由夸克。</p>
+<pre class="mermaid">flowchart LR
+    A["夸克与反夸克束缚态"] -->|"注入能量"| B["色弦被拉长"]
+    B -->|"势能约按 kr 增长"| C["弦断裂，产生新的正反夸克对"]
+    C --> D["两个无色介子"]</pre>
+<p><em>图：试图分离夸克，只会产生新的强子。</em></p>
+<p>需要说明的是，禁闭得到实验和格点量子色动力学（格点QCD）计算的有力支持，但尚无从QCD出发的严格解析证明。</p>
+<h3 id="例题">例题</h3>
+<p>取 $\alpha_s=0.3$，$\hbar c=0.197\ \text{GeV·fm}$。求 $r=1\ \text{fm}$ 处的力。</p>
+$$F=\frac{(4/3)(0.3)(0.197)}{1^2}+0.9\approx 0.98\ \text{GeV/fm}$$
+<p>由 $1\ \text{GeV/fm}\approx1.6\times10^5\ \text{N}$，得 $F\approx1.6\times10^5\ \text{N}$，约相当于16吨物体的重力，而它作用在一个亚原子粒子上。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 假设弦永不断裂，把夸克对分开到 $1\ \text{cm}$ 需要多少能量？这个假设为何不成立？</p>
+<p><strong>分析：</strong> 此距离下库仑项的变化可忽略，主要贡献为 $kr$。$1\ \text{cm}=10^{13}\ \text{fm}$，所以</p>
+$$E\approx kr=0.9\times10^{13}\ \text{GeV}\approx1.4\times10^{3}\ \text{J}$$
+<p>产生一对轻夸克所需的能量粗略取组分质量 $2\times0.33\approx0.66\ \text{GeV}$。令 $kr_b\approx0.66\ \text{GeV}$，得 $r_b\approx0.7\ \text{fm}$。这只是数量级估算，格点QCD给出的断弦距离约为 $1.2\ \text{fm}$。因此弦远在达到宏观长度之前就已断裂。高能对撞中，这一过程反复发生，形成沿原夸克方向喷射的强子束，称为<strong>喷注</strong>。</p>
+<p><strong>练习：</strong> 库仑项与线性项对力的贡献在何处相等？令 $\dfrac{4\alpha_s\hbar c}{3r^2}=k$，解得 $r\approx0.30\ \text{fm}$。当 $r$ 远小于此值时，类库仑项占主导；远大于此值时，禁闭项占主导。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

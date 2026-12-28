@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Action Potential | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="action-potential">Action Potential</h2>
+<p>An <strong>action potential</strong> is a brief, self-amplifying voltage pulse across a cell membrane. A stimulus that raises the membrane potential $V$ to a <strong>threshold</strong> opens voltage-gated Na⁺ channels. Na⁺ rushes in, <strong>depolarizing</strong> the cell, which opens still more channels. Then the Na⁺ channels inactivate while K⁺ channels open, causing <strong>repolarization</strong>. The pulse is <strong>all-or-none</strong>: a stronger stimulus does not produce a proportionally taller spike.</p>
+<p>Each ion pushes $V$ toward its <strong>Nernst potential</strong>, which at 37 °C for a $+1$ ion is</p>
+$$E_{\text{ion}} = (61.5\text{ mV})\log_{10}\frac{[\text{ion}]_{\text{out}}}{[\text{ion}]_{\text{in}}}$$
+<p>With membrane capacitance $C_m$ and conductances $g$, and considering only these two ions,</p>
+$$C_m\frac{dV}{dt} = -g_{Na}(V-E_{Na}) - g_K(V-E_K) + I_{\text{stim}}$$
+<p>Setting $dV/dt = 0$ and $I_{\text{stim}}=0$ gives the voltage the membrane is heading toward:</p>
+$$V_{ss} = \frac{g_{Na}E_{Na}+g_KE_K}{g_{Na}+g_K}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A neuron has Na⁺ concentrations of 145 mM outside and 12 mM inside, and K⁺ concentrations of 4 mM outside and 155 mM inside. The Nernst equation gives $E_{Na}\approx +67$ mV and $E_K\approx -98$ mV.</p>
+<li><strong>At rest</strong>, take $g_K = 20g_{Na}$: $V_{ss} = \dfrac{67 + 20(-98)}{21}\approx -90$ mV.</li>
+<li><strong>Near the peak</strong>, take $g_{Na}=10g_K$: $V_{ss} = \dfrac{10(67) - 98}{11}\approx +52$ mV.</li>
+<p>The concentrations barely change during one spike. The swing of about 142 mV comes from changing <em>permeability</em>.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>How long must a stimulus last to trigger a spike?</strong> Below threshold, treat the membrane as an RC circuit:</p>
+$$V(t) = V_{\text{rest}} + IR\left(1-e^{-t/\tau}\right)$$
+<p>Suppose a different neuron has $V_{\text{rest}}=-70$ mV, threshold $-55$ mV, resistance $R=100\ \text{M}\Omega$, time constant $\tau = 10$ ms, and a constant input $I = 0.30$ nA.</p>
+<li>The required voltage change is $15$ mV.</li>
+<li>The maximum possible change is $IR = 30$ mV.</li>
+<li>Solve $15 = 30(1-e^{-t/10})$, giving $t = 10\ln 2 \approx 6.9$ ms.</li>
+<p>The smallest current that can ever reach threshold satisfies $IR = 15$ mV, so $I_{\min}=0.15$ nA. This minimum is called the <strong>rheobase</strong>.</p>
+<p><strong>Try it:</strong> If $I$ doubles to $0.60$ nA, is the time to threshold simply halved? Solve $15 = 60(1-e^{-t/10})$. You should get $t\approx 2.9$ ms, which is <em>less</em> than half of $6.9$ ms because the charging curve is nonlinear.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

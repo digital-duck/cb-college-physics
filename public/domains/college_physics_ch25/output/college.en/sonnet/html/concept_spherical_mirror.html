@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spherical Mirror | College Physics Ch25</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spherical-mirror">Spherical Mirror</h2>
+<p>A <strong>spherical mirror</strong> is a reflecting surface cut from a sphere of radius $R$. Its <strong>center of curvature</strong> $C$ is the sphere's center, its <strong>vertex</strong> $V$ is the middle of the mirror, and the line through both is the <strong>principal axis</strong>. A <strong>concave</strong> mirror reflects from the inner surface and converges light ($f>0$). A <strong>convex</strong> mirror reflects from the outer surface and diverges it ($f<0$).</p>
+<h3 id="why-f-r-2">Why $f = R/2$</h3>
+<p>Consider a ray parallel to the axis striking a concave mirror at point $P$. The normal at $P$ is the radius $CP$, so the angles of incidence and reflection both equal $\theta$. Let the reflected ray cross the axis at $F$. Because the incoming ray is parallel to the axis, $\angle PCF=\theta$, making triangle $CFP$ isosceles. Therefore</p>
+$$CF=\frac{R}{2\cos\theta}, \qquad VF = R-\frac{R}{2\cos\theta}.$$
+<p>For <strong>paraxial rays</strong> (close to the axis), $\cos\theta\approx 1$, so $f = VF \approx R/2$. Rays far from the axis cross closer to the mirror, a blur called <strong>spherical aberration</strong>.</p>
+<p>In the paraxial approximation, object distance $d_o$, image distance $d_i$, and magnification $m$ obey</p>
+$$\frac{1}{d_o}+\frac{1}{d_i}=\frac{1}{f}, \qquad m=-\frac{d_i}{d_o}.$$
+<p>Positive $d_i$ means a real image in front of the mirror; negative $d_i$ means a virtual image behind it. Positive $m$ means upright.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>An object sits $30\text{ cm}$ from a concave mirror with $R=40\text{ cm}$. Find the image.</p>
+<p>Here $f=+20\text{ cm}$, so</p>
+$$\frac{1}{d_i}=\frac{1}{20}-\frac{1}{30}=\frac{1}{60} \;\Rightarrow\; d_i=60\text{ cm}, \qquad m=-\frac{60}{30}=-2.$$
+<p>The image is <strong>real, inverted, and twice the object's size</strong>.</p>
+<h3 id="problem-solving-application-designing-a-makeup-mirror">Problem-Solving Application: Designing a Makeup Mirror</h3>
+<p>You want an upright image, magnified $2\times$, of a face $15\text{ cm}$ away. What mirror should you specify?</p>
+<li><strong>Translate the goal.</strong> Upright and doubled means $m=+2$.</li>
+<li><strong>Find the image distance.</strong> $d_i=-md_o=-30\text{ cm}$, a virtual image.</li>
+<li><strong>Solve for focal length.</strong> $\dfrac{1}{f}=\dfrac{1}{15}-\dfrac{1}{30}=\dfrac{1}{30}$, so $f=+30\text{ cm}$.</li>
+<li><strong>Specify the mirror.</strong> It is concave, with $R=2f=60\text{ cm}$.</li>
+<li><strong>Check the behavior.</strong> The face is inside the focal point ($d_o<f$), exactly the condition for a concave mirror to produce an enlarged, upright, virtual image.</li>
+<p><strong>Your turn:</strong> A convex store mirror has $R=1.2\text{ m}$, and a shopper stands $3.0\text{ m}$ away. Show that $d_i=-0.50\text{ m}$ and $m=+1/6$. Why does this shrinking help a clerk monitor a wide area?</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch25: Geometric Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

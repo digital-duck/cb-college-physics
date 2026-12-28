@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallel Plate Capacitor | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="parallel-plate-capacitor">Parallel Plate Capacitor</h2>
+<p><strong>平行板电容器</strong>由两块相同、平行、面积为 $A$、间距为 $d$ 的导体板组成，两板分别带电 $+Q$ 和 $-Q$。电容定义为 $C=Q/V$，其中 $V$ 是两板间的电势差。</p>
+<p><strong>定理</strong>：若板间为真空，且 $d\ll\sqrt{A}$（可忽略边缘效应），则</p>
+$$C=\frac{\varepsilon_0 A}{d}$$
+<p><strong>推导</strong>：面电荷密度 $\sigma=Q/A$。由高斯定律，单个无限大带电平面的场强大小为 $\sigma/2\varepsilon_0$。两板的场在板间同向叠加，在板外相互抵消，故板间为匀强电场：</p>
+$$E=\frac{\sigma}{\varepsilon_0},\qquad V=Ed=\frac{Qd}{\varepsilon_0 A}$$
+<p>代入 $C=Q/V$ 即得结论。可见电容只取决于几何结构和板间介质，与 $Q$、$V$ 无关。充电后储存的能量为</p>
+$$U=\int_0^Q\frac{q}{C}\,dq=\frac{Q^2}{2C}=\frac12CV^2$$
+<h3 id="例题">例题</h3>
+<p>设 $A=0.020\ \text{m}^2$，$d=1.0\ \text{mm}$，接在 $12\ \text{V}$ 电池上。</p>
+<li>电容：$C=\dfrac{(8.85\times10^{-12})(0.020)}{1.0\times10^{-3}}\approx177\ \text{pF}$</li>
+<li>电荷量：$Q=CV\approx2.12\ \text{nC}$</li>
+<li>场强：$E=V/d=1.2\times10^4\ \text{V/m}$</li>
+<li>储能：$U=\frac12CV^2\approx12.7\ \text{nJ}$</li>
+<h3 id="解题应用-把板间距拉大一倍">解题应用：把板间距拉大一倍</h3>
+<p>解题的关键是先判断<strong>什么量保持不变</strong>。两种情形下，$C$ 都减半为约 $88.5\ \text{pF}$。</p>
+<p>| 物理量 | 先断开电池（$Q$ 不变） | 保持连接（$V$ 不变） | |---|---|---| | 电压 $V$ | $24\ \text{V}$ | $12\ \text{V}$ | | 电荷 $Q$ | $2.12\ \text{nC}$ | $1.06\ \text{nC}$ | | 场强 $E$ | 不变 | 减半 | | 储能 $U$ | $25.5\ \text{nJ}$ | $6.4\ \text{nJ}$ |</p>
+<p>两板异号相吸，拉开它们时外力必须做正功。断开电池时，这部分功全部转化为电场能：$W=\Delta U\approx12.7\ \text{nJ}$。</p>
+<p>保持连接时储能反而减少，因为有电荷流回电池。电池吸收的能量为 $V|\Delta Q|\approx12.7\ \text{nJ}$，由能量守恒：</p>
+$$W=\Delta U+V|\Delta Q|\approx-6.4+12.7=6.4\ \text{nJ}$$
+<p>外力做功仍为正。可见分析能量时，必须把电池也计入系统。</p>
+<p><strong>自测</strong>：断开电池后，两板间的吸引力是否随 $d$ 改变？（提示：由 $U=Q^2d/2\varepsilon_0A$ 求 $F=dU/dd$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

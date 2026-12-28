@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electrocardiogram | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electrocardiogram">Electrocardiogram</h2>
+<p>An <strong>electrocardiogram</strong> (ECG or EKG) is a graph of voltage versus time, measured between electrodes on the skin, that records depolarization and repolarization spreading through the heart. A normal beat has a <strong>P wave</strong> (atrial depolarization), a <strong>QRS complex</strong> (ventricular depolarization), and a <strong>T wave</strong> (ventricular repolarization).</p>
+<p>At each instant, the heart's electrical activity can be approximated as a dipole vector $\vec{p}(t)$. Each <strong>lead</strong> measures the projection of this vector onto its own direction $\hat{u}$:</p>
+$$V(t) = k\,\vec{p}(t)\cdot\hat{u} = k\,p(t)\cos(\theta - \phi)$$
+<p>Here $\theta$ is the dipole's angle, $\phi$ is the lead's angle, and $k$ depends on body geometry and tissue conductivity. In the idealized Einthoven triangle, leads I, II, and III point at $0^\circ$, $60^\circ$, and $120^\circ$, with angles measured clockwise from the patient's left. It follows that $V_{II} = V_I + V_{III}$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Standard ECG paper moves at 25 mm/s, so each small (1 mm) box is 0.04 s and each large (5 mm) box is 0.20 s.</p>
+<p><strong>Heart rate.</strong> If successive R peaks are 4 large boxes apart, the period is $T = 0.80$ s, so the rate is $60/T = 75$ beats per minute.</p>
+<p><strong>Electrical axis.</strong> Suppose the net QRS deflections are $V_I = +0.6$ mV and $V_{II} = +1.2$ mV. Dividing the two projection equations gives</p>
+$$\frac{V_{II}}{V_I} = \frac{\cos(\theta - 60^\circ)}{\cos\theta} = \frac{1}{2} + \frac{\sqrt{3}}{2}\tan\theta$$
+$$\tan\theta = \frac{2V_{II} - V_I}{\sqrt{3}\,V_I} = \sqrt{3}$$
+<p>Since $V_I > 0$, we have $\theta = 60^\circ$, within the normal adult range of about $-30^\circ$ to $+90^\circ$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>A patient's ECG shows R peaks 7.5 large boxes apart, 6 small boxes from the start of P to the start of QRS (the <strong>PR interval</strong>), $V_I = -0.5$ mV, and $V_{II} = +0.5$ mV. What is abnormal?</p>
+<li><strong>Rate:</strong> $T = 7.5(0.20) = 1.5$ s, giving 40 beats per minute. This is bradycardia (below 60).</li>
+<li><strong>Conduction:</strong> $\text{PR} = 6(0.04) = 0.24$ s. This exceeds the normal 0.12–0.20 s, indicating delayed conduction from atria to ventricles. If every P wave is still followed by a QRS, this is first-degree AV block.</li>
+<li><strong>Axis:</strong> $\tan\theta = \dfrac{1.0 - (-0.5)}{\sqrt{3}(-0.5)} = -\sqrt{3}$. Because $V_I < 0$, $\cos\theta$ must be negative, so $\theta = 120^\circ$, not $-60^\circ$. This is <strong>right axis deviation</strong>, which can accompany right ventricular enlargement.</li>
+<p><strong>Strategy:</strong> check rate, rhythm, intervals, and axis in turn. Always use the signs of the deflections to choose the correct quadrant, and interpret the findings alongside the patient's symptoms and history.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

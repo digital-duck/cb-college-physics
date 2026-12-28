@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inductive Reactance | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inductive-reactance">Inductive Reactance</h2>
+<p><strong>Inductive reactance</strong>, $X_L$, is the opposition an inductor presents to sinusoidal alternating current:</p>
+$$X_L = \omega L = 2\pi f L$$
+<p>Here $f$ is frequency in hertz, $L$ is inductance in henries, and $X_L$ is in ohms. It arises because an inductor produces a voltage that opposes <em>changes</em> in current:</p>
+$$v_L = L\frac{di}{dt}$$
+<p>For a current $i = I_0\sin(\omega t)$, differentiating gives</p>
+$$v_L = \omega L I_0\cos(\omega t) = I_0 X_L \sin(\omega t + 90^\circ)$$
+<p>This shows two results. First, the amplitudes obey $V_0 = I_0X_L$, an analogue of Ohm's law. Second, <strong>voltage leads current by $90^\circ$</strong> in an ideal inductor. Reactance grows with frequency because faster oscillations mean faster current changes. At DC ($f=0$), $X_L = 0$, so an ideal inductor in steady state acts like a plain wire.</p>
+<p>Unlike a resistor, an ideal inductor dissipates no average power. It stores energy in its magnetic field and then returns it to the circuit.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $50\ \text{mH}$ ideal inductor is connected to a $120\ \text{V}$ (rms), $60\ \text{Hz}$ source. Find the current.</p>
+$$X_L = 2\pi(60)(0.050) = 18.85\ \Omega$$
+$$I_{\text{rms}} = \frac{V_{\text{rms}}}{X_L} = \frac{120}{18.85} = 6.37\ \text{A}$$
+<p>The current peaks a quarter cycle after the voltage, a delay of $1/(4f) \approx 4.17\ \text{ms}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A $30\ \Omega$ resistor is in series with an inductor across a $120\ \text{V}$, $60\ \text{Hz}$ source. What inductance limits the current to $2.4\ \text{A}$ (rms)?</p>
+<p><strong>Strategy:</strong> Resistance and reactance are $90^\circ$ out of phase, so they add as perpendicular vectors (phasors), not as ordinary numbers. The total opposition is the <strong>impedance</strong> $Z = \sqrt{R^2 + X_L^2}$.</p>
+<li>Required impedance: $Z = 120/2.4 = 50\ \Omega$</li>
+<li>Reactance: $X_L = \sqrt{50^2 - 30^2} = 40\ \Omega$</li>
+<li>Inductance: $L = X_L/(2\pi f) = 40/377 = 0.106\ \text{H}$</li>
+<li>Phase angle: $\phi = \tan^{-1}(X_L/R) = 53.1^\circ$, with source voltage leading current</li>
+<p><strong>Check:</strong> $V_R = (2.4)(30) = 72\ \text{V}$ and $V_L = (2.4)(40) = 96\ \text{V}$. These sum to more than $120\ \text{V}$, but correctly combine as $\sqrt{72^2+96^2} = 120\ \text{V}$.</p>
+<p><strong>Extend it:</strong> At $120\ \text{Hz}$, $X_L$ doubles to $80\ \Omega$, and the current falls to $120/\sqrt{30^2+80^2} = 1.40\ \text{A}$. This frequency selectivity is why series inductors, called <em>chokes</em>, are used to suppress high-frequency noise while passing DC and low-frequency signals.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

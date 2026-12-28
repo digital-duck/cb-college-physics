@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power Station Efficiency | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="power-station-efficiency">Power Station Efficiency</h2>
+<p>A <strong>thermal power station</strong> is a heat engine. It takes in heat at rate $\dot Q_H$ from burning coal or from nuclear fission, delivers electrical power $P$, and rejects waste heat at rate $\dot Q_C$. In steady operation, energy conservation gives $\dot Q_H = P + \dot Q_C$, and the <strong>thermal efficiency</strong> is</p>
+$$\eta = \frac{P}{\dot Q_H} = 1 - \frac{\dot Q_C}{\dot Q_H}$$
+<p><strong>Carnot bound.</strong> No engine operating between reservoirs at absolute temperatures $T_H$ and $T_C$ can exceed $\eta_C = 1 - T_C/T_H$.</p>
+<p><em>Proof:</em> Over a cycle, the engine's entropy is unchanged, so the second law requires the reservoirs' total entropy not to decrease:</p>
+$$-\frac{Q_H}{T_H} + \frac{Q_C}{T_C} \ge 0 \quad\Rightarrow\quad \frac{Q_C}{Q_H} \ge \frac{T_C}{T_H}$$
+<p>Substituting into $\eta = 1 - Q_C/Q_H$ gives $\eta \le \eta_C$, with equality only for a reversible engine. $\blacksquare$</p>
+<h3 id="worked-example-a-coal-plant">Worked example: a coal plant</h3>
+<p>A plant produces $600\ \text{MW}$ at $\eta = 0.38$, with steam at $838\ \text{K}$ and cooling at $298\ \text{K}$.</p>
+<li><strong>Carnot limit:</strong> $\eta_C = 1 - 298/838 = 0.64$</li>
+<li><strong>Heat input:</strong> $\dot Q_H = 600/0.38 = 1579\ \text{MW}$</li>
+<li><strong>Waste heat:</strong> $\dot Q_C = 1579 - 600 = 979\ \text{MW}$</li>
+<li><strong>Fuel rate</strong> (coal releasing $27\ \text{MJ/kg}$): $\dot m = 1579/27 = 58\ \text{kg/s}$</li>
+<li><strong>$\text{CO}_2$ rate</strong> (coal that is 70% carbon, burned completely): $58.5 \times 0.70 \times \frac{44}{12} \approx 150\ \text{kg/s}$</li>
+<p>The gap between 38% and 64% reflects irreversibilities such as friction and heat transfer across finite temperature differences, as well as the fact that not all heat enters the steam at its peak temperature.</p>
+<h3 id="problem-solving-application-cooling-a-nuclear-plant">Problem-solving application: cooling a nuclear plant</h3>
+<p><strong>Problem:</strong> A $1000\ \text{MW}$ nuclear plant has $\eta = 0.33$. River water absorbs all its waste heat and may warm by at most $8\ \text{K}$. What flow rate is needed?</p>
+<p><strong>Strategy:</strong> Find the rejected heat, then apply $\dot Q_C = \dot m c \Delta T$.</p>
+$$\dot Q_C = P\left(\frac{1}{\eta} - 1\right) = 1000\left(\frac{1}{0.33} - 1\right) \approx 2030\ \text{MW}$$
+$$\dot m = \frac{\dot Q_C}{c\,\Delta T} = \frac{2.03\times10^9}{(4186)(8)} \approx 6.1\times10^4\ \text{kg/s}$$
+<p>That is about $61\ \text{m}^3$ of water every second. Nuclear plants typically run at lower steam temperatures than modern coal plants, so they reject more heat per unit of electricity. They emit no $\text{CO}_2$ from combustion, but they produce radioactive waste and can thermally stress aquatic life.</p>
+<p><strong>Try it:</strong> If the coal plant's efficiency rose from 38% to 45% at the same output, how much $\text{CO}_2$ would it avoid each second? (Answer: about $23\ \text{kg}$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

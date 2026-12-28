@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Impulse | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="impulse">Impulse</h2>
+<p><strong>定义</strong></p>
+<p><strong>冲量</strong> $\vec J$ 是系统所受的平均净外力与该力作用时间间隔的乘积，它等于系统动量的变化：</p>
+$$\vec J=\vec F_{\text{avg}}\,\Delta t=\Delta\vec p=\vec p_f-\vec p_i$$
+<p>冲量是矢量，方向与平均净外力相同，单位为 $\text{N·s}$（等价于 $\text{kg·m/s}$）。</p>
+<p><strong>冲量–动量定理</strong></p>
+<p>由牛顿第二定律的动量形式 $\vec F_{\text{net}}=\dfrac{d\vec p}{dt}$，两边从 $t_i$ 到 $t_f$ 积分，得</p>
+$$\vec J=\int_{t_i}^{t_f}\vec F_{\text{net}}\,dt=\vec p_f-\vec p_i$$
+<p>因此，即使力随时间剧烈变化，冲量仍等于 $F$–$t$ 图线下的<strong>有向面积</strong>（一维情形），而平均力定义为 $\vec F_{\text{avg}}=\vec J/\Delta t$。</p>
+<p><strong>例题</strong></p>
+<p>质量 $0.15\ \text{kg}$ 的棒球以 $40\ \text{m/s}$ 飞向击球手，被球棒沿反方向以 $50\ \text{m/s}$ 击出，接触时间为 $1.0\times10^{-3}\ \text{s}$。求平均净外力。</p>
+<p>取击出方向为正，则 $v_i=-40\ \text{m/s}$，$v_f=+50\ \text{m/s}$：</p>
+$$J=m(v_f-v_i)=0.15\times[50-(-40)]=13.5\ \text{N·s}$$
+$$F_{\text{avg}}=\frac{J}{\Delta t}=1.35\times10^{4}\ \text{N}$$
+<p>结果为正，表示力沿击出方向。注意速度反向时，速率应当“相加”；若误算为 $50-40$，结果会只有正确值的九分之一。</p>
+<p><strong>解题应用</strong></p>
+<p>质量 $2.0\ \text{kg}$ 的小车以 $3.0\ \text{m/s}$ 向右运动，随后受到向左的净外力。该力在 $0.20\ \text{s}$ 内从零线性增至 $100\ \text{N}$，再线性减至零。求末速度和平均力。</p>
+<p><strong>第一步：</strong> 取向右为正，由三角形面积求冲量：</p>
+$$J=-\tfrac12(0.20)(100)=-10\ \text{N·s}$$
+<p><strong>第二步：</strong> 应用定理 $J=m(v_f-v_i)$：</p>
+$$v_f=v_i+\frac{J}{m}=3.0+\frac{-10}{2.0}=-2.0\ \text{m/s}$$
+<p>即小车最终以 $2.0\ \text{m/s}$ 向左运动。</p>
+<p><strong>第三步：</strong> 平均力 $F_{\text{avg}}=J/\Delta t=-50\ \text{N}$，大小恰为峰值的一半（此结论源于三角形形状，并非普遍成立）。</p>
+<p><strong>延伸思考：</strong> 若动量变化相同，而作用时间延长到 $0.40\ \text{s}$，平均力的大小将减半至 $25\ \text{N}$。安全气囊和落地屈膝正是利用这一原理：延长作用时间，以减小平均冲击力。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

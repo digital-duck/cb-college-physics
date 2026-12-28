@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Microlensing | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="microlensing">Microlensing</h2>
+<p><strong>微引力透镜</strong>（microlensing）是指一个致密的小质量天体（透镜）从遥远恒星（光源）前方附近经过时，引力使星光偏折、汇聚，令光源暂时变亮。此时两个像的角间距通常只有毫角秒量级，普通望远镜无法分辨，只能测到总亮度的变化。</p>
+<p><strong>透镜方程。</strong> 设 $\beta$ 为光源与透镜的真实角距离，$\theta$ 为像的角位置，$D_L$、$D_S$、$D_{LS}$ 分别为观测者到透镜、观测者到光源、透镜到光源的距离。点质量透镜在弱场、小角度近似下满足</p>
+$$\beta=\theta-\frac{\theta_E^2}{\theta},\qquad \theta_E=\sqrt{\frac{4GM}{c^2}\frac{D_{LS}}{D_LD_S}}$$
+<p>$\theta_E$ 称为<strong>爱因斯坦角半径</strong>。</p>
+<p><strong>放大率。</strong> 令 $u=\beta/\theta_E$，解方程得两个像 $\theta_\pm=\frac{\theta_E}{2}\left(u\pm\sqrt{u^2+4}\right)$。引力透镜保持面亮度不变，因此每个像的放大率等于像与源的面积比 $\left|\dfrac{\theta\,d\theta}{\beta\,d\beta}\right|$。两者相加得</p>
+$$A(u)=\frac{u^2+2}{u\sqrt{u^2+4}}$$
+<p>若相对运动为匀速直线，则 $u(t)=\sqrt{u_0^2+\left(\dfrac{t-t_0}{t_E}\right)^2}$，其中 $u_0$ 是最小值，$t_0$ 是峰值时刻，$t_E=D_L\theta_E/v_\perp$。由此得到对称的光变曲线。</p>
+<h3 id="例题">例题</h3>
+<p>透镜质量 $M=0.3M_\odot$，$D_L=4$ kpc，$D_S=8$ kpc，横向相对速度 $v_\perp=200$ km/s。求 $\theta_E$ 和 $t_E$。</p>
+<p><strong>解：</strong> 这里 $D_{LS}=4$ kpc。代入公式得 $\theta_E\approx 2.68\times10^{-9}$ rad $\approx 0.55$ 毫角秒。透镜平面上的爱因斯坦半径为 $R_E=D_L\theta_E\approx 3.31\times10^{11}$ m（约 2.2 AU），所以</p>
+$$t_E=R_E/v_\perp\approx 1.65\times10^6\ \text{s}\approx 19\ \text{天}$$
+<h3 id="解题应用-从光变曲线反推几何">解题应用：从光变曲线反推几何</h3>
+<p><strong>问题：</strong> 上述事件的峰值放大率为 $A_{\max}=5$。求 $u_0$，以及放大率高于 $A(1)=3/\sqrt5\approx1.34$ 的持续时间。</p>
+<p><strong>第一步：</strong> 反解 $A(u)$：</p>
+$$u^2=2\left(\frac{A}{\sqrt{A^2-1}}-1\right)$$
+<p>代入 $A=5$，得 $u_0\approx0.203$（接近高放大率近似 $u_0\approx 1/A_{\max}=0.2$）。</p>
+<p><strong>第二步：</strong> $A>1.34$ 等价于 $u<1$，故</p>
+$$\Delta t=2t_E\sqrt{1-u_0^2}\approx 37\ \text{天}$$
+<p><strong>注意：</strong> 实际观测通常直接拟合出 $t_E$，但它同时依赖 $M$、距离和 $v_\perp$，单凭 $t_E$ 无法唯一确定透镜质量。要打破这种简并，还需视差或 $\theta_E$ 的独立测量。此外，若光变曲线上出现短暂的额外尖峰或凹陷，可能意味着透镜恒星带有行星，这正是微引力透镜搜寻系外行星的依据。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Series Resistance | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="series-resistance">Series Resistance</h2>
+<p>Resistors are <strong>in series</strong> when they are connected end to end along a single path, with no branches between them. They can then be replaced by one equivalent resistor:</p>
+$$R_s = R_1 + R_2 + \cdots + R_n = \sum_{i=1}^{n} R_i$$
+<p><strong>Why it works.</strong> Two physical laws you already know give this result. Conservation of charge requires that, in a steady circuit, charge cannot accumulate between resistors, so the same current $I$ passes through each one. Conservation of energy (Kirchhoff's voltage law) requires the individual voltage drops to add to the total voltage $V$ across the chain. Applying Ohm's law, $V_i = IR_i$:</p>
+$$V = V_1 + V_2 + \cdots + V_n = I(R_1 + R_2 + \cdots + R_n)$$
+<p>Since the equivalent resistor must satisfy $V = IR_s$, the formula follows. Notice that $R_s$ is always at least as large as the largest individual resistance.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $12\ \text{V}$ battery drives resistors of $2\ \Omega$, $3\ \Omega$, and $7\ \Omega$ in series. Find the current and each voltage drop.</p>
+<li><strong>Combine:</strong> $R_s = 2 + 3 + 7 = 12\ \Omega$</li>
+<li><strong>Find the current:</strong> $I = V/R_s = 12/12 = 1.0\ \text{A}$</li>
+<li><strong>Find each drop:</strong> $V_i = IR_i$ gives $2\ \text{V}$, $3\ \text{V}$, and $7\ \text{V}$</li>
+<li><strong>Check:</strong> $2 + 3 + 7 = 12\ \text{V}$ ✓</li>
+<p>Notice that the largest resistance takes the largest share of the battery's voltage.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A sensor with a resistance of $150\ \Omega$ runs from a $9.0\ \text{V}$ supply. Its current must not exceed $20\ \text{mA}$. You have one each of $100\ \Omega$, $220\ \Omega$, and $330\ \Omega$ resistors. Which choice of resistors, placed in series with the sensor, gives the largest safe current?</p>
+<p><strong>Strategy.</strong> Turn the current limit into a minimum total resistance:</p>
+$$R_{\min} = \frac{9.0\ \text{V}}{0.020\ \text{A}} = 450\ \Omega$$
+<p>The added resistors must therefore supply at least $450 - 150 = 300\ \Omega$. The smallest available total that meets this requirement is $100 + 220 = 320\ \Omega$, giving</p>
+$$R_s = 150 + 320 = 470\ \Omega, \qquad I = \frac{9.0}{470} \approx 19\ \text{mA}$$
+<p>The $330\ \Omega$ resistor alone is also safe, but it gives a slightly smaller current (about $18.8\ \text{mA}$). Using only the $220\ \Omega$ resistor allows about $24\ \text{mA}$, which exceeds the limit.</p>
+<p><strong>Your turn.</strong> A $24\ \text{V}$ supply must drive $0.50\ \text{A}$ through an $18\ \Omega$ resistor in series with an unknown resistor. Find the unknown resistance, then check that the two voltage drops add to $24\ \text{V}$. <em>(Answer: $30\ \Omega$; the drops are $9\ \text{V}$ and $15\ \text{V}$.)</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

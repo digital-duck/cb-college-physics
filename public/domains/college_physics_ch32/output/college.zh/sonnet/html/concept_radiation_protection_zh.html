@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radiation Protection | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radiation-protection">Radiation Protection</h2>
+<p><strong>定义</strong>：辐射防护是通过控制外照射，使人体所受剂量尽可能低（ALARA原则）的方法。三大手段是<strong>缩短时间</strong>、<strong>增大距离</strong>和<strong>设置屏蔽</strong>。</p>
+<p><strong>1. 时间</strong>：剂量率 $\dot D$ 恒定时，累积剂量与时间成正比：</p>
+$$D=\dot D\,t$$
+<p><strong>2. 距离</strong>：点源各向同性辐射，且忽略介质吸收时，能量均匀分布在面积 $4\pi r^2$ 的球面上，因此剂量率服从平方反比律：</p>
+$$\dot D(r)=\dot D_0\left(\frac{r_0}{r}\right)^2$$
+<p><strong>3. 屏蔽</strong>：窄束单能 $\gamma$ 射线穿过厚度 $dx$ 时，强度的减少量正比于强度本身，即 $dI=-\mu I\,dx$。积分得</p>
+$$I(x)=I_0e^{-\mu x}$$
+<p>其中 $\mu$ 为线衰减系数。使强度减半的厚度称为半值层：$x_{1/2}=\ln 2/\mu$。宽束情况下散射光子也会到达探测点，需乘以积累因子 $B\ge 1$。</p>
+<p>屏蔽材料取决于辐射类型：$\alpha$ 粒子用纸即可阻挡；$\beta$ 粒子宜用铝或塑料等低原子序数材料，以减少轫致辐射；$\gamma$ 射线用铅或厚混凝土；中子则先用富氢材料慢化，再用硼等吸收。</p>
+<pre class="mermaid">flowchart LR
+    S["辐射源"] --> B["屏蔽：指数衰减"]
+    B --> R["距离：平方反比"]
+    R --> T["时间：线性累积"]
+    T --> D["人体所受剂量"]</pre>
+<p><em>三种防护手段共同决定最终剂量。</em></p>
+<p><strong>例题</strong>：某 $\gamma$ 点源在 $1\ \text{m}$ 处的剂量率为 $80\ \mu\text{Sv/h}$。工作人员在 $2\ \text{m}$ 处操作 $30$ 分钟，中间隔有 $2$ 个半值层的铅板（忽略积累因子）。求所受剂量。</p>
+<li>距离：$80\times(1/2)^2=20\ \mu\text{Sv/h}$</li>
+<li>屏蔽：$20\times(1/2)^2=5\ \mu\text{Sv/h}$</li>
+<li>时间：$D=5\times0.5=2.5\ \mu\text{Sv}$</li>
+<p><strong>解题应用</strong>：同一辐射源下，需在 $1.5\ \text{m}$ 处工作 $2$ 小时，剂量上限为 $10\ \mu\text{Sv}$。铅的半值层取 $1.2\ \text{cm}$，至少需要多厚的铅板？</p>
+<p>无屏蔽时的剂量为</p>
+$$D_0=80\times\left(\frac{1}{1.5}\right)^2\times 2\approx 71.1\ \mu\text{Sv}$$
+<p>要求 $D_0\,2^{-x/x_{1/2}}\le 10$，解得</p>
+$$x\ge x_{1/2}\log_2\frac{D_0}{10}=1.2\times\log_2 7.11\approx 3.40\ \text{cm}$$
+<p>因此铅板至少厚约 $3.4\ \text{cm}$。实际设计中还应计入积累因子并留有安全裕度。</p>
+<p><strong>思考</strong>：若不加屏蔽，仅靠增大距离达到同一目标，需满足 $160/r^2\le 10$，即 $r\ge 4\ \text{m}$。现场空间是否允许、操作工具能否够到，决定了应如何组合三种手段。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

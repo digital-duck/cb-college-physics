@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relativistic Velocity Addition | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="relativistic-velocity-addition-相对论速度合成">Relativistic Velocity Addition（相对论速度合成）</h2>
+<p><strong>定义。</strong> 设参考系 $S'$ 相对 $S$ 以速度 $v$ 沿 $x$ 轴运动，物体在 $S'$ 中沿同一直线的速度为 $u'$，则它在 $S$ 中的速度为</p>
+$$u=\frac{u'+v}{1+\dfrac{u'v}{c^2}}$$
+<p><strong>推导。</strong> 由洛伦兹变换 $x=\gamma(x'+vt')$、$t=\gamma(t'+vx'/c^2)$，其中 $\gamma=1/\sqrt{1-v^2/c^2}$。两式取微分后相除，$\gamma$ 消去：</p>
+$$u=\frac{dx}{dt}=\frac{dx'+v\,dt'}{dt'+v\,dx'/c^2}=\frac{u'+v}{1+u'v/c^2}$$
+<p><strong>定理（光速上限）。</strong> 若 $|u'|<c$ 且 $|v|<c$，则 $|u|<c$。</p>
+<p><strong>证明。</strong> 令 $D=1+u'v/c^2>0$，直接通分可得</p>
+$$c-u=\frac{(c-u')(c-v)}{cD}>0,\qquad c+u=\frac{(c+u')(c+v)}{cD}>0$$
+<p>故 $-c<u<c$。∎</p>
+<p>另外，若 $u'=c$，代入得 $u=c$，即光速在所有惯性系中相同。当 $|u'v|\ll c^2$ 时，$u\approx u'+v$，回到伽利略速度叠加。</p>
+<p><strong>例题。</strong> 飞船相对地球以 $0.6c$ 飞行，并向前发射探测器，探测器相对飞船的速度为 $0.7c$。求它相对地球的速度。</p>
+<p>取 $v=0.6c$，$u'=0.7c$：</p>
+$$u=\frac{0.7c+0.6c}{1+(0.7)(0.6)}=\frac{1.3c}{1.42}\approx 0.915c$$
+<p>经典叠加会给出 $1.3c$，违反光速上限。</p>
+<p><strong>解题应用。</strong> 飞船甲、乙相对地球分别以 $0.8c$ 向东、$0.6c$ 向西飞行。甲测得乙的速度是多少？</p>
+<li><strong>选参考系：</strong> 地球为 $S$，甲为 $S'$，向东为正，故 $v=+0.8c$。</li>
+<li><strong>辨认已知量：</strong> 乙相对地球的速度是 $u=-0.6c$，待求的是 $u'$。</li>
+<li><strong>反解公式</strong>（等价于把 $v$ 换成 $-v$）：</li>
+$$u'=\frac{u-v}{1-uv/c^2}=\frac{-0.6c-0.8c}{1+0.48}\approx -0.946c$$
+<li><strong>检验：</strong> 负号表示乙向西运动；速率小于 $c$，结果合理。</li>
+<p><strong>易错提醒：</strong> 先写清每个速度“是谁相对于谁”，再代入符号。本公式只适用于共线运动；垂直于 $v$ 的速度分量须用另一变换式 $u_y=u'_y/[\gamma(1+u'_xv/c^2)]$。</p>
+<p><strong>练习：</strong> 水的折射率为 $n$，水以速度 $v\ll c$ 顺着光的传播方向流动。试证明实验室中的光速 $u\approx \dfrac{c}{n}+v\left(1-\dfrac{1}{n^2}\right)$。（提示：令 $u'=c/n$，并对分母作一阶展开。这正是斐索实验的结果。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

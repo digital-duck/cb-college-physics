@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classical Relativity | College Physics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="classical-relativity">Classical Relativity</h2>
+<p><strong>经典相对性</strong>研究相对运动的观察者如何描述同一现象，适用于速度远小于光速 $c$ 的情形（约 $3000\ \text{km/s}$，即 $0.01c$ 以下）。</p>
+<p>设参考系 $S'$ 相对 $S$ 以恒定速度 $\vec u$ 运动，$t=0$ 时两原点重合。经典物理假定时间是绝对的（$t'=t$），于是得到<strong>伽利略变换</strong>：</p>
+$$\vec r\,'=\vec r-\vec u t$$
+<p>对时间求导一次、两次：</p>
+$$\vec v\,'=\vec v-\vec u,\qquad \vec a\,'=\vec a$$
+<p>因此，不同观察者测得的速度可以不同，但加速度相同。经典力学中质量与力也不随参考系改变，所以 $\vec F=m\vec a$ 在所有惯性系中形式一致，这就是<strong>伽利略相对性原理</strong>。</p>
+<p>解题时常用下标记法：</p>
+$$\vec v_{AC}=\vec v_{AB}+\vec v_{BC}$$
+<p>其中 $\vec v_{AB}$ 表示 A 相对 B 的速度，且 $\vec v_{AB}=-\vec v_{BA}$。</p>
+<h3 id="例题-渡河">例题：渡河</h3>
+<p>河宽 $120\ \text{m}$，水流速度 $3.0\ \text{m/s}$（向东），船相对水的速率为 $5.0\ \text{m/s}$。要到达正对岸，船头应指向何方？需时多久？</p>
+<p><strong>解：</strong> $\vec v_{船岸}=\vec v_{船水}+\vec v_{水岸}$。要使合速度指向正北，东西分量必须抵消：</p>
+$$5.0\sin\theta=3.0\ \Rightarrow\ \theta\approx 37^\circ（北偏西）$$
+<p>向北的速度为 $5.0\cos\theta=4.0\ \text{m/s}$，故 $t=120/4.0=30\ \text{s}$。</p>
+<h3 id="解题应用-换一个参考系">解题应用：换一个参考系</h3>
+<p><strong>问题：</strong> 若目标改为最快过河呢？若船出发时有一顶帽子落水，船继续行驶 $10\ \text{min}$ 后掉头，相对水的速率不变，多久能追回帽子？</p>
+<p><strong>分析：</strong> 过河时间只取决于垂直河岸的速度分量，所以船头应指向正北：$t=120/5.0=24\ \text{s}$，但会向下游漂移 $3.0\times24=72\ \text{m}$。</p>
+<p>追帽子时，选<strong>水</strong>作参考系最简单：帽子静止，船以相同速率离开再返回，因此返程同样需要 $10\ \text{min}$，与水速无关。</p>
+<p><strong>解题步骤：</strong></p>
+<li>明确研究对象和各参考系；</li>
+<li>选择使运动最简单的参考系；</li>
+<li>按下标写出矢量关系，再分解求解；</li>
+<li>检查速度是否远小于 $c$。</li>
+<p><strong>适用边界：</strong> 若飞船以 $0.6c$ 飞行，并向前发射相对飞船 $0.6c$ 的探测器，经典叠加给出 $1.2c$，这是错误的。此时必须使用狭义相对论。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch3: Two-Dimensional Kinematics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

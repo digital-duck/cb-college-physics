@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tagging | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="tagging">Tagging</h2>
+<p><strong>Tagging</strong> (also called <em>radiolabeling</em>) is the process of attaching a radioactive nuclide to a chemical compound so that the compound can be tracked inside the body. The result, a <strong>radiopharmaceutical</strong>, has two parts with separate jobs. The compound determines <em>where</em> the material goes, and the nuclide emits radiation that reveals <em>where it is</em>. For example, technetium-99m ($^{99m}\text{Tc}$) tagged to a phosphonate collects in bone, while fluorine-18 built into a glucose analog (FDG) collects in tissues that take up a lot of glucose.</p>
+<p>A tagged compound loses activity in the body in two independent ways: radioactive decay (physical half-life $T_p$) and biological clearance (biological half-life $T_b$). If both are exponential, their decay constants add:</p>
+$$\lambda_{\text{eff}} = \lambda_p + \lambda_b$$
+<p>Since $\lambda = \ln 2 / T$, this gives the <strong>effective half-life</strong> $T_{\text{eff}}$:</p>
+$$\frac{1}{T_{\text{eff}}} = \frac{1}{T_p} + \frac{1}{T_b}, \qquad A(t) = A_0\left(\tfrac{1}{2}\right)^{t/T_{\text{eff}}}$$
+<p>Here $A$ is the activity remaining in the body and $A_0$ is the initial activity.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A patient receives $600\ \text{MBq}$ of a $^{99m}\text{Tc}$-tagged compound, with $T_p = 6.0\ \text{h}$ and $T_b = 3.0\ \text{h}$. How much activity remains after $4.0\ \text{h}$?</p>
+$$\frac{1}{T_{\text{eff}}} = \frac{1}{6.0} + \frac{1}{3.0} = \frac{1}{2.0\ \text{h}}$$
+<p>So $T_{\text{eff}} = 2.0\ \text{h}$, and $4.0\ \text{h}$ is two effective half-lives:</p>
+$$A = 600\left(\tfrac{1}{2}\right)^{2} = 150\ \text{MBq}$$
+<p>Note that $T_{\text{eff}}$ is always shorter than both $T_p$ and $T_b$, which is a useful check on your arithmetic.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>A technologist tags a compound at 8:00 for an 11:00 injection that requires $400\ \text{MBq}$ of tagged material. The tagging efficiency is $95\%$, meaning $95\%$ of the nuclide actually binds to the compound, and the rest is removed immediately. How much $^{99m}\text{Tc}$ activity is needed at 8:00?</p>
+<p><strong>Plan.</strong> Before injection there is no biological clearance, so only $T_p$ applies. Work backward through decay, then correct for efficiency.</p>
+<li>The tagged activity needed at 8:00 is $400 \times 2^{3.0/6.0} \approx 566\ \text{MBq}$.</li>
+<li>The starting nuclide activity is $566 / 0.95 \approx 595\ \text{MBq}$.</li>
+<p><strong>Design insight.</strong> A useful nuclide must live long enough for preparation, delivery, and imaging, yet not so long that the patient receives unnecessary radiation dose. The tag must also stay attached. If it detaches, the detector follows the free nuclide instead of the compound, and the image can mislead the physician.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

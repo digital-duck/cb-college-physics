@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Resonance Imaging | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-resonance-imaging">Magnetic Resonance Imaging</h2>
+<p><strong>Magnetic resonance imaging (MRI)</strong> maps the body by detecting radio signals from hydrogen nuclei, mostly in water and fat. A strong field $B_0$ produces a slight excess of proton spins aligned with it, giving a net magnetization. A radio-frequency pulse tips this magnetization, which then precesses and induces a voltage in a receiver coil. The precession (and resonance) frequency is given by the <strong>Larmor equation</strong>:</p>
+$$f = \bar\gamma B, \qquad \bar\gamma = \frac{\gamma}{2\pi} \approx 42.58\ \text{MHz/T for } {}^1\text{H}$$
+<p><strong>Position</strong> is encoded by adding a gradient field. With gradient $G$ along $x$,</p>
+$$f(x) = \bar\gamma\,(B_0 + Gx),$$
+<p>so each location has its own frequency, and a Fourier transform of the signal separates them. Full images combine slice selection, frequency encoding, and phase encoding.</p>
+<p><strong>Tissue contrast</strong> arises largely from relaxation: $T_1$ governs recovery of magnetization along $B_0$, and $T_2$ governs decay of the transverse signal. For a basic spin-echo sequence with repetition time $TR$, echo time $TE \ll TR$, and proton density $\rho$,</p>
+$$S \propto \rho\left(1-e^{-TR/T_1}\right)e^{-TE/T_2}.$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A scanner has $B_0 = 1.5$ T and $G = 10$ mT/m. Find the center frequency and the frequency shift at $x = 5$ cm.</p>
+$$f_0 = (42.58)(1.5) = 63.87\ \text{MHz}$$
+$$\Delta f = \bar\gamma Gx = (42.58\times10^6)(0.010)(0.05) \approx 21.3\ \text{kHz}$$
+<p>A signal detected 21.3 kHz above $f_0$ therefore came from the plane $x = +5$ cm.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Slice selection.</strong> You need a 5 mm slice using $G_z = 20$ mT/m. A pulse excites only protons whose frequencies fall within its bandwidth, so</p>
+$$\Delta f = \bar\gamma G_z\,\Delta z = (42.58\times10^6)(0.020)(0.005) \approx 4.26\ \text{kHz}.$$
+<p>For a thinner slice, narrow the bandwidth (requiring a longer pulse) or strengthen the gradient.</p>
+<p><strong>Choosing contrast.</strong> At 1.5 T, take $T_1 \approx 800$ ms for white matter and $4000$ ms for cerebrospinal fluid (CSF). With $TR = 500$ ms, the recovery factors are</p>
+$$\text{White matter: } 1-e^{-0.625} \approx 0.46, \qquad \text{CSF: } 1-e^{-0.125} \approx 0.12.$$
+<p>Ignoring differences in $\rho$ and $T_2$, white matter appears about four times brighter than CSF. This is <strong>$T_1$ weighting</strong>: short $TR$ and short $TE$. To make CSF bright instead, use a long $TR$ and long $TE$, which emphasizes its long $T_2$ (<strong>$T_2$ weighting</strong>).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

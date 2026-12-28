@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electroweak Epoch | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electroweak-epoch">Electroweak Epoch</h2>
+<p><strong>Definition.</strong> The electroweak epoch is the interval in the early universe when temperatures satisfied $k_BT \gtrsim 100\ \text{GeV}$ and the electromagnetic and weak interactions were described by a single unbroken gauge symmetry, $SU(2)_L \times U(1)_Y$. Its four gauge bosons $(W^1, W^2, W^3, B)$ had no Higgs-generated mass. It ended at about $t \sim 10^{-11}$ s, when the Higgs field acquired a nonzero value. This mixed the original fields into the massive $W^\pm$ and $Z^0$ and the massless photon:</p>
+$$\gamma = B\cos\theta_W + W^3\sin\theta_W,\qquad Z^0 = -B\sin\theta_W + W^3\cos\theta_W$$
+<p>Here $\sin^2\theta_W \approx 0.23$. In the Standard Model this transition is a smooth crossover rather than a sharp phase transition. The epoch's start is model-dependent, often placed after inflation and reheating.</p>
+<p>During radiation domination, expansion links time to temperature:</p>
+$$H = 1.66\sqrt{g_*}\,\frac{(k_BT)^2}{\hbar M_{Pl}c^2},\qquad t = \frac{1}{2H}$$
+<p>where $g_*$ counts effective relativistic degrees of freedom and $M_{Pl}c^2 = 1.22\times10^{19}$ GeV.</p>
+<p><strong>Worked example.</strong> <em>When did the universe cool to $k_BT = 160$ GeV, the crossover temperature?</em></p>
+<p>Take $g_* = 106.75$ (all Standard Model particles) and $\hbar = 6.58\times10^{-25}$ GeV·s.</p>
+<li>$\sqrt{g_*} = 10.33$</li>
+<li>$H = \dfrac{1.66(10.33)(160)^2}{(6.58\times10^{-25})(1.22\times10^{19})} \approx 5.5\times10^{10}\ \text{s}^{-1}$</li>
+<li>$t = 1/(2H) \approx 9\times10^{-12}$ s</li>
+<p><strong>Problem-solving application.</strong> <em>Why does the weak force look weak today but not during this epoch?</em></p>
+<p>For momentum transfer $q$ (in energy units), exchanging a boson of mass $M$ gives an amplitude proportional to $g^2/(q^2 + M^2c^4)$, where $q^2$ denotes the squared magnitude of spacelike transfer. Compare this with massless exchange, using the same coupling:</p>
+$$R = \frac{q^2}{q^2 + M_W^2c^4},\qquad M_Wc^2 = 80.4\ \text{GeV}$$
+<li>At $q = 1$ GeV: $R \approx 1/6465 \approx 1.5\times10^{-4}$. The mass term dominates, so weak processes are strongly suppressed.</li>
+<li>At $q = 500$ GeV: $R = 250000/256464 \approx 0.97$. The mass barely matters.</li>
+<p>This collider-style comparison shows that high momentum transfer removes most of the suppression. In the electroweak epoch the effect went further: the Higgs-generated mass itself vanished, although interactions with the hot plasma gave the bosons temperature-dependent effective masses.</p>
+<p><strong>Try it:</strong> Repeat the time calculation for $k_BT = 1$ TeV. Because $t \propto T^{-2}$ at fixed $g_*$, you should find $t \approx 2.3\times10^{-13}$ s.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beat Frequency | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="beat-frequency">Beat Frequency</h2>
+<p><strong>拍频</strong>（beat frequency）是两列频率相近的波叠加时，合成波强弱起伏的频率：</p>
+$$f_{\text{拍}}=|f_1-f_2|$$
+<p><strong>为什么是这个结果？</strong> 设某点处两列波振幅相同，分别为 $y_1=A\cos 2\pi f_1t$ 和 $y_2=A\cos 2\pi f_2t$。由叠加原理与和差化积公式得</p>
+$$y=y_1+y_2=\underbrace{2A\cos\!\big[\pi(f_1-f_2)t\big]}_{\text{缓变包络}}\;\cos\!\Big[2\pi\,\tfrac{f_1+f_2}{2}\,t\Big]$$
+<p>当 $f_1\approx f_2$ 时，人耳听到的是频率为平均值 $\frac{f_1+f_2}{2}$ 的音调，其响度随包络起伏。注意，包络中余弦因子的频率是 $\frac{|f_1-f_2|}{2}$，但响度取决于振幅的<strong>平方</strong>：</p>
+$$I\propto 4A^2\cos^2\!\big[\pi(f_1-f_2)t\big]=2A^2\big[1+\cos 2\pi(f_1-f_2)t\big]$$
+<p>所以每秒听到的强弱变化次数是 $|f_1-f_2|$，不需要再除以 2。</p>
+<h3 id="例题">例题</h3>
+<p>频率为 $256\ \text{Hz}$ 和 $260\ \text{Hz}$ 的两个音叉同时发声，求拍频、拍周期和听到的音调。</p>
+<p><strong>解：</strong> 拍频 $f_{\text{拍}}=|256-260|=4\ \text{Hz}$；拍周期 $T=1/f_{\text{拍}}=0.25\ \text{s}$；音调频率为 $(256+260)/2=258\ \text{Hz}$。</p>
+<h3 id="解题应用-调音">解题应用：调音</h3>
+<p><strong>问题：</strong> 一根琴弦与 $440\ \text{Hz}$ 音叉同时发声，拍频为 $3\ \text{Hz}$。稍微拧紧琴弦后，拍频增大到 $5\ \text{Hz}$。求琴弦原来的频率，并说明应如何调准。</p>
+<p><strong>分析：</strong> 绝对值意味着有两个可能解：$f=437\ \text{Hz}$ 或 $443\ \text{Hz}$。仅凭一次拍频无法判断，需要借助第二个条件。弦振动频率满足 $f\propto\sqrt{F_T}$（$F_T$ 为张力），因此拧紧会使频率升高。</p>
+<li>若原频率为 $437\ \text{Hz}$，小幅升高后会更接近 $440\ \text{Hz}$，拍频应减小，与题意矛盾。</li>
+<li>若原频率为 $443\ \text{Hz}$，升高到 $445\ \text{Hz}$，拍频增至 $5\ \text{Hz}$，符合题意。</li>
+<p><strong>结论：</strong> 原频率为 $443\ \text{Hz}$，应<strong>放松</strong>琴弦，直到拍音消失。</p>
+<p><strong>进一步计算：</strong> 要从 $443\ \text{Hz}$ 调到 $440\ \text{Hz}$，张力应变为原来的 $(440/443)^2\approx 0.986$，即减小约 $1.4\%$。</p>
+<p><strong>解题要点：</strong> 先写出 $f=f_{\text{参考}}\pm f_{\text{拍}}$，再根据频率改变后拍频的增减来确定正负号。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

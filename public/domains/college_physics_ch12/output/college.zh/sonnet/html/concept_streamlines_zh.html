@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streamlines | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="streamlines">Streamlines</h2>
+<p><strong>定义。</strong> <strong>流线</strong>（streamline）是某一瞬时在流场中画出的曲线，曲线上每一点的切线方向都与该点的流速 $\mathbf{v}=(u,v,w)$ 一致。由于线元 $d\mathbf{r}$ 与 $\mathbf{v}$ 平行，即 $d\mathbf{r}\times\mathbf{v}=\mathbf{0}$，在各速度分量不为零处有</p>
+$$\frac{dx}{u}=\frac{dy}{v}=\frac{dz}{w}$$
+<p>流体微团实际走过的轨迹称为<strong>迹线</strong>（pathline）。在<strong>定常流</strong>（流速场不随时间变化）中，流线与迹线重合，因此流线常被描述为"流体微团的路径"。层流中的流线和迹线光滑、有序；湍流中速度随时间剧烈脉动，微团轨迹错综缠结，瞬时流线图样也不断改变。</p>
+<p>由于一点的流速只能有一个方向，<strong>流线不会相交</strong>；例外主要是速度为零的驻点等奇异点。</p>
+<p><strong>例题。</strong> 二维定常流场为 $u=kx,\ v=-ky$，其中 $k=1\ \mathrm{s^{-1}}$。求过点 $(2,3)$（单位：m）的流线及该点流速。</p>
+<p>由流线方程得</p>
+$$\frac{dx}{x}=-\frac{dy}{y}\;\Rightarrow\;\ln|x|=-\ln|y|+C_0\;\Rightarrow\;xy=C$$
+<p>代入 $(2,3)$ 得 $xy=6$，取第一象限的一支。该点流速为 $(2,-3)\ \mathrm{m/s}$，大小为 $\sqrt{13}\approx 3.6\ \mathrm{m/s}$。流体自上方流来，逐渐转向右侧。原点是驻点。</p>
+<p><strong>解题应用：非定常流。</strong> 设 $u=1,\ v=2t$（SI 单位）。求 $t=1$ 时过原点的流线，以及 $t=0$ 时从原点出发的微团的迹线。</p>
+<li><strong>流线</strong>：时间"冻结"在 $t=1$，故 $dy/dx=v/u=2$，得 $y=2x$。</li>
+<li><strong>迹线</strong>：时间持续变化，解 $dx/dt=1,\ dy/dt=2t$，得 $x=t,\ y=t^2$，即 $y=x^2$。</li>
+<p>两者明显不同。检验：$t=1$ 时微团位于 $(1,1)$，迹线在此处的斜率为 $2x=2$，恰好等于该瞬时的流场方向；但过该点的瞬时流线是 $y=2x-1$，而不是过原点的 $y=2x$。</p>
+<p><strong>解题要点：</strong> 先判断流场是否定常。求流线时把 $t$ 当作常数；求迹线时把 $t$ 当作变量积分。</p>
+<p><strong>延伸：流线疏密与快慢。</strong> 由许多流线围成的管状区域称为<strong>流管</strong>，流体不会穿过管壁。对不可压缩流体的定常流动，有 $A_1v_1=A_2v_2$（$v$ 为截面平均流速）。例如圆管直径减半，截面积变为 $1/4$，流速便增至 $4$ 倍，图上表现为流线变密。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

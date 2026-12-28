@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specular Reflection | College Physics Ch25</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="specular-reflection-镜面反射">Specular Reflection（镜面反射）</h2>
+<p><strong>定义</strong>：当界面的起伏远小于入射光波长时，平行入射光经反射后仍保持平行，沿唯一确定的方向射出，称为镜面反射。常用的瑞利判据为：表面高度起伏 $h$ 满足</p>
+$$h < \frac{\lambda}{8\cos\theta_i}$$
+<p>时，表面可视为光滑。</p>
+<p><strong>反射定律</strong>：入射光线、法线与反射光线共面，且</p>
+$$\theta_r = \theta_i$$
+<p>两角均从<strong>法线</strong>量起。</p>
+<p><strong>证明（费马原理）</strong>：设镜面为 $x$ 轴，光从 $A(0,a)$ 经镜面上的点 $P(x,0)$ 到达 $B(d,b)$，其中 $a,b>0$。均匀介质中，光程时间正比于路径长度</p>
+$$L(x)=\sqrt{x^2+a^2}+\sqrt{(d-x)^2+b^2}$$
+<p>令导数为零：</p>
+$$L'(x)=\frac{x}{\sqrt{x^2+a^2}}-\frac{d-x}{\sqrt{(d-x)^2+b^2}}=0$$
+<p>即 $\sin\theta_i=\sin\theta_r$，故 $\theta_i=\theta_r$。由于 $L''(x)>0$，该点确为最小值。$\blacksquare$</p>
+<p><strong>向量形式</strong>：设 $\hat{n}$ 为单位法向量，$\vec{d}$ 为入射方向，则反射方向为</p>
+$$\vec{r}=\vec{d}-2(\vec{d}\cdot\hat{n})\hat{n}$$
+<p>即法向分量反号，切向分量不变。</p>
+<pre class="mermaid">flowchart LR
+    A["入射光线"] -->|"入射角 θi"| P["光滑表面上的入射点"]
+    P -->|"反射角 θr = θi"| B["反射光线"]
+    N["法线（垂直于表面）"] -.-> P</pre>
+<p><em>镜面反射中，入射角与反射角相对法线相等。</em></p>
+<h3 id="例题">例题</h3>
+<p>光源位于 $A(0,2)$，接收器位于 $B(6,1)$（单位：m），平面镜沿 $x$ 轴放置。反射点在哪里？</p>
+<p><strong>解</strong>：作 $B$ 关于镜面的像 $B'(6,-1)$。最短路径对应直线 $AB'$：</p>
+$$y=2-\tfrac{1}{2}x$$
+<p>令 $y=0$，得 $x=4$。检验：$\tan\theta_i=4/2=2$，$\tan\theta_r=(6-4)/1=2$，两角相等。总路径长为 $|AB'|=\sqrt{6^2+3^2}\approx 6.71$ m。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：两面平面镜互相垂直。证明：在垂直于两镜交线的平面内，光线依次经两镜各反射一次后，出射方向与入射方向恰好相反。</p>
+<p><strong>思路</strong>：取两镜法向量为 $\hat{x}$、$\hat{y}$，入射方向 $\vec{d}=(d_x,d_y)$。第一次反射得 $(-d_x,d_y)$，第二次得 $(-d_x,-d_y)=-\vec{d}$。结论与入射角无关，这正是角反射器的原理（三维情形需三面互相垂直的镜子）。</p>
+<p><strong>练习</strong>：可见光 $\lambda=550$ nm 垂直入射时，表面起伏须小于多少才算光滑？（答案：约 $69$ nm。）对波长 $3$ cm 的雷达波呢？（约 $3.8$ mm。）由此可见，“光滑”是相对于波长而言的。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch25: Geometric Optics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

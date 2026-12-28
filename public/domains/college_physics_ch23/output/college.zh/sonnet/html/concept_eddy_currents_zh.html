@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Eddy Currents | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="eddy-currents">Eddy Currents</h2>
+<p><strong>定义。</strong> 当穿过块状导体的磁通量发生变化时（磁场随时间改变，或导体在非均匀磁场中运动），导体内部会感应出闭合的环形电流，称为<strong>涡流</strong>。其根源是法拉第定律：</p>
+$$\oint_C \mathbf{E}\cdot d\boldsymbol{\ell}=-\frac{d}{dt}\int_S \mathbf{B}\cdot d\mathbf{A}$$
+<p>上式针对静止回路。导体中的电流密度为 $\mathbf{J}=\sigma\mathbf{E}$（运动导体中为 $\mathbf{J}=\sigma(\mathbf{E}+\mathbf{v}\times\mathbf{B})$）。由楞次定律，涡流产生的磁场总是阻碍引起它的磁通量变化，同时以焦耳热形式耗散能量。</p>
+<p><strong>例题。</strong> 半径 $a$、厚度 $h$、电导率 $\sigma$ 的薄圆盘，处于垂直盘面的均匀磁场 $B=B_0\sin\omega t$ 中。求平均发热功率（忽略涡流自身的磁场）。</p>
+<p>由对称性，电场沿同心圆方向。对半径 $r$ 的回路应用法拉第定律：</p>
+$$E\cdot 2\pi r=\pi r^2\left|\frac{dB}{dt}\right|\;\Rightarrow\;E=\frac r2\left|\frac{dB}{dt}\right|$$
+<p>单位体积功率为 $\sigma E^2$，对圆环积分：</p>
+$$P=\int_0^a \sigma E^2\,(2\pi r h)\,dr=\frac{\pi\sigma h a^4}{8}\left(\frac{dB}{dt}\right)^2$$
+<p>因为 $\langle\cos^2\omega t\rangle=\tfrac12$，所以</p>
+$$\langle P\rangle=\frac{\pi\sigma h a^4\omega^2B_0^2}{16}$$
+<p>代入铜盘数据：$\sigma=5.96\times10^7\ \text{S/m}$，$a=2\ \text{cm}$，$h=1\ \text{mm}$，$B_0=0.1\ \text{T}$，频率 $50\ \text{Hz}$，得 $\langle P\rangle\approx 1.85\ \text{W}$。</p>
+<p><strong>解题应用：如何降低损耗？</strong> 变压器铁芯不希望发热。注意 $P\propto a^4$：回路越大，磁通量越大，损耗增长极快。</p>
+<p>设想把截面积 $\pi a^2$ 的导体换成 $N$ 根彼此绝缘、轴线平行于磁场的细圆柱，总截面积不变，则每根半径为 $a/\sqrt N$。总功率满足</p>
+$$P_N\propto N\left(\frac{a}{\sqrt N}\right)^4=\frac{a^4}{N}$$
+<p>即 $P_N=P/N$。取 $N=100$，损耗降为原来的 $1\%$。这就是铁芯采用<strong>叠片</strong>或细丝结构的原理。关键在于绝缘缝必须<strong>切断涡流路径</strong>，因此切面应平行于磁场；若只把圆盘沿厚度方向分层，每层回路半径不变，总损耗并不减少。</p>
+<p>反过来，电磁炉利用涡流加热锅底，电磁制动则利用涡流阻力使运动物体减速。解这类问题可按三步进行：找出变化的磁通量，用楞次定律判断电流方向，再用能量守恒或积分求功率与力。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

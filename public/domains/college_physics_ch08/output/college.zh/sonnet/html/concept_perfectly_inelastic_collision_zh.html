@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Perfectly Inelastic Collision | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="perfectly-inelastic-collision">Perfectly Inelastic Collision</h2>
+<p><strong>定义</strong></p>
+<p>完全非弹性碰撞（perfectly inelastic collision）是指碰撞后两个物体<strong>粘在一起</strong>、以同一速度运动的碰撞。若系统所受合外力的冲量可忽略，则动量守恒：</p>
+$$m_1\vec v_1+m_2\vec v_2=(m_1+m_2)\vec v_f \quad\Rightarrow\quad \vec v_f=\frac{m_1\vec v_1+m_2\vec v_2}{m_1+m_2}=\vec v_{cm}$$
+<p>末速度就是质心速度。动能一般不守恒。</p>
+<p><strong>为什么动能损失最大</strong></p>
+<p>由柯尼希定理，系统总动能可分解为</p>
+$$K=\tfrac12 M v_{cm}^2+\tfrac12\mu v_{rel}^2,\qquad M=m_1+m_2,\ \ \mu=\frac{m_1m_2}{m_1+m_2}$$
+<p>其中 $v_{rel}=|\vec v_1-\vec v_2|$。动量守恒使 $v_{cm}$ 不变，因此第一项无法改变；只有第二项（内动能）可以损失。粘在一起意味着 $v_{rel}=0$，内动能全部耗散，故损失达到最大值：</p>
+$$|\Delta K|=\tfrac12\mu v_{rel}^2$$
+<p>这部分能量转化为热、声和形变能，总能量仍然守恒。</p>
+<p><strong>例题</strong></p>
+<p>质量 $2.0\ \text{kg}$ 的滑块以 $6.0\ \text{m/s}$ 向右运动，与静止的 $4.0\ \text{kg}$ 滑块碰撞后粘在一起。求末速度和动能损失。</p>
+$$v_f=\frac{2.0\times6.0+0}{6.0}=2.0\ \text{m/s（向右）}$$
+$$K_i=\tfrac12(2.0)(6.0)^2=36\ \text{J},\quad K_f=\tfrac12(6.0)(2.0)^2=12\ \text{J}$$
+<p>损失 $24\ \text{J}$。验算：$\mu=\tfrac{4}{3}\ \text{kg}$，$\tfrac12\mu v_{rel}^2=\tfrac12\cdot\tfrac43\cdot36=24\ \text{J}$。</p>
+<p><strong>解题应用：冲击摆</strong></p>
+<p>质量 $m=0.010\ \text{kg}$ 的子弹水平射入质量 $M_b=1.99\ \text{kg}$ 的悬挂木块并留在其中，木块摆起的最大高度为 $h=0.050\ \text{m}$。求子弹初速 $v_0$（取 $g=9.8\ \text{m/s}^2$，忽略空气阻力）。</p>
+<p>关键是<strong>分两个阶段</strong>处理：</p>
+<li><strong>碰撞瞬间</strong>（动量守恒，动能不守恒）：$mv_0=(m+M_b)V$</li>
+<li><strong>摆升过程</strong>（机械能守恒）：$\tfrac12(m+M_b)V^2=(m+M_b)gh$</li>
+<p>由第 2 步得 $V=\sqrt{2gh}\approx0.990\ \text{m/s}$，代入第 1 步：</p>
+$$v_0=\frac{m+M_b}{m}\sqrt{2gh}=200\times0.990\approx198\ \text{m/s}$$
+<p><strong>常见错误</strong>：直接写 $\tfrac12mv_0^2=(m+M_b)gh$。这忽略了碰撞中的能量耗散，会得到约 $14\ \text{m/s}$ 的错误结果。实际上，本题中动能保留的比例仅为 $\dfrac{m}{m+M_b}=0.5\%$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

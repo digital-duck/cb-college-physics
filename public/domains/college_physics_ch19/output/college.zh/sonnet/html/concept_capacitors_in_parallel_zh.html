@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacitors In Parallel | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="capacitors-in-parallel">Capacitors In Parallel</h2>
+<h3 id="定义">定义</h3>
+<p>若若干电容器的两端分别接在同一对节点上，则称它们<strong>并联</strong>。理想导线上各点电势相等，因此每个电容器承受相同的电压：</p>
+$$V_1=V_2=\cdots=V_n=V$$
+<p><strong>定理</strong>：$n$ 个并联电容器的等效电容为</p>
+$$C_{\text{总}}=\sum_{i=1}^{n}C_i$$
+<p><strong>证明</strong>：由电容定义，第 $i$ 个电容器储存的电荷量为 $Q_i=C_iV$。根据电荷守恒，电源输送的总电荷量等于各电容器电荷量之和：</p>
+$$Q=\sum_i Q_i=\left(\sum_i C_i\right)V$$
+<p>再由 $C_{\text{总}}=Q/V$ 即得结论。$\blacksquare$</p>
+<p>直观上，并联相当于增大了极板的总面积，所以相同电压下能储存更多电荷。</p>
+<h3 id="例题">例题</h3>
+<p>$2\,\mu\text{F}$、$3\,\mu\text{F}$ 和 $5\,\mu\text{F}$ 的电容器并联在 $12\,\text{V}$ 电源上，求等效电容、各电容器的电荷量和总储能。</p>
+<li>等效电容：$C_{\text{总}}=2+3+5=10\,\mu\text{F}$</li>
+<li>电荷量：$Q_i=C_iV$，依次为 $24$、$36$、$60\,\mu\text{C}$，总计 $120\,\mu\text{C}$</li>
+<li>总储能：$U=\tfrac12 C_{\text{总}}V^2=\tfrac12(10\,\mu\text{F})(12\,\text{V})^2=720\,\mu\text{J}$</li>
+<p>注意：电压相同时，电荷量与电容成正比。</p>
+<h3 id="解题应用-电荷重新分配">解题应用：电荷重新分配</h3>
+<p><strong>问题</strong>：$C_1=4\,\mu\text{F}$ 充电至 $30\,\text{V}$ 后断开电源，再与未充电的 $C_2=2\,\mu\text{F}$ 并联（正极接正极）。求最终电压和能量变化。</p>
+<p><strong>思路</strong>：此时没有电源，不能假设电压仍为 $30\,\text{V}$。应从守恒量入手：相连极板构成孤立导体，总电荷不变。</p>
+$$Q=C_1V_0=120\,\mu\text{C},\qquad V_f=\frac{Q}{C_1+C_2}=20\,\text{V}$$
+<p>连接前后的储能分别为</p>
+$$U_i=\tfrac12(4)(30)^2=1800\,\mu\text{J},\qquad U_f=\tfrac12(6)(20)^2=1200\,\mu\text{J}$$
+<p>减少的 $600\,\mu\text{J}$ 并未违反能量守恒：它在电荷转移过程中转化为导线电阻的热量，以及可能的电火花和电磁辐射。</p>
+<p><strong>自我检测</strong>：若 $C_2$ 原先已充电至 $15\,\text{V}$，且两电容器<strong>反极性</strong>相连，最终电压是多少？提示：电荷应代数相加，$Q=120-30=90\,\mu\text{C}$，故 $V_f=15\,\text{V}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

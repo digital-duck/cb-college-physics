@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Magnetic Monopoles | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="no-magnetic-monopoles">No Magnetic Monopoles</h2>
+<p><strong>定义。</strong> 实验至今从未确认发现孤立的磁北极或磁南极，磁极总是成对出现。把条形磁铁切成两半，得到的是两块各带南北极的磁铁，而不是单独的磁极。电荷则可以单独存在。经典电磁学把这一经验事实写成磁场的高斯定律：对任意闭合曲面 $S$，</p>
+$$\oint_S \vec{B}\cdot d\vec{A}=0 \quad\Longleftrightarrow\quad \nabla\cdot\vec{B}=0$$
+<p>两种形式由散度定理联系：$\oint_S \vec{B}\cdot d\vec{A}=\int_V (\nabla\cdot\vec{B})\,dV$。由于体积 $V$ 任意，积分恒为零要求散度处处为零。对比电场 $\oint_S \vec{E}\cdot d\vec{A}=Q_{\text{内}}/\varepsilon_0$ 可知，不存在“磁荷”充当磁感线的起点或终点，因此磁感线没有端点。</p>
+<p>需要注意，这是实验定律，而非纯数学推论。某些理论预言磁单极子可能存在；若被发现，该方程右端须加上磁荷项。</p>
+<p><strong>例题。</strong> 匀强磁场 $B=0.50\ \text{T}$ 沿 $+z$ 方向。一个半径 $R=0.10\ \text{m}$ 的半球面，开口圆面位于 $xy$ 平面，球面朝 $+z$ 凸起。求穿过曲面部分的向外磁通量。</p>
+<p>直接在曲面上积分较繁琐。将圆底面与半球面合成闭合曲面，则</p>
+$$\Phi_{\text{曲}}+\Phi_{\text{底}}=0$$
+<p>底面外法向为 $-z$，故 $\Phi_{\text{底}}=-B\pi R^2$，于是</p>
+$$\Phi_{\text{曲}}=B\pi R^2=0.50\times\pi\times0.10^2\approx 1.6\times10^{-2}\ \text{Wb}$$
+<p><strong>解题应用。</strong> 该定律还能检验一个给定的场是否可能是磁场。</p>
+<p>问：$\vec{B}=(ax,\ by,\ cz)$ 中的常数须满足什么条件？</p>
+<p>计算散度：$\nabla\cdot\vec{B}=a+b+c$，故必须有 $a+b+c=0$。例如 $(x,\,y,\,-2z)$ 可以是磁场，而 $(x,\,y,\,z)$ 不可能，因为它表示处处都有“磁源”。</p>
+<p><strong>解题策略：</strong></p>
+<li>遇到复杂曲面的磁通量，补上一个简单曲面使其闭合，再利用总通量为零。</li>
+<li>边界相同的任意两个曲面（法向取向一致），磁通量相等。</li>
+<li>检验场的表达式时，先算散度。散度不为零即可排除；在全空间光滑的场中，散度为零的场都可由某个电流分布配合适当条件产生。</li>
+<p><strong>自测：</strong> 一个闭合立方体有五个面的向外磁通量之和为 $+3\ \text{mWb}$，第六面是多少？答案：$-3\ \text{mWb}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

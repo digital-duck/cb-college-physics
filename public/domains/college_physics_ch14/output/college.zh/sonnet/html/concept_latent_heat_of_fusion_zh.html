@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latent Heat Of Fusion | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="latent-heat-of-fusion">Latent Heat Of Fusion</h2>
+<p><strong>定义</strong></p>
+<p><strong>熔化潜热</strong>（又称熔化热、熔解热）$L_f$ 是指单位质量的晶体物质在熔点处由固态完全变为液态所需吸收的热量；凝固时则释放等量的热量。质量为 $m$ 的物质发生相变时：</p>
+$$Q = \pm mL_f$$
+<p>熔化取正号（吸热），凝固取负号（放热），$L_f$ 的单位为 J/kg。</p>
+<p>关键在于：纯物质在恒定压强下熔化时<strong>温度保持不变</strong>。吸收的能量用于削弱和重组分子间的结合、增加势能，而不是增加分子的平均动能。因此公式 $Q=mc\Delta T$ 在相变阶段不适用。从热力学看，$L_f = T_m\,\Delta s$，其中 $T_m$ 为热力学温标下的熔点，$\Delta s$ 为单位质量的熵增。</p>
+<p><strong>例题</strong></p>
+<p>将 $0.200\ \text{kg}$、$-10\ ^\circ\text{C}$ 的冰变成 $20\ ^\circ\text{C}$ 的水，需要多少热量？取 $c_冰=2100$、$c_水=4186\ \text{J/(kg·K)}$，$L_f=3.34\times10^5\ \text{J/kg}$。</p>
+<p>分三段计算：</p>
+<li>冰升温至熔点：$Q_1=0.200\times2100\times10=4.20\ \text{kJ}$</li>
+<li>冰熔化：$Q_2=0.200\times3.34\times10^5=66.8\ \text{kJ}$</li>
+<li>水升温：$Q_3=0.200\times4186\times20\approx16.7\ \text{kJ}$</li>
+<p>总热量 $Q=Q_1+Q_2+Q_3\approx 87.7\ \text{kJ}$。熔化阶段约占 76%，可见潜热不可忽略。</p>
+<p><strong>解题应用：判断末态</strong></p>
+<p>把 $0.100\ \text{kg}$、$0\ ^\circ\text{C}$ 的冰放入 $0.300\ \text{kg}$、$20\ ^\circ\text{C}$ 的水中（绝热容器），末态如何？</p>
+<p>不要直接假设冰全部熔化，应先比较“可提供”与“所需”的热量：</p>
+<li>水降到 $0\ ^\circ\text{C}$ 最多放热：$0.300\times4186\times20\approx25.1\ \text{kJ}$</li>
+<li>冰全部熔化需吸热：$0.100\times3.34\times10^5=33.4\ \text{kJ}$</li>
+<p>由于 $25.1<33.4$，冰不能全部熔化，末温为 $0\ ^\circ\text{C}$。熔化的冰质量为：</p>
+$$m_{熔}=\frac{25.1\times10^3}{3.34\times10^5}\approx0.0752\ \text{kg}$$
+<p>最终剩余约 $0.025\ \text{kg}$ 冰，与约 $0.375\ \text{kg}$ 水共存。</p>
+<p>若盲目列方程 $mL_f+mc_水T_f=Mc_水(20-T_f)$，会解出 $T_f<0$，这与“冰已全部熔化为水”的假设矛盾。<strong>通用策略</strong>：逐段核算热量收支，先判断相变能否完成，再决定末温是否为未知量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relative Humidity | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="relative-humidity">Relative Humidity</h2>
+<p><strong>定义</strong></p>
+<p>相对湿度（relative humidity, RH）是空气中水蒸气的实际含量与<strong>同一温度</strong>下饱和含量之比，以百分数表示：</p>
+$$
+\mathrm{RH}=\frac{\rho_v}{\rho_{vs}(T)}\times100\%=\frac{e}{e_s(T)}\times100\%
+$$
+<p>其中 $\rho_v$ 为实际水汽密度，$e$ 为实际水汽分压，下标 $s$ 表示饱和值。由理想气体定律 $e=\rho_v R_vT$ 可知，同温下两个比值相等。</p>
+<p>关键在于 $e_s$ 随温度急剧上升。常用的经验公式（Magnus 公式，$T$ 单位为 °C）是</p>
+$$
+e_s(T)\approx 6.112\exp\!\left(\frac{17.62\,T}{243.12+T}\right)\ \text{hPa}
+$$
+<p>因此，即使水汽量不变，升温也会使 RH 下降。当空气冷却到 $e_s(T_d)=e$ 时，RH 达到 100%，$T_d$ 称为<strong>露点</strong>。</p>
+<p><strong>例题</strong></p>
+<p>室温 25 °C，水汽分压 $e=15.8$ hPa。求 RH 与露点。</p>
+<li>$e_s(25)=6.112\exp\left(\dfrac{17.62\times25}{268.12}\right)\approx31.6$ hPa。</li>
+<li>$\mathrm{RH}=15.8/31.6\approx50\%$。</li>
+<li>反解 Magnus 公式，令 $\gamma=\ln(e/6.112)\approx0.950$，则</li>
+$$T_d=\frac{243.12\,\gamma}{17.62-\gamma}\approx13.9\ ^\circ\text{C}$$
+<p>所以，表面温度低于约 13.9 °C 的冷饮杯会“出汗”。</p>
+<p><strong>解题应用</strong></p>
+<p>问题：冬季室外气温 0 °C、RH 为 80%。空气进入室内被加热到 22 °C，且不加湿。室内 RH 是多少？</p>
+<p>思路：加热过程中总气压和水汽混合比不变，所以分压 $e$ 守恒，改变的只有 $e_s$。（注意：密度 $\rho_v$ 会因空气膨胀而减小，因此应当用分压计算。）</p>
+<li>$e_s(0)=6.11$ hPa，故 $e=0.80\times6.11=4.89$ hPa</li>
+<li>$e_s(22)\approx26.4$ hPa</li>
+<li>$\mathrm{RH}=4.89/26.4\approx19\%$</li>
+<p>这解释了冬季供暖房间为何干燥。若要在 22 °C 时达到 45%，需使 $e=0.45\times26.4=11.9$ hPa。对 50 m³ 的房间，由 $m=\Delta e\,V/(R_vT)$（$R_v=461.5$ J·kg⁻¹·K⁻¹，$\Delta e=700$ Pa，$T=295$ K）得需补充水约 $0.26$ kg（假设房间密闭、墙壁和家具不吸湿）。</p>
+<p><strong>解题要点</strong>：先判断过程中什么量守恒（通常是 $e$），再按各自温度计算 $e_s$，最后求比值。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

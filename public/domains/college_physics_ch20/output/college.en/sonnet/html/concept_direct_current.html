@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Direct Current | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="direct-current">Direct Current</h2>
+<p><strong>Definition.</strong> <em>Direct current</em> (DC) is the flow of electric charge in one direction only. Current is the rate at which charge passes a cross-section of a conductor:</p>
+$$I = \frac{dQ}{dt}$$
+<p>It is measured in amperes ($1\ \text{A} = 1\ \text{C/s}$). An ideal constant-voltage source, such as an idealized battery, connected to fixed resistances produces <em>steady</em> DC, so $I$ is constant and $Q = It$. By convention, current points the way positive charge would move: out of the positive terminal, through the external circuit, into the negative terminal. Electrons in a metal drift the opposite way.</p>
+<p>Steady DC circuits obey three rules:</p>
+<li><strong>Ohm's law</strong> (for ohmic resistors): $V = IR$</li>
+<li><strong>Junction rule</strong> (charge conservation): $\sum I_{\text{in}} = \sum I_{\text{out}}$</li>
+<li><strong>Loop rule</strong> (energy conservation): $\sum \Delta V = 0$ around any closed loop</li>
+<p>The power delivered to or by an element is $P = IV$, which for a resistor becomes $P = I^2R = V^2/R$.</p>
+<p><strong>Worked example.</strong> A real battery has emf $\mathcal{E} = 12.0\ \text{V}$ and internal resistance $r = 0.50\ \Omega$. It powers a $5.5\ \Omega$ resistor. The loop rule gives</p>
+$$\mathcal{E} - Ir - IR = 0 \quad\Rightarrow\quad I = \frac{\mathcal{E}}{R+r} = \frac{12.0}{6.0} = 2.0\ \text{A}$$
+<p>The terminal voltage is $V = \mathcal{E} - Ir = 11.0\ \text{V}$, and the resistor dissipates $P = I^2R = 22\ \text{W}$.</p>
+<p><strong>Problem-solving application.</strong> <em>What load resistance $R$ draws the most power from this battery?</em></p>
+<p>Write the load power as a function of $R$:</p>
+$$P(R) = \frac{\mathcal{E}^2 R}{(R+r)^2}$$
+<p>Differentiate:</p>
+$$\frac{dP}{dR} = \mathcal{E}^2\,\frac{r - R}{(R+r)^3}$$
+<p>The derivative is positive for $R<r$ and negative for $R>r$, so power is maximized at $R = r = 0.50\ \Omega$:</p>
+$$P_{\max} = \frac{\mathcal{E}^2}{4r} = 72\ \text{W}$$
+<p>This is the <strong>maximum power transfer theorem</strong> for a source with fixed internal resistance. Maximum power does not mean maximum efficiency. The fraction of the source's power reaching the load is</p>
+$$\eta = \frac{R}{R+r}$$
+<p>At $R=r$, this is only $50\%$: another $72\ \text{W}$ heats the battery itself. A power-delivery system therefore wants $R \gg r$, while a designer extracting the greatest possible signal power from a fixed source matches $R$ to $r$.</p>
+<p><strong>Strategy for DC problems:</strong> draw the circuit, assign current directions, apply the junction and loop rules, and solve. A negative current simply means the actual flow is opposite to your assumed direction.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

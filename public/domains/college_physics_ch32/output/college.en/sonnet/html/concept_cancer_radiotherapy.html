@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cancer Radiotherapy | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cancer-radiotherapy">Cancer Radiotherapy</h2>
+<p><strong>Cancer radiotherapy</strong> uses ionizing radiation to damage the DNA of tumor cells while limiting harm to healthy tissue. Dose is energy absorbed per unit mass, measured in grays ($1\ \text{Gy} = 1\ \text{J/kg}$). The goal is a high <strong>therapeutic ratio</strong>: a high probability of tumor control for an acceptable probability of normal-tissue injury. Dose can be concentrated by crossing external beams at the tumor, implanting radioactive sources (<strong>brachytherapy</strong>), or attaching radionuclides to antibodies (<strong>radioimmunotherapy</strong>).</p>
+<p>The <strong>linear-quadratic model</strong> gives the fraction $S$ of cells surviving one dose $d$ as $S = e^{-\alpha d - \beta d^2}$. For $n$ well-separated fractions with full repair between them, $S = e^{-n(\alpha d + \beta d^2)}$. Dividing $-\ln S$ by $\alpha$ gives the <strong>biologically effective dose</strong>:</p>
+$$\text{BED} = nd\left(1 + \frac{d}{\alpha/\beta}\right)$$
+<p>Typical values are $\alpha/\beta \approx 10$ Gy for many tumors and $3$ Gy for late-responding normal tissue, which is therefore more sensitive to large fractions.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Deliver $30 \times 2$ Gy. The tumor BED is $60(1 + 2/10) = 72$ Gy. If nearby normal tissue receives the full dose, its BED is $60(1 + 2/3) = 100$ Gy.</p>
+<p>Can five fractions do better with equal normal-tissue damage? Solve $5d(1 + d/3) = 100$, giving $d \approx 6.39$ Gy. The tumor BED is then only $52$ Gy. <strong>With no geometric sparing, many small fractions win.</strong></p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Focused beams.</strong> Suppose targeting reduces the normal-tissue dose to 20% of the tumor dose.</p>
+<li>Standard schedule: normal tissue gets $0.4$ Gy per fraction, so its BED is $12(1 + 0.4/3) = 13.6$ Gy.</li>
+<li>Five fractions: solve $5(0.2d)(1 + 0.2d/3) = 13.6$, giving $d \approx 8.63$ Gy.</li>
+<li>Tumor BED: $5(8.63)(1 + 0.863) \approx 80$ Gy, which beats $72$ Gy.</li>
+<p>Precise geometry therefore makes large-fraction stereotactic treatment advantageous. This model omits tumor regrowth and irradiated volume.</p>
+<p><strong>Implants.</strong> For a point source, ignoring attenuation, dose rate follows $\dot D \propto 1/r^2$. Moving from 1 cm to 3 cm away cuts it to one ninth.</p>
+<p><strong>Tagged antibodies.</strong> Radioactive decay and biological clearance act together:</p>
+$$\frac{1}{T_{\text{eff}}} = \frac{1}{T_{\text{phys}}} + \frac{1}{T_{\text{bio}}}$$
+<p>For yttrium-90 ($T_{\text{phys}} \approx 64$ h) on an antibody with an assumed $T_{\text{bio}} = 192$ h, $T_{\text{eff}} = 48$ h. A good design keeps the antibody in the tumor much longer than in healthy organs.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

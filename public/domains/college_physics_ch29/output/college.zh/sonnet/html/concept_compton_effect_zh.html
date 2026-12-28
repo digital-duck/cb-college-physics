@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Compton Effect | College Physics Ch29</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="compton-effect">Compton Effect</h2>
+<p><strong>定义</strong>：<strong>康普顿效应</strong>（康普顿散射）是指 X 射线或 γ 射线光子被电子散射后波长变长的现象。经典波动理论预言散射波与入射波频率相同，无法解释这一结果。若把光子看作能量 $E=hc/\lambda$、动量 $p=h/\lambda$ 的粒子，它与电子的“碰撞”就能给出正确答案。</p>
+<p><strong>定理</strong>：设电子是自由的且初始静止，光子散射角为 $\theta$，则</p>
+$$\Delta\lambda=\lambda'-\lambda=\frac{h}{m_ec}(1-\cos\theta)$$
+<p>其中 $h/(m_ec)\approx 2.43\ \text{pm}$ 称为电子的康普顿波长。</p>
+<p><strong>证明</strong>：设光子散射前后的动量为 $p,p'$，电子反冲动量为 $p_e$。由动量守恒得</p>
+$$p_e^2=p^2+p'^2-2pp'\cos\theta$$
+<p>由相对论能量守恒得</p>
+$$pc+m_ec^2=p'c+\sqrt{p_e^2c^2+m_e^2c^4}$$
+<p>移项、平方并整理：</p>
+$$p_e^2=p^2+p'^2-2pp'+2m_ec(p-p')$$
+<p>两式相减得 $m_ec(p-p')=pp'(1-\cos\theta)$。两边除以 $m_ecpp'$，再代入 $p=h/\lambda$，即得定理。$\blacksquare$</p>
+<p>注意：$\Delta\lambda$ 只取决于散射角，与入射波长无关。</p>
+<p><strong>例题</strong>：波长 $70.0\ \text{pm}$ 的 X 射线被散射 $90^\circ$，求散射波长和电子动能。</p>
+<p><strong>解</strong>：$\lambda'=70.0+2.43(1-0)\approx 72.43\ \text{pm}$。取 $hc=1240\ \text{keV·pm}$，电子动能等于光子损失的能量：</p>
+$$K=\frac{1240}{70.0}-\frac{1240}{72.43}\approx 0.59\ \text{keV}$$
+<p><strong>解题应用</strong>：能量为 $511\ \text{keV}$（等于 $m_ec^2$）的 γ 光子发生背散射（$\theta=180^\circ$），求电子获得的动能和动量。</p>
+<p><strong>思路</strong>：处理高能光子时，将定理改写为能量形式更方便：</p>
+$$E'=\frac{E}{1+\dfrac{E}{m_ec^2}(1-\cos\theta)}$$
+<li>代入数据：$E'=511/(1+2)\approx 170\ \text{keV}$。</li>
+<li>能量守恒：$K=E-E'\approx 341\ \text{keV}$。这是该入射能量下电子能获得的最大动能，在探测器能谱中称为“康普顿边”。</li>
+<li>动量守恒：光子反向飞出，所以 $p_e=p+p'=(E+E')/c\approx 681\ \text{keV}/c$。</li>
+<p><strong>检验</strong>：$\sqrt{(K+m_ec^2)^2-(m_ec^2)^2}=\sqrt{852^2-511^2}\approx 682\ \text{keV}$，除以 $c$ 后与第 3 步在舍入误差内一致。</p>
+<p><strong>常见误区</strong>：可见光也能发生这种散射，但 $\Delta\lambda$ 最大仅约 $4.85\ \text{pm}$，相对于几百纳米的波长几乎无法察觉。而且可见光光子能量低，“自由电子”近似往往不成立。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch29: Quantum Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

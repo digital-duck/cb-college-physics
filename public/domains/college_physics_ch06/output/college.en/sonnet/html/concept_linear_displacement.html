@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Displacement | College Physics Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-displacement">Linear Displacement</h2>
+<p><strong>Linear displacement</strong> is the change in an object's position, measured along the straight line from where it starts to where it ends. In one dimension,</p>
+$$\Delta x = x_f - x_i$$
+<p>where the sign gives the direction. In two or three dimensions it is a vector, $\Delta\vec{r} = \vec{r}_f - \vec{r}_i$, with SI unit meters.</p>
+<p>The magnitude $|\Delta\vec{r}|$ is the straight-line distance between the endpoints. This is <em>not</em> necessarily the distance traveled, which is the total length of the path. A runner who completes one full lap has covered perhaps 400 m, but their displacement is zero.</p>
+<p>Linear displacement is the translational counterpart of angular displacement $\Delta\theta$: one describes how far and which way an object has shifted, the other how far and which way it has turned. The analogy carries into velocity and acceleration:</p>
+$$v = \frac{dx}{dt} \leftrightarrow \omega = \frac{d\theta}{dt}, \qquad a = \frac{dv}{dt} \leftrightarrow \alpha = \frac{d\omega}{dt}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A hiker walks 3.0 km east, then 4.0 km north. Find the distance traveled and the displacement.</p>
+<p>The distance is $3.0 + 4.0 = 7.0$ km. The displacement components are $\Delta x = 3.0$ km and $\Delta y = 4.0$ km, so</p>
+$$|\Delta\vec{r}| = \sqrt{3.0^2 + 4.0^2} = 5.0 \text{ km}$$
+$$\phi = \tan^{-1}\left(\frac{4.0}{3.0}\right) \approx 53^\circ \text{ north of east}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A bicycle wheel of radius $r = 0.35$ m rolls without slipping in a straight line. Rolling without slipping links the two kinds of displacement:</p>
+$$\Delta x_{\text{center}} = r\,\Delta\theta$$
+<p>where $\Delta\theta$ must be in radians.</p>
+<p><strong>(a) How far does the axle move in 10 revolutions?</strong></p>
+<p>Here $\Delta\theta = 10(2\pi) = 20\pi$ rad, so $\Delta x = (0.35)(20\pi) \approx 22$ m.</p>
+<p><strong>(b) A pebble stuck in the tread starts at the bottom. What is its displacement after half a revolution?</strong></p>
+<p>The axle advances $\pi r \approx 1.10$ m, and the pebble moves from the bottom of the wheel to the top, rising $2r = 0.70$ m. Therefore</p>
+$$|\Delta\vec{r}| = \sqrt{(1.10)^2 + (0.70)^2} \approx 1.30 \text{ m}$$
+<p>at about $32^\circ$ above the horizontal. The pebble's curved path is longer than this.</p>
+<p><strong>Strategy:</strong> Choose an origin and positive directions, locate the initial and final positions, and subtract. For rotating objects, separate the motion of the center from the motion <em>about</em> the center, then add them as vectors.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch6: Uniform Circular Motion and Gravitation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

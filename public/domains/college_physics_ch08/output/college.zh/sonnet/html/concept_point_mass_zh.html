@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Point Mass | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="point-mass">Point Mass</h2>
+<h3 id="定义">定义</h3>
+<p><strong>质点（point mass）</strong>是一种理想化粒子：具有质量 $m$，但没有大小和内部结构，也没有转动自由度。在二维平面内，它的运动状态只需位置 $(x,y)$ 和速度 $\vec v=(v_x,v_y)$ 描述，动量与动能分别为</p>
+$$\vec p=m\vec v,\qquad K=\tfrac12 m|\vec v|^2$$
+<p>当物体尺寸远小于问题中的距离，或转动对结果没有影响时（如无摩擦的匀质圆盘相碰），可以使用这一模型。滚动的球则不能只当作质点，因为它还具有转动动能。</p>
+<p>两质点碰撞时，若外力冲量可忽略，则总动量守恒：</p>
+$$m_1\vec v_1+m_2\vec v_2=m_1\vec v_1'+m_2\vec v_2'$$
+<p>只有<strong>弹性碰撞</strong>才同时满足总动能守恒。</p>
+<p><strong>定理：</strong> 等质量的两质点发生弹性碰撞，且其中一个原来静止，若碰后两者速度均不为零，则两速度互相垂直。</p>
+<p><strong>证明：</strong> 由动量守恒得 $\vec v=\vec v_1'+\vec v_2'$，由动能守恒得 $v^2=v_1'^2+v_2'^2$。将第一式平方后与第二式比较，得 $\vec v_1'\cdot\vec v_2'=0$。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>质点以 $4.0\ \text{m/s}$ 沿 $+x$ 方向撞击等质量的静止质点，发生弹性碰撞后，入射质点偏转 $30^\circ$。求两者的末速度。</p>
+<p><strong>解：</strong> 由定理可知，靶质点的方向为 $-60^\circ$。动量三角形是直角三角形，故</p>
+$$v_1'=4.0\cos30^\circ\approx3.46\ \text{m/s},\qquad v_2'=4.0\sin30^\circ=2.0\ \text{m/s}$$
+<p><strong>检验：</strong> $y$ 方向有 $3.46\sin30^\circ-2.0\sin60^\circ\approx0$。</p>
+<p>注意：二维弹性碰撞有四个末速度分量未知量，却只有三个守恒方程。质点模型不含接触面的几何信息，因此必须另给一个条件（本题为偏转角）。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>$2.0\ \text{kg}$ 的质点以 $3.0\ \text{m/s}$ 向东运动，与以 $6.0\ \text{m/s}$ 向北运动的 $1.0\ \text{kg}$ 质点相撞并粘在一起。求末速度和动能损失。</p>
+<p><strong>思路：</strong> 完全非弹性碰撞，只能用动量守恒，并分方向计算。</p>
+$$v_x'=\frac{2.0\times3.0}{3.0}=2.0\ \text{m/s},\qquad v_y'=\frac{1.0\times6.0}{3.0}=2.0\ \text{m/s}$$
+<p>末速率为 $2\sqrt2\approx2.83\ \text{m/s}$，方向为东偏北 $45^\circ$。</p>
+<p>动能由 $27\ \text{J}$ 降为 $12\ \text{J}$，损失 $15\ \text{J}$，转化为内能、声能等。</p>
+<p><strong>解题步骤：</strong> 先确认质点近似成立，再分量列动量方程，最后仅在题目明确为弹性碰撞时加入动能方程。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

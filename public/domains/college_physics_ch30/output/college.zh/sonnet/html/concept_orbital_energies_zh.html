@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbital Energies | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orbital-energies">Orbital Energies</h2>
+<p><strong>定义。</strong> 类氢体系（核电荷数为 $Z$、只含一个电子的原子或离子，如 $\mathrm{H}$、$\mathrm{He^+}$、$\mathrm{Li^{2+}}$）中，电子只能处于一系列分立的能级：</p>
+$$E_n=-\frac{Z^2E_0}{n^2},\qquad n=1,2,3,\dots,\quad E_0=13.6\ \text{eV}$$
+<p>负号表示电子处于束缚态；$n\to\infty$ 时 $E_n\to 0$，即电离极限。</p>
+<p><strong>推导（玻尔模型）。</strong> 库仑力提供向心力，且角动量量子化：</p>
+$$\frac{kZe^2}{r^2}=\frac{mv^2}{r},\qquad mvr=n\hbar$$
+<p>联立解得 $v=kZe^2/(n\hbar)$。由第一式知 $mv^2=kZe^2/r$，故总能量为</p>
+$$E=\frac12mv^2-\frac{kZe^2}{r}=-\frac12mv^2=-\frac{mk^2e^4}{2\hbar^2}\cdot\frac{Z^2}{n^2}$$
+<p>前面的常数即 $E_0$。求解薛定谔方程可得到相同的能级，并表明第 $n$ 能级有 $n^2$ 个轨道（不计自旋）。</p>
+<p><strong>例题。</strong> 求 $\mathrm{He^+}$ 从 $n=3$ 跃迁到 $n=2$ 时发射光的波长。</p>
+<p>这里 $Z=2$：</p>
+$$E_3=-\frac{4(13.6)}{9}=-6.04\ \text{eV},\qquad E_2=-\frac{4(13.6)}{4}=-13.6\ \text{eV}$$
+<p>光子能量等于能级差 $\Delta E=E_3-E_2=7.56\ \text{eV}$。利用 $hc\approx1240\ \text{eV·nm}$：</p>
+$$\lambda=\frac{hc}{\Delta E}=\frac{1240}{7.56}\approx164\ \text{nm}$$
+<p>该光位于紫外区。</p>
+<p><strong>解题应用。</strong> 某类氢离子从基态电离需要 $122.4\ \text{eV}$。它的哪个跃迁与氢原子 $n=2\to1$ 的谱线波长相同？</p>
+<li><strong>确定离子。</strong> 电离能为 $Z^2E_0=122.4\ \text{eV}$，故 $Z^2=9$，$Z=3$，即 $\mathrm{Li^{2+}}$。</li>
+<li><strong>建立条件。</strong> 设跃迁为 $n_i\to n_f$，两光子能量须相等：</li>
+$$9E_0\left(\frac{1}{n_f^2}-\frac{1}{n_i^2}\right)=E_0\left(\frac{1}{1^2}-\frac{1}{2^2}\right)$$
+<li><strong>比较各项。</strong> 上式可写成</li>
+$$\frac{1}{(n_f/3)^2}-\frac{1}{(n_i/3)^2}=\frac{1}{1^2}-\frac{1}{2^2}$$
+<p>因此 $n_f=3$、$n_i=6$ 满足条件。</p>
+<li><strong>验算。</strong> $\Delta E=10.2\ \text{eV}$，$\lambda\approx122\ \text{nm}$。</li>
+<p>一般规律是：在本模型中，类氢离子的 $Zn_i\to Zn_f$ 跃迁与氢的 $n_i\to n_f$ 跃迁波长相同（忽略约化质量与精细结构修正）。</p>
+<p><strong>注意。</strong> 此公式不能直接用于多电子原子，因为电子间的排斥与屏蔽会改变能级，使能量还依赖于角量子数 $l$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

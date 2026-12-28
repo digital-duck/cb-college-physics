@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volume Thermal Expansion | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="volume-thermal-expansion">Volume Thermal Expansion</h2>
+<p><strong>体积热膨胀</strong>是指物体体积随温度升高而改变的现象。在压强恒定、温度变化不太大时：</p>
+$$\Delta V=\beta V_0\,\Delta T,\qquad V=V_0(1+\beta\,\Delta T)$$
+<p>其中 $V_0$ 为初始体积，$\beta$ 为<strong>体膨胀系数</strong>（单位 $\mathrm{K^{-1}}$）。$\Delta T$ 用 K 或 °C 数值相同。</p>
+<p><strong>为什么 $\beta\approx 3\alpha$？</strong> 设各向同性固体是边长为 $L_0$ 的立方体，线膨胀系数为 $\alpha$，则</p>
+$$V=[L_0(1+\alpha\Delta T)]^3=V_0\left[1+3\alpha\Delta T+3(\alpha\Delta T)^2+(\alpha\Delta T)^3\right]$$
+<p>由于 $\alpha\Delta T\ll 1$（通常约 $10^{-3}$），高次项可忽略，故 $\beta\approx 3\alpha$。液体没有固定形状，一般直接使用 $\beta$。</p>
+<h3 id="例题">例题</h3>
+<p>一个铝块 $V_0=500\ \mathrm{cm^3}$，$\alpha=2.3\times10^{-5}\ \mathrm{K^{-1}}$，从 $20\,^\circ\mathrm{C}$ 加热到 $100\,^\circ\mathrm{C}$。求体积增量。</p>
+<p><strong>解：</strong> $\beta\approx3\alpha=6.9\times10^{-5}\ \mathrm{K^{-1}}$，$\Delta T=80\ \mathrm{K}$，因此</p>
+$$\Delta V=(6.9\times10^{-5})(500)(80)=2.76\ \mathrm{cm^3}$$
+<h3 id="解题应用-油箱会溢出吗">解题应用：油箱会溢出吗？</h3>
+<p>$60.0\ \mathrm{L}$ 的钢制油箱在 $10\,^\circ\mathrm{C}$ 时装满汽油，随后升温到 $35\,^\circ\mathrm{C}$。已知汽油 $\beta_g=9.5\times10^{-4}\ \mathrm{K^{-1}}$，钢 $\alpha_s=1.2\times10^{-5}\ \mathrm{K^{-1}}$。忽略蒸发。</p>
+<p><strong>思路：</strong> 液体和容器<strong>都在膨胀</strong>。空腔的膨胀方式与同材料的实心体相同，所以</p>
+$$V_{\text{溢}}=\Delta V_g-\Delta V_s=(\beta_g-3\alpha_s)V_0\Delta T$$
+<p>代入数据：</p>
+$$V_{\text{溢}}=(9.5\times10^{-4}-3.6\times10^{-5})(60.0)(25)\approx1.37\ \mathrm{L}$$
+<p><strong>进一步追问：</strong> 要保证不溢出，$10\,^\circ\mathrm{C}$ 时最多装多少？令末态汽油体积等于末态油箱容积：</p>
+$$V_{\max}(1+\beta_g\Delta T)=V_0(1+3\alpha_s\Delta T)$$
+<p>解得 $V_{\max}\approx58.7\ \mathrm{L}$。</p>
+<h3 id="解题要点">解题要点</h3>
+<li>先判断所给的是 $\alpha$ 还是 $\beta$；固体需要时换算 $\beta=3\alpha$。</li>
+<li>容器问题要计算<strong>液体与容器的膨胀差</strong>。</li>
+<li>公式假定 $\beta$ 近似恒定且不发生相变。水在 $0$–$4\,^\circ\mathrm{C}$ 之间升温时反而收缩（$\beta<0$），且 $\beta$ 随温度明显变化，不能套用单一常数。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

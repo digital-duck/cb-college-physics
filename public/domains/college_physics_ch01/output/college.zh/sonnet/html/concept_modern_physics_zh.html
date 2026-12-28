@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Modern Physics | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="modern-physics">Modern Physics</h2>
+<p><strong>近代物理学</strong>主要由<strong>相对论</strong>与<strong>量子力学</strong>构成。当速度接近光速 $c$ 时，需要用相对论；当系统小到原子尺度时，需要用量子力学。解题的第一步是判断适用哪套理论：</p>
+<li><strong>看速度</strong>：洛伦兹因子 $\gamma=1/\sqrt{1-v^2/c^2}$ 明显大于 1 时，必须考虑相对论。</li>
+<li><strong>看波长</strong>：德布罗意波长 $\lambda=h/p$ 与系统的特征尺寸相当或更大时，必须考虑量子效应。</li>
+<h3 id="核心推导-时间膨胀">核心推导：时间膨胀</h3>
+<p>狭义相对论假设：物理定律在所有惯性系中相同，且真空光速恒为 $c$。</p>
+<p>设想一个“光钟”：光在相距 $L$ 的两面镜子间往返。在钟的静止系中，周期为 $\Delta t_0=2L/c$。若钟以速度 $v$ 垂直于光路运动，地面观察者看到光走的是斜线，由勾股定理得：</p>
+$$\left(\frac{c\,\Delta t}{2}\right)^2=L^2+\left(\frac{v\,\Delta t}{2}\right)^2$$
+<p>代入 $L=c\,\Delta t_0/2$，解得</p>
+$$\Delta t=\gamma\,\Delta t_0$$
+<p>即运动的钟走得较慢。</p>
+<h3 id="例题-μ子为何能到达地面">例题：μ子为何能到达地面？</h3>
+<p>μ子在约 $10\ \text{km}$ 高空产生，速度 $v=0.98c$，静止平均寿命 $\tau_0=2.2\ \mu\text{s}$。求它到达地面的比例。</p>
+<p><strong>解</strong>：飞行时间 $t=10\,000/(0.98c)\approx 34\ \mu\text{s}$。存活比例为 $N/N_0=e^{-t/\tau}$。</p>
+<li>经典计算：$\tau=\tau_0$，$N/N_0=e^{-15.5}\approx 2\times10^{-7}$。</li>
+<li>相对论计算：$\gamma\approx5.03$，$\tau=\gamma\tau_0\approx11.1\ \mu\text{s}$，$N/N_0=e^{-3.08}\approx 0.046$。</li>
+<p>两者相差二十多万倍。实验观测到大量μ子抵达地面，支持相对论的预言。</p>
+<h3 id="解题应用-电子需要当作波吗">解题应用：电子需要当作波吗？</h3>
+<p><strong>问题</strong>：电子经 $U=100\ \text{V}$ 电压从静止加速，射向原子间距约 $0.2\ \text{nm}$ 的晶体，能否观察到衍射？</p>
+<p><strong>第一步，检查是否需要相对论。</strong> 由 $eU=\tfrac12 mv^2$ 得 $v\approx5.9\times10^6\ \text{m/s}\approx0.02c$，$\gamma\approx1.0002$，可用非相对论公式。</p>
+<p><strong>第二步，求波长。</strong></p>
+$$\lambda=\frac{h}{\sqrt{2meU}}\approx0.12\ \text{nm}$$
+<p><strong>第三步，比较尺度。</strong> $\lambda$ 与原子间距同数量级，因此电子会表现出明显的衍射，必须用量子力学处理。</p>
+<p><strong>自测</strong>：若换成质量 $1\ \text{g}$、速度 $1\ \text{m/s}$ 的小球呢？此时 $\lambda=h/(mv)\approx6.6\times10^{-31}\ \text{m}$，远小于原子核尺度，波动性无法观测，经典力学完全够用。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

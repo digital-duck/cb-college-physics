@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synchrotron Radiation | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="synchrotron-radiation">Synchrotron Radiation</h2>
+<p><strong>同步辐射</strong>是相对论性带电粒子在磁场中受到垂直于速度的加速度时发出的电磁辐射。磁场不做功，但加速的电荷会辐射，所以能量仍会流失。</p>
+<p>对电荷 $q$、质量 $m$、速度 $v=\beta c$ 的粒子，洛伦兹因子 $\gamma=(1-\beta^2)^{-1/2}$。当 $v\perp B$ 时，轨道半径与加速度为</p>
+$$\rho=\frac{\gamma m v}{|q|B},\qquad a=\frac{v^2}{\rho}$$
+<p><strong>功率定理</strong>：$P=\dfrac{q^2\gamma^4a^2}{6\pi\varepsilon_0c^3}$。</p>
+<p><strong>证明</strong>：在瞬时静止系中，拉莫尔公式给出 $P'=q^2a'^2/(6\pi\varepsilon_0c^3)$。辐射功率是洛伦兹不变量，故 $P=P'$；横向加速度的变换为 $a'=\gamma^2a$。代入即得。$\blacksquare$</p>
+<p>乘以周期 $2\pi\rho/v$，得每圈能量损失 $U_0=q^2\beta^3\gamma^4/(3\varepsilon_0\rho)$。因此在相同能量和半径下，$U_0\propto m^{-4}$，电子的损失远大于质子。</p>
+<p>辐射集中在速度方向附近、半角约 $1/\gamma$ 的窄锥内。频谱很宽，其特征值为临界频率 $\omega_c=3\gamma^3c/(2\rho)$。</p>
+<h3 id="例题">例题</h3>
+<p>能量 $E=3\ \text{GeV}$ 的电子通过 $B=1.2\ \text{T}$ 的弯转磁铁。求 $\rho$、$U_0$ 和临界光子能量 $\epsilon_c=\hbar\omega_c$。</p>
+<p>超相对论情形下 $E\approx pc$，故</p>
+$$\rho\approx\frac{E}{ecB}=8.34\ \text{m}$$
+<p>对电子可使用工程公式：</p>
+$$U_0[\text{keV}]\approx 88.5\frac{(E[\text{GeV}])^4}{\rho[\text{m}]}\approx 860\ \text{keV}$$
+$$\epsilon_c[\text{keV}]\approx 0.665\,(E[\text{GeV}])^2B[\text{T}]\approx 7.2\ \text{keV}$$
+<p>临界光子位于X射线波段，因此这类装置是研究晶体与蛋白质结构的强光源。</p>
+<h3 id="解题应用-储存环设计">解题应用：储存环设计</h3>
+<p><strong>问题一</strong>：若上述储存环的束流为 $I=0.30\ \text{A}$，高频腔至少要补充多少功率？</p>
+<p>每个电子每圈损失 $U_0$，单位时间通过某截面的电子数为 $I/e$，所以</p>
+$$P_{\text{总}}=\frac{U_0}{e}I\approx 860\ \text{kV}\times0.30\ \text{A}\approx 258\ \text{kW}$$
+<p>这里只计入弯转磁铁的辐射，未计插入件和腔体损耗。</p>
+<p><strong>问题二</strong>：能量升到 $6\ \text{GeV}$，同时保持 $U_0$ 不变，应如何设计？</p>
+<p>由 $U_0\propto E^4/\rho$，半径须扩大 $2^4=16$ 倍，即约 $133\ \text{m}$。由 $B\propto E/\rho$，磁场应降为 $0.15\ \text{T}$，此时 $\epsilon_c\approx3.6\ \text{keV}$。可见，提高电子能量并不必然得到更硬的光子，还要看磁场和半径如何选择。这也说明高能电子环为何必须建得很大，或者改用直线加速器。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

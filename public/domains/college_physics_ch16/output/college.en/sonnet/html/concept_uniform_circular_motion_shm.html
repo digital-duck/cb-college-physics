@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uniform Circular Motion Shm | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="uniform-circular-motion-shm">Uniform Circular Motion Shm</h2>
+<p>You already know two kinds of motion. In <strong>uniform circular motion</strong>, a point circles at constant angular velocity $\omega$. In <strong>simple harmonic motion (SHM)</strong>, acceleration is proportional to displacement and opposite to it: $a=-\omega^2x$. The one new idea here is the <strong>reference circle</strong>: a circle whose uniformly circling point casts a shadow onto a diameter, and that shadow moves in SHM.</p>
+<p><strong>Theorem.</strong> If a point moves on a circle of radius $A$ with constant angular velocity $\omega>0$, its projection onto a diameter executes SHM with amplitude $A$ and period $T=2\pi/\omega$.</p>
+<p><strong>Proof.</strong> Place the circle's center at the origin. The point's angle is $\theta=\omega t+\phi$, where $\phi$ is its starting angle, so its projection on the $x$-axis is</p>
+$$x(t)=A\cos(\omega t+\phi)$$
+<p>Differentiating twice gives</p>
+$$v(t)=-A\omega\sin(\omega t+\phi),\qquad a(t)=-A\omega^2\cos(\omega t+\phi)=-\omega^2x(t)$$
+<p>This is the SHM condition. The motion repeats when $\theta$ advances by $2\pi$, so $T=2\pi/\omega$. $\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A peg sits $0.20\text{ m}$ from the center of a disk spinning at $1.5$ revolutions per second. Describe the motion of its shadow along a diameter.</p>
+<p>The disk's rim path through the peg is the reference circle, with $A=0.20\text{ m}$.</p>
+<li>$\omega=2\pi(1.5)=3\pi\text{ rad/s}$</li>
+<li>$T=2\pi/\omega=0.67\text{ s}$</li>
+<li>$v_{\max}=A\omega=1.9\text{ m/s}$, at the center</li>
+<li>$a_{\max}=A\omega^2=18\text{ m/s}^2$, at the endpoints</li>
+<p>At $x=0.10\text{ m}$, eliminate time using $\sin^2\theta+\cos^2\theta=1$:</p>
+$$|v|=\omega\sqrt{A^2-x^2}=3\pi\sqrt{0.20^2-0.10^2}\approx1.6\text{ m/s}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A $0.50\text{ kg}$ block on a frictionless spring ($k=200\text{ N/m}$) is released from rest at $x=+0.080\text{ m}$. When does it first reach $x=+0.040\text{ m}$, and when does it first reach $x=-0.040\text{ m}$?</p>
+<p><strong>Strategy:</strong> convert positions into angles on the reference circle, where time is simply angle divided by $\omega$.</p>
+<p>Newton's second law gives $ma=-kx$, so $\omega=\sqrt{k/m}=20\text{ rad/s}$. Release from rest at $+A$ means $\phi=0$, so $\cos\omega t=x/A$.</p>
+<li>For $x=+A/2$: $\omega t_1=\pi/3$, so $t_1=0.052\text{ s}$.</li>
+<li>For $x=-A/2$: $\omega t_2=2\pi/3$, so $t_2=0.105\text{ s}$.</li>
+<p>Traveling from $A$ to $A/2$ takes $T/6$, and so does traveling from $A/2$ to $-A/2$, even though the second distance is twice as long. The block moves faster near the center, so you cannot find SHM travel times by proportional reasoning with distance. Use angles instead.</p>
+<p><strong>Check yourself:</strong> how long after release does the block first reach equilibrium? (Answer: $\theta=\pi/2$, so $t=T/4\approx0.079\text{ s}$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Microwave Background | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cosmic-microwave-background">Cosmic Microwave Background</h2>
+<p><strong>宇宙微波背景辐射</strong>（CMB）是充满整个宇宙、几乎各向同性的黑体辐射，今天的温度为 $T_0 = 2.725\ \text{K}$。早期宇宙是炽热的等离子体，光子不断被自由电子散射。大爆炸后约38万年，温度降至约 $3000\ \text{K}$，电子与质子结合成中性氢，宇宙变得透明。那时释放的光子一直传播到今天，只是波长被宇宙膨胀拉长了。其温度起伏仅约 $10^{-5}$（扣除地球运动造成的偶极项后），这些微小起伏是日后星系形成的种子。</p>
+<p>黑体辐射的谱由普朗克定律给出，单位体积、单位频率内的光子数为</p>
+$$n_\nu=\frac{8\pi\nu^2}{c^3}\,\frac{1}{e^{h\nu/k_BT}-1}$$
+<p><strong>定理：膨胀保持黑体谱，且 $T\propto 1/a$</strong>（$a$ 为宇宙尺度因子）。</p>
+<p><strong>证明：</strong> 设光子自由传播，尺度因子由 $a$ 变为 $a'$，记 $s=a'/a$。频率红移为 $\nu'=\nu/s$，光子总数守恒，体积变为 $s^3$ 倍。因此</p>
+$$n'_{\nu'}\,d\nu'=\frac{n_\nu\,d\nu}{s^3}=\frac{8\pi\nu'^2\,d\nu'}{c^3}\,\frac{1}{e^{h\nu'/k_B(T/s)}-1}$$
+<p>这仍是普朗克谱，温度为 $T'=T/s$。$\blacksquare$</p>
+<p>由红移定义 $1+z=a_0/a$，得 $T(z)=T_0(1+z)$。</p>
+<h3 id="例题">例题</h3>
+<p><strong>求CMB今天的峰值波长，以及它释放时的红移。</strong></p>
+<p>由维恩位移定律：</p>
+$$\lambda_{\max}=\frac{b}{T_0}=\frac{2.898\times10^{-3}\ \text{m·K}}{2.725\ \text{K}}\approx 1.06\ \text{mm}$$
+<p>这位于微波波段。释放时的红移为</p>
+$$z=\frac{3000}{2.725}-1\approx 1100$$
+<p>因此释放时的峰值波长约为 $1.06\ \text{mm}/1101\approx 966\ \text{nm}$，位于近红外波段。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>已知今天CMB光子数密度约为 $411\ \text{cm}^{-3}$，求释放时的数密度和能量密度的放大倍数。</strong></p>
+<p><strong>思路：</strong> 先确定各物理量随 $a$ 如何变化，再代入 $1+z$。</p>
+<li>光子数守恒，故 $n\propto a^{-3}\propto(1+z)^3$：</li>
+$$n=411\times1101^3\approx5.5\times10^{11}\ \text{cm}^{-3}$$
+<li>每个光子的能量还因红移而改变（$E\propto a^{-1}$），故能量密度 $u\propto(1+z)^4$，放大倍数为 $1101^4\approx1.5\times10^{12}$。这与斯特藩–玻尔兹曼关系 $u\propto T^4$ 一致。</li>
+<p><strong>自测：</strong> 某遥远气体云位于 $z=2.5$，那里的CMB温度是多少？（答案：$2.725\times3.5\approx9.54\ \text{K}$。天文学家可通过气体中分子的激发程度检验这一预言。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

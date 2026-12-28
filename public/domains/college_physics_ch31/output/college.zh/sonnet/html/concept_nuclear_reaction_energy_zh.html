@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuclear Reaction Energy | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nuclear-reaction-energy-核反应能">Nuclear Reaction Energy（核反应能）</h2>
+<p><strong>定义</strong>：核反应或衰变的 $Q$ 值是反应前后静止能量之差：</p>
+$$Q=(\Delta m)c^2=\left(\sum m_{\text{初}}-\sum m_{\text{末}}\right)c^2$$
+<p>它来自总能量守恒，也等于体系动能的增量 $Q=\sum K_{\text{末}}-\sum K_{\text{初}}$（释放的光子能量也计在末态）。</p>
+<li>$Q>0$：放能反应，减少的静质量转化为产物的动能或辐射能。</li>
+<li>$Q<0$：吸能反应，必须由外界输入能量。静止原子核不可能自发发生这样的衰变。</li>
+<p>计算时常用换算关系 $1\ \text{u}\cdot c^2=931.494\ \text{MeV}$。</p>
+<p><strong>例题</strong>：求 $\alpha$ 衰变 ${}^{238}_{92}\text{U}\to{}^{234}_{90}\text{Th}+{}^{4}_{2}\text{He}$ 的 $Q$ 值。原子质量分别为 $238.050788$、$234.043601$、$4.002603\ \text{u}$。</p>
+$$\Delta m=238.050788-(234.043601+4.002603)=0.004584\ \text{u}$$
+$$Q=0.004584\times931.494\approx4.27\ \text{MeV}$$
+<p>两侧电子数相同，电子质量相消，因此可以直接用原子质量（忽略电子结合能的微小差别）。</p>
+<p><strong>进一步：能量如何分配？</strong> 若母核静止，由动量守恒知两个产物动量大小同为 $p$。在非相对论近似下 $K=p^2/2m$，结合 $K_\alpha+K_{\text{Th}}=Q$ 得</p>
+$$K_\alpha=\frac{m_{\text{Th}}}{m_{\text{Th}}+m_\alpha}Q\approx\frac{234}{238}(4.27)\approx4.20\ \text{MeV}$$
+<p>较轻的 $\alpha$ 粒子带走了绝大部分能量。</p>
+<p><strong>解题应用</strong>：${}^{64}\text{Cu}$（$63.929764\ \text{u}$）能否发生 $\beta^-$ 和 $\beta^+$ 衰变？子核原子质量：${}^{64}\text{Zn}$ 为 $63.929142\ \text{u}$，${}^{64}\text{Ni}$ 为 $63.927966\ \text{u}$。</p>
+<p>关键是数清电子质量。用原子质量表示时：</p>
+<li>$\beta^-$（生成 Zn）：$Q=(M_{\text{母}}-M_{\text{子}})c^2$</li>
+<li>$\beta^+$（生成 Ni）：$Q=(M_{\text{母}}-M_{\text{子}}-2m_e)c^2$</li>
+<p>其中 $2m_ec^2=1.022\ \text{MeV}$。代入得</p>
+$$Q_{\beta^-}=(0.000622)(931.494)\approx0.579\ \text{MeV}$$
+$$Q_{\beta^+}=(0.001798)(931.494)-1.022\approx0.653\ \text{MeV}$$
+<p>两者均为正，所以 ${}^{64}\text{Cu}$ 两种衰变都能发生。注意，这里的 $Q$ 由电子（或正电子）、中微子和反冲核共同分享，因此 $\beta$ 粒子的动能是连续分布的，而不像 $\alpha$ 衰变那样取确定值。</p>
+<p><strong>解题步骤小结</strong>：写出配平的反应式 → 检查电子质量是否相消 → 计算 $\Delta m$ → 换算为 MeV → 由符号判断能否自发进行。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

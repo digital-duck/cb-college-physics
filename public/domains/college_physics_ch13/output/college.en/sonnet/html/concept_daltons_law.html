@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daltons Law | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="daltons-law">Daltons Law</h2>
+<p><strong>Definition.</strong> Dalton's law states that the total pressure of a mixture of non-reacting ideal gases equals the sum of the <strong>partial pressures</strong> of its components. A partial pressure $P_i$ is the pressure gas $i$ would exert if it alone occupied the container at the same volume $V$ and temperature $T$:</p>
+$$P_{\text{total}} = \sum_{i=1}^{k} P_i$$
+<p><strong>Why it holds.</strong> Ideal gas molecules have negligible volume and do not interact, so each species strikes the walls as though the others were absent. Each therefore obeys $P_i = n_iRT/V$. Summing over all species, with $n = \sum n_i$:</p>
+$$\sum_{i=1}^{k} P_i = \frac{RT}{V}\sum_{i=1}^{k} n_i = \frac{nRT}{V} = P_{\text{total}}$$
+<p>Dividing $P_i$ by $P_{\text{total}}$ gives a second, very useful form:</p>
+$$P_i = x_i P_{\text{total}}, \qquad x_i = \frac{n_i}{n}$$
+<p>where $x_i$ is the <strong>mole fraction</strong>. For real gases the law is an approximation, best at low pressure and high temperature.</p>
+<p><strong>Worked example.</strong> A 10.0 L tank at 300 K holds 0.40 mol of $\text{O}_2$ and 0.60 mol of $\text{N}_2$. Using $R = 0.08206\ \text{L·atm/(mol·K)}$:</p>
+$$P_{\text{total}} = \frac{(1.00)(0.08206)(300)}{10.0} = 2.46\ \text{atm}$$
+<p>Since $x_{\text{O}_2} = 0.40$, we get $P_{\text{O}_2} = 0.40(2.46) = 0.985\ \text{atm}$, and $P_{\text{N}_2} = 2.46 - 0.985 = 1.48\ \text{atm}$.</p>
+<p><strong>Problem-solving application: gas collected over water.</strong> Hydrogen is collected by displacing water at 25 °C. The collected volume is 0.250 L, and the total pressure is 758 torr. How many moles of $\text{H}_2$ were produced?</p>
+<p>The key insight is that the collected gas is a <em>mixture</em>: hydrogen plus water vapor. At 25 °C, water's vapor pressure is 23.8 torr.</p>
+<li><strong>Remove the water contribution:</strong> $P_{\text{H}_2} = 758 - 23.8 = 734\ \text{torr}$</li>
+<li><strong>Convert units:</strong> $734/760 = 0.966\ \text{atm}$</li>
+<li><strong>Apply the ideal gas law to hydrogen alone:</strong></li>
+$$n_{\text{H}_2} = \frac{P_{\text{H}_2}V}{RT} = \frac{(0.966)(0.250)}{(0.08206)(298)} = 9.88\times10^{-3}\ \text{mol}$$
+<p>Using 758 torr directly would overestimate the yield by about 3%.</p>
+<p><strong>Strategy.</strong> Identify every gas present, decide whether you know moles or pressures, then connect them through $P_i = x_iP_{\text{total}}$ or $P_i = n_iRT/V$. If gases react, do the stoichiometry <em>first</em>, then apply Dalton's law to what remains.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

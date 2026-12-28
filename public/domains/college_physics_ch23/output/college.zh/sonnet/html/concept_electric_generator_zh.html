@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Generator | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electric-generator-发电机">Electric Generator（发电机）</h2>
+<p><strong>定义</strong>　发电机是将机械功转化为电能的装置，原理是法拉第电磁感应定律。设 $N$ 匝、面积为 $A$ 的线圈在匀强磁场 $B$ 中以恒定角速度 $\omega$ 转动，$t=0$ 时线圈法线与 $\vec B$ 平行，则单匝磁通量为 $\Phi_B = BA\cos\omega t$。于是</p>
+$$\varepsilon(t) = -N\frac{d\Phi_B}{dt} = NBA\omega\sin\omega t,\qquad \varepsilon_{\max}=NBA\omega$$
+<p>电动势按正弦规律变化，即交流电。磁通量最大时 $\varepsilon=0$；磁通量为零时变化最快，$|\varepsilon|$ 最大。</p>
+<p><strong>能量守恒</strong>　接上纯电阻负载 $R$（忽略线圈电阻、自感与摩擦），电流为 $i=\varepsilon/R$。载流线圈受到的磁力矩阻碍转动，大小为</p>
+$$\tau = NiAB\,|\sin\omega t|$$
+<p>维持匀速所需的机械功率为 $\tau\omega = i\,(NBA\omega\sin\omega t)\,\mathrm{sgn}(\sin\omega t)$。考虑方向后即 $P_{\text{机}}=\varepsilon i = i^2R$：电能并非凭空产生，而是来自外力克服磁力矩所做的功。</p>
+<pre class="mermaid">flowchart LR
+    A["外力做机械功"] --> B["线圈在磁场中转动"]
+    B --> C["磁通量随时间变化"]
+    C --> D["产生感应电动势"]
+    D --> E["负载中形成电流"]
+    E -->|"磁力矩阻碍转动"| B</pre>
+<p><em>图：发电机的能量转化过程及磁力矩的反向阻碍作用。</em></p>
+<p><strong>例题</strong>　$N=100$，$A=0.020\ \mathrm{m^2}$，$B=0.50\ \mathrm{T}$，转频 $f=50\ \mathrm{Hz}$。求峰值电动势和 $t=2.5\ \mathrm{ms}$ 时的电动势。</p>
+<p>$\omega = 2\pi f = 314\ \mathrm{rad/s}$，故 $\varepsilon_{\max}=100\times0.50\times0.020\times314 \approx 314\ \mathrm{V}$。</p>
+<p>此时 $\omega t = \pi/4$，故 $\varepsilon = 314\sin(\pi/4)\approx 222\ \mathrm{V}$。</p>
+<p><strong>解题应用</strong>　上述发电机接 $R=100\ \Omega$ 的电阻。要使平均输出功率达到 $1.0\ \mathrm{kW}$，转频应为多少？</p>
+<p>思路：因 $\sin^2\omega t$ 的周期平均值为 $1/2$，</p>
+$$\bar P = \frac{\overline{\varepsilon^2}}{R}=\frac{(NBA\omega)^2}{2R}$$
+<p>解得</p>
+$$\omega=\frac{\sqrt{2R\bar P}}{NBA}=\frac{\sqrt{2\times100\times1000}}{1.0}\approx 447\ \mathrm{rad/s}$$
+<p>即 $f=\omega/2\pi\approx 71\ \mathrm{Hz}$。</p>
+<p>注意 $\bar P\propto\omega^2$：转速加倍，峰值电动势加倍，功率变为四倍，原动机提供的平均力矩也须加倍。</p>
+<p><strong>自测</strong>　若不改变转速，而将匝数加倍（假设负载不变、线圈电阻仍可忽略），平均功率如何变化？（答：变为原来的四倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

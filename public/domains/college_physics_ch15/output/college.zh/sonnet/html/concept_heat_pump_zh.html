@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heat Pump | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="heat-pump">Heat Pump</h2>
+<p><strong>热泵（heat pump）</strong>是一种消耗功 $W$、将热量从低温热库（温度 $T_c$）"泵"向高温热库（温度 $T_h$）的装置。热量不会自发地从冷处流向热处，因此必须输入功。由热力学第一定律，对一个完整循环（工质内能变化为零）：</p>
+$$Q_h = Q_c + W$$
+<p>其中 $Q_c$ 是从冷端吸收的热量，$Q_h$ 是向暖端放出的热量。</p>
+<p>衡量制热性能的指标是<strong>性能系数</strong>：</p>
+$$\mathrm{COP}_{HP}=\frac{Q_h}{W}=\frac{Q_h}{Q_h-Q_c}$$
+<p>由热力学第二定律，总熵不能减少：</p>
+$$\frac{Q_h}{T_h}-\frac{Q_c}{T_c}\ge 0 \;\Rightarrow\; Q_c\le Q_h\frac{T_c}{T_h}$$
+<p>代入 $W=Q_h-Q_c$，得到上限（可逆卡诺热泵取等号，温度须用开尔文）：</p>
+$$\mathrm{COP}_{HP}\le\frac{T_h}{T_h-T_c}$$
+<pre class="mermaid">flowchart BT
+    C["低温热库（室外）温度 Tc"] -->|"吸热 Qc"| P["热泵"]
+    W["外界输入功 W"] --> P
+    P -->|"放热 Qh = Qc + W"| H["高温热库（室内）温度 Th"]</pre>
+<p><em>热泵的能量流向：吸收的热量与输入的功一起送入室内。</em></p>
+<h3 id="例题">例题</h3>
+<p>室外 $-3\,^\circ\mathrm{C}$，室内 $22\,^\circ\mathrm{C}$。某热泵的实际 COP 为卡诺值的 40%，房屋需要 $6.0\ \mathrm{kW}$ 供热。求所需电功率和从室外吸热的功率。</p>
+<p><strong>解：</strong> $T_h=295\ \mathrm{K}$，$T_c=270\ \mathrm{K}$。</p>
+$$\mathrm{COP}_{max}=\frac{295}{25}=11.8,\qquad \mathrm{COP}=0.40\times 11.8=4.72$$
+$$P_W=\frac{6.0}{4.72}\approx 1.27\ \mathrm{kW},\qquad P_c=6.0-1.27=4.73\ \mathrm{kW}$$
+<p>电暖器需耗电 $6.0\ \mathrm{kW}$，而热泵仅需约 $1.27\ \mathrm{kW}$。COP 大于 1 并不违反能量守恒，因为大部分热量是从室外"搬"来的。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 若室外降至 $-18\,^\circ\mathrm{C}$，仍为卡诺值的 40%，电功率增加多少？</p>
+<p><strong>分析：</strong> $T_c=255\ \mathrm{K}$，温差增至 $40\ \mathrm{K}$：</p>
+$$\mathrm{COP}=0.40\times\frac{295}{40}=2.95,\qquad P_W=\frac{6.0}{2.95}\approx 2.03\ \mathrm{kW}$$
+<p>电功率增加约 $0.76\ \mathrm{kW}$（约 60%）。实际中房屋热损失还会随天气变冷而增大，耗电增幅更大。</p>
+<p><strong>解题步骤：</strong> ① 温度换算为开尔文；② 分清 $Q_h$、$Q_c$、$W$；③ 先求卡诺上限，再乘实际比例；④ 用 $Q_h=Q_c+W$ 检验。</p>
+<p><strong>易错点：</strong> 制冷机关注的是吸热，$\mathrm{COP}_R=Q_c/W$；两者满足 $\mathrm{COP}_{HP}=\mathrm{COP}_R+1$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

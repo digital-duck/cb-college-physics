@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Manometer | College Physics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="manometer">Manometer</h2>
+<p>A <strong>manometer</strong> is a U-shaped tube containing a liquid of density $\rho$, used to measure pressure from the height difference between its two liquid columns. One arm connects to the system being measured and the other is open to the atmosphere.</p>
+<p>It relies on the hydrostatic relation. In a fluid at rest with constant density, pressure increases with depth $d$:</p>
+$$P = P_{\text{top}} + \rho g d$$
+<p>It follows that points at the same height within one connected body of the same fluid have equal pressure. Apply this at the level of the lower liquid surface. If that surface is on the system side and the open column stands a height $h$ above it, then for a gas (whose own weight is negligible):</p>
+$$P_{\text{gas}} = P_{\text{atm}} + \rho g h \quad\Longrightarrow\quad P_{\text{gauge}} = P_{\text{gas}} - P_{\text{atm}} = \rho g h$$
+<p>If the liquid instead stands higher on the system side, the gauge pressure is $-\rho g h$, indicating a partial vacuum. The tube's width does not appear in either result.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A gas tank is connected to a mercury manometer ($\rho = 13{,}600\ \text{kg/m}^3$). The open arm stands $0.150\ \text{m}$ higher than the other. Find the gauge and absolute pressures.</p>
+$$P_{\text{gauge}} = (13{,}600)(9.81)(0.150) = 2.00 \times 10^4\ \text{Pa} = 20.0\ \text{kPa}$$
+<p>Taking $P_{\text{atm}} = 101.3\ \text{kPa}$, the absolute pressure is $P_{\text{gas}} = 121.3\ \text{kPa}$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>When the system contains a liquid, its weight matters. Start at one end of the manometer and move through it, <strong>adding</strong> $\rho g \Delta y$ when you go down and <strong>subtracting</strong> it when you go up.</p>
+<p><strong>Problem:</strong> A water pipe is connected to an open mercury manometer. The water-mercury interface is $0.40\ \text{m}$ below the pipe's center, point A. The mercury in the open arm stands $0.25\ \text{m}$ above that interface. Find the gauge pressure at A.</p>
+<p><strong>Solution:</strong> Start at A, go down through water, then go up through mercury to the open surface, where the gauge pressure is zero:</p>
+$$P_A + \rho_w g(0.40) - \rho_m g(0.25) = 0$$
+$$P_A = (13{,}600)(9.81)(0.25) - (1000)(9.81)(0.40)$$
+$$P_A = 33.4\ \text{kPa} - 3.9\ \text{kPa} = 29.4\ \text{kPa}$$
+<p><strong>Check:</strong> Ignoring the water column would give $33.4\ \text{kPa}$, about 13% too high.</p>
+<p><strong>Design insight:</strong> Since $h = P_{\text{gauge}}/(\rho g)$ for gas measurements, a less dense liquid produces a larger, easier-to-read height difference. Water is therefore useful for small pressures, while mercury keeps the tube manageably short for large ones.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch11: Fluid Statics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

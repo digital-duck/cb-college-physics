@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metric Prefixes | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="metric-prefixes">Metric Prefixes</h2>
+<p><strong>定义。</strong> 词头（metric prefix）是加在SI单位前的标准符号，代表一个固定的10的幂。它让同一个单位能够跨越极大的数量级范围。</p>
+<p>| 词头 | 符号 | 因子 | 词头 | 符号 | 因子 | |---|---|---|---|---|---| | 太 tera | T | $10^{12}$ | 厘 centi | c | $10^{-2}$ | | 吉 giga | G | $10^{9}$ | 毫 milli | m | $10^{-3}$ | | 兆 mega | M | $10^{6}$ | 微 micro | μ | $10^{-6}$ | | 千 kilo | k | $10^{3}$ | 纳 nano | n | $10^{-9}$ | | | | | 皮 pico | p | $10^{-12}$ |</p>
+<p>使用时注意三条规则：</p>
+<li><strong>大小写有区别</strong>：$\text{Mm}$ 是兆米，$\text{mm}$ 是毫米，两者相差 $10^9$ 倍。</li>
+<li><strong>词头与单位一起乘方</strong>：$1\ \text{cm}^3=(10^{-2}\ \text{m})^3=10^{-6}\ \text{m}^3$。</li>
+<li><strong>不叠用词头</strong>：应写 $\text{nm}$，不写 $\text{mμm}$。质量的SI基本单位是千克（kg），它本身已带词头，因此其他词头加在克（g）上。</li>
+<p><strong>例题。</strong> 绿色激光的波长为 $\lambda=532\ \text{nm}$，求其频率（$c=3.00\times10^8\ \text{m/s}$）。</p>
+<p>先把词头换成10的幂：$\lambda=532\times10^{-9}\ \text{m}$。再代入公式：</p>
+$$f=\frac{c}{\lambda}=\frac{3.00\times10^{8}}{532\times10^{-9}}\ \text{Hz}\approx5.64\times10^{14}\ \text{Hz}=564\ \text{THz}$$
+<p>最后一步选取合适的词头，使数值落在1到1000之间。</p>
+<p><strong>解题应用。</strong></p>
+<p><em>问题一（电路）：</em> 电阻 $R=4.7\ \text{k}\Omega$ 与电容 $C=220\ \text{nF}$ 串联，求时间常数 $\tau=RC$。</p>
+$$\tau=(4.7\times10^{3})(220\times10^{-9})\ \text{s}=1.034\times10^{-3}\ \text{s}\approx1.0\ \text{ms}$$
+<p>技巧：系数与指数分开计算，即 $4.7\times220=1034$，$10^{3}\times10^{-9}=10^{-6}$。</p>
+<p><em>问题二（密度换算）：</em> 铝的密度为 $2.70\ \text{g/cm}^3$，换算为 $\text{kg/m}^3$。</p>
+$$2.70\ \frac{\text{g}}{\text{cm}^3}=2.70\times\frac{10^{-3}\ \text{kg}}{10^{-6}\ \text{m}^3}=2.70\times10^{3}\ \text{kg/m}^3$$
+<p>常见错误是把 $\text{cm}^3$ 当作 $10^{-2}\ \text{m}^3$，结果会相差 $10^4$ 倍。</p>
+<p><strong>自测。</strong> $0.45\ \text{mm}^2$ 等于多少 $\text{m}^2$？（答案：$4.5\times10^{-7}\ \text{m}^2$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

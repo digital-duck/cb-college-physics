@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gravitational Lensing | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gravitational-lensing">Gravitational Lensing</h2>
+<p><strong>引力透镜</strong>是指光经过大质量天体附近时，因时空弯曲而偏折，使背景光源出现位移、放大、多重像或环状像。对质量为 $M$ 的点质量，在弱场近似（$b \gg 2GM/c^2$）下，广义相对论给出偏折角</p>
+$$\alpha=\frac{4GM}{c^2 b}$$
+<p>其中 $b$ 是光线与天体的最近距离（碰撞参数）。这个结果是牛顿式粒子计算值的两倍。</p>
+<p>“会聚透镜”只是类比：理想凸透镜的偏折角随 $b$ 增大而增大，能把平行光聚到同一焦点；引力偏折角却正比于 $1/b$，因此没有单一焦点。</p>
+<p><strong>透镜方程。</strong> 设 $\beta$ 为光源的真实角位置，$\theta$ 为像的角位置，$D_L, D_S, D_{LS}$ 分别为观测者到透镜、观测者到光源、透镜到光源的角直径距离。由小角度几何及 $b=D_L\theta$ 得</p>
+$$\beta=\theta-\frac{D_{LS}}{D_S}\alpha=\theta-\frac{\theta_E^2}{\theta},\qquad \theta_E=\sqrt{\frac{4GM}{c^2}\frac{D_{LS}}{D_L D_S}}$$
+<p>当光源、透镜、观测者共线（$\beta=0$）时，$\theta=\pm\theta_E$。由轴对称性，像形成半径为 $\theta_E$ 的<strong>爱因斯坦环</strong>。当 $\beta\neq0$ 时，解二次方程得到两个像：</p>
+$$\theta_\pm=\frac{\beta\pm\sqrt{\beta^2+4\theta_E^2}}{2}$$
+<h3 id="例题-太阳边缘的星光">例题：太阳边缘的星光</h3>
+<p>取 $M=1.99\times10^{30}\ \text{kg}$，$b=R_\odot=6.96\times10^8\ \text{m}$：</p>
+$$\alpha=\frac{4(6.67\times10^{-11})(1.99\times10^{30})}{(3.00\times10^8)^2(6.96\times10^8)}\approx 8.5\times10^{-6}\ \text{rad}\approx 1.75''$$
+<p>1919年的日食观测支持了这一预言。</p>
+<h3 id="解题应用-给星系-称重">解题应用：给星系“称重”</h3>
+<p><strong>问题：</strong> 某星系形成 $\theta_E=1.5''$ 的爱因斯坦环，$D_L=1.0$、$D_S=2.0$、$D_{LS}=1.2\ \text{Gpc}$。求环内质量。</p>
+<p><strong>思路：</strong> 反解 $\theta_E$ 公式。注意角度须化为弧度；宇宙学中一般 $D_{LS}\neq D_S-D_L$。</p>
+$$M=\frac{\theta_E^2c^2}{4G}\frac{D_LD_S}{D_{LS}}$$
+<p>代入 $\theta_E=7.27\times10^{-6}\ \text{rad}$，$D_LD_S/D_{LS}=1.67\ \text{Gpc}=5.14\times10^{25}\ \text{m}$，得</p>
+$$M\approx9.2\times10^{41}\ \text{kg}\approx4.6\times10^{11}M_\odot$$
+<p>这个方法测的是<strong>总质量</strong>，包括不发光的暗物质。将结果与恒星质量比较，即可估计暗物质含量。</p>
+<p><strong>自测：</strong> 距离不变，若环半径加倍，质量变为几倍？由 $M\propto\theta_E^2$ 可知为 $4$ 倍。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

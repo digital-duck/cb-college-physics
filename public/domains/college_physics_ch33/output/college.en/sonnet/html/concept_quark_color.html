@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quark Color | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quark-color">Quark Color</h2>
+<p><strong>Definition.</strong> <em>Color charge</em> is a quantum number carried by quarks, taking three values labeled red ($r$), green ($g$) and blue ($b$). Antiquarks carry anticolors $\bar r, \bar g, \bar b$. The names have nothing to do with visible light. Color is the charge of the strong force, described by quantum chromodynamics (QCD), whose symmetry group is $SU(3)$. A quark's color state is a vector in a three-dimensional complex space, and $SU(3)$ transformations rotate these states into one another without changing the physics.</p>
+<p><strong>Color confinement</strong> requires every observable hadron to be a <em>color singlet</em> ("white"): its color state must be unchanged by every $SU(3)$ transformation. The two simplest singlets are</p>
+$$\text{meson } (q\bar q):\quad \tfrac{1}{\sqrt3}\left(r\bar r+g\bar g+b\bar b\right)$$
+$$\text{baryon } (qqq):\quad \tfrac{1}{\sqrt6}\left(rgb+gbr+brg-rbg-bgr-grb\right)$$
+<pre class="mermaid">flowchart TD
+    C["Color-neutral hadrons"] --> M["Meson: quark + antiquark"]
+    C --> B["Baryon: three quarks"]
+    M --> M1["Color paired with its anticolor"]
+    B --> B1["Antisymmetric mix of r, g, b"]</pre>
+<p><em>The two simplest ways to build a color singlet.</em></p>
+<p><strong>Worked example.</strong> The $\Delta^{++}$ baryon is $uuu$ with spin $J=3/2$. In its $J_z=+3/2$ state, all three quarks are spin-up $u$ quarks in the same spatial ground state. Space, spin and flavor are therefore all symmetric under exchange. Quarks are fermions, so the total wavefunction must be antisymmetric:</p>
+$$\psi=\psi_{\text{space}}\,\psi_{\text{spin}}\,\psi_{\text{flavor}}\,\psi_{\text{color}}$$
+<p>The antisymmetry must come from $\psi_{\text{color}}$, the baryon singlet above. Swapping $r$ and $g$ in the first term, $rgb \to grb$, produces a term carrying a minus sign, as required. At least three colors are needed to antisymmetrize three quarks.</p>
+<p><strong>Problem-solving application.</strong> <em>Which of $qq$, $qqqq$ and $qqqq\bar q$ can be color singlets?</em></p>
+<p>A useful test follows from the center of $SU(3)$. Count $n_q$ quarks and $n_{\bar q}$ antiquarks. A singlet is possible only if</p>
+$$n_q-n_{\bar q}\equiv 0 \pmod 3$$
+<li>$qq$: $2-0=2$, forbidden.</li>
+<li>$qqqq$: $4-0=4$, forbidden.</li>
+<li>$qqqq\bar q$: $4-1=3$, <strong>allowed</strong>. This is a <em>pentaquark</em>, and LHCb has reported pentaquark candidates.</li>
+<p><strong>Experimental check.</strong> Color also changes measurable rates. In $e^+e^-$ collisions, at lowest order and well away from resonances,</p>
+$$R=\frac{\sigma(e^+e^-\to\text{hadrons})}{\sigma(e^+e^-\to\mu^+\mu^-)}=N_c\sum_f Q_f^2$$
+<p>For $u,d,s$ quarks, $\sum Q_f^2=\frac49+\frac19+\frac19=\frac23$, so $N_c=3$ predicts $R=2$, while colorless quarks would give $2/3$. Data near 2–3 GeV agree with the value of 2, slightly raised by gluon corrections.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bow Wake | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="bow-wake">Bow Wake</h2>
+<p>A <strong>bow wake</strong> is the V-shaped disturbance that forms when a source moves through a medium faster than waves can travel in that medium. The source outruns its own wavefronts, which pile up along a sharp edge. In two dimensions this edge is a V; in three dimensions it is a cone, as with the shock wave of a supersonic jet.</p>
+<p><strong>Theorem (Mach angle).</strong> If a source moves at constant speed $v$ through a uniform medium with a single wave speed $c < v$, the half-angle $\theta$ of the wake satisfies</p>
+$$\sin\theta = \frac{c}{v} = \frac{1}{M},$$
+<p>where $M = v/c$ is the <strong>Mach number</strong>.</p>
+<p><strong>Proof.</strong> Let the source pass point $A$ at time $0$ and reach point $B$ at time $t$, so $AB = vt$. The wavefront emitted at $A$ is now a circle of radius $ct$. The wake edge runs from $B$ tangent to this circle at some point $T$. A radius meets a tangent at a right angle, so triangle $ATB$ is right-angled at $T$, and $\sin\theta = AT/AB = ct/vt = c/v$. Since $t$ cancels, every earlier wavefront touches the same line. $\qquad\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A toy boat moves at $5.0\ \text{m/s}$ across water $0.40\ \text{m}$ deep. Long waves in shallow water travel at</p>
+$$c = \sqrt{gh} = \sqrt{(9.81)(0.40)} \approx 1.98\ \text{m/s}.$$
+<p>Then $\sin\theta = 1.98/5.0 = 0.396$, so $\theta \approx 23^\circ$, and the full V opens at about $47^\circ$. Doubling the boat's speed would narrow the wake.</p>
+<p><strong>Caution:</strong> This formula requires all wavelengths to travel at the same speed. In deep water, wave speed depends on wavelength, producing the <em>Kelvin wake</em>, whose half-angle stays near $19.5^\circ$ over a wide range of boat speeds.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A jet flies level at Mach 2, $3000\ \text{m}$ above you. Taking $c = 340\ \text{m/s}$ throughout, how long after it passes directly overhead do you hear the sonic boom?</p>
+<li><strong>Find the cone angle:</strong> $\sin\theta = 1/2$, so $\theta = 30^\circ$.</li>
+<li><strong>Locate the jet when the cone reaches you:</strong> It is a horizontal distance $d$ past you, where $\tan\theta = H/d$ and $H$ is the altitude. Thus $d = 3000/\tan 30^\circ \approx 5200\ \text{m}$.</li>
+<li><strong>Convert to time:</strong> The jet's speed is $v = 2(340) = 680\ \text{m/s}$, so $t = d/v \approx 7.6\ \text{s}$.</li>
+<p>Notice that the answer is not $H/c \approx 8.8\ \text{s}$. The boom you hear was emitted <em>before</em> the jet was overhead and traveled to you along a slanted path.</p>
+<p><strong>Try it:</strong> A wake in shallow water has a half-angle of $30^\circ$, and the water is $0.90\ \text{m}$ deep. How fast is the source moving? (Answer: about $5.9\ \text{m/s}$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

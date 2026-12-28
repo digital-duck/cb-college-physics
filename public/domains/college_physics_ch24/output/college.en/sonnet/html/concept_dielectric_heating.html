@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dielectric Heating | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dielectric-heating">Dielectric Heating</h2>
+<p><strong>Dielectric heating</strong> is the conversion of energy from an oscillating electric field into thermal energy inside an electrically insulating or weakly conducting material. A polar molecule such as water has a dipole moment $\vec p$, and a field $\vec E$ exerts a torque $\vec\tau = \vec p \times \vec E$ that tends to align it. As the field reverses, the molecules keep reorienting, but collisions and hydrogen bonds make their response <strong>lag</strong> behind the field. This lag lets the field do net work on the material over each cycle. (In salty foods, moving ions add further heating.)</p>
+<p>The lag is described by a complex relative permittivity, $\varepsilon_r = \varepsilon' - j\varepsilon''$. The real part $\varepsilon'$ measures energy stored and returned each cycle. The <strong>loss factor</strong> $\varepsilon''$ measures energy absorbed. The time-averaged power per unit volume is</p>
+$$P = 2\pi f\,\varepsilon_0\,\varepsilon''\,E_{\text{rms}}^2$$
+<p>where $f$ is the frequency and $E_{\text{rms}}$ is the field <em>inside</em> the material. Microwave ovens use $f = 2.45$ GHz. This is not a sharp resonance of water: absorption occurs over a broad band.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Water ($\varepsilon'' \approx 10$) experiences $E_{\text{rms}} = 2.0$ kV/m. How long does it take to warm from 20 °C to 80 °C, ignoring heat losses?</p>
+<p><strong>Power density:</strong></p>
+$$P = 2\pi(2.45\times10^9)(8.85\times10^{-12})(10)(2000)^2 \approx 5.5\times10^6\ \text{W/m}^3$$
+<p><strong>Heating rate:</strong> all absorbed power raises the temperature, so $P = \rho c\,\dfrac{dT}{dt}$:</p>
+$$\frac{dT}{dt} = \frac{5.5\times10^6}{(1000)(4180)} \approx 1.3\ \text{K/s}$$
+<p><strong>Time:</strong> $t = 60/1.3 \approx 46$ s.</p>
+<p>We treated $\varepsilon''$ as constant. In reality it falls as water warms, so the actual time would be longer for the same internal field.</p>
+<h3 id="problem-solving-application-uneven-thawing">Problem-Solving Application: Uneven Thawing</h3>
+<p>Why does frozen food develop scalding spots next to icy ones? Ice molecules are locked in a lattice and can barely reorient, giving $\varepsilon'' \approx 0.003$. With $\rho = 917$ kg/m³, $c = 2100$ J/(kg·K), and the same field:</p>
+$$\left(\frac{dT}{dt}\right)_{\text{ice}} = \frac{2\pi f \varepsilon_0 (0.003) E_{\text{rms}}^2}{\rho c} \approx 8.5\times10^{-4}\ \text{K/s}$$
+<p>Liquid water heats about <strong>1500 times faster</strong>. Any patch that melts first therefore absorbs far more power, warms further, and melts its surroundings only slowly by conduction. This self-amplifying process is called <strong>thermal runaway</strong>.</p>
+<p><strong>Design solution:</strong> defrost mode switches the microwave source on and off. During the "off" intervals, heat conducts from warm spots into frozen regions, evening out the temperature. When solving such problems, compare the rate of energy deposition with the rate at which conduction can redistribute it.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

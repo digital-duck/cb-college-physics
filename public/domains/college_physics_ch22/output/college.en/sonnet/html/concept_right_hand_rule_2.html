@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Right Hand Rule 2 | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="right-hand-rule-2">Right Hand Rule 2</h2>
+<p><strong>Right Hand Rule 2</strong> gives the direction of the magnetic field produced by a current. Point your right thumb along the conventional current $I$ (the direction positive charge would flow). Your curled fingers then show the direction in which the magnetic field $\vec{B}$ circles the wire. At any point, $\vec{B}$ is tangent to the circle through that point.</p>
+<p>The rule reflects the cross product in the Biot–Savart law, where $d\vec{\ell}$ is a short piece of wire along the current and $\hat{r}$ points from that piece to the observation point:</p>
+$$d\vec{B} = \frac{\mu_0}{4\pi}\frac{I\,d\vec{\ell}\times\hat{r}}{r^2}$$
+<p>For a long straight wire, adding up these contributions gives the magnitude at perpendicular distance $r$:</p>
+$$B = \frac{\mu_0 I}{2\pi r}, \qquad \mu_0 \approx 4\pi\times10^{-7}\ \text{T·m/A}$$
+<p>The rule supplies the direction, and the equation supplies the size.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A long horizontal wire carries $10\ \text{A}$ due east. Find $\vec{B}$ at a point $2.0\ \text{cm}$ directly below it.</p>
+<p><strong>Direction:</strong> Point your thumb east. Your fingers pass over the top of the wire moving south and return underneath moving north. Below the wire, $\vec{B}$ points <strong>north</strong>.</p>
+<p><strong>Magnitude:</strong></p>
+$$B = \frac{(4\pi\times10^{-7})(10)}{2\pi(0.020)} = 1.0\times10^{-4}\ \text{T}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Two long parallel wires cross the $x$-axis at right angles to the page. Wire 1, at $x=0$, carries $3.0\ \text{A}$ out of the page. Wire 2, at $x=6.0\ \text{cm}$, carries $6.0\ \text{A}$ out of the page. Where on the axis is the net field zero?</p>
+<p><strong>Step 1: Find directions first.</strong> With your thumb out of the page, your fingers curl counterclockwise. Between the wires, wire 1's field points $+y$ and wire 2's points $-y$. They oppose, so cancellation is possible there. Outside the wires, the two fields point the same way and cannot cancel.</p>
+<p><strong>Step 2: Set magnitudes equal.</strong></p>
+$$\frac{\mu_0(3.0)}{2\pi x} = \frac{\mu_0(6.0)}{2\pi(6.0-x)} \;\Rightarrow\; x = 2.0\ \text{cm}$$
+<p>The zero lies closer to the weaker current, as expected.</p>
+<p><strong>Step 3: Test a variation.</strong> Reverse wire 2's current. The fields between the wires now both point $+y$ and add. Cancellation moves outside, to the side of the weaker current. At a distance $d$ to the left of wire 1:</p>
+$$\frac{3.0}{d}=\frac{6.0}{d+6.0} \;\Rightarrow\; d = 6.0\ \text{cm}$$
+<p><strong>Strategy:</strong> For several wires, use the right hand separately for each one, draw each field vector at the point of interest, and only then add them as vectors. If the moving charges are electrons, remember that conventional current points opposite to their motion.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

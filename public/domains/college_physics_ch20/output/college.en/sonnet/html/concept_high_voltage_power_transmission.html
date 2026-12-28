@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High Voltage Power Transmission | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="high-voltage-power-transmission">High Voltage Power Transmission</h2>
+<p><strong>High voltage power transmission</strong> is the practice of sending electrical power at a large voltage, and therefore a small current, to reduce resistive heating in the lines.</p>
+<p>Suppose a source sends power $P$ at voltage $V$ through a line of total resistance $R$. With AC, $V$ and $I$ are RMS values, and $P = VI\cos\phi$, where $\cos\phi$ is the power factor. The current is fixed by $I = P/(V\cos\phi)$, so the power lost as heat is</p>
+$$P_{\text{loss}} = I^2R = \frac{P^2R}{V^2\cos^2\phi}$$
+<p>For fixed $P$, $R$, and $\phi$, <strong>loss scales as $1/V^2$</strong>: doubling the voltage cuts the loss to one quarter.</p>
+<p>AC makes this practical because transformers change voltage efficiently. For an ideal transformer with $N_p$ primary and $N_s$ secondary turns,</p>
+$$\frac{V_s}{V_p} = \frac{N_s}{N_p} = \frac{I_p}{I_s}$$
+<p>Voltage is stepped up for the long journey and stepped down near consumers.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A plant sends $100\text{ MW}$ through a line with $R = 5\ \Omega$ and $\cos\phi = 1$.</p>
+<p>| Sending voltage | Current $I = P/V$ | Loss $I^2R$ | Fraction lost | |---|---|---|---| | $100\text{ kV}$ | $1000\text{ A}$ | $5\text{ MW}$ | $5\%$ | | $400\text{ kV}$ | $250\text{ A}$ | $0.3125\text{ MW}$ | $0.3125\%$ |</p>
+<p>Quadrupling the voltage reduces the loss by a factor of 16.</p>
+<p><strong>Common pitfall:</strong> Do not compute the loss as $V^2/R$ using the transmission voltage. In $P = V^2/R$, $V$ must be the voltage <em>across the resistance</em>, which here is only the drop along the line, $IR$. At $400\text{ kV}$, that drop is just $1.25\text{ kV}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Design problem:</strong> Deliver $200\text{ MW}$ of input power over $150\text{ km}$ using two conductors, each with resistance $0.050\ \Omega/\text{km}$. Losses must not exceed $2\%$. Assume $\cos\phi = 1$. What is the minimum voltage?</p>
+<li><strong>Find the total resistance</strong>, counting both conductors: $R = 2(150)(0.050) = 15\ \Omega$.</li>
+<li><strong>Write the loss fraction:</strong> $f = P_{\text{loss}}/P = PR/V^2$.</li>
+<li><strong>Apply the constraint</strong> $f \le 0.02$:</li>
+$$V \ge \sqrt{\frac{PR}{f}} = \sqrt{\frac{(2.00\times10^8)(15)}{0.02}} \approx 3.87\times10^5\text{ V}$$
+<p>The line needs at least $387\text{ kV}$, so a standard $400\text{ kV}$ line works, losing about $1.9\%$.</p>
+<p><strong>Engineering trade-off:</strong> Higher voltage is not free. It requires taller towers, greater clearances, and better insulation, and it increases corona discharge (leakage through ionized air). The best voltage balances these costs against the value of the energy saved. For very long or undersea links, high-voltage <em>direct</em> current (HVDC), made possible by power electronics, is often the better choice.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

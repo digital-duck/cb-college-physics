@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Restoring Force | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="restoring-force">Restoring Force</h2>
+<p>A <strong>restoring force</strong> is a force that points back toward an object's equilibrium position whenever the object is displaced from it. If equilibrium is at $x = x_0$, then for nearby $x \neq x_0$,</p>
+$$F(x)\,(x - x_0) < 0.$$
+<p>Displace the object to the right and the force pushes left; displace it to the left and the force pushes right.</p>
+<p>You have already met one example, Hooke's law: $F = -k(x - x_0)$ with $k > 0$. This linear form appears far beyond springs. Recall that for a potential energy $U(x)$, the force is $F = -U'(x)$, and equilibrium requires $U'(x_0) = 0$. Taylor expanding the force about $x_0$ gives</p>
+$$F(x) = -U''(x_0)(x - x_0) - \tfrac{1}{2}U'''(x_0)(x-x_0)^2 - \cdots$$
+<p>If $U''(x_0) > 0$, the linear term dominates for small displacements, so the restoring force behaves like a spring with $k = U''(x_0)$. The familiar results for simple harmonic motion therefore apply:</p>
+$$m\ddot{x} = -k(x - x_0), \qquad T = 2\pi\sqrt{\frac{m}{k}}.$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A $0.50$ kg block on a frictionless surface is attached to a spring with $k = 200$ N/m. The spring is compressed $0.10$ m, so $x - x_0 = -0.10$ m. Find the force, the acceleration at release, and the period.</p>
+<li><strong>Force:</strong> $F = -(200)(-0.10) = +20$ N, directed back toward equilibrium.</li>
+<li><strong>Acceleration:</strong> $a = F/m = 40$ m/s².</li>
+<li><strong>Period:</strong> $T = 2\pi\sqrt{0.50/200} \approx 0.31$ s.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A $3.0$ kg particle moves with potential energy $U(x) = x^3 - 12x$ (in joules, with $x$ in meters). Where can it oscillate, and with what period?</p>
+<p><strong>1. Find equilibria.</strong> $F = -U'(x) = 12 - 3x^2 = 0$, so $x = \pm 2$ m.</p>
+<p><strong>2. Test for a restoring force.</strong> $U''(x) = 6x$.</p>
+<li>At $x = +2$: $U'' = 12 > 0$. The force is restoring, so the particle can oscillate here.</li>
+<li>At $x = -2$: $U'' = -12 < 0$. The force pushes the particle <em>away</em>, so it is not restoring.</li>
+<p><strong>3. Find the period</strong> for small oscillations about $x = 2$:</p>
+$$T = 2\pi\sqrt{\frac{3.0}{12}} = \pi \approx 3.1 \text{ s}.$$
+<p><strong>Check the approximation.</strong> At $x = 2.1$, the exact force is $-1.23$ N, while the linear model predicts $-1.20$ N, an error of less than 3%. Larger displacements increase the error, so this period applies only to small oscillations.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

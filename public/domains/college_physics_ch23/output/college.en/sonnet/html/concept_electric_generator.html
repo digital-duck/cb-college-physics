@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Generator | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electric-generator">Electric Generator</h2>
+<p>An <strong>electric generator</strong> converts mechanical work into electrical energy by electromagnetic induction. Consider an $N$-turn coil of area $A$ rotating at constant angular speed $\omega$ in a uniform magnetic field $B$. If $\theta = \omega t$ is the angle between the field and the normal to the coil, the flux through each turn is</p>
+$$\Phi_B = BA\cos\omega t$$
+<p>Faraday's law gives the induced emf:</p>
+$$\mathcal{E} = -N\frac{d\Phi_B}{dt} = NBA\omega\sin\omega t$$
+<p>The output is sinusoidal, with peak value $\mathcal{E}_0 = NBA\omega$. The emf is zero when the flux is maximum (momentarily not changing) and peaks when the flux is zero (changing fastest).</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A coil with $N = 200$ and $A = 0.030\ \text{m}^2$ rotates at $60\ \text{Hz}$ in a $0.25\ \text{T}$ field. Find the peak emf and the emf at $t = 2.0\ \text{ms}$, taking $\theta = 0$ at $t=0$.</p>
+<p>First convert rotation frequency to angular speed:</p>
+$$\omega = 2\pi f = 2\pi(60) = 377\ \text{rad/s}$$
+<p>Then</p>
+$$\mathcal{E}_0 = (200)(0.25)(0.030)(377) \approx 565\ \text{V}$$
+<p>At $t = 2.0\ \text{ms}$, $\omega t = 0.754\ \text{rad}$, so</p>
+$$\mathcal{E} = (565)\sin(0.754) \approx 387\ \text{V}$$
+<p>Remember to use radian mode.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> The generator above drives a $100\ \Omega$ resistor. What average power and peak torque must the turbine supply? Neglect friction and the coil's resistance and inductance.</p>
+<p><strong>Strategy:</strong> Find the current, then apply energy conservation.</p>
+<p>The peak current is $I_0 = \mathcal{E}_0/R = 5.65\ \text{A}$. Because the average of $\sin^2\omega t$ over a cycle is $\tfrac{1}{2}$,</p>
+$$P_{\text{avg}} = \frac{\mathcal{E}_0^2}{2R} = \frac{(565)^2}{200} \approx 1.6\ \text{kW}$$
+<p>Mechanical input power $\tau\omega$ must equal electrical output power $\mathcal{E}I$ at every instant, so</p>
+$$\tau = \frac{\mathcal{E}I}{\omega} = NBAI_0\sin^2\omega t$$
+<p>The peak torque is therefore</p>
+$$\tau_0 = NBAI_0 = (1.5)(5.65) \approx 8.5\ \text{N·m}$$
+<p><strong>Interpret:</strong> A generator does not create energy. Drawing current produces a magnetic torque that opposes the rotation (Lenz's law), and the turbine must work against it.</p>
+<p><strong>Check your reasoning:</strong> If $\omega$ doubles with the same resistor, both $\mathcal{E}_0$ and $I_0$ double. Average power therefore <strong>quadruples</strong>, and peak torque doubles.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

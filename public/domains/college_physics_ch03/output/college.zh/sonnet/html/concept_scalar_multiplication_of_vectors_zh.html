@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scalar Multiplication Of Vectors | College Physics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="scalar-multiplication-of-vectors">Scalar Multiplication Of Vectors</h2>
+<h3 id="定义">定义</h3>
+<p><strong>标量</strong>是只有大小的实数，<strong>向量</strong>既有大小又有方向。用标量 $k$ 乘向量 $\mathbf{v}=(v_1,v_2,\dots,v_n)$，就是把每个分量都乘以 $k$：</p>
+$$k\mathbf{v}=(kv_1,kv_2,\dots,kv_n)$$
+<p><strong>定理</strong>：$\|k\mathbf{v}\|=|k|\,\|\mathbf{v}\|$。</p>
+<p><strong>证明</strong>：</p>
+$$\|k\mathbf{v}\|=\sqrt{\sum_{i=1}^{n}(kv_i)^2}=\sqrt{k^2\sum_{i=1}^{n}v_i^2}=|k|\,\|\mathbf{v}\|$$
+<p>因此，长度缩放的倍数是 $|k|$ 而不是 $k$。当 $\mathbf{v}\neq\mathbf{0}$ 时，方向由 $k$ 的符号决定：</p>
+<li>$k>0$：方向不变；</li>
+<li>$k<0$：方向相反；</li>
+<li>$k=0$：得到零向量 $\mathbf{0}$，它没有确定的方向。</li>
+<h3 id="例题">例题</h3>
+<p>设 $\mathbf{v}=(3,-4)$，求 $-2\mathbf{v}$ 及其长度。</p>
+<p>逐个分量相乘：</p>
+$$-2\mathbf{v}=(-6,8)$$
+<p>原长度为 $\|\mathbf{v}\|=\sqrt{3^2+(-4)^2}=5$，新长度为 $\sqrt{(-6)^2+8^2}=10$，恰好是 $|-2|\times 5$。负号使新向量指向与 $\mathbf{v}$ 相反的方向。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：构造指定长度和方向的向量。</strong> 一架无人机原本沿 $\mathbf{d}=(6,8)$ 的方向飞行，现在要以 $15\ \text{m/s}$ 的速率反向返航，求速度向量。</p>
+<p>思路是“先单位化，再缩放”。由于 $\|\mathbf{d}\|=10$，单位向量为</p>
+$$\hat{\mathbf{d}}=\tfrac{1}{10}\mathbf{d}=(0.6,\,0.8)$$
+<p>反向要求标量为负，速率 $15$ 决定其绝对值，所以</p>
+$$\mathbf{u}=-15\,\hat{\mathbf{d}}=(-9,-12)\ \text{m/s}$$
+<p>验算：$\sqrt{9^2+12^2}=15$。</p>
+<p><strong>问题二：判断三点是否共线。</strong> 给定 $A(1,2)$、$B(3,5)$、$C(7,11)$。</p>
+<p>两个向量中，若一个是另一个的标量倍，则它们平行。计算得</p>
+$$\overrightarrow{AB}=(2,3),\qquad \overrightarrow{AC}=(6,9)=3\,\overrightarrow{AB}$$
+<p>两向量平行且有公共起点 $A$，所以三点共线。又因为 $k=3>1$，可知 $B$ 位于 $A$ 与 $C$ 之间。</p>
+<p><strong>自测</strong>：若 $\|k(2,-1,2)\|=12$，求 $k$。提示：先算出原向量长度为 $3$，再解 $3|k|=12$。答案是 $k=\pm4$，不要漏掉负值。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch3: Two-Dimensional Kinematics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

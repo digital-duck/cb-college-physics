@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angular Magnification | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="angular-magnification">Angular Magnification</h2>
+<p><strong>Angular magnification</strong> compares how large something <em>looks</em> through an instrument with how large it looks to the unaided eye:</p>
+$$M = \frac{\theta'}{\theta}$$
+<p>Here $\theta$ is the angle the object subtends without the telescope, and $\theta'$ is the angle its image subtends through it. Angles matter because they set the size of the image on your retina.</p>
+<p><strong>Why $M = -f_o/f_e$.</strong> A telescope in <em>normal adjustment</em> has an objective (focal length $f_o$) and an eyepiece (focal length $f_e$) that share a focal point.</p>
+<li>Parallel rays from a distant object, arriving at angle $\theta$ to the axis, form a real image in the objective's focal plane. The ray through the lens center shows that its height is $h = -f_o\tan\theta$.</li>
+<li>This image sits at the eyepiece's focal point, so rays leave the eyepiece parallel, at angle $\theta'$ where $\tan\theta' = h/f_e$.</li>
+<p>For small (paraxial) angles, $\tan\theta \approx \theta$, so</p>
+$$M = \frac{\theta'}{\theta} \approx \frac{h/f_e}{-h/f_o} = -\frac{f_o}{f_e}$$
+<p>The negative sign means the image is inverted. A diverging eyepiece ($f_e<0$, the Galilean design) gives positive $M$ and an upright image.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A telescope has $f_o = 1200$ mm and $f_e = 25$ mm. The Moon subtends $\theta = 0.52^\circ$.</p>
+$$M = -\frac{1200}{25} = -48$$
+<p>The image is inverted and subtends about $|M|\theta \approx 25^\circ$. (At angles this large the approximation is only rough: using tangents gives $23.5^\circ$.) The lens separation is $f_o + f_e = 1225$ mm.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Two stars are $4''$ (arcseconds) apart. Your eye comfortably separates points about $120''$ apart. Your telescope has $f_o = 900$ mm, and you own 40 mm, 25 mm, and 10 mm eyepieces. Which will comfortably show two stars?</p>
+<p><strong>Strategy.</strong> Require $|M|\theta \ge 120''$:</p>
+$$|M| \ge \frac{120}{4} = 30 \quad\Rightarrow\quad f_e \le \frac{900\ \text{mm}}{30} = 30\ \text{mm}$$
+<p>| $f_e$ | $\lvert M\rvert$ | Apparent separation | Comfortable? | |---|---|---|---| | 40 mm | 22.5 | $90''$ | No | | 25 mm | 36 | $144''$ | Yes | | 10 mm | 90 | $360''$ | Yes |</p>
+<p><strong>Check the physics.</strong> Magnification cannot restore detail that the objective never captured. Diffraction limits resolution to roughly $116''/D$, where $D$ is the aperture in millimeters. An 80 mm objective resolves about $1.5''$, so this pair is within reach. A pair $0.5''$ apart would remain blurred together, however short the eyepiece.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

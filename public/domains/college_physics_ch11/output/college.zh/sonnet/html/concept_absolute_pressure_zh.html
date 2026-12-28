@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absolute Pressure | College Physics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="absolute-pressure-絕對壓力">Absolute Pressure(絕對壓力)</h2>
+<p><strong>定義</strong></p>
+<p><strong>絕對壓力</strong>是以完全真空(零壓力)為基準量得的總壓力,等於大氣壓力與錶壓力之和:</p>
+$$P_{\text{abs}} = P_{\text{atm}} + P_{\text{gauge}}$$
+<p>胎壓計等儀表量的是「比周圍大氣高多少」,即錶壓力 $P_{\text{gauge}}$。若容器內壓力低於大氣壓,錶壓力為負,常改稱<strong>真空度</strong> $P_{\text{vac}} = -P_{\text{gauge}}$。絕對壓力則不可能為負(就氣體而言)。海平面的標準大氣壓為 $P_{\text{atm}} = 101.3\ \text{kPa}$。</p>
+<p>對密度均勻、靜止的液體,若液面與大氣接觸,深度 $h$ 處的錶壓力為 $\rho g h$,故</p>
+$$P_{\text{abs}} = P_{\text{atm}} + \rho g h$$
+<p>理想氣體定律 $PV = nRT$ 中的 $P$ 必須是絕對壓力,$T$ 必須是絕對溫度。</p>
+<p><strong>範例</strong></p>
+<p>求淡水湖面下 $10.0\ \text{m}$ 處的絕對壓力($\rho = 1000\ \text{kg/m}^3$,$g = 9.81\ \text{m/s}^2$)。</p>
+<li>錶壓力:$P_{\text{gauge}} = \rho g h = (1000)(9.81)(10.0) = 9.81\times10^4\ \text{Pa} = 98.1\ \text{kPa}$</li>
+<li>絕對壓力:$P_{\text{abs}} = 101.3 + 98.1 = 199.4\ \text{kPa}$</li>
+<p>可見水下約 $10\ \text{m}$ 處的絕對壓力約為水面的兩倍。</p>
+<p><strong>解題應用</strong></p>
+<p><strong>問題:</strong> 汽車輪胎在 $15^\circ\text{C}$ 時錶壓力為 $220\ \text{kPa}$。行駛後胎內空氣升至 $45^\circ\text{C}$,假設體積不變、不漏氣,且大氣壓為 $101.3\ \text{kPa}$,求新的錶壓力。</p>
+<p><strong>策略:</strong> 先換成絕對壓力與克氏溫度,套用定容關係 $\dfrac{P_1}{T_1} = \dfrac{P_2}{T_2}$,最後換回錶壓力。</p>
+<p><strong>解:</strong></p>
+<li>$P_1 = 220 + 101.3 = 321.3\ \text{kPa}$</li>
+<li>$T_1 = 288.15\ \text{K}$,$T_2 = 318.15\ \text{K}$</li>
+<li>$P_2 = 321.3 \times \dfrac{318.15}{288.15} \approx 354.8\ \text{kPa}$</li>
+<li>$P_{2,\text{gauge}} = 354.8 - 101.3 \approx 254\ \text{kPa}$</li>
+<p><strong>常見錯誤:</strong> 若直接用錶壓力計算,會得到 $220 \times \dfrac{318.15}{288.15} \approx 243\ \text{kPa}$,低估約 $11\ \text{kPa}$。若再誤用攝氏溫度,則得 $660\ \text{kPa}$,明顯不合理。</p>
+<p><strong>檢查清單:</strong> 解題時先問兩件事:題目給的壓力以什麼為基準?所用公式需要哪一種壓力?凡涉及氣體狀態方程式,一律先轉為絕對壓力。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch11: Fluid Statics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

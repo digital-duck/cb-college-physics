@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proton Proton Cycle | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="proton-proton-cycle">Proton Proton Cycle</h2>
+<p><strong>定义</strong>：质子–质子链（proton–proton chain，常称 p-p 循环）是太阳的主要产能过程。它把四个质子逐步聚变成一个 $^4\mathrm{He}$ 核。它实际上是一条链，而非催化循环。最主要的分支 pp-I 为：</p>
+$$
+\begin{aligned}
+p+p &\to {}^2\mathrm{H}+e^++\nu_e &&(\times 2)\\
+{}^2\mathrm{H}+p &\to {}^3\mathrm{He}+\gamma &&(\times 2)\\
+{}^3\mathrm{He}+{}^3\mathrm{He} &\to {}^4\mathrm{He}+2p &&(\times 1)
+\end{aligned}
+$$
+<p>净反应为：</p>
+$$4p \to {}^4\mathrm{He}+2e^++2\nu_e+2\gamma$$
+<p>每一步都须满足电荷、核子数和轻子数守恒。第一步需要弱相互作用把一个质子变成中子，概率极低，因此决定了整条链的速率。太阳核心温度约 $1.57\times10^7\ \mathrm{K}$，质子的典型动能远低于库仑势垒，反应要靠量子隧穿才能发生。</p>
+<p><strong>例题：求释放的能量</strong></p>
+<p>正电子会与电子湮灭。计入湮灭能量时，可直接用原子质量计算：$m({}^1\mathrm{H})=1.007825\ \mathrm{u}$，$m({}^4\mathrm{He})=4.002602\ \mathrm{u}$。</p>
+$$\Delta m=4(1.007825)-4.002602=0.028698\ \mathrm{u}$$
+$$Q=\Delta m\,c^2=0.028698\times931.494\ \mathrm{MeV}\approx 26.7\ \mathrm{MeV}$$
+<p>质量亏损比例约为 $0.71\%$。</p>
+<p><strong>解题应用：估算太阳中微子通量</strong></p>
+<p>已知太阳光度 $L=3.83\times10^{26}\ \mathrm{W}$，日地距离 $d=1.50\times10^{11}\ \mathrm{m}$。求地球处的中微子通量。</p>
+<p><strong>思路</strong>：中微子几乎不与太阳物质作用，会直接带走能量（pp-I 中平均共约 $0.5\ \mathrm{MeV}$）。因此每条链对光度的贡献约为 $26.2\ \mathrm{MeV}=4.20\times10^{-12}\ \mathrm{J}$。这里假设太阳处于稳态，且全部能量来自 pp-I。</p>
+<li>每秒完成的链数：</li>
+$$R=\frac{L}{4.20\times10^{-12}\ \mathrm{J}}\approx 9.1\times10^{37}\ \mathrm{s^{-1}}$$
+<li>每条链产生 2 个中微子，再按球面均匀分布：</li>
+$$\Phi=\frac{2R}{4\pi d^2}\approx 6.5\times10^{14}\ \mathrm{m^{-2}\,s^{-1}}$$
+<p>也就是说，每秒约有 $650$ 亿个中微子穿过你身上每平方厘米的面积（正对太阳方向）。</p>
+<p><strong>练习</strong>：利用 $R$ 计算太阳每秒消耗的氢质量。提示：每条链消耗 4 个氢原子，答案约为 $6.1\times10^{11}\ \mathrm{kg/s}$。再与 $L/c^2\approx4.3\times10^{9}\ \mathrm{kg/s}$ 比较，并解释两者为何不同。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

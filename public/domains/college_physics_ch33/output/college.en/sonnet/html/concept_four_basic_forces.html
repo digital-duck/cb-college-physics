@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Four Basic Forces | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="four-basic-forces">Four Basic Forces</h2>
+<p><strong>Definition.</strong> Every known interaction in nature can be traced to four <strong>fundamental forces</strong>. In quantum field theory, a force arises from the exchange of carrier particles called <strong>bosons</strong>.</p>
+<p>| Force | Carrier | Acts on | Relative strength* | Range | |---|---|---|---|---| | Strong | 8 gluons | color charge (quarks, gluons) | $1$ | $\sim 10^{-15}$ m | | Electromagnetic | photon $\gamma$ | electric charge | $\sim 10^{-2}$ | infinite | | Weak | $W^+, W^-, Z^0$ | quarks, leptons | $\sim 10^{-6}$ | $\sim 10^{-18}$ m | | Gravity | graviton (hypothetical) | mass–energy | $\sim 10^{-38}$ | infinite |</p>
+<p>\*Order-of-magnitude values; they depend on the energy and distance probed.</p>
+<p>Range is tied to carrier mass. A virtual particle of mass $m$ can "borrow" energy $\Delta E \approx mc^2$ only for a time $\Delta t \approx \hbar/\Delta E$, so it travels at most about</p>
+$$R \approx c\,\Delta t = \frac{\hbar}{mc}.$$
+<p>This heuristic explains why massless carriers give infinite range. Gluons are a special case: they are massless, but <strong>confinement</strong> limits the strong force's reach.</p>
+<p><strong>Worked example.</strong> Estimate the weak force's range from the $W$ boson, with $mc^2 \approx 80.4$ GeV. Using $\hbar c \approx 197$ MeV·fm:</p>
+$$R \approx \frac{\hbar c}{mc^2} = \frac{197\ \text{MeV·fm}}{80{,}400\ \text{MeV}} \approx 2.5\times10^{-3}\ \text{fm} = 2.5\times10^{-18}\ \text{m}.$$
+<p>This is roughly a thousandth of a proton's radius, so particles must come extremely close to interact weakly through $W$ exchange.</p>
+<p><strong>Problem-solving application.</strong> <em>How does the electric repulsion between two protons compare with their gravitational attraction?</em></p>
+<p>Both forces obey inverse-square laws, so the separation $r$ cancels:</p>
+$$\frac{F_E}{F_G} = \frac{ke^2/r^2}{Gm_p^2/r^2} = \frac{ke^2}{Gm_p^2}$$
+$$= \frac{(8.99\times10^9)(1.60\times10^{-19})^2}{(6.67\times10^{-11})(1.67\times10^{-27})^2} \approx 1.2\times10^{36}.$$
+<p>Gravity is negligible inside atoms. Why, then, does it govern planets? Electric charge comes in two signs and largely cancels in bulk matter, while mass only adds.</p>
+<p>This raises a second puzzle: what holds protons together in a nucleus? At about 1–2 fm, a residual effect of the strong force, carried mainly by pion exchange, overcomes electric repulsion.</p>
+<p><strong>Strategy.</strong> To identify which force dominates a problem, ask: (1) What property do the particles carry? (2) Is their separation within the force's range? (3) Does the effect cancel in bulk? For example, beta decay changes a quark's flavor, which signals the weak force.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

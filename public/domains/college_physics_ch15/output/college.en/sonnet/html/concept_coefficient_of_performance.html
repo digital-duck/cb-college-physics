@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coefficient Of Performance | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coefficient-of-performance">Coefficient Of Performance</h2>
+<p>A heat pump or refrigerator uses work $W$ to move heat from a cold reservoir at $T_c$ to a hot reservoir at $T_h$. Its <strong>coefficient of performance</strong> (COP) is the heat you want divided by the work you pay for:</p>
+$$\text{COP}_{\text{hp}}=\frac{Q_h}{W},\qquad \text{COP}_{\text{ref}}=\frac{Q_c}{W}$$
+<p>Here $Q_h$, $Q_c$, and $W$ are positive magnitudes. Over one cycle, the first law gives $Q_h=Q_c+W$, so for the same device and operating conditions,</p>
+$$\text{COP}_{\text{hp}}=\text{COP}_{\text{ref}}+1$$
+<p>A COP can exceed 1 because the work <em>moves</em> heat in addition to being delivered as heat.</p>
+<p><strong>Theorem (Carnot limit).</strong> For any cyclic device operating between these two reservoirs,</p>
+$$\text{COP}_{\text{hp}}\le\frac{T_h}{T_h-T_c},\qquad \text{COP}_{\text{ref}}\le\frac{T_c}{T_h-T_c}$$
+<p><strong>Proof.</strong> The device returns to its initial state each cycle, so the second law requires the reservoirs' total entropy not to decrease: $Q_h/T_h-Q_c/T_c\ge 0$. Hence $Q_c\le Q_hT_c/T_h$, and $W=Q_h-Q_c\ge Q_h(1-T_c/T_h)$. Rearranging gives the heat pump bound; subtracting 1 gives the refrigerator bound. Equality holds only for a reversible cycle. $\blacksquare$</p>
+<p>Temperatures must be in <strong>kelvin</strong>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A refrigerator uses $200\ \text{J}$ of work to remove $600\ \text{J}$ from its interior. Then $\text{COP}_{\text{ref}}=600/200=3.0$. It releases $Q_h=800\ \text{J}$ into the kitchen, so viewed as a heat pump, its COP is $4.0$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A house needs $9.0\ \text{kW}$ of heating when it is $21^\circ\text{C}$ inside and $-5^\circ\text{C}$ outside. A heat pump has an actual COP of $3.2$.</p>
+<p><strong>Power required:</strong> $P=\dot Q_h/\text{COP}=9.0/3.2=2.8\ \text{kW}$, compared with $9.0\ \text{kW}$ for an electric resistance heater.</p>
+<p><strong>Reality check:</strong> $\text{COP}_{\max}=294.15/26=11.3$, so the pump achieves about $28\%$ of the Carnot limit. A claimed COP of 14 under these conditions would violate the second law.</p>
+<p><strong>Colder day ($-20^\circ\text{C}$):</strong> Assume heat loss is proportional to the indoor–outdoor temperature difference and the pump stays at $28\%$ of Carnot.</p>
+<li>Heating load: $9.0(41/26)=14.2\ \text{kW}$</li>
+<li>COP: $0.283(294.15/41)=2.03$</li>
+<li>Power: $14.2/2.03=7.0\ \text{kW}$</li>
+<p>The load rises by about $58\%$, but electrical demand rises about $150\%$. When sizing a heat pump, check its performance at the coldest expected temperature, because demand increases just as COP falls.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

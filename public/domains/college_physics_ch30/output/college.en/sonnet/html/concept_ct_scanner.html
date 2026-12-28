@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ct Scanner | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ct-scanner">Ct Scanner</h2>
+<p>A <strong>computed tomography (CT) scanner</strong> rotates an x-ray source and detectors around the body, measures how much each beam is weakened, and computes a cross-sectional map of the <strong>attenuation coefficient</strong> $\mu(x,y)$.</p>
+<p>For a single-energy beam along line $L$, the Beer–Lambert law gives $I = I_0 e^{-\int_L \mu\,ds}$, so each measurement yields a line integral:</p>
+$$p = -\ln\frac{I}{I_0} = \int_L \mu\,ds$$
+<p>Let $p_\theta(s)$ be this integral along the line $x\cos\theta + y\sin\theta = s$. The collection of all such projections is the <strong>Radon transform</strong> of $\mu$.</p>
+<p><strong>Fourier slice theorem.</strong> The 1D Fourier transform of $p_\theta$ equals the 2D Fourier transform $M$ of $\mu$ along a line at angle $\theta$.</p>
+<p><em>Proof:</em> Integrating over $s$ and all points on each line covers the whole plane, so</p>
+$$P_\theta(\omega)=\int p_\theta(s)e^{-2\pi i\omega s}ds=\iint \mu(x,y)e^{-2\pi i\omega(x\cos\theta+y\sin\theta)}dx\,dy$$
+<p>The right side is $M(\omega\cos\theta,\omega\sin\theta)$. $\blacksquare$</p>
+<p>Thus projections over $180^\circ$ determine $\mu$. In practice, scanners may use <strong>filtered backprojection</strong> (sharpen each projection with a filter proportional to $|\omega|$, then smear it back across the image) or iterative methods.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Four $1\text{ cm}$ pixels are arranged as $\begin{pmatrix}a&b\\c&d\end{pmatrix}$. A beam through the top row has $I/I_0=0.607$, so $a+b=-\ln 0.607\approx 0.50$.</p>
+<p>The left column similarly gives $a+c=0.60$, and the bottom row gives $c+d=0.50$. These horizontal and vertical views cannot fix all four values: adding $k$ to $a,d$ and subtracting $k$ from $b,c$ leaves every row and column sum unchanged.</p>
+<p>A diagonal beam crosses $a$ and $d$, each over $\sqrt2$ cm. If $p=0.424$, then $a+d=0.424/\sqrt2\approx0.30$.</p>
+<p>Adding the left-column and diagonal equations gives $2a+(c+d)=0.90$. Therefore $a=0.20$, $b=0.30$, $c=0.40$, and $d=0.10\text{ cm}^{-1}$. A new viewing angle resolved the ambiguity.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>Images are reported in <strong>Hounsfield units</strong>:</p>
+$$HU \approx 1000\,\frac{\mu-\mu_{water}}{\mu_{water}}$$
+<p><strong>Problem:</strong> If $\mu_{water}=0.19\text{ cm}^{-1}$, classify a pixel with $\mu=0.20\text{ cm}^{-1}$.</p>
+<p><strong>Solution:</strong> $HU\approx1000(0.01/0.19)\approx53$. This is in the soft-tissue range, far below dense bone (often around $+1000$).</p>
+<p><strong>Design check:</strong> X-ray photon noise scales roughly as $1/\sqrt{N}$, where $N$ is the number of detected photons. To halve the noise, you need four times as many photons and therefore about four times the radiation dose, with other settings fixed. A good protocol uses only enough dose to answer the clinical question.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

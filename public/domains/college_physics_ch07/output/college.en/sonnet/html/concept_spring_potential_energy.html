@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spring Potential Energy | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spring-potential-energy">Spring Potential Energy</h2>
+<p><strong>Spring potential energy</strong> is the energy stored in a spring that has been stretched or compressed from its relaxed length. It is the one new idea in this section; everything else builds on tools you already know. For an ideal spring with spring constant $k$ (in N/m) and displacement $x$ from the relaxed length,</p>
+$$PE_s = \tfrac{1}{2}kx^2$$
+<p><strong>Where the formula comes from.</strong> Recall Hooke's law: the spring pulls back with force $F_s = -kx$. To deform it slowly, you apply an equal and opposite force, $+kx$. Because this force grows as you go, find the work by integrating:</p>
+$$W = \int_0^x kx'\,dx' = \tfrac{1}{2}kx^2$$
+<p>This is the triangular area under the force–displacement graph. Three consequences follow:</p>
+<li>$PE_s \ge 0$ for both stretching and compression, since $x$ is squared.</li>
+<li>Doubling the deformation <em>quadruples</em> the stored energy.</li>
+<li>Moving from $x_1$ to $x_2$ changes the energy by $\tfrac{1}{2}k(x_2^2 - x_1^2)$, <strong>not</strong> $\tfrac{1}{2}k(x_2-x_1)^2$.</li>
+<p>The formula holds only while the spring obeys Hooke's law; stretching or compressing it too far breaks this proportionality.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A toy launcher has a vertical spring with $k = 200\ \text{N/m}$, compressed by $0.15\ \text{m}$. It fires a $0.050\ \text{kg}$ ball straight up. How high does the ball rise above its starting point? Ignore friction, air resistance, and the spring's mass.</p>
+<p>The stored energy is</p>
+$$PE_s = \tfrac{1}{2}(200)(0.15)^2 = 2.25\ \text{J}$$
+<p>The ball is at rest at both the start and the highest point, so all of this energy becomes gravitational potential energy:</p>
+$$2.25 = (0.050)(9.8)h \quad\Rightarrow\quad h \approx 4.6\ \text{m}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A $2.0\ \text{kg}$ block is dropped from rest $0.40\ \text{m}$ above an uncompressed vertical spring with $k = 500\ \text{N/m}$. Find the maximum compression $x$.</p>
+<p><strong>Strategy:</strong> Compare the two instants when the block is at rest. The key insight is that the block falls $0.40 + x$, not just $0.40\ \text{m}$, because gravity keeps doing work while the spring compresses.</p>
+$$mg(0.40 + x) = \tfrac{1}{2}kx^2$$
+<p>Substituting values gives</p>
+$$250x^2 - 19.6x - 7.84 = 0$$
+<p>The quadratic formula yields $x \approx 0.22\ \text{m}$ or $x \approx -0.14\ \text{m}$. Since $x$ was defined as a compression, choose $x \approx 0.22\ \text{m}$.</p>
+<p><strong>Check:</strong> Gravity releases $(2.0)(9.8)(0.62) \approx 12\ \text{J}$, and the spring stores $\tfrac{1}{2}(500)(0.22)^2 \approx 12\ \text{J}$. ✓</p>
+<p><strong>General method:</strong> Choose two instants, list the kinetic, gravitational, and spring energies at each, and apply conservation of energy. If friction acts, subtract the energy it dissipates.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Van De Graaff Generator | College Physics Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="van-de-graaff-generator">Van De Graaff Generator</h2>
+<p><strong>Definition.</strong> A Van de Graaff generator is an electrostatic machine in which a moving insulating belt carries charge into a hollow conducting sphere. A sharp "comb" at the base sprays charge onto the belt by corona discharge. A second comb inside the sphere collects it, and the charge moves to the sphere's outer surface.</p>
+<p>The key principle is that in electrostatic equilibrium, excess charge on a conductor resides on its outer surface and the field inside an empty cavity is zero (Gauss's law). Charge can therefore be delivered from inside no matter how high the sphere's potential already is. The motor does the work of pushing the charged belt against the sphere's repulsion.</p>
+<p>For an isolated sphere of radius $R$ carrying charge $Q$:</p>
+$$V = \frac{kQ}{R}, \qquad E_{\text{surface}} = \frac{kQ}{R^2} = \frac{V}{R}, \qquad C = \frac{Q}{V} = \frac{R}{k}$$
+<p>where $k \approx 8.99\times10^9\ \text{N·m}^2/\text{C}^2$. Charging stops rising when leakage current equals belt current. Air breaks down near $E_{\max} \approx 3\times10^6\ \text{V/m}$, so</p>
+$$V_{\max} = E_{\max}R$$
+<p>Large, smooth spheres reach high voltages, while sharp points concentrate the field and leak charge readily.</p>
+<pre class="mermaid">flowchart LR
+    A["Voltage source"] --> B["Lower sharp comb"]
+    B -->|"sprays charge"| C["Moving insulating belt"]
+    D["Motor"] -->|"drives"| C
+    C --> E["Upper sharp comb"]
+    E --> F["Outer surface of hollow sphere"]
+    F -->|"if field is too strong"| G["Leakage to air"]</pre>
+<p><em>Path of charge from the source to the sphere, ending in leakage at high field.</em></p>
+<p><strong>Worked example.</strong> A sphere has $R = 0.15\ \text{m}$. Find its maximum voltage and charge in dry air.</p>
+$$V_{\max} = (3\times10^6)(0.15) = 4.5\times10^5\ \text{V}$$
+$$Q_{\max} = \frac{V_{\max}R}{k} = \frac{(4.5\times10^5)(0.15)}{8.99\times10^9} \approx 7.5\ \mu\text{C}$$
+<p><strong>Problem-solving application.</strong> The belt on this generator delivers a current $I = 2.0\ \mu\text{A}$. (a) Ignoring leakage, how long does it take to reach $V_{\max}$? (b) What minimum mechanical power is needed just before that point?</p>
+<p>(a) Since $Q = It$:</p>
+$$t = \frac{Q_{\max}}{I} = \frac{7.5\times10^{-6}}{2.0\times10^{-6}} \approx 3.8\ \text{s}$$
+<p>(b) Each coulomb must be raised through potential $V$, so</p>
+$$P = IV = (2.0\times10^{-6})(4.5\times10^5) = 0.90\ \text{W}$$
+<p>The actual motor draws more because of friction and air drag.</p>
+<p><strong>Try it:</strong> A research machine must reach $3.0\ \text{MV}$ in air. The minimum radius is $R = V/E_{\max} = 1.0\ \text{m}$. Enclosing it in pressurized insulating gas raises $E_{\max}$. If $E_{\max}$ becomes five times larger, the required radius falls to $0.20\ \text{m}$. This is why research accelerators are often housed in pressure tanks.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch18: Electric Charge and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

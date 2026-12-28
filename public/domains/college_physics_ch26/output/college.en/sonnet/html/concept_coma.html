@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coma | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coma">Coma</h2>
+<p><strong>Coma</strong> is a monochromatic aberration in which light from an off-axis point fails to focus to a point, forming a comet- or pear-shaped blur instead. It arises because different annular zones of a lens or mirror magnify the image by different amounts.</p>
+<p>With pupil coordinates $x=\rho\sin\phi$ and $y=\rho\cos\phi$, and the object displaced in the $y$-direction, third-order coma has wavefront error</p>
+$$W = a\,h\,\rho^3\cos\phi = a\,h\,y\,(x^2+y^2)$$
+<p>where $h$ is the image height and $a$ depends on the optical design. Ray displacements in the image plane are proportional to the gradient of $W$. Differentiating gives</p>
+$$\varepsilon_x = k\rho^2\sin 2\phi,\qquad \varepsilon_y = k\rho^2(2+\cos 2\phi)$$
+<p>with $k \propto ah$. Each pupil zone of radius $\rho$ therefore maps to a <strong>circle</strong> of radius $k\rho^2$ centered at $2k\rho^2$. Larger zones make larger, more displaced circles, which stack into a $60^\circ$ flare. Coma grows linearly with field position and quadratically with aperture. A system corrected for both spherical aberration and coma is called <em>aplanatic</em>.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>For a paraboloidal mirror, the angular length of the coma flare is $3\theta/(16N^2)$, where $\theta$ is the field angle in radians and $N$ is the focal ratio.</p>
+<p>Take $N=5$, focal length $f=1000$ mm, and a star $\theta = 0.25^\circ = 4.36\times10^{-3}$ rad off-axis:</p>
+$$L = f\,\frac{3\theta}{16N^2} = 1000\cdot\frac{3(4.36\times10^{-3})}{16(25)} = 0.0327\text{ mm} \approx 33\ \mu\text{m}$$
+<p>The diffraction-limited (Airy disk) diameter at $\lambda=0.55\ \mu$m is $d = 2.44\lambda N \approx 6.7\ \mu$m. The flare is about five times larger, so coma clearly dominates.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> How far from the image center does this mirror stay effectively coma-free, using $L \le d$ as the criterion?</p>
+<p>Since $h \approx f\theta$, the flare length is $L = 3h/(16N^2)$. Setting $L=d$:</p>
+$$h_{\max} = \frac{16N^2(2.44\lambda N)}{3} \approx 13.0\,\lambda N^3$$
+<p>For $N=5$, $h_{\max}\approx 0.90$ mm... </p>
+<p>Checking against the direct form, $h_{\max}=16(25)(6.71\ \mu\text{m})/3 \approx 2.7$ mm. The coefficient is $16(2.44)/3 = 13.0$, so $13.0(0.55)(125)\ \mu\text{m} \approx 0.89$ mm.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

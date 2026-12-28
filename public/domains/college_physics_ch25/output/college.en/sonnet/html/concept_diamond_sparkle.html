@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diamond Sparkle | College Physics Ch25</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="diamond-sparkle">Diamond Sparkle</h2>
+<p><strong>Diamond sparkle</strong> is the return of light to a viewer's eye, produced by refraction at a cut diamond's surfaces and <strong>total internal reflection (TIR)</strong> inside it. Snell's law, $n_1\sin\theta_1 = n_2\sin\theta_2$, shows that light trying to pass from diamond ($n \approx 2.42$) into air ($n \approx 1.00$) has no refracted ray beyond the <strong>critical angle</strong>:</p>
+$$\theta_c = \sin^{-1}\!\left(\frac{1}{2.42}\right) \approx 24.4^\circ$$
+<p>Any internal ray striking a facet at more than $\theta_c$ from the normal is entirely reflected. A well-proportioned cut uses this to trap light entering from above and send it back out of the top. <strong>Dispersion</strong> (the variation of $n$ with wavelength) adds colored flashes called <em>fire</em>.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A ray enters the flat top (the <em>table</em>) vertically. The bottom (<em>pavilion</em>) facets are each tilted $\alpha = 40.75^\circ$ from horizontal. We follow the ray in a two-dimensional cross-section.</p>
+<li><strong>Entry:</strong> At normal incidence, the ray does not bend.</li>
+<li><strong>First facet:</strong> The incidence angle equals $\alpha = 40.75^\circ > \theta_c$, so TIR occurs. The ray turns through $180^\circ - 2\alpha$ and now travels $8.5^\circ$ above horizontal.</li>
+<li><strong>Opposite facet:</strong> The incidence angle is $180^\circ - 3\alpha = 57.75^\circ > \theta_c$, so TIR occurs again.</li>
+<li><strong>Exit:</strong> The ray reaches the table at $|180^\circ - 4\alpha| = 17^\circ$ from the normal. This is less than $\theta_c$, so it escapes:</li>
+$$\sin\theta_{\text{air}} = 2.42\sin 17^\circ \approx 0.708 \quad\Rightarrow\quad \theta_{\text{air}} \approx 45^\circ$$
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Which pavilion angles return a vertical ray through the top?</strong> Require all three conditions:</p>
+<li>First TIR: $\alpha > 24.4^\circ$</li>
+<li>Second TIR: $180^\circ - 3\alpha > 24.4^\circ$, so $\alpha < 51.9^\circ$</li>
+<li>Escape at the top: $|180^\circ - 4\alpha| < 24.4^\circ$, so $38.9^\circ < \alpha < 51.1^\circ$</li>
+<p>The overlap is $38.9^\circ < \alpha < 51.1^\circ$. A stone cut too shallow ($\alpha = 35^\circ$) reflects the ray twice, but it reaches the top at $40^\circ$ and is reflected back down.</p>
+<p><strong>Would glass work as well?</strong> For $n = 1.50$, $\theta_c \approx 41.8^\circ$. At $\alpha = 40.75^\circ$, the first facet hit is below the critical angle, so much of the light leaks out of the bottom. Diamond's high refractive index gives the cutter a far wider margin for trapping light arriving from many directions.</p>
+<p>This model follows only one incoming direction. Real cut design traces many rays in three dimensions, balancing brightness against fire.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch25: Geometric Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

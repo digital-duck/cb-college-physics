@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superposition Of Electric Fields | College Physics Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="superposition-of-electric-fields">Superposition Of Electric Fields</h2>
+<p><strong>Definition.</strong> The <strong>principle of superposition</strong> states that the electric field at a point $P$ due to several charges is the vector sum of the fields each charge would produce there by itself. For point charges,</p>
+$$\vec{E}(P)=\sum_{i=1}^{N}\vec{E}_i=\sum_{i=1}^{N}k\frac{q_i}{r_i^2}\,\hat{r}_i$$
+<p>where $k \approx 8.99\times10^9\ \mathrm{N\,m^2/C^2}$, $r_i$ is the distance from $q_i$ to $P$, and $\hat{r}_i$ is the unit vector pointing from $q_i$ toward $P$.</p>
+<p>The principle rests on an experimental fact: the force exerted by one source charge on a test charge $q_0$ is unaffected by the other sources. Forces therefore add, and dividing by $q_0$ gives</p>
+$$\vec{E}=\frac{\vec{F}_{\text{net}}}{q_0}=\sum_i\frac{\vec{F}_i}{q_0}=\sum_i\vec{E}_i$$
+<p><strong>Worked example.</strong> A charge $q_1=+2.0$ nC sits at the origin and $q_2=-5.0$ nC sits at $(0.40, 0)$ m. Find $\vec{E}$ at $P=(0, 0.30)$ m.</p>
+<li><strong>Field of $q_1$:</strong> $r_1=0.30$ m, so $E_1=k|q_1|/r_1^2\approx200$ N/C, pointing away from $q_1$: $\vec{E}_1=(0,\ 200)$ N/C.</li>
+<li><strong>Field of $q_2$:</strong> $r_2=0.50$ m, so $E_2\approx180$ N/C, pointing from $P$ toward $q_2$, along $(0.8,-0.6)$: $\vec{E}_2=(144,\ -108)$ N/C.</li>
+<li><strong>Add components:</strong> $\vec{E}=(144,\ 92)$ N/C.</li>
+<li><strong>Convert:</strong> $E=\sqrt{144^2+92^2}\approx171$ N/C, at about $33^\circ$ above the $+x$ axis.</li>
+<p>Adding the magnitudes ($200+180=380$ N/C) would be wrong because the two fields are not parallel.</p>
+<p><strong>Problem-solving application: finding a zero-field point.</strong> Charges $+9.0$ nC at $x=0$ and $+4.0$ nC at $x=1.0$ m lie on a line. Where is $\vec{E}=0$?</p>
+<p><em>Choose the region first.</em> The fields must be opposite in direction, which on this line happens only between the two positive charges. Then set the magnitudes equal:</p>
+$$\frac{k(9.0\ \text{nC})}{x^2}=\frac{k(4.0\ \text{nC})}{(1.0-x)^2}$$
+<p>Taking the positive square root (both distances are positive) gives $3(1.0-x)=2x$, so $x=0.60$ m. The point lies closer to the smaller charge, as it should: the weaker source needs a shorter distance to match the stronger one.</p>
+<p><strong>Try it:</strong> Replace the $+4.0$ nC charge with $-4.0$ nC. Explain why the zero now lies to the right of the negative charge, and show that it is at $x=3.0$ m.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch18: Electric Charge and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

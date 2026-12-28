@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltage Sources In Combination | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="voltage-sources-in-combination">Voltage Sources In Combination</h2>
+<p><strong>电源组合</strong>是指将多个电源按串联或并联方式连接，并用一个等效电动势 $\varepsilon_{eq}$ 和等效内阻 $r_{eq}$ 代替。每个实际电源视为理想电动势 $\varepsilon_i$ 与内阻 $r_i$ 串联。</p>
+<p><strong>定理（等效电源）</strong></p>
+<li><strong>串联：</strong> $\varepsilon_{eq}=\sum \varepsilon_i$，$r_{eq}=\sum r_i$。求和时，反向接入的电源电动势取负号，但内阻仍取正值。</li>
+<li><strong>并联：</strong> $\dfrac{1}{r_{eq}}=\sum\dfrac{1}{r_i}$，$\varepsilon_{eq}=r_{eq}\sum\dfrac{\varepsilon_i}{r_i}$。若有 $n$ 个相同电源，则 $\varepsilon_{eq}=\varepsilon$，$r_{eq}=r/n$。</li>
+<p><strong>并联公式证明：</strong> 设公共端电压为 $U$，则第 $i$ 条支路的电流为 $I_i=(\varepsilon_i-U)/r_i$。由基尔霍夫电流定律，总电流为</p>
+$$I=\sum I_i=\sum\frac{\varepsilon_i}{r_i}-U\sum\frac{1}{r_i}$$
+<p>解出 $U$，得 $U=\varepsilon_{eq}-Ir_{eq}$，其中两个等效量即如上所示。$\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>三节相同电池，每节 $\varepsilon=1.5\ \text{V}$、$r=0.5\ \Omega$，向 $R=7.5\ \Omega$ 的电阻供电。比较两种接法的电流。</p>
+<p><strong>串联：</strong> $\varepsilon_{eq}=4.5\ \text{V}$，$r_{eq}=1.5\ \Omega$，所以</p>
+$$I=\frac{4.5}{7.5+1.5}=0.50\ \text{A}$$
+<p><strong>并联：</strong> $\varepsilon_{eq}=1.5\ \text{V}$，$r_{eq}=\frac{1}{6}\ \Omega$，所以</p>
+$$I=\frac{1.5}{7.5+1/6}\approx0.196\ \text{A}$$
+<p>此时外电阻远大于内阻，串联能提供更大的电流。反之，若 $R$ 远小于 $r$，并联更有利。并联时各电池分担电流，续航也更长。</p>
+<h3 id="解题应用-不相同电源并联">解题应用：不相同电源并联</h3>
+<p><strong>问题：</strong> 电源甲（$6\ \text{V}$，$1\ \Omega$）与电源乙（$4\ \text{V}$，$1\ \Omega$）同极性并联，外接 $2\ \Omega$ 电阻。求各支路电流。</p>
+<p><strong>第一步，求等效电源：</strong> $r_{eq}=0.5\ \Omega$，$\varepsilon_{eq}=0.5\times(6+4)=5\ \text{V}$。</p>
+<p><strong>第二步，求总电流和端电压：</strong> $I=5/(2+0.5)=2\ \text{A}$，$U=IR=4\ \text{V}$。</p>
+<p><strong>第三步，回到原电路：</strong></p>
+$$I_甲=\frac{6-4}{1}=2\ \text{A},\qquad I_乙=\frac{4-4}{1}=0$$
+<p>乙虽然接在电路中，却不输出电流。若减小外电阻的阻值，使 $U<4\ \text{V}$，乙开始放电；若增大阻值，使 $U>4\ \text{V}$，则 $I_乙<0$，乙被甲反向充电。这正是新旧电池不宜并联混用的原因。</p>
+<p><strong>练习：</strong> 将外电阻改为 $5\ \Omega$，求 $I_甲$ 与 $I_乙$，并判断乙处于充电还是放电状态。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

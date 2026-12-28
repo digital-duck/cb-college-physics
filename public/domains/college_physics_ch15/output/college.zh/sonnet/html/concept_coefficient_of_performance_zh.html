@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coefficient Of Performance | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coefficient-of-performance">Coefficient Of Performance</h2>
+<p><strong>性能系数</strong>（coefficient of performance, COP）衡量热泵或制冷机的效能，等于“想要得到的热量传递”与“输入功”之比：</p>
+$$\text{COP}_{\text{hp}}=\frac{Q_h}{W},\qquad \text{COP}_{\text{ref}}=\frac{Q_c}{W}$$
+<p>其中 $Q_h$ 是向高温处放出的热量，$Q_c$ 是从低温处吸收的热量，均取正值。循环装置满足能量守恒 $Q_h=Q_c+W$，因此同一台机器在相同工况下有</p>
+$$\text{COP}_{\text{hp}}=\text{COP}_{\text{ref}}+1$$
+<p>COP 可以大于 1，这并不违反能量守恒，因为功的作用是“搬运”热量，而不只是转化为热量。</p>
+<p><strong>理论上限（卡诺极限）</strong>：工作在恒温热源 $T_h$ 与 $T_c$（单位为开尔文）之间时，热力学第二定律要求两热源的总熵不减：</p>
+$$\frac{Q_h}{T_h}-\frac{Q_c}{T_c}\ge 0$$
+<p>代入 $Q_c=Q_h-W$ 并整理，得</p>
+$$\text{COP}_{\text{hp}}\le\frac{T_h}{T_h-T_c},\qquad \text{COP}_{\text{ref}}\le\frac{T_c}{T_h-T_c}$$
+<p>等号仅在可逆循环中成立。温差越小，上限越高。</p>
+<h3 id="例题">例题</h3>
+<p>一台热泵的 $\text{COP}_{\text{hp}}=3.2$，以 $8.0\ \text{kW}$ 的功率向 $20^\circ\text{C}$ 的室内供热，室外为 $-5^\circ\text{C}$。求输入功率、从室外吸热的功率，以及理论上限。</p>
+<p><strong>解</strong>：对功率同样适用上述关系。</p>
+<li>输入功率：$P=8.0/3.2=2.5\ \text{kW}$</li>
+<li>吸热功率：$8.0-2.5=5.5\ \text{kW}$</li>
+<li>卡诺上限：$293.15/(293.15-268.15)\approx 11.7$</li>
+<p>实际 COP 约为上限的 27%。若改用电阻加热器（COP 为 1），运行 10 小时需耗电 $80\ \text{kWh}$，而热泵只需 $25\ \text{kWh}$。</p>
+<h3 id="解题应用-检验一项宣称">解题应用：检验一项宣称</h3>
+<p>某发明者称，其冰箱在 $25^\circ\text{C}$ 的房间中维持内部 $4^\circ\text{C}$，只需做功 $30\ \text{J}$ 就能移走 $600\ \text{J}$ 热量。这可能吗？</p>
+<li><strong>算宣称值</strong>：$\text{COP}_{\text{ref}}=600/30=20$</li>
+<li><strong>换算温度</strong>：$T_c=277.15\ \text{K}$，$T_h=298.15\ \text{K}$</li>
+<li><strong>算上限</strong>：$277.15/21\approx 13.2$</li>
+<li><strong>判断</strong>：$20>13.2$，违反第二定律，因此不可能。</li>
+<p>移走这些热量至少需要做功 $W_{\min}=600/13.2\approx 45\ \text{J}$。</p>
+<p><strong>解题要点</strong>：先分清目标是制热还是制冷，以选对分子；计算卡诺极限时务必使用开尔文；最后用 $Q_h=Q_c+W$ 和卡诺上限检查结果。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electroweak Theory | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electroweak-theory">Electroweak Theory</h2>
+<p><strong>Electroweak theory</strong> (Glashow, Weinberg, Salam) describes electromagnetism and the weak force as parts of one gauge theory with symmetry group $SU(2)_L \times U(1)_Y$. $SU(2)_L$ has three fields $W^1, W^2, W^3$ (coupling $g$), acting only on left-handed fermions. $U(1)_Y$ has one field $B$ (coupling $g'$). Electric charge combines weak isospin $T_3$ and hypercharge $Y$: $Q = T_3 + Y/2$.</p>
+<p>The Higgs field's vacuum value, $v \approx 246$ GeV, breaks this symmetry to electromagnetism's $U(1)$. The physical bosons are mixtures:</p>
+$$W^\pm = \frac{W^1 \mp iW^2}{\sqrt2},\qquad \begin{pmatrix} A \\ Z \end{pmatrix} = \begin{pmatrix} \cos\theta_W & \sin\theta_W \\ -\sin\theta_W & \cos\theta_W \end{pmatrix}\begin{pmatrix} B \\ W^3 \end{pmatrix}$$
+<p>where $\tan\theta_W = g'/g$. The theory predicts, at lowest order,</p>
+$$M_W = \tfrac12 gv,\quad M_Z = \tfrac12 v\sqrt{g^2+g'^2},\quad M_\gamma = 0,\quad e = g\sin\theta_W.$$
+<p>At energies far above $M_W c^2$, the mass differences become negligible and the symmetric description applies. The two forces then act as one electroweak structure, although $g$ and $g'$ remain distinct.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Problem:</strong> Using $M_W = 80.37$ and $M_Z = 91.19$ GeV/$c^2$, find $\sin^2\theta_W$, $g$, and $e$.</p>
+<p>Dividing the mass formulas gives $\cos\theta_W = M_W/M_Z = 0.8813$, so $\sin^2\theta_W = 0.223$.</p>
+<p>Then $g = 2M_W/v = 0.653$ (in natural units), and $e = g\sin\theta_W = 0.308$.</p>
+<p><strong>Check:</strong> $\alpha = e^2/4\pi \approx 1/132$, close to the measured $1/128$ at the $Z$ mass. The small gap reflects quantum corrections and rounding.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Is a $Z$ more likely to decay into $\nu_e\bar\nu_e$ or $e^+e^-$?</p>
+<p><strong>Strategy:</strong> Neglecting fermion masses, the decay rate is $\Gamma \propto g_V^2 + g_A^2$, where $g_V = T_3 - 2Q\sin^2\theta_W$ and $g_A = T_3$.</p>
+<p>| Particle | $T_3$ | $Q$ | $g_V$ | $g_V^2+g_A^2$ | |---|---|---|---|---| | $\nu_e$ | $+1/2$ | $0$ | $0.500$ | $0.500$ | | $e^-$ | $-1/2$ | $-1$ | $-0.054$ | $0.253$ |</p>
+$$\frac{\Gamma(\nu_e\bar\nu_e)}{\Gamma(e^+e^-)} = \frac{0.500}{0.253} \approx 1.98$$
+<p>The neutrino channel is about twice as likely, matching collider measurements. Although neutrinos escape detection, their decays add to the $Z$'s total width. Measuring that width showed there are three species of light neutrinos that couple to the $Z$.</p>
+<p><strong>Takeaway:</strong> To solve electroweak problems, identify each particle's $T_3$ and $Q$, then use $\theta_W$ to determine how strongly it couples.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pulley | College Physics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="滑轮">滑轮</h2>
+<p><strong>滑轮</strong>是由带槽的轮子和绕过它的绳索组成的简单机械。<strong>定滑轮</strong>的轴固定不动，只改变力的方向，不省力；<strong>动滑轮</strong>的轴随重物一起移动，由两段绳共同承担负载；两者组合成<strong>滑轮组</strong>，可以既改变方向又省力。</p>
+<p>分析的关键是：若绳子质量不计、轮轴无摩擦，同一根绳上的张力处处相等。把动滑轮和重物看作一个整体，设有 $n$ 段绳子向上拉它，匀速提升时受力平衡：</p>
+$$nF = G + G_{\text{动}} \quad\Rightarrow\quad F = \frac{G + G_{\text{动}}}{n}$$
+<p>重物上升 $h$，每段承重绳都要缩短 $h$，因此绳端移动 $s = nh$。可见滑轮组<strong>省力但费距离</strong>，并不省功。机械效率为</p>
+$$\eta = \frac{W_{\text{有用}}}{W_{\text{总}}} = \frac{Gh}{Fs} = \frac{G}{nF}$$
+<h3 id="例题">例题</h3>
+<p>用 $n=3$ 的滑轮组将 $G = 600\ \text{N}$ 的货物匀速提升 $2\ \text{m}$，动滑轮重 $60\ \text{N}$，忽略绳重和摩擦。求拉力和效率。</p>
+<li>拉力：$F = \dfrac{600+60}{3} = 220\ \text{N}$</li>
+<li>绳端移动距离：$s = 3 \times 2 = 6\ \text{m}$</li>
+<li>效率：$\eta = \dfrac{600 \times 2}{220 \times 6} \approx 90.9\%$</li>
+<p>损失的约 $9.1\%$ 的功用于提升动滑轮本身。</p>
+<h3 id="解题应用-设计滑轮组">解题应用：设计滑轮组</h3>
+<p><strong>问题：</strong> 要提起 $900\ \text{N}$ 的设备，动滑轮组件重 $100\ \text{N}$，工人最多能施加 $280\ \text{N}$ 的拉力。至少需要几段承重绳？若工人用最大力拉，设备的加速度多大？（忽略绳重、摩擦和滑轮转动惯量，取 $g = 9.8\ \text{m/s}^2$。）</p>
+<p><strong>第一步：确定 $n$。</strong></p>
+$$n \ge \frac{900+100}{280} \approx 3.57$$
+<p>$n$ 必须为整数，所以应<strong>向上取整</strong>，取 $n=4$。匀速提升时只需 $F = 250\ \text{N}$。</p>
+<p><strong>第二步：求加速度。</strong> 此时合力不为零，应改用牛顿第二定律：</p>
+$$nF - G_{\text{总}} = \frac{G_{\text{总}}}{g}\,a$$
+$$a = \frac{(4 \times 280 - 1000) \times 9.8}{1000} \approx 1.18\ \text{m/s}^2$$
+<p>注意，绳端的加速度是设备的 $4$ 倍，约为 $4.70\ \text{m/s}^2$。</p>
+<p><strong>解题要点：</strong> ① 隔离随重物一起运动的部分；② 数清直接拉住这一部分的绳段数 $n$，而不是数轮子个数；③ 匀速时用平衡条件，加速时用牛顿第二定律。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch9: Statics and Torque (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

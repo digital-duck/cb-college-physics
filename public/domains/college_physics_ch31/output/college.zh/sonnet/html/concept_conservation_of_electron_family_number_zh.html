@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conservation Of Electron Family Number | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="conservation-of-electron-family-number">Conservation Of Electron Family Number</h2>
+<p><strong>定义</strong></p>
+<p>电子族数（electron family number，也称电子轻子数）记作 $L_e$。各粒子的取值如下：</p>
+<p>| 粒子 | $L_e$ | |---|---| | 电子 $e^-$、电子中微子 $\nu_e$ | $+1$ | | 正电子 $e^+$、反电子中微子 $\bar\nu_e$ | $-1$ | | 其他粒子（$p$、$n$、$\gamma$、$\mu^\pm$ 等） | $0$ |</p>
+<p><strong>守恒定律</strong>：在任何相互作用或衰变中，反应前后的总电子族数相等：</p>
+$$\sum_{\text{初态}} L_e=\sum_{\text{末态}} L_e$$
+<p>因此，若过程中凭空产生一个电子（$L_e=+1$），就必须同时产生一个 $L_e=-1$ 的反粒子（$\bar\nu_e$ 或 $e^+$）来抵消。产生正电子时同理，需要伴随 $\nu_e$ 或 $e^-$。</p>
+<p>这是一条由实验总结的经验定律。在标准模型的常见过程中它成立，但中微子振荡表明，中微子长距离传播时电子族数并不严格守恒，只有总轻子数在已观测过程中保持守恒。</p>
+<p><strong>例题：中子的 β⁻ 衰变</strong></p>
+$$n \rightarrow p + e^- + \bar\nu_e$$
+<li>初态：$L_e(n)=0$</li>
+<li>末态：$L_e=0+(+1)+(-1)=0$ ✓</li>
+<p>同时检查电荷：$0=(+1)+(-1)+0$ ✓</p>
+<p>如果没有 $\bar\nu_e$，末态 $L_e=+1\neq 0$，该过程被禁止。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题 1</strong>：补全 β⁺ 衰变 $^{22}_{11}\text{Na}\rightarrow {}^{22}_{10}\text{Ne}+e^++\,?$</p>
+<p><strong>解</strong>：</p>
+<li>电荷：$11=10+1+q$，得 $q=0$。</li>
+<li>核子数：$22=22+A$，得 $A=0$。</li>
+<li>电子族数：$0=0+(-1)+L_e(?)$，得 $L_e(?)=+1$。</li>
+<p>所缺粒子为 $\nu_e$。</p>
+<p><strong>问题 2</strong>：$\mu^-\rightarrow e^-+\nu_\mu$ 能否发生？</p>
+<p><strong>解</strong>：初态 $L_e=0$，末态 $L_e=+1+0=+1$，不守恒，故<strong>禁止</strong>。正确的衰变是 $\mu^-\rightarrow e^-+\bar\nu_e+\nu_\mu$，此时末态 $L_e=+1-1+0=0$，μ 子族数 $L_\mu$ 也保持为 $+1$。</p>
+<p><strong>解题策略</strong>：依次核对电荷、重子数和各轻子族数，并确认能量上可行。任何一项守恒律不满足，该过程就不能发生；求未知粒子时，则由这些等式反推它的量子数。</p>
+<pre class="mermaid">flowchart LR
+    A["中子：Le = 0"] --> B["质子：Le = 0"]
+    A --> C["电子：Le = +1"]
+    A --> D["反电子中微子：Le = -1"]
+    B --> E["末态总和：Le = 0"]
+    C --> E
+    D --> E</pre>
+<p><em>图示：中子 β⁻ 衰变中，电子与反电子中微子的电子族数相互抵消，总和保持为零。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

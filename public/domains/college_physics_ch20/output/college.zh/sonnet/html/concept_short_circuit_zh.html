@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Short Circuit | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="short-circuit">Short Circuit</h2>
+<p><strong>短路</strong>（short circuit）是指电压源两端之间意外出现一条电阻极低的通路，使电流绕过原有负载，导致电流急剧增大、功率耗散达到危险水平。</p>
+<p>设电源电动势为 $\varepsilon$，内阻为 $r$，外电路电阻为 $R$，则</p>
+$$I=\frac{\varepsilon}{R+r}$$
+<p>当 $R\to 0$ 时，电流达到最大值，即<strong>短路电流</strong>：</p>
+$$I_{sc}=\frac{\varepsilon}{r},\qquad P_{r}=I_{sc}^2\,r=\frac{\varepsilon^2}{r}$$
+<p>此时路端电压 $V=IR\to 0$，电源提供的全部功率都在内阻（实际电路中还包括导线）上转化为热。理想电源（$r=0$）的短路电流没有有限值，因此分析短路时不能忽略内阻。</p>
+<h3 id="例题">例题</h3>
+<p>一块汽车蓄电池 $\varepsilon=12\ \text{V}$，$r=0.050\ \Omega$。比较正常接 $R=2.35\ \Omega$ 的负载与两极被金属扳手短接这两种情形（扳手电阻忽略不计）。</p>
+<p><strong>正常工作：</strong></p>
+$$I=\frac{12}{2.35+0.050}=5.0\ \text{A},\qquad P_r=(5.0)^2(0.050)=1.25\ \text{W}$$
+<p><strong>短路：</strong></p>
+$$I_{sc}=\frac{12}{0.050}=240\ \text{A},\qquad P_r=\frac{12^2}{0.050}=2880\ \text{W}$$
+<p>电流增大到 48 倍。由于 $P_r\propto I^2$，内部发热功率增大到 $48^2=2304$ 倍，足以熔化金属或使电池损坏。</p>
+<h3 id="解题应用-局部短路">解题应用：局部短路</h3>
+<p><strong>问题：</strong> 电源 $\varepsilon=12\ \text{V}$、$r=1.0\ \Omega$，与 $R_1=5.0\ \Omega$、$R_2=6.0\ \Omega$ 串联。若一根理想导线并接在 $R_2$ 两端，$R_1$ 的功率如何变化？</p>
+<p><strong>思路：</strong> 理想导线两端电势差为零，故 $R_2$ 中没有电流，可从等效电路中删去。</p>
+<p><strong>短接前：</strong></p>
+$$I=\frac{12}{1.0+5.0+6.0}=1.0\ \text{A},\qquad P_1=I^2R_1=5.0\ \text{W}$$
+<p><strong>短接后：</strong></p>
+$$I'=\frac{12}{1.0+5.0}=2.0\ \text{A},\qquad P_1'=(2.0)^2(5.0)=20\ \text{W}$$
+<p>$R_1$ 的功率变为原来的 4 倍。若其额定功率只有 $10\ \text{W}$，就会过热。可见，即使电源两端没有被直接短接，局部短路也可能损坏其他元件。</p>
+<p><strong>分析步骤：</strong> ① 找出被理想导线连接的节点，将它们视为同一点；② 删去两端落在同一点上的元件；③ 重新计算电流与功率，并与额定值比较。实际电路中，保险丝或断路器应串联在电源输出端，在电流过大时切断电路。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

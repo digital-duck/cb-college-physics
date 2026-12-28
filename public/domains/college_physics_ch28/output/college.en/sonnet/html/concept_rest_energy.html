@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rest Energy | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rest-energy">Rest Energy</h2>
+<p><strong>Rest energy</strong> is the energy an object has because of its mass, measured in the frame where its total momentum is zero:</p>
+$$E_0 = mc^2$$
+<p>Here $m$ is the mass (the <em>rest</em>, or invariant, mass) and $c = 2.998\times10^8\ \text{m/s}$. The equation says that mass is a form of energy.</p>
+<p>It follows from the relativistic total energy of a free particle moving at speed $v$:</p>
+$$E = \gamma mc^2, \qquad \gamma = \frac{1}{\sqrt{1-v^2/c^2}}$$
+<p>Setting $v=0$ gives $\gamma = 1$, so $E = E_0$. For $v \ll c$, a binomial expansion gives</p>
+$$E \approx mc^2 + \tfrac{1}{2}mv^2 + \tfrac{3}{8}\frac{mv^4}{c^2} + \cdots$$
+<p>The first term is rest energy and the second is the familiar Newtonian kinetic energy. In general, kinetic energy is $K = E - E_0 = (\gamma-1)mc^2$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How much rest energy is in $1.00\ \text{g}$ of matter?</strong></p>
+<p>Convert to SI units, $m = 1.00\times10^{-3}\ \text{kg}$, then substitute:</p>
+$$E_0 = (1.00\times10^{-3})(2.998\times10^8)^2 = 8.99\times10^{13}\ \text{J}$$
+<p>This could run a $1\ \text{GW}$ power plant for about $9.0\times10^4\ \text{s}$, roughly one day. Having this energy does not mean we can extract all of it. Chemical and nuclear reactions convert only a small fraction.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>A proton and a neutron bind to form a deuteron. How much energy is released?</strong></p>
+<p><strong>Strategy:</strong> A bound system has less rest energy than its separated parts. Find the missing mass $\Delta m$, then convert it using $1\ \text{u}\cdot c^2 = 931.494\ \text{MeV}$.</p>
+<p>Given:</p>
+<li>$m_p = 1.007276\ \text{u}$</li>
+<li>$m_n = 1.008665\ \text{u}$</li>
+<li>$m_d = 2.013553\ \text{u}$</li>
+<p><strong>Step 1: Find the mass defect.</strong></p>
+$$\Delta m = (m_p + m_n) - m_d = 0.002388\ \text{u}$$
+<p><strong>Step 2: Convert to energy.</strong></p>
+$$Q = \Delta m\,c^2 = (0.002388)(931.494\ \text{MeV}) = 2.22\ \text{MeV}$$
+<p><strong>Interpretation:</strong> The reaction releases $2.22\ \text{MeV}$, mainly as a gamma ray. This is the deuteron's <strong>binding energy</strong>: you must supply at least this much to separate it again. The mass difference is only about $0.12\%$, yet it is easily measurable.</p>
+<p><strong>Check your reasoning:</strong> Total energy is conserved, but the sum of the particles' rest masses need not be. When solving reaction problems, compare total rest energy before and after. If it decreases, energy is released ($Q>0$). If it increases, energy must be supplied ($Q<0$).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resonant Frequency | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="resonant-frequency">Resonant Frequency</h2>
+<p><strong>Definition.</strong> In a series RLC circuit driven at frequency $f$, the inductive reactance $X_L = 2\pi f L$ rises with frequency, while the capacitive reactance $X_C = 1/(2\pi f C)$ falls. Their voltages are $180^\circ$ out of phase, so they subtract in the impedance:</p>
+$$Z = R + j(X_L - X_C), \qquad |Z| = \sqrt{R^2 + (X_L - X_C)^2}$$
+<p>The <strong>resonant frequency</strong> $f_0$ is where the reactances cancel, $X_L = X_C$. Solving $2\pi f_0 L = 1/(2\pi f_0 C)$ gives</p>
+$$f_0 = \frac{1}{2\pi\sqrt{LC}}$$
+<p>At $f_0$, $|Z|$ takes its minimum value $R$, so the current amplitude $I = V/|Z|$ reaches its maximum, $V/R$, and is in phase with the source. Note that $R$ does not affect $f_0$; it controls how tall and sharp the current peak is, measured by the quality factor $Q = 2\pi f_0 L / R$. The bandwidth between the half-power frequencies is $\Delta f = f_0/Q$.</p>
+<p><strong>Worked example.</strong> A series circuit has $R = 10\ \Omega$, $L = 2.0\ \text{mH}$, $C = 5.0\ \mu\text{F}$, and a $5.0\ \text{V}$ (rms) source.</p>
+<li>$\sqrt{LC} = \sqrt{(2.0\times10^{-3})(5.0\times10^{-6})} = 1.0\times10^{-4}\ \text{s}$</li>
+<li>$f_0 = 1/(2\pi \times 10^{-4}) \approx 1.59\ \text{kHz}$</li>
+<li>$I_{\max} = 5.0/10 = 0.50\ \text{A}$</li>
+<li>$X_L = X_C = \sqrt{L/C} = 20\ \Omega$, so $Q = 2.0$</li>
+<li>$V_L = V_C = I_{\max}X_L = 10\ \text{V}$</li>
+<p>Each reactive element carries twice the source voltage. This is not a contradiction: $V_L$ and $V_C$ cancel each other at every instant.</p>
+<p><strong>Problem-solving application.</strong> <em>Design task:</em> a radio front end uses $L = 250\ \mu\text{H}$. What capacitance tunes it to an $800\ \text{kHz}$ station, and what resistance limits the bandwidth to $10\ \text{kHz}$?</p>
+<p>Invert the resonance formula:</p>
+$$C = \frac{1}{(2\pi f_0)^2 L} = \frac{1}{(5.03\times10^6)^2(2.5\times10^{-4})} \approx 158\ \text{pF}$$
+<p>The required selectivity is $Q = f_0/\Delta f = 80$, so</p>
+$$R = \frac{2\pi f_0 L}{Q} = \frac{1257}{80} \approx 15.7\ \Omega$$
+<p>This is the <em>total</em> series resistance, including the coil's winding resistance.</p>
+<p><strong>Check your reasoning.</strong> To double $f_0$, you must reduce the product $LC$ by a factor of <strong>four</strong>, because $f_0 \propto 1/\sqrt{LC}$. Also, if you drive a circuit <em>below</em> $f_0$, then $X_C > X_L$ and it behaves capacitively (current leads voltage); above $f_0$, it behaves inductively (current lags).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

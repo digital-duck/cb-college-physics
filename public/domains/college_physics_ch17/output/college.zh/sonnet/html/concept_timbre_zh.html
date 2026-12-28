@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Timbre | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="timbre">Timbre</h2>
+<p><strong>定义。</strong> 音色（timbre）是使我们能区分"同一音高、同一响度的不同乐器"的声音品质，主要由各频率成分的数目与相对强度决定。根据傅里叶定理，周期为 $T=1/f_1$ 的声压波（满足通常的光滑性条件）可分解为</p>
+$$p(t)=\sum_{n=1}^{\infty}A_n\cos(2\pi n f_1 t+\varphi_n)$$
+<p>其中 $f_1$ 是基频，$nf_1$ 是第 $n$ 次谐波。基频通常决定音高，振幅分布 $\{A_n\}$ 则塑造音色。第 $n$ 次谐波的强度 $I_n\propto A_n^2$。由各余弦项的正交性可得帕塞瓦尔关系：</p>
+$$\overline{p^2}=\frac{1}{T}\int_0^T p^2\,dt=\frac12\sum_{n=1}^{\infty}A_n^2$$
+<p>即总强度等于各谐波强度之和。稳态音中，相位 $\varphi_n$ 对听感的影响通常很小；但实际音色还取决于起音、衰减等随时间变化的特征。</p>
+<p><strong>例题。</strong> 甲、乙两件乐器都演奏 $220\ \text{Hz}$，前三次谐波的振幅比分别为 $1:\tfrac12:\tfrac14$ 和 $1:0:\tfrac13$（更高次忽略）。基频各占总强度多少？</p>
+<p><strong>解。</strong> 强度与振幅的平方成正比：</p>
+<li>甲：$\dfrac{1}{1+1/4+1/16}=\dfrac{16}{21}\approx 76\%$</li>
+<li>乙：$\dfrac{1}{1+0+1/9}=\dfrac{9}{10}=90\%$</li>
+<p>两者频率周期相同，因而音高相同；但能量分配不同，所以音色不同。甲的第二谐波比基频低 $10\log_{10}(1/4)\approx -6.0\ \text{dB}$，而乙完全没有这一成分。</p>
+<p><strong>解题应用：从频谱反推声源。</strong> 某稳定乐音的频谱只在 $450$、$750$、$1050\ \text{Hz}$ 处有峰。求基频，并推测可能的发声结构（声速 $343\ \text{m/s}$）。</p>
+<li><strong>求基频：</strong> 取各频率的最大公约数，得 $f_1=150\ \text{Hz}$。注意它并不是最低的峰。即使基频缺失，人耳通常仍会听出 $150\ \text{Hz}$ 的音高，称为"缺失基频"现象。</li>
+<li><strong>定谐波次数：</strong> 三个峰对应 $n=3,5,7$，均为奇数。</li>
+<li><strong>建立模型：</strong> 一端封闭、一端开口的管，共振频率为 $f_n=\dfrac{nv}{4L}$（$n$ 为奇数），故</li>
+$$L=\frac{v}{4f_1}=\frac{343}{4\times150}\approx 0.572\ \text{m}$$
+<li><strong>检验结论：</strong> 数据与闭管模型相符，但不能据此唯一确定声源，因为电子合成器也能产生同样的频谱。</li>
+<p><strong>自测：</strong> 若用低通滤波器滤去甲中高于 $500\ \text{Hz}$ 的成分，音高和音色如何变化？（提示：只有 $660\ \text{Hz}$ 被滤除；音高仍为 $220\ \text{Hz}$，音色变得较"暗"、较柔和。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

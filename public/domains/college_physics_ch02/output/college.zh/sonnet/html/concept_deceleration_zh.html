@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Deceleration | College Physics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="deceleration-减速">Deceleration（减速）</h2>
+<p><strong>定义</strong>：当加速度方向与速度方向相反、物体速率减小时，称为减速。一维情况下即 $v$ 与 $a$ 异号：$va<0$。</p>
+<p>注意，负加速度不一定是减速：若 $v<0$ 且 $a<0$，物体沿负方向越来越快。</p>
+<p>推广到二维或三维，由速率平方的变化率</p>
+$$\frac{d}{dt}|\vec v|^2=\frac{d}{dt}(\vec v\cdot\vec v)=2\,\vec v\cdot\vec a$$
+<p>可知，速率减小的瞬时判据是 $\vec v\cdot\vec a<0$。$\vec a$ 与 $\vec v$ 恰好反向是其特例，此时只改变速率；若两者夹角为钝角但不是 $180^\circ$，物体在减速的同时还会转弯。</p>
+<pre class="mermaid">flowchart TD
+    A["计算速度与加速度的点积"] --> B{"符号如何？"}
+    B -->|小于零| C["速率减小（减速）"]
+    B -->|大于零| D["速率增大"]
+    B -->|等于零| E["该瞬间速率变化率为零"]</pre>
+<p><em>图：用点积的符号判断速率的变化。</em></p>
+<p><strong>例题</strong>：汽车以 $20\ \mathrm{m/s}$ 行驶，刹车加速度大小恒为 $4\ \mathrm{m/s^2}$。求停车时间和距离。</p>
+<p>取运动方向为正，则 $a=-4\ \mathrm{m/s^2}$。由 $v=v_0+at$：</p>
+$$0=20-4t \Rightarrow t=5\ \mathrm{s}$$
+<p>由 $v^2=v_0^2+2a\Delta x$：</p>
+$$0=20^2-8\Delta x \Rightarrow \Delta x=50\ \mathrm{m}$$
+<p><strong>解题应用一：安全刹车</strong></p>
+<p>车速 $30\ \mathrm{m/s}$，前方 $90\ \mathrm{m}$ 处有障碍物，司机反应时间为 $0.5\ \mathrm{s}$。减速度大小至少为多少？</p>
+<p>反应阶段仍匀速前进 $30\times0.5=15\ \mathrm{m}$，可用于刹车的距离只剩 $75\ \mathrm{m}$：</p>
+$$|a|_{\min}=\frac{v_0^2}{2d}=\frac{30^2}{2\times75}=6\ \mathrm{m/s^2}$$
+<p><strong>解题应用二：速度反向陷阱</strong></p>
+<p>小球沿光滑斜面以 $12\ \mathrm{m/s}$ 上滑，加速度沿斜面向下，大小为 $3\ \mathrm{m/s^2}$。求 $6\ \mathrm{s}$ 内的位移和路程。</p>
+<p>先找速度为零的时刻：$t=12/3=4\ \mathrm{s}$。此后加速度方向不变，但小球下滑，$v$ 与 $a$ 同向，由减速转为加速。</p>
+<li>位移：$\Delta x=12(6)-\tfrac12(3)(6^2)=18\ \mathrm{m}$</li>
+<li>路程：上滑 $24\ \mathrm{m}$，下滑 $6\ \mathrm{m}$，共 $30\ \mathrm{m}$</li>
+<p><strong>解题要诀</strong>：先规定正方向，再检查运动过程中速度是否过零。刹车的汽车停下后通常保持静止，斜面上的小球却会折返，公式的适用时间范围必须由物理情境决定。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch2: Kinematics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Total Energy | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="total-energy">Total Energy</h2>
+<p><strong>Definition.</strong> The <em>total energy</em> of a free particle of mass $m$ moving at speed $v$ is</p>
+$$E=\gamma mc^2,\qquad \gamma=\frac{1}{\sqrt{1-v^2/c^2}}$$
+<p>At $v=0$, $\gamma=1$, leaving the <strong>rest energy</strong> $E_0=mc^2$. The additional energy due to motion is the <strong>kinetic energy</strong>:</p>
+$$E=mc^2+K,\qquad K=(\gamma-1)mc^2$$
+<p>For $v\ll c$, the binomial expansion gives $\gamma\approx 1+\tfrac{1}{2}v^2/c^2+\tfrac{3}{8}v^4/c^4$, so</p>
+$$E\approx mc^2+\tfrac{1}{2}mv^2+\tfrac{3}{8}\frac{mv^4}{c^2}$$
+<p>The Newtonian kinetic energy appears as the first velocity-dependent term. As $v\to c$, $E\to\infty$, so a massive particle cannot be accelerated to light speed.</p>
+<p><strong>Energy–momentum relation.</strong> Relativistic momentum is $p=\gamma mv$. Since $\gamma^2(1-v^2/c^2)=1$, multiplying by $m^2c^4$ gives</p>
+$$E^2=(pc)^2+(mc^2)^2$$
+<p>Dividing $pc=\gamma mvc$ by $E$ also gives $v/c=pc/E$. For a massless particle such as a photon, $E=pc$.</p>
+<p><strong>Worked example.</strong> An electron ($mc^2=0.511\ \text{MeV}$) moves at $0.80c$. Find $E$, $K$, and $p$.</p>
+<li>$\gamma=1/\sqrt{1-0.64}=1.667$</li>
+<li>$E=\gamma mc^2=0.852\ \text{MeV}$</li>
+<li>$K=E-mc^2=0.341\ \text{MeV}$</li>
+<li>$pc=E(v/c)=0.681\ \text{MeV}$, so $p=0.681\ \text{MeV}/c$</li>
+<p><strong>Problem-solving application.</strong> A proton ($mc^2=938.3\ \text{MeV}$) is accelerated from rest to $K=500\ \text{MeV}$. How fast is it moving, and what is its momentum?</p>
+<p><em>Strategy:</em> work from energy to $\gamma$, then to speed.</p>
+$$E=938.3+500=1438.3\ \text{MeV}$$
+$$\gamma=\frac{E}{mc^2}=1.533$$
+$$\frac{v}{c}=\sqrt{1-\frac{1}{\gamma^2}}=0.758$$
+$$pc=\sqrt{E^2-(mc^2)^2}=1090\ \text{MeV}$$
+<p>Thus $v=0.758c$ and $p=1090\ \text{MeV}/c$.</p>
+<p><em>Check:</em> $pc/E=1090/1438.3=0.758$, matching the speed. The Newtonian formula would give $v/c=\sqrt{2K/mc^2}=1.03$, faster than light. When $K$ is a sizable fraction of $mc^2$, you must use the relativistic expressions.</p>
+<p><strong>Conservation.</strong> In an isolated system, the sum of total energies is conserved, but the sum of rest energies need not be. If a particle of mass $M$ at rest decays into two identical particles of mass $m$, then $Mc^2=2\gamma mc^2$, so $\gamma=M/2m$. The decay requires $M\ge 2m$, and the lost rest energy, $(M-2m)c^2$, appears as kinetic energy.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

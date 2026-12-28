@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Confinement | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-confinement">Magnetic Confinement</h2>
+<p><strong>定义</strong>：磁约束（magnetic confinement）利用强磁场束缚高温等离子体中的带电粒子，使其尽量不接触器壁，从而维持核聚变所需的高温。其基础是洛伦兹力（无电场时）：</p>
+$$\mathbf{F}=q\,\mathbf{v}\times\mathbf{B}$$
+<p>该力始终垂直于速度，因此不做功，只改变运动方向。粒子在垂直于 $\mathbf{B}$ 的平面内做圆周运动，沿 $\mathbf{B}$ 方向则自由运动，合成轨迹为螺旋线。由 $|q|v_\perp B = mv_\perp^2/r_L$ 得回旋半径（拉莫尔半径）：</p>
+$$r_L=\frac{mv_\perp}{|q|B}$$
+<p><strong>例题</strong>：求 $B=5\ \text{T}$、$T=10\ \text{keV}$ 时氘核的典型回旋半径（$m=3.34\times10^{-27}\ \text{kg}$）。</p>
+<p>垂直方向有两个自由度，故 $\tfrac12 mv_\perp^2 = k_BT$：</p>
+$$v_\perp=\sqrt{\frac{2k_BT}{m}}\approx 9.8\times10^5\ \text{m/s},\qquad r_L\approx 4.1\ \text{mm}$$
+<p>半径远小于米级装置，可见粒子在横向上被束缚得很紧。但沿磁力线方向没有约束，所以要把磁力线弯成环形，避免粒子从两端逃逸。</p>
+<p><strong>解题应用：为什么只有环向场还不够？</strong></p>
+<p>环形线圈产生的环向场满足 $B_\phi\propto 1/R$（$R$ 为到环对称轴的距离）。磁场的梯度和曲率使离子与电子沿相反的竖直方向漂移，造成电荷分离并产生电场 $\mathbf{E}$；随后 $\mathbf{E}\times\mathbf{B}$ 漂移把整团等离子体推向外侧。</p>
+<p>托卡马克的解决办法是在等离子体中驱动环向电流，产生极向场 $B_\theta$，使磁力线螺旋缠绕，让电荷沿磁力线中和。扭转程度用安全因子描述（大环径比、圆截面近似）：</p>
+$$q_s\approx\frac{aB_\phi}{RB_\theta}$$
+<p><strong>练习</strong>：某装置大半径 $R=6\ \text{m}$，小半径 $a=2\ \text{m}$，$B_\phi=5\ \text{T}$。要使边缘 $q_s=3$，需要多大的等离子体电流？</p>
+<li>$B_\theta = aB_\phi/(q_sR)\approx 0.56\ \text{T}$</li>
+<li>由安培环路定理 $2\pi aB_\theta=\mu_0 I$，得 $I\approx 5.6\ \text{MA}$</li>
+<p><strong>进一步检验：压强平衡</strong>。衡量磁场利用效率的指标是</p>
+$$\beta=\frac{p}{B^2/2\mu_0}$$
+<p>若电子与离子的数密度均为 $n=10^{20}\ \text{m}^{-3}$、温度均为 $10\ \text{keV}$，则 $p=2nk_BT\approx 3.2\times10^5\ \text{Pa}$。取 $B=5\ \text{T}$，得 $\beta\approx 3.2\%$。这说明磁压必须远高于等离子体压强；而在 $\beta$ 固定时，聚变功率密度大致正比于 $\beta^2B^4$，因此强磁场技术十分关键。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

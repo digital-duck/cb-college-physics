@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coulomb Force | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coulomb-force">Coulomb Force</h2>
+<p><strong>Definition.</strong> The Coulomb force is the electrostatic force between two stationary point charges. <strong>Coulomb's law</strong> gives the force that charge $q_1$ exerts on charge $q_2$:</p>
+$$\vec{F}_{12} = k\frac{q_1 q_2}{r^2}\,\hat{r}_{12}, \qquad k = \frac{1}{4\pi\varepsilon_0} \approx 8.99\times10^9\ \mathrm{N\,m^2/C^2}$$
+<p>Here $r$ is the separation between the charges and $\hat{r}_{12}$ is the unit vector pointing from $q_1$ to $q_2$. Like charges ($q_1q_2>0$) repel, and unlike charges ($q_1q_2<0$) attract. By Newton's third law, $\vec{F}_{21}=-\vec{F}_{12}$: the two charges feel forces of equal magnitude in opposite directions, even if one charge is much larger than the other. When several charges are present, find each Coulomb force separately and then add them as vectors.</p>
+<p><strong>Worked example.</strong> Charges of $+3.0\ \mu\text{C}$ and $-5.0\ \mu\text{C}$ are $0.20$ m apart. The force magnitude is</p>
+$$F = \frac{(8.99\times10^9)(3.0\times10^{-6})(5.0\times10^{-6})}{(0.20)^2} \approx 3.4\ \text{N}$$
+<p>The signs differ, so each charge is pulled toward the other. Because the force follows an inverse-square law, doubling the separation would reduce it to one quarter, about $0.84$ N.</p>
+<p><strong>Problem-solving application.</strong> A charge of $+4.0\ \mu\text{C}$ is fixed at $x=0$ and a charge of $+1.0\ \mu\text{C}$ is fixed at $x=0.30$ m. Where can a third charge $Q$ be placed so that the net force on it is zero?</p>
+<li><strong>Locate the region.</strong> The two forces on $Q$ must point in opposite directions and have equal magnitudes. Off the line through the fixed charges, the forces are not collinear and cannot cancel. On that line, fixed charges of like sign produce opposing forces only <em>between</em> them.</li>
+<li><strong>Set the magnitudes equal.</strong> For a position $x$ between the charges, the distances to $Q$ are $x$ and $0.30-x$:</li>
+$$\frac{k(4.0\ \mu\text{C})|Q|}{x^2} = \frac{k(1.0\ \mu\text{C})|Q|}{(0.30-x)^2}$$
+<li><strong>Solve.</strong> Cancel the common factors and take the positive square root, since $0<x<0.30$:</li>
+$$2(0.30-x) = x \;\Rightarrow\; x = 0.20\ \text{m}$$
+<li><strong>Interpret the result.</strong> The zero-force point is closer to the smaller charge. The larger charge must act from twice the distance, which reduces its effect by a factor of four and offsets its fourfold charge. The value and sign of $Q$ do not affect the location. Reversing the sign of $Q$ reverses both forces, so they still cancel.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

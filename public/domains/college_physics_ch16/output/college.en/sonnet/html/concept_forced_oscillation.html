@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forced Oscillation | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="forced-oscillation">Forced Oscillation</h2>
+<p>A <strong>forced oscillation</strong> occurs when an external periodic force drives a system that would otherwise oscillate at its own natural frequency. For a mass $m$ on a spring of stiffness $k$ with damping coefficient $b$, Newton's second law gives</p>
+$$m\ddot{x} + b\dot{x} + kx = F_0\cos\omega t$$
+<p>Here $\omega$ is the <strong>driving frequency</strong>, which need not equal the <strong>natural frequency</strong> $\omega_0=\sqrt{k/m}$. With damping, the initial transient motion dies out, leaving a <strong>steady state</strong> that oscillates at the <em>driving</em> frequency:</p>
+$$x(t) = A\cos(\omega t - \delta)$$
+<p><strong>Amplitude theorem.</strong> For $b>0$ and $\omega>0$,</p>
+$$A=\frac{F_0}{\sqrt{m^2(\omega_0^2-\omega^2)^2+b^2\omega^2}},\qquad \tan\delta=\frac{b\omega}{m(\omega_0^2-\omega^2)}$$
+<p><em>Proof.</em> Substitute $x(t)$ into the equation of motion and write $\theta=\omega t-\delta$:</p>
+$$mA(\omega_0^2-\omega^2)\cos\theta - b\omega A\sin\theta = F_0\cos(\theta+\delta)$$
+<p>Expand the right side and match coefficients:</p>
+$$mA(\omega_0^2-\omega^2)=F_0\cos\delta,\qquad b\omega A=F_0\sin\delta$$
+<p>Squaring and adding gives $A$; dividing gives $\tan\delta$. $\blacksquare$</p>
+<p>The amplitude becomes large when $\omega$ is near $\omega_0$, a phenomenon called <strong>resonance</strong>. For $b^2<2mk$, the peak occurs at $\omega_r=\sqrt{\omega_0^2-b^2/2m^2}$, slightly <em>below</em> $\omega_0$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $m=0.50$ kg, $k=200$ N/m, $b=2.0$ kg/s, $F_0=4.0$ N, and $\omega=15$ rad/s.</p>
+<li>Natural frequency: $\omega_0=\sqrt{200/0.50}=20$ rad/s.</li>
+<li>Spring-inertia term: $m(\omega_0^2-\omega^2)=87.5$ N/m.</li>
+<li>Damping term: $b\omega=30$ N/m.</li>
+<li>Amplitude: $A=4.0/\sqrt{87.5^2+30^2}=0.043$ m.</li>
+<li>Phase lag: $\delta=\arctan(30/87.5)\approx 19^\circ$.</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Design task:</strong> Using the same $m$, $k$, and $F_0$, find the minimum damping that keeps $A\le 2.5$ cm at <em>every</em> driving frequency.</p>
+<p>A tempting shortcut sets $\omega=\omega_0$, so $A=F_0/(b\omega_0)$, giving $b=8.0$ kg/s. However, the true peak is at $\omega_r$. Substituting $\omega_r$ into the amplitude formula gives</p>
+$$A_{\max}=\frac{F_0}{b\sqrt{\omega_0^2-b^2/4m^2}}$$
+<p>With $b=8.0$, $A_{\max}=2.7$ cm, so the design fails. Setting $A_{\max}=0.025$ m yields</p>
+$$b\sqrt{400-b^2}=160$$
+<p>The root satisfying $b^2<2mk=200$ is $b=\sqrt{80}\approx 8.9$ kg/s. Larger damping lowers the response further, so this is the minimum.</p>
+<p><strong>Strategy:</strong> determine whether a problem asks about one driving frequency or the worst case over all frequencies before choosing your formula.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

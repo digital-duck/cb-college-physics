@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proton Proton Cycle | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="proton-proton-cycle">Proton Proton Cycle</h2>
+<p>The <strong>proton–proton (pp) chain</strong> is the main fusion sequence in the Sun. Its net effect is to turn four protons into one helium-4 nucleus:</p>
+$$4\,{}^{1}\text{H} \rightarrow {}^{4}\text{He} + 2e^{+} + 2\nu_e + \text{energy}$$
+<p>The dominant branch, pp-I, has three steps. The first two must each happen twice to supply the third.</p>
+<p>| Step | Reaction | Energy released | |---|---|---| | 1 | $p + p \rightarrow {}^{2}\text{H} + e^{+} + \nu_e$ | $1.44$ MeV (including $e^+e^-$ annihilation) | | 2 | ${}^{2}\text{H} + p \rightarrow {}^{3}\text{He} + \gamma$ | $5.49$ MeV | | 3 | ${}^{3}\text{He} + {}^{3}\text{He} \rightarrow {}^{4}\text{He} + 2p$ | $12.86$ MeV |</p>
+<p>Each reaction conserves charge, nucleon number, and lepton number. Step 1 is the bottleneck. Protons must tunnel through their mutual Coulomb repulsion, and one must also convert into a neutron through the weak interaction during the brief encounter. A typical proton in the solar core waits billions of years to do this, which is why the Sun burns slowly.</p>
+<h3 id="worked-example-energy-from-the-mass-defect">Worked example: energy from the mass defect</h3>
+<p>Use atomic masses, which automatically account for electrons and positron annihilation: $m({}^{1}\text{H}) = 1.007825$ u and $m({}^{4}\text{He}) = 4.002603$ u.</p>
+$$\Delta m = 4(1.007825) - 4.002603 = 0.028697 \text{ u}$$
+$$Q = \Delta m c^2 = (0.028697)(931.494 \text{ MeV}) \approx 26.7 \text{ MeV}$$
+<p>About $0.7\%$ of the original mass becomes energy. The steps agree: $2(1.44) + 2(5.49) + 12.86 = 26.72$ MeV, matching within rounding. Neutrinos carry off about $2\%$ of this in pp-I.</p>
+<h3 id="problem-solving-application-counting-solar-neutrinos">Problem-solving application: counting solar neutrinos</h3>
+<p><strong>Problem.</strong> The Sun's luminosity is $L = 3.83 \times 10^{26}$ W. Estimate the neutrino flux at Earth, $d = 1.50 \times 10^{11}$ m away, assuming all energy comes from pp-I.</p>
+<p><strong>Strategy.</strong> Find the number of completed chains per second, then spread their neutrinos over a sphere of radius $d$.</p>
+<li>Energy per chain: $Q = (26.7)(1.60 \times 10^{-13}) = 4.27 \times 10^{-12}$ J</li>
+<li>Chain rate: $R = L/Q = 8.97 \times 10^{37}\ \text{s}^{-1}$</li>
+<li>Neutrino rate: $2R = 1.79 \times 10^{38}\ \text{s}^{-1}$</li>
+<li>Flux:</li>
+$$\Phi = \frac{2R}{4\pi d^2} \approx 6.3 \times 10^{14}\ \text{m}^{-2}\,\text{s}^{-1}$$
+<p>That is about 60 billion neutrinos through each square centimeter every second.</p>
+<p><strong>Check your understanding.</strong> At what rate does the Sun lose mass by radiating light? Apply $\dot m = L/c^2$. You should get about $4.3 \times 10^{9}$ kg/s.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

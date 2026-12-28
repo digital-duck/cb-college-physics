@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polarization By Scattering | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="polarization-by-scattering">Polarization By Scattering</h2>
+<p><strong>Polarization by scattering</strong> is the partial (sometimes complete) polarization of unpolarized light after it scatters from particles much smaller than its wavelength, such as air molecules. The incident wave's electric field drives the electrons in a molecule, making an oscillating dipole that re-radiates. Because light is transverse, that field, and hence the oscillation, is <strong>perpendicular to the incident ray</strong>. A dipole radiates an electric field proportional to the component of its oscillation perpendicular to the viewing direction.</p>
+<p>Let $\theta$ be the scattering angle between the incident and scattered rays. The plane containing both rays is the <em>scattering plane</em>. Unpolarized light drives two equal, incoherent oscillations:</p>
+<li>Perpendicular to the scattering plane: fully visible to the observer, so $I_\perp \propto 1$.</li>
+<li>Within the scattering plane: foreshortened by $\cos\theta$, so $I_\parallel \propto \cos^2\theta$.</li>
+<p>The <strong>degree of polarization</strong> is therefore</p>
+$$P=\frac{I_\perp-I_\parallel}{I_\perp+I_\parallel}=\frac{1-\cos^2\theta}{1+\cos^2\theta}$$
+<p>Forward and backward scattering ($\theta = 0^\circ, 180^\circ$) give $P=0$. At $\theta=90^\circ$, $P=1$: one oscillation points straight at the observer and sends no light that way.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Sunlight scatters through $\theta = 60^\circ$. Find $P$.</p>
+<p>Since $\cos^2 60^\circ = 0.25$,</p>
+$$P=\frac{1-0.25}{1+0.25}=0.60$$
+<p>The light is 60% polarized, with the stronger electric field perpendicular to the plane containing the Sun, the molecule, and your eye.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> You view a patch of clear sky through a rotating polarizer. The maximum brightness is 3 times the minimum. Assuming single scattering, how far is the patch from the Sun?</p>
+<p><strong>Strategy:</strong> The maximum and minimum transmitted intensities are proportional to $I_\perp$ and $I_\parallel$.</p>
+$$\frac{I_{\min}}{I_{\max}}=\cos^2\theta=\frac{1}{3}\quad\Rightarrow\quad \cos\theta=\pm\frac{1}{\sqrt3}$$
+<p>So $\theta \approx 54.7^\circ$ or $125.3^\circ$. Brightness ratio alone cannot distinguish these, but checking where the Sun is can.</p>
+<p><strong>Check:</strong> $P=(3-1)/(3+1)=0.50$, which matches the formula at either angle.</p>
+<p><strong>Reality check:</strong> Real skies rarely exceed about $P \approx 0.8$, even at $90^\circ$, because of multiple scattering, ground reflections, and non-spherical molecules. An angle inferred from a measured ratio is therefore only an estimate. This also explains why a camera's polarizing filter darkens the sky most strongly about $90^\circ$ from the Sun.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

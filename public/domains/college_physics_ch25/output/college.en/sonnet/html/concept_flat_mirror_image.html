@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flat Mirror Image | College Physics Ch25</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="flat-mirror-image">Flat Mirror Image</h2>
+<p><strong>Definition.</strong> A flat (plane) mirror forms an image by reflection. Each ray obeys $\theta_i = \theta_r$, with both angles measured from the normal. The reflected rays diverge, but their backward extensions meet at a point behind the mirror. The image there is <strong>virtual</strong> (no light actually passes through it, so it cannot be projected on a screen) and <strong>upright</strong>. With object distance $d_o$, image distance $d_i$ (negative for virtual images), and heights $h_o, h_i$:</p>
+$$d_i = -d_o, \qquad m = \frac{h_i}{h_o} = -\frac{d_i}{d_o} = +1$$
+<p><strong>Why it works.</strong> Place a point object $O$ a distance $d$ in front of the mirror. One ray strikes the mirror head-on at point $A$ and retraces its path. Another strikes at point $B$, a distance $y$ from $A$, at incidence angle $\theta$, so $\tan\theta = y/d$. Extend its reflection backward until it meets the line $OA$ at $I$, a distance $d'$ behind the mirror. By the law of reflection, this extension makes angle $\theta$ with $OA$, so $\tan\theta = y/d'$. Therefore $d' = d$. Since this holds for <em>every</em> $y$, all reflected rays appear to come from the same point.</p>
+<p><strong>Worked example.</strong> A 1.70 m student stands 2.0 m from a flat mirror. The image is 2.0 m behind the mirror, 1.70 m tall, and upright, so it is $4.0$ m from the student. If the student walks toward the mirror at 1.5 m/s, the separation is $s = 2d_o$, so</p>
+$$\frac{ds}{dt} = 2\frac{dd_o}{dt} = -3.0 \text{ m/s}$$
+<p>The image approaches the student at 3.0 m/s, although it moves at only 1.5 m/s relative to the mirror.</p>
+<p><strong>Problem-solving application.</strong> <em>What is the shortest mirror in which this student can see their whole body, if their eyes are 1.60 m above the floor?</em></p>
+<p><strong>Strategy:</strong> find where the rays from the extremes (feet and head) must reflect to reach the eyes. For a vertical mirror, equal angles place each reflection point midway in height between the eye and the body point.</p>
+<li>Feet: the bottom edge can be at most $1.60/2 = 0.80$ m high.</li>
+<li>Head: the top edge must be at least $(1.70 + 1.60)/2 = 1.65$ m high.</li>
+<p>The minimum length is $1.65 - 0.80 = 0.85$ m, exactly <strong>half the student's height</strong>. The distance $d_o$ never entered the calculation, so stepping back from a too-short, wall-mounted mirror will not reveal more of your body.</p>
+<p><strong>Check yourself:</strong> If the student's eyes were lower, the required length would stay the same, but both mirror edges would have to move down.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch25: Geometric Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

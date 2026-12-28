@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fiber Optics | College Physics Ch25</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="fiber-optics">Fiber Optics</h2>
+<p><strong>Fiber optics</strong> is the transmission of light signals through thin glass or plastic strands. A central <strong>core</strong> of refractive index $n_1$ is surrounded by a <strong>cladding</strong> of slightly lower index $n_2$. Light striking the boundary at an angle from the normal greater than the <strong>critical angle</strong> undergoes total internal reflection and stays in the core. Setting the refraction angle to $90^\circ$ in Snell's law gives</p>
+$$\sin\theta_c = \frac{n_2}{n_1}$$
+<p>Light must also enter the end face within an <strong>acceptance angle</strong> $\theta_a$. For a step-index fiber in air, refraction at the face gives $\sin\theta_a = n_1\sin(90^\circ-\theta_c) = n_1\cos\theta_c$. This quantity is the <strong>numerical aperture</strong>:</p>
+$$\text{NA} = \sin\theta_a = \sqrt{n_1^2 - n_2^2}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A fiber has $n_1 = 1.48$ and $n_2 = 1.46$.</p>
+<li>Critical angle: $\theta_c = \sin^{-1}(1.46/1.48) \approx 80.6^\circ$</li>
+<li>Numerical aperture: $\text{NA} = \sqrt{1.48^2 - 1.46^2} \approx 0.242$</li>
+<li>Acceptance half-angle: $\theta_a = \sin^{-1}(0.242) \approx 14.0^\circ$</li>
+<p>Only rays within about $14^\circ$ of the axis at the input are guided.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1: How fast can we send data?</strong> In a multimode fiber, the axial ray travels a distance $L$, while the steepest guided ray travels $L/\sin\theta_c = Ln_1/n_2$. Since both move at speed $c/n_1$, a pulse spreads by</p>
+$$\Delta t = \frac{Ln_1}{c}\left(\frac{n_1}{n_2}-1\right)$$
+<p>For our fiber with $L = 1$ km, $\Delta t \approx 68$ ns. To limit overlap between pulses, a common estimate is $B \lesssim 1/(2\Delta t) \approx 7$ Mbit/s. <strong>Single-mode fibers</strong>, with very narrow cores, eliminate this modal dispersion, although other, smaller forms of dispersion remain.</p>
+<p><strong>Problem 2: Will the signal arrive?</strong> Power loss is measured in decibels, $\text{loss} = 10\log_{10}(P_{\text{in}}/P_{\text{out}})$, so losses along a link simply add.</p>
+<p>An 80 km single-mode link has:</p>
+<li>launch power of 0 dBm (1 mW)</li>
+<li>fiber loss of 0.20 dB/km</li>
+<li>15 splices at 0.1 dB each</li>
+<li>2 connectors at 0.5 dB each</li>
+<li>receiver sensitivity of $-28$ dBm</li>
+<p>Total loss is $16 + 1.5 + 1.0 = 18.5$ dB, so the received power is $-18.5$ dBm. This leaves a <strong>margin</strong> of 9.5 dB, so the link works.</p>
+<p><strong>Try it:</strong> With the same splices and connectors, and a required safety margin of 3 dB, what is the maximum length? Solve $0.20L + 2.5 \le 28 - 3$ to get $L \le 112.5$ km.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch25: Geometric Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

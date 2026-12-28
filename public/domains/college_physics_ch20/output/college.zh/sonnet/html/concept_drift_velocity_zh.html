@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Drift Velocity | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="drift-velocity">Drift Velocity</h2>
+<p><strong>漂移速度</strong>（drift velocity）$\vec v_d$ 是导体中自由载流子在电场作用下的平均速度。无电场时，电子虽以约 $10^6\ \text{m/s}$ 的速率无规则运动，但速度的矢量平均为零。施加电场后，电子在两次碰撞之间被加速，从而叠加出一个很小的定向速度。</p>
+<p><strong>推导 $I=nqAv_d$</strong>：设单位体积内有 $n$ 个载流子，每个电荷量大小为 $q$，导线横截面积为 $A$。在时间 $\Delta t$ 内，能穿过某一截面的载流子位于长度为 $v_d\Delta t$ 的一段导线中，因此</p>
+$$\Delta Q = nq(Av_d\Delta t)\quad\Rightarrow\quad I=\frac{\Delta Q}{\Delta t}=nqAv_d$$
+<p>电子带负电，漂移方向与 $\vec E$ 相反，也与规定的电流方向相反。</p>
+<p><strong>微观来源</strong>：若平均碰撞时间为 $\tau$，电子质量为 $m$，则由德鲁德模型得 $v_d = \dfrac{qE\tau}{m}$。</p>
+<h3 id="例题">例题</h3>
+<p>铜导线横截面积 $A=2.0\ \text{mm}^2$，电流 $I=10\ \text{A}$，$n=8.5\times10^{28}\ \text{m}^{-3}$。求 $v_d$。</p>
+$$v_d=\frac{I}{nqA}=\frac{10}{(8.5\times10^{28})(1.6\times10^{-19})(2.0\times10^{-6})}\approx 3.7\times10^{-4}\ \text{m/s}$$
+<p>电子移动 $1\ \text{m}$ 约需 $45$ 分钟。然而开灯几乎是瞬时的，因为电场以接近光速的速度沿电路建立，各处电子几乎同时开始漂移。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：上述导线串联一段直径减半的铜导线。求细段中的漂移速度，以及两段中的电场强度（铜的电导率 $\sigma=6.0\times10^7\ \text{S/m}$）。</p>
+<p><strong>思路</strong>：</p>
+<li>串联电路中电流 $I$ 处处相同。</li>
+<li>$A\propto d^2$，故细段面积 $A_2=A_1/4=0.50\ \text{mm}^2$。</li>
+<li>材料相同，$n$ 不变，所以 $v_d\propto 1/A$：</li>
+$$v_{d2}=4v_{d1}\approx1.5\times10^{-3}\ \text{m/s}$$
+<li>利用电流密度 $J=I/A=nqv_d=\sigma E$：</li>
+$$E_1=\frac{I}{\sigma A_1}\approx 0.083\ \text{V/m},\qquad E_2=4E_1\approx0.33\ \text{V/m}$$
+<p><strong>结论</strong>：细段需要更强的电场来维持更快的漂移。其单位长度发热功率 $P/L=I^2/(\sigma A)$ 也是粗段的 4 倍，这正是电路中过细的导线容易过热的原因。</p>
+<p><strong>自测</strong>：若导线尺寸不变而电流加倍，$v_d$、$E$ 和单位长度功率各变为几倍？（答案：2、2、4。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

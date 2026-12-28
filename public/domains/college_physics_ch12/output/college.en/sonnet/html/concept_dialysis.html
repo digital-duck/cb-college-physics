@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dialysis | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dialysis">Dialysis</h2>
+<p><strong>Definition.</strong> <em>Dialysis</em> is the net movement of <strong>solute</strong> particles (any molecule or ion other than the solvent, water) across a semipermeable membrane from higher to lower concentration. It is diffusion filtered by pore size: small solutes such as urea, glucose and $\text{Na}^+$ pass, while large ones such as proteins are retained. (Water's movement across the membrane is <em>osmosis</em>.)</p>
+<p>For a thin membrane, Fick's first law gives the rate of solute transfer:</p>
+$$J = -\frac{dn}{dt} = PA\,(C_1 - C_2)$$
+<p>where $n$ is moles leaving side 1, $P$ is the membrane's permeability to that solute, $A$ is membrane area, and $C_1 - C_2$ is the concentration difference. Net transport stops at equilibrium, $C_1 = C_2$, although molecules keep crossing in both directions.</p>
+<p><strong>Worked example.</strong> A bag holding $0.10\ \text{L}$ of protein solution with $1.0\ \text{M NaCl}$ is placed in $0.90\ \text{L}$ of pure water. Assume volumes stay constant and ignore the protein's electric charge. What is the final salt concentration?</p>
+<p>Salt spreads through the total volume, so conservation of moles gives</p>
+$$C_f = \frac{(1.0)(0.10)}{0.10 + 0.90} = 0.10\ \text{M}$$
+<p>The protein stays in the bag, and its salt concentration has fallen tenfold.</p>
+<p><strong>Problem-solving application.</strong> You need the salt below $0.002\ \text{M}$. Should you use one huge bath or several changes of water?</p>
+<p>Each equilibration with $0.90\ \text{L}$ of fresh water multiplies the concentration by $\tfrac{1}{10}$, so after $k$ changes</p>
+$$C_k = C_0\left(\frac{V_{\text{bag}}}{V_{\text{bag}} + V_{\text{bath}}}\right)^{k} = (1.0)(0.10)^k$$
+<p>We need $(0.10)^k < 0.002$, so $k > 2.70$. Use $k = 3$, giving $0.001\ \text{M}$ with $2.7\ \text{L}$ of water. A single bath would need $\dfrac{0.10}{0.10 + V} < 0.002$, or $V > 49.9\ \text{L}$. Repeated changes are far more efficient.</p>
+<p><strong>The same principle in medicine.</strong> In hemodialysis, blood flows past a membrane opposite a stream of <em>dialysate</em>. Urea diffuses out because the dialysate contains none. Solutes the body must keep, such as $\text{Na}^+$, are included in the dialysate at suitable concentrations to prevent harmful losses. Running the two streams in opposite directions (countercurrent flow) maintains a concentration difference along the whole membrane.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

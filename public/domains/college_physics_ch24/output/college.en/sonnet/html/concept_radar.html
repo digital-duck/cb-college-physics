@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radar | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radar">Radar</h2>
+<p><strong>Radar</strong> (<em>ra</em>dio <em>d</em>etection <em>a</em>nd <em>r</em>anging) transmits microwaves and analyzes the echoes reflected by remote objects. Microwaves travel through air at very nearly $c = 3.00\times10^8\ \text{m/s}$, so timing an echo gives distance. Because the pulse travels out <em>and</em> back, an object at range $R$ returns it after a delay $\Delta t$ satisfying</p>
+$$R=\frac{c\,\Delta t}{2}$$
+<p>Motion is measured using the <strong>Doppler effect</strong>. An object with radial speed $v_r \ll c$ (the velocity component along the line of sight) shifts the echo's frequency from the transmitted value $f_0$ by</p>
+$$|\Delta f| \approx \frac{2v_r f_0}{c}$$
+<p>The frequency rises if the object approaches and falls if it recedes. Shape is inferred by combining many echoes taken from different directions or positions, building up an image of where reflections originate.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A radar operating at $f_0 = 10.0\ \text{GHz}$ receives an echo $200\ \mu\text{s}$ after transmission, shifted upward by $2.00\ \text{kHz}$.</p>
+<p><strong>Range:</strong></p>
+$$R=\frac{(3.00\times10^8)(200\times10^{-6})}{2}=3.00\times10^4\ \text{m}=30.0\ \text{km}$$
+<p><strong>Radial speed:</strong></p>
+$$v_r=\frac{c\,\Delta f}{2f_0}=\frac{(3.00\times10^8)(2.00\times10^3)}{2(10.0\times10^9)}=30.0\ \text{m/s}$$
+<p>The object is 30.0 km away and closing at 30.0 m/s. This is not necessarily its full speed, since motion perpendicular to the beam produces essentially no Doppler shift.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Design task:</strong> Choose pulse settings to measure ranges up to 150 km and separate targets 150 m apart along the beam.</p>
+<p><strong>1. Pulse repetition frequency.</strong> Each echo should return before the next pulse leaves, so the period $T$ must be at least $2R_{\max}/c = 1.00\ \text{ms}$. Thus $f_{\text{rep}} = 1/T \le 1000\ \text{Hz}$.</p>
+<p><strong>2. Pulse duration.</strong> Echoes from two targets separated by $\Delta R$ arrive $2\Delta R/c$ apart. To keep simple pulses of duration $\tau$ from overlapping,</p>
+$$\tau \le \frac{2\Delta R}{c}=1.00\ \mu\text{s}$$
+<p><strong>3. Check the trade-off.</strong> Shorter pulses improve resolution but carry less energy, making weak echoes harder to detect. At a peak power of 1.00 MW, the average power is only</p>
+$$P_{\text{avg}}=P_{\text{peak}}\,\tau f_{\text{rep}}=(10^6)(10^{-6})(10^3)=1.00\ \text{kW}$$
+<p><strong>Try it:</strong> With $f_{\text{rep}}=1000\ \text{Hz}$, where would a detectable target at 180 km appear? Its echo takes 1.20 ms, arriving 0.20 ms after the <em>next</em> pulse. The radar would wrongly report 30 km, an effect called <strong>range ambiguity</strong>. Changing $f_{\text{rep}}$ exposes it: a true target's apparent range stays fixed, while this false reading shifts.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

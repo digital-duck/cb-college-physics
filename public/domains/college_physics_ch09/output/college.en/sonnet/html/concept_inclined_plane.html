@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inclined Plane | College Physics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inclined-plane">Inclined Plane</h2>
+<p>An <strong>inclined plane</strong> is a flat surface tilted at an angle $\theta$ to the horizontal. It lets you raise a load with less force by applying that force over a longer distance.</p>
+<p>For a ramp of length $L$ and height $h$, $\sin\theta = h/L$. Resolve the weight $mg$ into two components: $mg\sin\theta$ down the slope and $mg\cos\theta$ into the surface. The normal force is therefore $N = mg\cos\theta$. To push a load <em>up</em> the ramp at constant velocity, with a force parallel to the surface and kinetic friction coefficient $\mu_k$, Newton's second law gives</p>
+$$F = mg(\sin\theta + \mu_k\cos\theta)$$
+<p>Without friction, $F = mg\sin\theta$, so the weight is $L/h$ times your push. The work done is then $FL = mgh$, the same as lifting straight up. The ramp trades force for distance but saves no energy.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $50\ \text{kg}$ crate is pushed up a $4.0\ \text{m}$ ramp to a platform $1.0\ \text{m}$ high. Here $\sin\theta = 0.25$, $\cos\theta \approx 0.968$, and $mg = 490\ \text{N}$.</p>
+<li><strong>Frictionless:</strong> $F = (490)(0.25) \approx 123\ \text{N}$, one quarter of the weight.</li>
+<li><strong>With $\mu_k = 0.20$:</strong> $F = 490\,[0.25 + (0.20)(0.968)] \approx 217\ \text{N}$.</li>
+<p>With friction, you do $(217)(4.0) \approx 870\ \text{J}$ of work, but only $(490)(1.0) = 490\ \text{J}$ (about $56\%$) goes into raising the crate.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Design task:</strong> You can push with at most $200\ \text{N}$. What is the shortest ramp that lets you move an $80\ \text{kg}$ load up $0.90\ \text{m}$ if $\mu_k = 0.15$?</p>
+<p><strong>1. Set the constraint.</strong> With $mg = 784\ \text{N}$:</p>
+$$784(\sin\theta + 0.15\cos\theta) \le 200$$
+<p><strong>2. Use one unknown.</strong> Let $s = \sin\theta$, so $\cos\theta = \sqrt{1-s^2}$. At the limiting angle:</p>
+$$0.15\sqrt{1-s^2} = 0.2551 - s$$
+<p><strong>3. Solve.</strong> Squaring and rearranging gives</p>
+$$1.0225s^2 - 0.5102s + 0.0426 = 0$$
+<p>The root satisfying the unsquared equation is $s \approx 0.106$ ($\theta \approx 6.08^\circ$). A gentler slope needs less force, so</p>
+$$L = \frac{h}{\sin\theta} \ge 8.5\ \text{m}$$
+<p><strong>4. Check safety.</strong> If you let go, will the load slide back? Gravity pulls it down the slope with $784\sin 6.08^\circ \approx 83\ \text{N}$. Friction can resist with at least $(0.15)(784)\cos 6.08^\circ \approx 117\ \text{N}$, since the grip on a resting load is typically no weaker than on a sliding one. The load stays put.</p>
+<p><strong>Strategy:</strong> Draw the free-body diagram, align your axes with the slope, and determine the direction of motion first. Friction opposes that motion, so for a load sliding <em>down</em>, the friction term changes sign.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch9: Statics and Torque (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

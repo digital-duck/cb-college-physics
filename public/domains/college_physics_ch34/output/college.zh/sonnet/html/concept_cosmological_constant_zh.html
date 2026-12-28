@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmological Constant | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cosmological-constant">Cosmological Constant</h2>
+<p><strong>定义。</strong> 宇宙学常数 $\Lambda$ 是爱因斯坦场方程中的一个常数项，量纲为长度的负二次方：</p>
+$$G_{\mu\nu}+\Lambda g_{\mu\nu}=\frac{8\pi G}{c^4}T_{\mu\nu}$$
+<p>将 $\Lambda g_{\mu\nu}$ 移到右边，它等效于一种均匀的“真空能”（暗能量的最简单模型），其质量密度和压强为</p>
+$$\rho_\Lambda=\frac{\Lambda c^2}{8\pi G},\qquad p_\Lambda=-\rho_\Lambda c^2$$
+<p><strong>为何能抵抗引力？</strong> 对均匀、各向同性的宇宙，场方程给出尺度因子 $a(t)$ 的加速度方程：</p>
+$$\frac{\ddot a}{a}=-\frac{4\pi G}{3}\left(\rho+\frac{3p}{c^2}\right)+\frac{\Lambda c^2}{3}$$
+<p>其中 $\rho,p$ 只计普通物质与辐射。广义相对论中压强也产生引力。真空能满足 $\rho_\Lambda+3p_\Lambda/c^2=-2\rho_\Lambda<0$，因此 $\Lambda>0$ 会推动加速膨胀。物质随膨胀被稀释，而 $\rho_\Lambda$ 保持不变，所以 $\Lambda$ 终将占主导。此时 $H=\dot a/a$ 趋于 $c\sqrt{\Lambda/3}$，$a(t)\propto e^{Ht}$。</p>
+<p><strong>例题。</strong> 取哈勃常数 $H_0=67.7\ \text{km s}^{-1}\text{Mpc}^{-1}\approx 2.19\times10^{-18}\ \text{s}^{-1}$，暗能量占比 $\Omega_\Lambda=0.69$。求 $\Lambda$ 和 $\rho_\Lambda$。</p>
+<p>由定义 $\Omega_\Lambda=\Lambda c^2/(3H_0^2)$ 得</p>
+$$\Lambda=\frac{3\Omega_\Lambda H_0^2}{c^2}\approx 1.11\times10^{-52}\ \text{m}^{-2}$$
+$$\rho_\Lambda=\frac{\Lambda c^2}{8\pi G}\approx 5.9\times10^{-27}\ \text{kg/m}^3$$
+<p>这大约相当于每立方米 3.5 个氢原子的质量。它虽然极小，却遍布整个空间。</p>
+<p><strong>解题应用：宇宙何时开始加速？</strong></p>
+<p>思路是令 $\ddot a=0$。忽略辐射，物质压强为零，加速度方程化为</p>
+$$\rho_m=2\rho_\Lambda$$
+<p>物质密度随体积稀释：$\rho_m=\rho_{m0}(1+z)^3$，其中 $z$ 是红移，$a=1/(1+z)$（取今天 $a=1$）。代入今天的占比 $\Omega_m=0.31$：</p>
+$$0.31\,(1+z)^3=2\times0.69\;\Rightarrow\; z\approx 0.65$$
+<p>即当宇宙线度约为今天的 $61\%$ 时，膨胀由减速转为加速。</p>
+<p><strong>易错提醒：</strong> 加速开始时，暗能量并未超过物质。两者密度相等出现在更晚的 $z\approx 0.31$。原因是负压强使真空能的排斥效应相当于其密度的两倍。</p>
+<p><strong>练习：</strong> 爱因斯坦曾试图用 $\Lambda$ 构造静态宇宙。令 $p=0$、$\ddot a=0$，证明需要 $\Lambda=4\pi G\rho/c^2$；再分析若 $\rho$ 因微扰略微减小，宇宙会如何演化，从而说明该解为何不稳定。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

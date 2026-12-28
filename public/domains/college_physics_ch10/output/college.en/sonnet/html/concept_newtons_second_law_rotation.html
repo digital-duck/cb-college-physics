@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newtons Second Law Rotation | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="newtons-second-law-rotation">Newtons Second Law Rotation</h2>
+<p><strong>Definition.</strong> For a rigid body rotating about a fixed axis, the net external torque equals the moment of inertia times the angular acceleration:</p>
+$$\tau_{\text{net}} = I\alpha$$
+<p>Here $\tau = rF\sin\phi$, where $r$ is the distance from the axis to the point where force $F$ acts, and $\phi$ is the angle between them. The moment of inertia $I = \sum m_i r_i^2$ measures resistance to angular acceleration, and $\alpha$ is in $\text{rad/s}^2$.</p>
+<p><strong>Why it holds.</strong> Consider a particle of mass $m_i$ at radius $r_i$. Newton's second law along the tangent gives $F_{i,t} = m_i a_{i,t} = m_i r_i \alpha$. Multiplying by $r_i$ gives $\tau_i = m_i r_i^2 \alpha$. Summing over all particles, which share the same $\alpha$, yields $\sum \tau_i = I\alpha$. Internal torques cancel in pairs when internal forces act along the lines joining particles, leaving only external torques.</p>
+<p>Unlike mass, $I$ depends on the chosen axis and on how mass is distributed around it.</p>
+<p><strong>Worked example.</strong> A solid disk ($M = 4.0$ kg, $R = 0.50$ m) is pulled by a $10$ N tangential force at its rim, with no friction.</p>
+$$I = \tfrac12 MR^2 = 0.50\ \text{kg·m}^2,\qquad \tau = RF = 5.0\ \text{N·m}$$
+$$\alpha = \frac{\tau}{I} = 10\ \text{rad/s}^2$$
+<p>Starting from rest, after $3.0$ s the angular speed is $\omega = \alpha t = 30$ rad/s.</p>
+<p><strong>Problem-solving application.</strong> A block of mass $m = 2.0$ kg hangs from a light string wound around that same disk, now mounted as a frictionless pulley. Find the block's acceleration.</p>
+<p>The key is to write one equation for each body and then link them. Take downward motion of the block as positive.</p>
+<li>Block: $mg - T = ma$</li>
+<li>Disk: $TR = I\alpha$</li>
+<li>No slipping: $a = R\alpha$</li>
+<p>Substituting (3) into (2) gives $T = Ia/R^2 = \tfrac12 Ma$. Then (1) becomes</p>
+$$a = \frac{mg}{m + M/2} = \frac{(2.0)(9.8)}{4.0} = 4.9\ \text{m/s}^2$$
+<p>The tension is $T = \tfrac12 Ma = 9.8$ N, less than the block's weight of $19.6$ N. This must be true, since the block accelerates downward. A common error is setting $T = mg$, which holds only if the block has zero acceleration.</p>
+<p><strong>Check the limits.</strong> As $M \to 0$, $a \to g$ (free fall). As $M \to \infty$, $a \to 0$. Testing extremes like these is a quick way to catch algebra mistakes.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

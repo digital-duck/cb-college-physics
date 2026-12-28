@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gluon | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gluon">Gluon</h2>
+<p><strong>Definition.</strong> A gluon is the massless, spin-1 gauge boson that mediates the strong force in quantum chromodynamics (QCD). Quarks carry one of three color charges, $r, g, b$, and the gauge symmetry is $SU(3)$. An $N\times N$ unitary group with unit determinant has $N^2-1$ generators, so there are $3^2-1=8$ gluons.</p>
+<p>Each gluon carries color and anticolor. The nine combinations split as $3\otimes\bar 3 = 8\oplus 1$. The singlet $(r\bar r+g\bar g+b\bar b)/\sqrt3$ is not a gluon of $SU(3)$.</p>
+<p>Because gluons carry color, they interact with each other. This shows up in the field strength:</p>
+$$G^a_{\mu\nu}=\partial_\mu A^a_\nu-\partial_\nu A^a_\mu+g_s f^{abc}A^b_\mu A^c_\nu,\qquad a=1,\dots,8$$
+<p>The last term, absent for photons, produces three- and four-gluon vertices. It leads to <em>asymptotic freedom</em> (weak coupling at short distances) and is believed to underlie <em>confinement</em> (no isolated quarks or gluons).</p>
+<p><strong>Worked example.</strong> A red quark emits a gluon and becomes blue. Which color does the gluon carry, and what happens when a blue antiquark-free partner, a blue quark, absorbs it?</p>
+<p>Color is conserved at each vertex:</p>
+$$r \to b + (r\bar b)$$
+<p>The gluon is $r\bar b$. The blue quark absorbs it:</p>
+$$b + (r\bar b) \to r$$
+<p>since $b$ and $\bar b$ cancel. The quarks have exchanged colors, and the total, one red and one blue, is unchanged.</p>
+<p><strong>Problem-solving application.</strong> At momentum transfer $Q$, the one-loop strong coupling is</p>
+$$\alpha_s(Q^2)=\frac{12\pi}{(33-2n_f)\ln(Q^2/\Lambda^2)}$$
+<p>where $n_f$ counts the active quark flavors. The 33 comes from gluon self-interaction, and $-2n_f$ from quark loops.</p>
+<p><em>Problem:</em> Estimate $\alpha_s$ at $Q=10$ GeV and $Q=100$ GeV, holding $n_f=5$ and $\Lambda=0.2$ GeV.</p>
+<p><em>Solution:</em> The prefactor is $12\pi/23\approx1.64$.</p>
+<li>At 10 GeV: $\ln(2500)\approx7.82$, so $\alpha_s\approx0.21$.</li>
+<li>At 100 GeV: $\ln(250{,}000)\approx12.43$, so $\alpha_s\approx0.13$.</li>
+<p>The force weakens as energy rises. Without gluon self-interaction, the coefficient would be only $-2n_f<0$, and the coupling would <em>grow</em> with energy.</p>
+<p><strong>Try it.</strong> How many gluons would an $SU(4)$ color theory have? (Answer: $4^2-1=15$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

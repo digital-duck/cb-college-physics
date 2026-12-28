@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lenzs Law | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="lenzs-law">Lenzs Law</h2>
+<p><strong>Definition.</strong> Lenz's law states that an induced emf drives (or tends to drive) a current whose magnetic field opposes the <em>change</em> in magnetic flux that produced it. It is the minus sign in Faraday's law:</p>
+$$\mathcal{E} = -N\frac{d\Phi_B}{dt}, \qquad \Phi_B = \int \vec{B}\cdot d\vec{A}$$
+<p>The induced field does not necessarily oppose $\vec{B}$ itself. If flux is <em>decreasing</em>, the induced field points the <em>same</em> way as $\vec{B}$, to prop it up. The law follows from energy conservation: if induced currents reinforced the change, a tiny disturbance would grow without limit, creating energy from nothing.</p>
+<p>To find the current's direction:</p>
+<li>Identify the direction of the external flux through the loop.</li>
+<li>Decide whether that flux is increasing or decreasing.</li>
+<li>Point the induced field against an increase, or along a decrease.</li>
+<li>Curl your right-hand fingers around the loop with your thumb along the induced field. Your fingers give the current direction.</li>
+<pre class="mermaid">flowchart TD
+    A[External flux through loop] --> B{How is it changing?}
+    B -->|Increasing| C[Induced B opposes external B]
+    B -->|Decreasing| D[Induced B aligns with external B]
+    B -->|Constant| E[No induced current]
+    C --> F[Right-hand rule gives current direction]
+    D --> F</pre>
+<p><em>Decision procedure for finding the direction of an induced current.</em></p>
+<p><strong>Worked example.</strong> A circular loop of area $0.050\ \text{m}^2$ and resistance $2.0\ \Omega$ lies in the page. A uniform field directed <em>into</em> the page drops from $0.80\ \text{T}$ to $0.20\ \text{T}$ in $0.10\ \text{s}$, at a steady rate. Find the current.</p>
+<p>The magnitude of the emf is</p>
+$$|\mathcal{E}| = A\left|\frac{\Delta B}{\Delta t}\right| = (0.050)\left(\frac{0.60}{0.10}\right) = 0.30\ \text{V}$$
+<p>so $I = |\mathcal{E}|/R = 0.15\ \text{A}$. The inward flux is decreasing, so the induced field also points into the page. The right-hand rule gives a <strong>clockwise</strong> current.</p>
+<p><strong>Problem-solving application.</strong> A rod of length $L$ slides right at speed $v$ on conducting rails closed at the left end by a resistor $R$. A uniform field $B$ points out of the page. What force must you apply to keep $v$ constant?</p>
+<p>The enclosed outward flux is increasing, so the induced field points into the page and the current is clockwise. Current therefore flows downward through the rod. The emf and current are</p>
+$$|\mathcal{E}| = BLv, \qquad I = \frac{BLv}{R}$$
+<p>The magnetic force $I\vec{L}\times\vec{B}$ on the rod points <strong>left</strong>, opposing the motion. You must push right with</p>
+$$F = ILB = \frac{B^2L^2v}{R}$$
+<p>Check the energy: your mechanical power is $Fv = B^2L^2v^2/R$, exactly equal to the electrical dissipation $I^2R$. If your direction analysis ever predicts a force that <em>helps</em> the motion, you have made a sign error.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Proton Decay Detection | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="proton-decay-detection">Proton Decay Detection</h2>
+<p><strong>Proton decay detection</strong> is the search for a proton spontaneously transforming into lighter particles. The Standard Model effectively forbids this, but grand unified theories (GUTs) generally predict it. Predicted lifetimes are strongly model-dependent, from about $10^{30}$ years in the earliest models (now excluded) to as high as $10^{39}$ years in some others.</p>
+<p>Since one cannot wait that long, experiments watch enormous numbers of protons. For $N$ protons with mean lifetime $\tau$, observed for a time $T\ll\tau$, the expected number of detected decays is</p>
+$$s=\frac{N\,T\,\epsilon\,B}{\tau}$$
+<p>where $\epsilon$ is detection efficiency and $B$ is the branching ratio, the fraction of decays going into the channel sought. Counts follow a Poisson law, so $P(0)=e^{-s}$. If no events are seen and background is negligible, values of $s$ with $e^{-s}<0.1$ are rejected at 90% confidence. Therefore $s<\ln 10\approx 2.30$, and</p>
+$$\frac{\tau}{B}>\frac{N\,T\,\epsilon}{2.30}$$
+<p>In water detectors, a benchmark signature is $p\to e^+\pi^0$, followed by $\pi^0\to\gamma\gamma$. The resulting Cherenkov light rings must reconstruct to the proton's rest energy (938 MeV) with little net momentum.</p>
+<pre class="mermaid">flowchart LR
+    A["Proton in water"] --> B["Positron"]
+    A --> C["Neutral pion"]
+    C --> D["Photon 1"]
+    C --> E["Photon 2"]
+    B --> F["Cherenkov rings"]
+    D --> F
+    E --> F
+    F --> G["Energy and momentum cuts"]</pre>
+<p><em>The decay chain and selection used to search for a proton decaying into a positron and neutral pion.</em></p>
+<h3 id="worked-example">Worked example</h3>
+<p>A detector holds 22.5 kilotons of water. Each $\text{H}_2\text{O}$ molecule (18.0 g/mol) has 10 protons, so</p>
+$$N=\frac{2.25\times10^{10}\ \text{g}}{18.0\ \text{g/mol}}(6.02\times10^{23})(10)\approx7.5\times10^{33}$$
+<p>With $T=20$ years, $\epsilon=0.40$, and no candidates:</p>
+$$\frac{\tau}{B}>\frac{(7.5\times10^{33})(20)(0.40)}{2.30}\approx2.6\times10^{34}\ \text{years}$$
+<p>This is close to the published Super-Kamiokande limit of $2.4\times10^{34}$ years for this channel.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A next-generation detector has 188 kilotons of usable water. If $\tau/B=10^{35}$ years and $\epsilon=0.40$, what is the chance of at least one detected decay in 10 years?</p>
+<p><strong>Solution:</strong> Scale the proton number by mass: $N=7.5\times10^{33}(188/22.5)\approx6.3\times10^{34}$. Then</p>
+$$s=\frac{(6.3\times10^{34})(10)(0.40)}{10^{35}}\approx2.5,\qquad P(\ge1)=1-e^{-2.5}\approx0.92$$
+<p>For $\tau/B=10^{39}$ years, however, $s\approx2.5\times10^{-4}$, so detection would be very unlikely. Note that one candidate is not automatically a discovery: atmospheric neutrinos can mimic decays, so the expected background must be calculated and compared with the observed count.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

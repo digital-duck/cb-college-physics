@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unified Atomic Mass Unit | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unified-atomic-mass-unit">Unified Atomic Mass Unit</h2>
+<p><strong>Definition.</strong> The unified atomic mass unit, u (also called the dalton, Da), is exactly one twelfth of the mass of a neutral, unbound carbon-12 atom at rest in its ground state:</p>
+$$1\,\text{u} = \frac{m(^{12}\text{C})}{12} \approx 1.66054\times10^{-27}\,\text{kg}$$
+<p>So $m(^{12}\text{C}) = 12\,\text{u}$ exactly. Through $E = mc^2$, the same unit can be written in energy terms:</p>
+$$1\,\text{u} \approx 931.494\,\text{MeV}/c^2 \quad (\text{often rounded to } 931.5)$$
+<p>An atom's mass in u is close to, but generally not equal to, its mass number $A$. Protons and neutrons have unequal masses, and a bound system has <em>less</em> mass than its separated parts, by an amount that varies between nuclei.</p>
+<p><strong>Worked example.</strong> How much energy is needed to separate a helium-4 atom into two hydrogen-1 atoms and two neutrons?</p>
+<p>Using hydrogen-1 atoms rather than bare protons makes the electron masses cancel:</p>
+<li>$m(^1\text{H}) = 1.007825\,\text{u}$</li>
+<li>$m_n = 1.008665\,\text{u}$</li>
+<li>$m(^4\text{He}) = 4.002602\,\text{u}$</li>
+<p>Subtract the helium mass from the total mass of the separated parts:</p>
+$$\Delta m = 2m(^1\text{H}) + 2m_n - m(^4\text{He}) = 0.030378\,\text{u}$$
+<p>Convert this difference to energy:</p>
+$$E = \Delta m\,c^2 = (0.030378)(931.494\,\text{MeV}) \approx 28.30\,\text{MeV}$$
+<p>This is about $7.07\,\text{MeV}$ for each of the four protons and neutrons (nucleons).</p>
+<p><strong>Problem-solving application.</strong> How much energy is released in deuterium–tritium fusion?</p>
+$$^2\text{H} + {}^3\text{H} \rightarrow {}^4\text{He} + n$$
+<p><em>Strategy:</em> check that charge and nucleon number balance, then subtract product masses from reactant masses. A positive result means energy is released.</p>
+<p>With $m(^2\text{H}) = 2.014102\,\text{u}$ and $m(^3\text{H}) = 3.016049\,\text{u}$:</p>
+$$\Delta m = (2.014102 + 3.016049) - (4.002602 + 1.008665) = 0.018884\,\text{u}$$
+$$E = (0.018884)(931.494\,\text{MeV}) \approx 17.59\,\text{MeV}$$
+<p><em>Interpretation:</em> only about $0.38\%$ of the initial mass is converted to kinetic energy of the products, yet per kilogram of fuel this is roughly $3.4\times10^{14}\,\text{J}$.</p>
+<p><em>Common pitfalls:</em> Do not round masses early, because $\Delta m$ is a small difference between larger numbers. Do not mix nuclear and atomic masses unless you account for electrons.</p>
+<p><strong>Try it:</strong> Find the energy per nucleon needed to separate a carbon-12 atom into hydrogen-1 atoms and neutrons. You should get about $7.68\,\text{MeV}$, higher than helium-4's value.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

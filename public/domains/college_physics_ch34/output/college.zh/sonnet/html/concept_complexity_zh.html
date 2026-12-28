@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Complexity | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="complexity">Complexity</h2>
+<p><strong>定义</strong></p>
+<p>在复杂适应系统研究中，<strong>复杂性</strong>（complexity）指大量相互作用的个体依据局部规则行动时，涌现出难以从单个个体直接看出的整体结构，例如蚁群觅食或市场波动。它目前没有唯一公认的度量。常见的共识是：完全有序（如晶体）和完全随机（如理想气体）都不算复杂，复杂性出现在两者之间。</p>
+<p>López-Ruiz、Mancini 与 Calbet 提出的 LMC 度量体现了这一思想。设系统有 $N$ 个状态，概率为 $p_i$，定义</p>
+$$H=-\frac{1}{\log_2 N}\sum_{i=1}^{N}p_i\log_2 p_i,\qquad D=\sum_{i=1}^{N}\left(p_i-\frac1N\right)^2,\qquad C=H\cdot D$$
+<p>其中 $H$ 是归一化香农熵，表示不确定性；$D$ 是“不平衡度”，表示偏离均匀分布的程度（约定 $0\log_2 0=0$）。</p>
+<p><strong>例题</strong></p>
+<p>取 $N=4$，比较三种分布：</p>
+<p>| 分布 | $H$ | $D$ | $C$ | |---|---|---|---| | $(1,0,0,0)$ | $0$ | $0.75$ | $0$ | | $(0.25,0.25,0.25,0.25)$ | $1$ | $0$ | $0$ | | $(0.7,0.1,0.1,0.1)$ | $\approx0.678$ | $0.27$ | $\approx0.183$ |</p>
+<p>以第三行为例：$D=0.45^2+3\times0.15^2=0.27$。只有这个“有偏好但不僵化”的分布具有非零复杂性。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 周期序列 $0101\cdots$ 与公平抛硬币序列中，0 和 1 的频率都是一半。如何区分它们？</p>
+<p><strong>分析：</strong> 只统计单个符号时，两者都有 $H=1$、$D=0$，故 $C=0$。因此应改为统计长度为 $L$ 的滑动区块，此时 $N=2^L$。</p>
+<li><strong>随机序列：</strong> 理论上所有区块等概率，所以 $D=0$，$C=0$。</li>
+<li><strong>周期序列：</strong> 只出现两种区块，概率各为 $\tfrac12$，因此</li>
+$$H=\frac1L,\quad D=\frac12-2^{-L},\quad C=\frac1L\left(\frac12-2^{-L}\right)$$
+<p>当 $L=2$ 时，$C=0.125$，两个序列被区分开了。但当 $L\to\infty$ 时，周期序列的 $C\to0$，这符合“长程看来它只是简单重复”的直觉。</p>
+<p><strong>启示：</strong> 复杂性数值依赖于观察尺度和状态的划分方式。分析真实系统时，应报告多个 $L$ 下的结果，而不能只给一个数字。还要注意，LMC 只是一种操作性度量；另一种思路是<strong>柯尔莫哥洛夫复杂度</strong>，即生成某个字符串的最短程序长度。它对随机串给出高值，衡量的是“不可压缩性”，而非上述意义上的组织结构，并且一般不可计算。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

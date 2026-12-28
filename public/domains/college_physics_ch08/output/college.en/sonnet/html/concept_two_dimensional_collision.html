@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Dimensional Collision | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="two-dimensional-collision">Two Dimensional Collision</h2>
+<p>A <strong>two-dimensional collision</strong> is one in which the velocities before and after impact do not all lie along a single line. If the net external impulse on the system is negligible during the brief impact, total momentum is conserved:</p>
+$$m_1\vec{v}_{1i} + m_2\vec{v}_{2i} = m_1\vec{v}_{1f} + m_2\vec{v}_{2f}$$
+<p>This follows from Newton's third law: the objects exert equal and opposite forces for the same time, so their momentum changes cancel. Because two vectors are equal only if their components are equal, we get one independent equation per axis:</p>
+$$x:\quad m_1v_{1ix} + m_2v_{2ix} = m_1v_{1fx} + m_2v_{2fx}$$
+$$y:\quad m_1v_{1iy} + m_2v_{2iy} = m_1v_{1fy} + m_2v_{2fy}$$
+<p>Two equations can determine at most <strong>two unknowns</strong>. Kinetic energy supplies a third equation only if the collision is <em>elastic</em>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A 2.0 kg puck moving at 5.0 m/s along $+x$ strikes a stationary 3.0 kg puck. The first leaves at 3.0 m/s, $36.9^\circ$ above the $x$-axis. Find the second puck's velocity.</p>
+<p><strong>x-axis:</strong> $(2.0)(5.0) = (2.0)(3.0\cos 36.9^\circ) + 3.0\,v_{2x}$, so $v_{2x} = 1.73$ m/s.</p>
+<p><strong>y-axis:</strong> $0 = (2.0)(3.0\sin 36.9^\circ) + 3.0\,v_{2y}$, so $v_{2y} = -1.20$ m/s.</p>
+<p><strong>Recombine:</strong></p>
+$$v_2 = \sqrt{1.73^2 + 1.20^2} = 2.11\ \text{m/s}, \qquad \theta = \tan^{-1}\!\left(\frac{1.20}{1.73}\right) = 34.7^\circ \text{ below } +x$$
+<p><strong>Check energy:</strong> kinetic energy falls from 25 J to about 15.7 J, so the collision is inelastic. Assuming it was elastic would have given a wrong answer.</p>
+<h3 id="problem-solving-application-crash-reconstruction">Problem-Solving Application: Crash Reconstruction</h3>
+<p>A 1200 kg car heading east and an 1800 kg truck heading north collide and stick together. Skid marks indicate the wreck initially moved at 10.0 m/s, $53.1^\circ$ north of east. How fast was each vehicle going?</p>
+<p>The wreck's total momentum has magnitude $P = (3000)(10.0) = 30{,}000$ kg·m/s. Each axis isolates one vehicle:</p>
+$$1200\,v_c = P\cos 53.1^\circ \;\Rightarrow\; v_c = 15.0\ \text{m/s}$$
+$$1800\,v_t = P\sin 53.1^\circ \;\Rightarrow\; v_t = 13.3\ \text{m/s}$$
+<p><strong>Strategy to reuse:</strong></p>
+<li>Choose axes that make as many velocity components zero as possible.</li>
+<li>Resolve every velocity into signed components.</li>
+<li>Write one momentum equation per axis.</li>
+<li>Solve, then recombine components into magnitude and direction.</li>
+<p>Never add speeds directly: momentum adds as a vector, not as a scalar.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

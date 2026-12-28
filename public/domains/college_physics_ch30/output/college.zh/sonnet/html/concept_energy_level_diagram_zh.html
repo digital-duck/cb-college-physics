@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy Level Diagram | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="energy-level-diagram">Energy Level Diagram</h2>
+<p><strong>能级图</strong>（energy level diagram）是用纵轴表示能量、用水平线表示量子系统各个允许能量状态的图。最低的线是<strong>基态</strong>，上方各线是<strong>激发态</strong>。能量是量子化的，系统处于定态时，能量只能取这些线对应的值。线间距按能量差绘制，横向长度通常没有物理意义。</p>
+<p>束缚态能量一般取负值，$E=0$ 表示电离极限。粒子在能级间跃迁时，若发射或吸收单个光子，须满足能量守恒：</p>
+$$h\nu=\frac{hc}{\lambda}=E_{\text{高}}-E_{\text{低}}$$
+<p>计算时常用 $hc\approx1240\ \text{eV·nm}$。向下的箭头表示发射，向上的箭头表示吸收。</p>
+<h3 id="例题">例题</h3>
+<p>氢原子能级为 $E_n=-13.6\ \text{eV}/n^2$。求电子从 $n=3$ 跃迁到 $n=2$ 时发出的光的波长。</p>
+<p><strong>解：</strong> $E_3\approx-1.51\ \text{eV}$，$E_2=-3.40\ \text{eV}$，故</p>
+$$\Delta E=E_3-E_2\approx1.89\ \text{eV},\qquad \lambda=\frac{1240}{1.89}\approx656\ \text{nm}$$
+<p>这是氢光谱中的红色 $H_\alpha$ 线。注意 $n$ 越大，相邻能级越密。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>某假想原子的能级为：$E_1=-10.4$、$E_2=-5.5$、$E_3=-3.7$、$E_4=-1.6$（单位 eV）。大量原子处于基态，用动能为 $7.0\ \text{eV}$ 的电子轰击。可能观察到哪些发射谱线？（假设各向下跃迁均允许。）</p>
+<p><strong>第一步：求激发所需能量。</strong> 从基态到 $n=2,3,4$ 分别需要 $4.9$、$6.7$、$8.8\ \text{eV}$。</p>
+<p><strong>第二步：判断可达能级。</strong> 碰撞电子可以只交出部分动能，因此原子能激发到 $n=2$ 或 $n=3$，但到不了 $n=4$。</p>
+<p><strong>第三步：列出所有向下跃迁。</strong></p>
+<p>| 跃迁 | 光子能量 | 波长 | |---|---|---| | $3\to1$ | $6.7\ \text{eV}$ | 约 $185\ \text{nm}$ | | $3\to2$ | $1.8\ \text{eV}$ | 约 $689\ \text{nm}$ | | $2\to1$ | $4.9\ \text{eV}$ | 约 $253\ \text{nm}$ |</p>
+<p>因此共有三条谱线。一般地，若从第 $n$ 能级向下的所有跃迁均允许，大量原子最多产生 $\binom{n}{2}=\dfrac{n(n-1)}{2}$ 条谱线（能量差相同时谱线会重合）。</p>
+<p><strong>易错对比：</strong> 若改用 $7.0\ \text{eV}$ 的<strong>光子</strong>照射基态原子，则不会发生共振吸收。光子只能整个被吸收，而没有任何能级差恰好等于 $7.0\ \text{eV}$；它又低于电离能 $10.4\ \text{eV}$，也无法使原子电离。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

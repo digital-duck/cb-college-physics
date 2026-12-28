@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaos | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="chaos">Chaos</h2>
+<p>A deterministic system is <strong>chaotic</strong> when its exact state fixes its entire future, yet tiny differences in that state grow so quickly that long-term prediction fails in practice. For a map $x_{n+1}=f(x_n)$ on an infinite set, Devaney's definition requires three properties:</p>
+<li><strong>Sensitive dependence:</strong> arbitrarily close to any point is another whose orbit eventually separates from it by at least a fixed distance.</li>
+<li><strong>Topological transitivity:</strong> orbits starting in any region can reach any other region.</li>
+<li><strong>Dense periodic points:</strong> every region contains a point whose orbit repeats.</li>
+<p>Sensitivity is often measured by the <strong>Lyapunov exponent</strong>, the average exponential rate at which nearby orbits separate:</p>
+$$\lambda=\lim_{n\to\infty}\frac{1}{n}\sum_{k=0}^{n-1}\ln|f'(x_k)|$$
+<p>A small error $\delta_0$ then typically grows as $\delta_n\approx\delta_0e^{\lambda n}$, while $\delta_n$ remains small. In a bounded system, $\lambda>0$ is a signature of chaos.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Consider the logistic map $x_{n+1}=4x_n(1-x_n)$. Starting at $x_0=0.2$ gives $0.64,\ 0.9216,\ 0.2890,\dots$</p>
+<p>To find $\lambda$, substitute $x_n=\sin^2(\pi\theta_n)$:</p>
+$$x_{n+1}=4\sin^2(\pi\theta_n)\cos^2(\pi\theta_n)=\sin^2(2\pi\theta_n)$$
+<p>Thus $\theta_{n+1}=2\theta_n \pmod 1$. Errors in $\theta$ double at each step, so for typical orbits $\lambda=\ln 2$.</p>
+<p>Now suppose a second orbit starts at $0.200001$, so $\delta_0=10^{-6}$. When will the error reach about $0.1$?</p>
+$$10^{-6}\cdot 2^n\approx 0.1\quad\Rightarrow\quad n\approx\log_2(10^5)\approx 17$$
+<p>After roughly 17 steps, the first orbit is no longer a useful forecast of the second. This is an estimate, since the local stretching rate varies along an orbit.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> For the same map, how accurately must you know $x_0$ to forecast 50 steps with error at most $0.1$?</p>
+<p><strong>Solution:</strong> Require $\delta_0 e^{\lambda N}\le\Delta$, where $N$ is the number of steps and $\Delta$ the tolerance:</p>
+$$\delta_0\le \Delta e^{-\lambda N}=0.1\cdot 2^{-50}\approx 9\times10^{-17}$$
+<p>This is finer than the spacing of standard double-precision numbers near $0.5$ (about $10^{-16}$). Rounding errors made during the computation are amplified too, so ordinary floating-point simulation cannot be trusted to track the true orbit this far.</p>
+<p>Notice the logarithmic payoff. The prediction horizon is</p>
+$$N\approx\frac{1}{\lambda}\ln\frac{\Delta}{\delta_0}$$
+<p>Making your measurement 1,000 times more precise buys only about $\log_2 1000\approx 10$ additional steps. When solving chaos problems, estimate $\lambda$ first, then use it to determine how far a forecast can be trusted.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

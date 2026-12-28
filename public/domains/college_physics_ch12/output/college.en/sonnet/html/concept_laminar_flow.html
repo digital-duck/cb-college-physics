@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laminar Flow | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="laminar-flow">Laminar Flow</h2>
+<p><strong>Definition.</strong> <em>Laminar flow</em> is fluid motion in which adjacent layers (laminae) slide past one another without macroscopic mixing. Streamlines stay distinct, and momentum passes between layers only by molecular viscosity.</p>
+<p><strong>Recall your tools.</strong> For a Newtonian fluid with dynamic viscosity $\mu$, the shear stress between layers moving at different speeds $u$ is</p>
+$$\tau = \mu \frac{du}{dy}$$
+<p>The Reynolds number compares inertial and viscous effects, using density $\rho$, mean speed $v$, and pipe diameter $D$:</p>
+$$\mathrm{Re} = \frac{\rho v D}{\mu}$$
+<p>In pipes, flow is typically laminar for $\mathrm{Re} \lesssim 2300$.</p>
+<p><strong>Applying this to a pipe.</strong> Consider steady, fully developed laminar flow in a horizontal pipe of radius $R$ and length $L$, driven by a pressure drop $\Delta P$. Balance the forces on a coaxial fluid cylinder of radius $r$:</p>
+$$\Delta P\,\pi r^2 = \left(-\mu\frac{du}{dr}\right)2\pi r L$$
+<p>Integrating with the no-slip condition $u(R)=0$ (fluid at the wall is at rest) gives a parabolic profile:</p>
+$$u(r) = \frac{\Delta P}{4\mu L}\left(R^2 - r^2\right)$$
+<p>Integrating $u(r)\,2\pi r\,dr$ from $0$ to $R$ gives the volume flow rate, a result called the Hagen–Poiseuille law:</p>
+$$Q = \frac{\pi R^4 \Delta P}{8\mu L}$$
+<pre class="mermaid">flowchart LR
+    A["Pressure drop drives fluid"] --> B["Wall layer at rest (no slip)"]
+    B --> C["Viscous shear between layers"]
+    C --> D["Parabolic velocity profile"]
+    D --> E["Flow rate proportional to R^4"]</pre>
+<p><em>How viscosity and the no-slip wall shape laminar pipe flow.</em></p>
+<p><strong>Worked example.</strong> Oil ($\rho = 900\ \mathrm{kg/m^3}$, $\mu = 0.10\ \mathrm{Pa\cdot s}$) flows through a pipe with $R = 0.010\ \mathrm{m}$ and $L = 2.0\ \mathrm{m}$ under $\Delta P = 8000\ \mathrm{Pa}$. Find $Q$.</p>
+$$Q = \frac{\pi (0.010)^4 (8000)}{8(0.10)(2.0)} \approx 1.57\times10^{-4}\ \mathrm{m^3/s}$$
+<p>Always verify the assumption. The mean speed is $v = Q/(\pi R^2) = 0.50\ \mathrm{m/s}$, so $\mathrm{Re} = (900)(0.50)(0.020)/0.10 = 90$. The flow is laminar, and the result is valid.</p>
+<p><strong>Problem-solving application.</strong> A partially blocked tube has its radius reduced by 20%. By what factor must $\Delta P$ increase to maintain the same $Q$?</p>
+<p>Since $Q \propto R^4 \Delta P$, holding $Q$ constant requires</p>
+$$\frac{\Delta P_2}{\Delta P_1} = \left(\frac{R_1}{R_2}\right)^4 = \left(\frac{1}{0.80}\right)^4 \approx 2.44$$
+<p>A modest narrowing demands about 144% more pressure. This is why arterial constriction strongly affects the heart's workload, although blood flow is pulsatile and only approximately follows this model.</p>
+<p><strong>Strategy:</strong> write the scaling relation, take ratios to cancel unknowns, then check that $\mathrm{Re}$ is still in the laminar range. Here, constant $Q$ with smaller $D$ raises $\mathrm{Re}$ by a factor of $1/0.80 = 1.25$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

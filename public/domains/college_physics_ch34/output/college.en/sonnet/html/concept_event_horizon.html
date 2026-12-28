@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Horizon | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="event-horizon">Event Horizon</h2>
+<p><strong>Definition.</strong> An <em>event horizon</em> is the boundary of a region of spacetime from which no signal, not even light, can ever reach a distant observer. For a non-rotating, uncharged (Schwarzschild) black hole of mass $M$, it is a sphere of radius</p>
+$$r_s = \frac{2GM}{c^2}$$
+<p>called the <strong>Schwarzschild radius</strong>. Setting the Newtonian escape velocity $v_{esc}=\sqrt{2GM/r}$ equal to $c$ gives this formula. The agreement is a fortunate coincidence: Newtonian light could rise some distance before falling back, whereas in general relativity every future-directed path inside the horizon leads inward.</p>
+<p>The horizon is not a material surface. The Schwarzschild metric</p>
+$$ds^2 = -\left(1-\frac{r_s}{r}\right)c^2dt^2 + \left(1-\frac{r_s}{r}\right)^{-1}dr^2 + r^2 d\Omega^2$$
+<p>appears singular at $r=r_s$, but this is a flaw of the coordinates. A freely falling observer crosses in finite proper time and notices nothing special locally. A distant observer sees the infalling object slow, redden, and fade, never quite seeing it cross.</p>
+<p><strong>Worked example.</strong> Find $r_s$ for the Sun, with $M = 1.99\times10^{30}$ kg.</p>
+$$r_s = \frac{2(6.674\times10^{-11})(1.99\times10^{30})}{(2.998\times10^8)^2} \approx 2.95\times10^3 \text{ m}$$
+<p>The Sun would have to be compressed to a radius of about 3 km. Since $r_s \propto M$, a handy rule is $r_s \approx 2.95\,(M/M_\odot)$ km.</p>
+<p><strong>Problem-solving application.</strong> <em>How dense must matter be to form a black hole?</em> Define the average density as mass divided by the Euclidean volume $\tfrac{4}{3}\pi r_s^3$ (a useful measure, though not a true interior volume in curved spacetime):</p>
+$$\bar\rho = \frac{M}{\frac{4}{3}\pi r_s^3} = \frac{3c^6}{32\pi G^3 M^2}$$
+<p>Thus $\bar\rho \propto 1/M^2$. For one solar mass, $\bar\rho \approx 1.8\times10^{19}$ kg/m³, denser than an atomic nucleus. For a supermassive black hole with $M = 10^8 M_\odot$, divide by $10^{16}$ to get about $1.8\times10^3$ kg/m³, less than twice the density of water.</p>
+<p>Tidal stretching at the horizon follows the same trend. For a body of length $L$, the difference in acceleration is approximately</p>
+$$\Delta a \approx \frac{2GML}{r_s^3} = \frac{c^6 L}{4G^2M^2}$$
+<p>For a 2 m astronaut, this is about $2\times10^{10}$ m/s² at one solar mass but only about $2\times10^{-6}$ m/s² at $10^8 M_\odot$. You would be torn apart well outside the small black hole, yet could cross the giant's horizon without feeling it.</p>
+<p><strong>Strategy:</strong> compute $r_s$ first, then examine how the quantity you need scales with $M$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

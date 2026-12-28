@@ -11,6 +11,8 @@ MathJax = {
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
@@ -26,6 +28,12 @@ p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
 footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
       font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
 footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
 .page{max-width:780px;margin:0 auto;padding:40px 32px}
 section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
 section:first-of-type{border-top:none;padding-top:0}
@@ -35,16 +43,28 @@ section:first-of-type{border-top:none;padding-top:0}
 <div class="page">
   <main>
     <h2 id="units">Units</h2>
-<p>单位（Unit）是用来表示物理量数值大小的标准化参照值，使不同时间、不同地点、不同人测得的测量结果可以被准确记录、比较和换算。任何一个物理量的完整表达都必须包含两部分：数值（number）和单位（unit）。例如，说"这根绳子长 5"是没有意义的——5 米？5 英尺？5 光年？只有写成 $5\ \text{m}$，测量才具有可交流的意义。</p>
-<p>国际单位制（International System of Units, SI）定义了七个基本单位：米（$\text{m}$，长度）、千克（$\text{kg}$，质量）、秒（$\text{s}$，时间）、安培（$\text{A}$，电流）、开尔文（$\text{K}$，温度）、摩尔（$\text{mol}$，物质的量）、坎德拉（$\text{cd}$，发光强度）。所有其他单位——如速度的 $\text{m/s}$、力的牛顿 $\text{N} = \text{kg·m/s}^2$、能量的焦耳 $\text{J} = \text{kg·m}^2/\text{s}^2$——都是由这七个基本单位组合导出的。</p>
-<p><strong>实例分析</strong>：假设你要计算一辆汽车的动能，已知质量 $m = 1200\ \text{lb}$（磅），速度 $v = 60\ \text{mph}$（英里/小时）。若直接代入动能公式 $E_k = \frac{1}{2}mv^2$，得到的数值单位将是"磅·英里²/小时²"——这不是标准的能量单位，无法与其他物理量比较，也无法验证结果是否合理。正确做法是先将单位统一换算为 SI 制：</p>
-$$m = 1200\ \text{lb} \times 0.4536\ \frac{\text{kg}}{\text{lb}} \approx 544.3\ \text{kg}$$
-$$v = 60\ \text{mph} \times 0.4470\ \frac{\text{m/s}}{\text{mph}} \approx 26.8\ \text{m/s}$$
-<p>代入后得：</p>
-$$E_k = \frac{1}{2}(544.3\ \text{kg})(26.8\ \text{m/s})^2 \approx 1.95 \times 10^5\ \text{J}$$
-<p><strong>问题解决中的应用</strong>：在实际工程与科学计算中，单位换算不仅是"格式转换"，更是发现错误的工具——这种方法称为<strong>量纲分析</strong>（dimensional analysis）。若最终结果的单位与预期物理量的标准单位不符（例如计算力却得到了 $\text{kg/s}$），几乎可以肯定运算过程中存在错误。因此，养成"随时携带单位进行代数运算、让单位自身相互约去"的习惯，是排查计算错误、验证公式正确性的第一道防线，也是任何定量学科（物理、化学、工程、经济）中不可或缺的基本功。</p>
+<p><strong>定义。</strong> <strong>单位</strong>（unit）是一个被公认的标准量，用来表示和比较同类物理量。任何物理量 $Q$ 都可以写成</p>
+$$Q=\{Q\}\,[Q]$$
+<p>其中 $\{Q\}$ 是数值，$[Q]$ 是单位。更换单位会改变数值，但物理量本身不变，例如 $1.5\ \mathrm{m}=150\ \mathrm{cm}$。</p>
+<p>国际单位制（SI）有七个基本单位：米（m）、千克（kg）、秒（s）、安培（A）、开尔文（K）、摩尔（mol）和坎德拉（cd）。其他单位由它们组合而成，称为<strong>导出单位</strong>，例如 $1\ \mathrm{N}=1\ \mathrm{kg\cdot m/s^2}$。</p>
+<p>运算时有一条基本规则：只有量纲相同的量才能相加、相减或划等号，这称为<strong>量纲齐次性</strong>。</p>
+<p><strong>例题。</strong> 水银的密度为 $13.6\ \mathrm{g/cm^3}$，请换算为 SI 单位。</p>
+<p>方法是连续乘以等于 $1$ 的<strong>换算因子</strong>，让不需要的单位约掉：</p>
+$$13.6\ \frac{\mathrm{g}}{\mathrm{cm^3}}\times\frac{1\ \mathrm{kg}}{1000\ \mathrm{g}}\times\left(\frac{100\ \mathrm{cm}}{1\ \mathrm{m}}\right)^{3}=1.36\times10^{4}\ \mathrm{kg/m^3}$$
+<p>注意换算因子必须整体立方。$1\ \mathrm{m^3}=10^6\ \mathrm{cm^3}$，而不是 $100\ \mathrm{cm^3}$。</p>
+<p><strong>解题应用：量纲分析。</strong> 单摆的周期 $T$ 可能与摆长 $L$、摆球质量 $m$ 和重力加速度 $g$ 有关。假设摆角很小，且</p>
+$$T=C\,L^{a}m^{b}g^{c}$$
+<p>其中 $C$ 是无量纲常数。比较两边的单位：</p>
+$$\mathrm{s}^1=\mathrm{m}^{a+c}\,\mathrm{kg}^{b}\,\mathrm{s}^{-2c}$$
+<p>令各基本单位的指数相等：</p>
+$$a+c=0,\qquad b=0,\qquad -2c=1$$
+<p>解得 $a=\tfrac12$，$b=0$，$c=-\tfrac12$，因此</p>
+$$T=C\sqrt{\frac{L}{g}}$$
+<p>我们没有求解运动方程，就得出两个结论：周期与摆球质量无关；摆长变为原来的 $4$ 倍时，周期只变为 $2$ 倍。</p>
+<p>量纲分析无法确定 $C$。由动力学推导可知 $C=2\pi$，所以当 $L=1.0\ \mathrm{m}$、$g=9.8\ \mathrm{m/s^2}$ 时，$T\approx 2.0\ \mathrm{s}$。</p>
+<p><strong>检查习惯。</strong> 解题时应全程带着单位计算。如果求速度却得到 $\mathrm{m/s^2}$，推导一定有误。但反过来，单位正确并不保证答案正确，因为漏掉的 $2\pi$ 或 $\tfrac12$ 不会在单位上显现。</p>
   </main>
-  <footer class="spl-credit">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></footer>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
 </div>
 </body>
 </html>

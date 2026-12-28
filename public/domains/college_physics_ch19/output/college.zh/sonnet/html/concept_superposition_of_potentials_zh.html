@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superposition Of Potentials | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="superposition-of-potentials">Superposition Of Potentials</h2>
+<p><strong>定义（叠加原理）</strong>　在静电场中，多个点电荷在某点 $P$ 产生的总电势，等于各电荷单独存在时在该点电势的<strong>代数和</strong>（标量和）。取无穷远处电势为零，则</p>
+$$V(P)=\sum_{i=1}^{n}V_i=k\sum_{i=1}^{n}\frac{q_i}{r_i},\qquad k\approx 8.99\times10^{9}\ \mathrm{N\cdot m^2/C^2}$$
+<p>其中 $q_i$ <strong>带符号</strong>，$r_i>0$ 是第 $i$ 个电荷到 $P$ 的距离。</p>
+<p><strong>为什么成立</strong>　电场满足叠加原理：$\vec E=\sum_i \vec E_i$。由电势定义和积分的线性性，</p>
+$$V(P)=-\int_{\infty}^{P}\vec E\cdot d\vec l=\sum_i\left(-\int_{\infty}^{P}\vec E_i\cdot d\vec l\right)=\sum_i V_i \qquad\blacksquare$$
+<p>电场叠加需要分解矢量，电势叠加只需加减数字，这正是电势的计算优势。对连续带电体，求和变为积分：$V=k\int \dfrac{dq}{r}$。</p>
+<p><strong>例题</strong>　$q_1=+3.0\ \mathrm{nC}$ 位于原点，$q_2=-2.0\ \mathrm{nC}$ 位于 $(0.40\ \mathrm{m},0)$。求点 $P(0,0.30\ \mathrm{m})$ 的电势。</p>
+<p>距离：$r_1=0.30\ \mathrm{m}$，$r_2=\sqrt{0.40^2+0.30^2}=0.50\ \mathrm{m}$。</p>
+$$V=(8.99\times10^9)\left(\frac{3.0\times10^{-9}}{0.30}+\frac{-2.0\times10^{-9}}{0.50}\right)\approx 54\ \mathrm{V}$$
+<p><strong>解题应用</strong>　接上题：(a) 将 $q_0=+1.0\ \mathrm{nC}$ 从无穷远缓慢移到 $P$，外力做多少功？(b) 两电荷连线段上何处电势为零？</p>
+<p>(a) 缓慢移动时动能不变，故</p>
+$$W=q_0\,(V_P-0)\approx(1.0\times10^{-9})(54)=5.4\times10^{-8}\ \mathrm{J}$$
+<p>注意 $V_P$ 只由源电荷决定，<strong>不包括</strong> $q_0$ 自身。</p>
+<p>(b) 设零点坐标为 $x$（$0<x<0.40$）：</p>
+$$\frac{3.0}{x}=\frac{2.0}{0.40-x}\;\Rightarrow\;x=0.24\ \mathrm{m}$$
+<p>该点电势为零，但电场<strong>不为零</strong>：两个电荷的场在此都指向 $+x$ 方向，相互加强。可见 $V=0$ 并不意味着 $\vec E=0$。</p>
+<p><strong>解题步骤小结</strong>：① 确认零势参考点；② 求每个电荷到场点的距离；③ 代入带符号的电荷量求代数和；④ 如需能量或功，再用 $W=q_0\,\Delta V$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

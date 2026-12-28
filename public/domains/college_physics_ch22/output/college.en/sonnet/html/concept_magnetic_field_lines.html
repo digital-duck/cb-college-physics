@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Field Lines | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-field-lines">Magnetic Field Lines</h2>
+<p><strong>Magnetic field lines</strong> are curves that map a magnetic field $\vec{B}$. They follow these rules:</p>
+<li><strong>Direction:</strong> $\vec{B}$ is tangent to the line at each point, the way a small compass needle's north end would point.</li>
+<li><strong>Strength:</strong> Lines are drawn more densely where $|\vec{B}|$ is larger.</li>
+<li><strong>No crossing:</strong> A crossing would give $\vec{B}$ two directions at one point.</li>
+<li><strong>No start or end:</strong> Outside a bar magnet, lines run from the north pole to the south pole. Inside, they continue from south to north, completing closed loops.</li>
+<p>The north-to-south rule applies to magnets. The field around a current-carrying wire has no poles, and its lines are circles around the wire. (In some complicated fields, a line can wind forever without closing, but it still has no endpoint.)</p>
+<p>The absence of endpoints reflects <strong>Gauss's law for magnetism</strong>: the net magnetic flux through <em>any</em> closed surface is zero.</p>
+$$\oint_S \vec{B}\cdot d\vec{A} = 0$$
+<p>Here $d\vec{A}$ points outward. In field-line language, every line that enters the surface must also leave it. There are no isolated magnetic "charges" (monopoles) where lines could begin or end; none has been confirmed experimentally.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A long straight wire carries $I = 10\ \text{A}$. Compare the field at $r = 2.0\ \text{cm}$ and $r = 4.0\ \text{cm}$.</p>
+$$B = \frac{\mu_0 I}{2\pi r} = \frac{(4\pi\times10^{-7})(10)}{2\pi(0.020)} = 1.0\times10^{-4}\ \text{T}$$
+<p>Doubling $r$ halves the field to $5.0\times10^{-5}\ \text{T}$, so a field-line drawing should show circles spaced twice as far apart there. With the right thumb pointing along the current, your curled fingers give the lines' direction.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A closed cylinder of radius $3.0\ \text{cm}$ sits in a nonuniform field. A $0.20\ \text{T}$ field enters the bottom face, and a $0.05\ \text{T}$ field leaves the top face, both uniform and perpendicular to the faces. Find the flux through the curved side.</p>
+<p><strong>Strategy:</strong> Don't integrate over the unknown side field. Use the fact that the total flux is zero.</p>
+<p>Each face has area $A = \pi(0.030)^2 = 2.83\times10^{-3}\ \text{m}^2$. Taking outward flux as positive:</p>
+$$\Phi_{\text{bottom}} = -(0.20)A = -5.65\times10^{-4}\ \text{Wb}$$
+$$\Phi_{\text{top}} = +(0.05)A = +1.41\times10^{-4}\ \text{Wb}$$
+$$\Phi_{\text{side}} = -(\Phi_{\text{bottom}} + \Phi_{\text{top}}) = +4.24\times10^{-4}\ \text{Wb}$$
+<p><strong>Interpretation:</strong> The positive sign means flux exits through the side. The field lines spread outward as they rise, which explains why the field is weaker at the top. When a problem involves a closed surface, look for this shortcut: find the easy fluxes, then solve for the hard one.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

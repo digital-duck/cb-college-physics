@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superconductor | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="superconductor">Superconductor</h2>
+<p><strong>定义。</strong> 超导体（superconductor）是冷却到临界温度 $T_c$ 以下时进入超导态的材料。超导态有两个独立的标志：</p>
+<li><strong>零电阻</strong>：直流电阻率 $\rho = 0$。</li>
+<li><strong>迈斯纳效应</strong>：弱磁场会被排出体内，内部 $\mathbf{B}=0$。</li>
+<p>只有零电阻的“理想导体”仅能保证 $\partial\mathbf{B}/\partial t = 0$，即保持原有磁通；超导体则在降温穿过 $T_c$ 时主动排出磁场。伦敦方程结合安培定律可得</p>
+$$\nabla^2\mathbf{B}=\frac{\mathbf{B}}{\lambda_L^2}$$
+<p>对占据 $x>0$ 半空间、外场平行于表面的情形，解为 $B(x)=B_0e^{-x/\lambda_L}$。因此磁场只能透入表面附近，穿透深度 $\lambda_L$ 通常为几十到几百纳米。</p>
+<p>超导态还会被强磁场破坏。对<strong>第一类超导体</strong>，临界磁场近似满足</p>
+$$B_c(T)=B_c(0)\left[1-\left(\frac{T}{T_c}\right)^2\right],\qquad T\le T_c$$
+<p>第二类超导体则有两个临界场，在两者之间允许磁通以量子化涡旋的形式部分穿入。</p>
+<p><strong>例题。</strong> 铅的 $T_c=7.2\ \text{K}$，$B_c(0)=0.080\ \text{T}$。求液氦温度 $4.2\ \text{K}$ 下的临界磁场。</p>
+$$B_c(4.2)=0.080\times\left[1-\left(\frac{4.2}{7.2}\right)^2\right]=0.080\times 0.660\approx 0.053\ \text{T}$$
+<p><strong>解题应用。</strong> 一根半径 $r=1.0\ \text{mm}$ 的长直铅线浸在液氦中，无外加磁场。它最多能无电阻地传输多大电流？</p>
+<p><strong>思路</strong>：电流自身也产生磁场。当导线表面的磁场达到 $B_c$ 时，超导态开始被破坏（西尔斯比定则）。由安培定律：</p>
+$$B_{\text{表面}}=\frac{\mu_0 I}{2\pi r}\;\Rightarrow\; I_c=\frac{2\pi r B_c}{\mu_0}$$
+<p>代入数值：</p>
+$$I_c=\frac{2\pi\times(1.0\times10^{-3})\times 0.053}{4\pi\times10^{-7}}\approx 2.6\times10^{2}\ \text{A}$$
+<p><strong>检查与推广</strong>：$I_c\propto r$，而非与横截面积 $r^2$ 成正比，因为超导电流集中在厚度约为 $\lambda_L$ 的表层。因此，临界电流密度 $J_c=I_c/(\pi r^2)$ 会随导线变粗而下降。</p>
+<p><strong>练习</strong>：若要让同一根导线在 $4.2\ \text{K}$ 下承载 $400\ \text{A}$，半径至少应为多少？（提示：利用 $r\propto I_c$，答案约为 $1.5\ \text{mm}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

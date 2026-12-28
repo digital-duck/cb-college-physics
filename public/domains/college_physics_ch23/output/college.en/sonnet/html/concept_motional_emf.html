@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motional Emf | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="motional-emf">Motional Emf</h2>
+<p><strong>Motional emf</strong> is the voltage induced in a conductor because it moves through a magnetic field. For a straight rod of length $l$ moving at speed $v$ through a uniform field $B$,</p>
+$$\mathcal{E} = Blv$$
+<p>This form requires the rod, its velocity, and the field to be mutually perpendicular.</p>
+<p><strong>Why it happens.</strong> Charges in the rod move with it, so each experiences a magnetic force $\vec{F} = q\vec{v}\times\vec{B}$ directed along the rod. This force does work $W = qvBl$ on a charge traveling the rod's length, and emf is work per unit charge:</p>
+$$\mathcal{E} = \frac{W}{q} = Blv$$
+<p>Faraday's law gives the same magnitude. If the rod slides on conducting rails a distance $x$ from the closed end, the flux is $\Phi_B = Blx$, so $|\mathcal{E}| = d\Phi_B/dt = Bl\,dx/dt = Blv$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A rod with $l = 0.40\ \text{m}$ slides at $v = 3.0\ \text{m/s}$ along frictionless horizontal rails in a perpendicular field $B = 0.50\ \text{T}$. The circuit's resistance is $R = 2.0\ \Omega$. Find the current and the force needed to maintain this speed.</p>
+<li><strong>Emf:</strong> $\mathcal{E} = (0.50)(0.40)(3.0) = 0.60\ \text{V}$</li>
+<li><strong>Current:</strong> $I = \mathcal{E}/R = 0.30\ \text{A}$</li>
+<li><strong>Force:</strong> By Lenz's law, the magnetic force on the current-carrying rod opposes its motion. The applied force must balance it: $F = IlB = (0.30)(0.40)(0.50) = 0.060\ \text{N}$</li>
+<li><strong>Energy check:</strong> $Fv = 0.18\ \text{W}$ and $I^2R = 0.18\ \text{W}$. Mechanical power input equals electrical power dissipated.</li>
+<h3 id="problem-solving-application-terminal-speed">Problem-Solving Application: Terminal Speed</h3>
+<p>Now turn the rails vertical and release the rod, keeping $B$ perpendicular to the plane of the circuit. The rod has mass $m = 0.010\ \text{kg}$. How fast does it eventually fall?</p>
+<p><strong>Strategy:</strong> Express the magnetic force in terms of $v$, then apply Newton's second law:</p>
+$$m\frac{dv}{dt} = mg - \frac{B^2l^2}{R}v$$
+<p>The upward magnetic force grows as the rod speeds up. Terminal speed occurs when $dv/dt = 0$:</p>
+$$v_t = \frac{mgR}{B^2l^2} = \frac{(0.010)(9.8)(2.0)}{(0.50)^2(0.40)^2} = 4.9\ \text{m/s}$$
+<p><strong>Interpret:</strong> Increasing $R$ raises $v_t$ because less current flows at a given speed, weakening the magnetic braking. If the circuit is open, the rod still has an emf, but no current flows, so it falls freely.</p>
+<p><strong>Watch the geometry:</strong> If $\vec{B}$ makes an angle $\theta$ with $\vec{v}$, while both remain perpendicular to the rod, use $\mathcal{E} = Blv\sin\theta$. Motion parallel to the field induces no emf.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

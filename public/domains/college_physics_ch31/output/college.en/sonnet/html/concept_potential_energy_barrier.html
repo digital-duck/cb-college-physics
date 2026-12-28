@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potential Energy Barrier | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quantum-tunneling-through-a-potential-energy-barrier">Quantum Tunneling Through a Potential Energy Barrier</h2>
+<p>Picture a region where a particle's potential energy $V(x)$ exceeds its total energy $E$, like a hill too high for a ball to roll over. Classically, kinetic energy $E - V$ would have to be negative there, so the particle always reflects. In quantum mechanics, the wavefunction does not vanish abruptly at the region's edge, so the particle can cross to the other side. This is <strong>tunneling</strong>, and the rest of this section works out how likely it is.</p>
+<p>Take a rectangular barrier: $V = V_0$ for $0 < x < a$ and $V = 0$ elsewhere. Inside it, with $E < V_0$, the time-independent Schrödinger equation becomes</p>
+$$\frac{d^2\psi}{dx^2} = \kappa^2\psi, \qquad \kappa = \frac{\sqrt{2m(V_0-E)}}{\hbar}$$
+<p>Here $\kappa$ is simply shorthand for that combination of constants. The solutions are real exponentials, $\psi = Ce^{\kappa x} + De^{-\kappa x}$, rather than oscillations. Requiring $\psi$ and $d\psi/dx$ to be continuous at both edges gives the probability of tunneling:</p>
+$$T = \left[1 + \frac{V_0^2\sinh^2(\kappa a)}{4E(V_0-E)}\right]^{-1}$$
+<p>For a thick or high barrier $(\kappa a \gg 1)$, this reduces to</p>
+$$T \approx 16\frac{E}{V_0}\left(1-\frac{E}{V_0}\right)e^{-2\kappa a}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>An electron with $E = 5.0$ eV strikes a barrier with $V_0 = 10.0$ eV and $a = 0.50$ nm. Find $T$.</p>
+<p><strong>Step 1: Evaluate $\kappa$.</strong></p>
+$$\kappa = \frac{\sqrt{2(9.11\times10^{-31})(5.0)(1.60\times10^{-19})}}{1.055\times10^{-34}} \approx 1.15\times10^{10}\ \text{m}^{-1}$$
+<p><strong>Step 2: Multiply by the width.</strong> $\kappa a \approx 5.73$</p>
+<p><strong>Step 3: Find $T$.</strong> Here $V_0^2/[4E(V_0-E)] = 1$, so</p>
+$$T = \frac{1}{1+\sinh^2(5.73)} \approx 4.2\times10^{-5}$$
+<p>About 4 in every 100,000 electrons get through, whereas classical physics predicts none.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A scanning tunneling microscope measures the current of electrons tunneling across the gap between a sharp tip and a surface. Using the barrier above as a model, what happens if the gap widens by $\Delta a = 0.10$ nm?</p>
+<p>Current is proportional to $T$, and the prefactor does not depend on width, so</p>
+$$\frac{I_{\text{new}}}{I_{\text{old}}} \approx e^{-2\kappa\,\Delta a} = e^{-2(11.5\ \text{nm}^{-1})(0.10\ \text{nm})} \approx 0.10$$
+<p>A change smaller than an atomic diameter cuts the current tenfold. This extreme sensitivity lets the microscope resolve individual atoms.</p>
+<p><strong>Strategy:</strong> first confirm $E < V_0$, then compute $\kappa a$ to decide whether the approximation is safe. Note that mass sits inside the exponent: replacing the electron with a proton multiplies $\kappa$ by about 43, dropping $T$ in this example to roughly $10^{-213}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

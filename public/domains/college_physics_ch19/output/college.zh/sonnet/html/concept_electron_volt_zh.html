@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electron Volt | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electron-volt">Electron Volt</h2>
+<p><strong>电子伏特</strong>（electron volt，符号 eV）是一个<strong>能量</strong>单位：一个带有元电荷 $e$ 的粒子经过 $1\ \text{V}$ 电势差加速时所获得的能量。它不是电压单位。</p>
+<p>由电场做功公式 $W = q\,\Delta V$（$q$ 为电荷量，$\Delta V$ 为电势差），代入 $q = e \approx 1.60\times10^{-19}\ \text{C}$，得</p>
+$$
+1\ \text{eV} = (1.60\times10^{-19}\ \text{C})(1\ \text{V}) = 1.60\times10^{-19}\ \text{J}
+$$
+<p>若带电粒子的电荷量为 $q = ne$，且只受电场力作用，则由动能定理，其动能变化大小为</p>
+$$
+|\Delta K| = |q\,\Delta V| = n\,|\Delta V|\ \ (\text{单位：eV，}\Delta V \text{ 以伏特为单位})
+$$
+<p>也就是说，用 eV 作单位时，只需把“电荷是几个 $e$”乘以“经过几伏”。常用的倍数单位有 $\text{keV}=10^3\ \text{eV}$、$\text{MeV}=10^6\ \text{eV}$ 和 $\text{GeV}=10^9\ \text{eV}$。</p>
+<h3 id="例题">例题</h3>
+<p>一个电子从静止开始经 $200\ \text{V}$ 电势差加速（向高电势处运动）。求末动能和末速度（$m_e = 9.11\times10^{-31}\ \text{kg}$）。</p>
+<p><strong>解：</strong> $n=1$，所以 $K = 200\ \text{eV}$。计算速度时必须换回焦耳：</p>
+$$
+K = 200 \times 1.60\times10^{-19} = 3.20\times10^{-17}\ \text{J}
+$$
+$$
+v = \sqrt{\frac{2K}{m_e}} = \sqrt{\frac{2(3.20\times10^{-17})}{9.11\times10^{-31}}} \approx 8.38\times10^{6}\ \text{m/s}
+$$
+<p>该速度约为光速的 $2.8\%$，因此使用经典动能公式是合理的。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 质子（电荷 $+e$）和 α 粒子（电荷 $+2e$，质量约为质子的 4 倍）从静止开始经同一 $5.0\ \text{kV}$ 电势差加速。比较两者的动能与速度。</p>
+<p><strong>分析：</strong> 动能只取决于电荷量与电势差，与质量无关：</p>
+$$
+K_p = 5.0\ \text{keV},\qquad K_\alpha = 2 \times 5.0 = 10\ \text{keV}
+$$
+<p>速度则与质量有关。由 $v=\sqrt{2K/m}$ 得</p>
+$$
+\frac{v_\alpha}{v_p} = \sqrt{\frac{K_\alpha}{K_p}\cdot\frac{m_p}{m_\alpha}} = \sqrt{2 \times \frac14} = \frac{1}{\sqrt2} \approx 0.71
+$$
+<p>所以 α 粒子的动能是质子的两倍，速度却只有质子的约 $71\%$。</p>
+<p><strong>解题要点：</strong> ① 只求能量时，直接用 eV；② 代入含千克、米、秒的公式前，先换算为焦耳；③ 当 $K$ 与粒子的静能 $mc^2$ 相比不再很小时（电子静能约 $511\ \text{keV}$），应改用相对论公式 $K=(\gamma-1)mc^2$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

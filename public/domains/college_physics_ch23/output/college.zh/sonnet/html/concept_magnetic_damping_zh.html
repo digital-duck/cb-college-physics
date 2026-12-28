@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Damping | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-damping">Magnetic Damping</h2>
+<p><strong>定义。</strong> 当导体与磁场发生相对运动，使穿过导体内部某些回路的磁通量改变时，导体中会感应出<strong>涡流</strong>。磁场对涡流的安培力阻碍该相对运动，这一现象称为<strong>磁阻尼</strong>。由楞次定律，这个力总是反抗引起感应的运动。</p>
+<p>考虑一块电导率为 $\sigma$、厚度为 $t$ 的薄板，以速度 $v$ 通过面积为 $A$、磁感应强度为 $B$ 的局部磁场区域。运动电动势对应的等效场强为 $vB$，电流密度 $J\sim\sigma vB$，受力体积为 $At$，因此</p>
+$$F = k\,\sigma B^2 A t\,v = bv,\qquad 0<k<1$$
+<p>其中几何因子 $k$ 反映回流路径的电阻。此式适用于低速情形，即感应电流产生的磁场远小于外场。注意 $F\propto v$：导体静止时阻尼力为零，所以磁阻尼本身不能把物体“锁住”。</p>
+<p><strong>例题。</strong> 质量 $m=0.20\ \text{kg}$ 的铝片以 $v_0=3.0\ \text{m/s}$ 水平进入磁场，阻尼系数 $b=0.80\ \text{kg/s}$。忽略摩擦，并假设铝片足够长，使受力区域内 $b$ 保持恒定。求速度函数和最大滑行距离。</p>
+<p>由牛顿第二定律：</p>
+$$m\frac{dv}{dt}=-bv \;\Rightarrow\; v(t)=v_0e^{-t/\tau},\quad \tau=\frac{m}{b}=0.25\ \text{s}$$
+$$x_{\max}=\int_0^\infty v\,dt=v_0\tau=0.75\ \text{m}$$
+<p>损失的动能 $\tfrac12 mv_0^2=0.90\ \text{J}$ 全部经涡流转化为焦耳热。</p>
+<p><strong>解题应用。</strong> 一块磁制动板在竖直轨道上下落，$m=0.50\ \text{kg}$，$b=2.5\ \text{kg/s}$。求终端速度；若在板上开许多细槽使 $b$ 降为 $0.50\ \text{kg/s}$，结果如何？</p>
+<p>思路：终端状态下加速度为零，故 $mg=bv_T$。</p>
+<li>实心板：$v_T=mg/b=0.50\times9.8/2.5\approx 2.0\ \text{m/s}$</li>
+<li>开槽板：$v_T\approx 9.8\ \text{m/s}$</li>
+<p>细槽切断了大范围的电流回路，增大了等效电阻，因而削弱阻尼。变压器铁芯采用叠片结构，正是利用同一原理减少涡流损耗。</p>
+<p><strong>自测：</strong> 若磁场 $B$ 加倍，终端速度如何变化？由 $b\propto B^2$ 可知，$v_T$ 变为原来的四分之一。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

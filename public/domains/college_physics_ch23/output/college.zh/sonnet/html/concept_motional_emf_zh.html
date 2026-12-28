@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Motional Emf | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="motional-emf">Motional Emf</h2>
+<p><strong>定义</strong>：导体在磁场中运动、切割磁感线时产生的感应电动势，称为动生电动势（motional emf）。当长度为 $l$ 的直导体棒以速度 $v$ 在匀强磁场 $B$ 中运动，且 $B$、$l$、$v$ 三者两两垂直时：</p>
+$$\mathcal{E}=Blv$$
+<p><strong>推导</strong>：棒内电荷 $q$ 随棒一起运动，受到洛伦兹力 $\vec F=q\vec v\times\vec B$，大小为 $qvB$，方向沿棒。该力把单位电荷从一端移到另一端所做的功即为电动势：</p>
+$$\mathcal{E}=\frac{W}{q}=\frac{(qvB)\,l}{q}=Blv$$
+<p>法拉第定律给出同样的结果。若棒在 U 形导轨上滑动，回路面积为 $A=lx$，则</p>
+$$|\mathcal{E}|=\left|\frac{d\Phi_B}{dt}\right|=Bl\frac{dx}{dt}=Blv$$
+<p>若速度与磁场夹角为 $\theta$，而棒仍垂直于 $v$ 和 $B$ 所在平面，则 $\mathcal{E}=Blv\sin\theta$。</p>
+<h3 id="例题">例题</h3>
+<p>导体棒长 $l=0.20\ \text{m}$，在 $B=0.50\ \text{T}$ 的磁场中以 $v=3.0\ \text{m/s}$ 沿水平导轨匀速滑动，回路总电阻 $R=0.60\ \Omega$。求电流和所需外力。</p>
+<li>电动势：$\mathcal{E}=Blv=0.30\ \text{V}$</li>
+<li>电流：$I=\mathcal{E}/R=0.50\ \text{A}$</li>
+<li>安培力：$F=BIl=0.050\ \text{N}$。由楞次定律，它阻碍运动，因此匀速时外力大小也是 $0.050\ \text{N}$，方向与 $v$ 相同。</li>
+<li>能量检验：$Fv=0.15\ \text{W}$，$I^2R=0.15\ \text{W}$。外力做功的功率等于电阻发热功率，符合能量守恒。</li>
+<h3 id="解题应用-下落棒的收尾速度">解题应用：下落棒的收尾速度</h3>
+<p>让上述导轨竖直放置，棒的质量 $m=0.010\ \text{kg}$，由静止释放。忽略摩擦和空气阻力，磁场垂直于导轨平面，$B$、$l$、$R$ 不变。</p>
+<p><strong>思路</strong>：速度增大使电动势和电流增大，向上的安培力也随之增大：</p>
+$$m\frac{dv}{dt}=mg-\frac{B^2l^2}{R}v$$
+<p>当加速度为零时，棒达到收尾速度：</p>
+$$v_t=\frac{mgR}{B^2l^2}=\frac{(0.010)(9.8)(0.60)}{(0.50)^2(0.20)^2}\approx 5.9\ \text{m/s}$$
+<p>解上述微分方程（$v(0)=0$）还可得</p>
+$$v(t)=v_t\left(1-e^{-t/\tau}\right),\quad \tau=\frac{mR}{B^2l^2}=0.60\ \text{s}$$
+<p><strong>解题策略</strong>：依次求电动势、电流、安培力，再列牛顿第二定律；最后用功率关系检验结果。</p>
+<p><strong>练习</strong>：若电阻 $R$ 加倍，$v_t$ 和 $\tau$ 如何变化？（答：两者都加倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Radiation | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="alpha-radiation">Alpha Radiation</h2>
+<p><strong>Alpha radiation</strong> consists of fast-moving helium-4 nuclei ($^{4}_{2}\text{He}^{2+}$, two protons and two neutrons) emitted by unstable, usually heavy, nuclei:</p>
+$$^{A}_{Z}\text{X} \rightarrow \;^{A-4}_{Z-2}\text{Y} + \;^{4}_{2}\text{He}$$
+<p>Both mass number $A$ and charge $Z$ are conserved. The released energy $E$ comes from the lost mass:</p>
+$$E = (m_X - m_Y - m_{\text{He}})c^2$$
+<p>where neutral atomic masses may be used because the electrons cancel.</p>
+<p>Because alpha particles are relatively slow and carry charge $+2e$, they interact intensely with nearby electrons, knocking many off atoms over a short path. Among the common radiations (alpha, beta, gamma), alpha therefore ionizes <strong>most strongly</strong> and has the <strong>shortest range</strong>: a few centimeters of air, a sheet of paper, or the dead outer layer of skin stops it.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the alpha particle's kinetic energy when radium-226 decays at rest. Atomic masses are: Ra-226, $226.025410\,\text{u}$; Rn-222, $222.017578\,\text{u}$; He-4, $4.002602\,\text{u}$.</p>
+<p><strong>Step 1: Write the decay.</strong> $^{226}_{88}\text{Ra} \rightarrow \;^{222}_{86}\text{Rn} + \;^{4}_{2}\text{He}$</p>
+<p><strong>Step 2: Find the released energy.</strong> The lost mass is $0.005230\,\text{u}$, so</p>
+$$E = (0.005230)(931.5\ \text{MeV}) = 4.87\ \text{MeV}$$
+<p><strong>Step 3: Share the energy.</strong> Momentum conservation requires the products to have equal and opposite momenta $p$. Since $K = p^2/2m$, kinetic energy divides inversely with mass:</p>
+$$K_\alpha = E\,\frac{m_Y}{m_Y + m_\alpha} \approx 4.87\left(\frac{222}{226}\right) = 4.78\ \text{MeV}$$
+<p>The recoiling radon nucleus gets only about $0.09$ MeV.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>In a smoke detector, americium-241 undergoes $3.7\times10^4$ decays per second. Each alpha particle has about $5.5$ MeV, and freeing one electron from an air molecule takes about $34$ eV. What is the maximum electric current this can produce?</p>
+<p><strong>Electrons freed per alpha:</strong></p>
+$$N = \frac{5.5\times10^6}{34} \approx 1.6\times10^5$$
+<p><strong>Current</strong> (charge of one sign collected per second):</p>
+$$I = (3.7\times10^4)(1.6\times10^5)(1.60\times10^{-19}\ \text{C}) \approx 9.5\times10^{-10}\ \text{A}$$
+<p>This is an upper limit of about $1$ nA, since some alpha energy is absorbed by the source and chamber walls. Smoke entering the chamber captures charged particles, the current drops, and the alarm triggers.</p>
+<p>The same physics explains a safety paradox. An alpha source outside your body poses little hazard, but an inhaled or swallowed one deposits all its energy within a few cell diameters, potentially in living tissue. This is why radon gas is a significant cause of lung cancer.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

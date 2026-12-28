@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Car Suspension | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="car-suspension">Car Suspension</h2>
+<p>A <strong>car suspension</strong> connects the body to the wheels through springs and <strong>shock absorbers</strong>. Model one corner of the car as a mass $m$ on a spring of stiffness $k$, with a shock absorber of damping coefficient $c$. Recall that the displacement $x(t)$ from equilibrium obeys</p>
+$$m\ddot{x} + c\dot{x} + kx = 0, \qquad r = \frac{-c \pm \sqrt{c^2 - 4mk}}{2m}$$
+<p>where each root $r$ gives a solution $e^{rt}$. Oscillation occurs only when the roots are complex. The boundary, $c^2 = 4mk$, motivates the <strong>damping ratio</strong>:</p>
+$$\zeta = \frac{c}{2\sqrt{mk}}$$
+<li>$\zeta < 1$ (underdamped): oscillates with decaying amplitude.</li>
+<li>$\zeta = 1$ (critically damped): from rest, returns as fast as possible without oscillating.</li>
+<li>$\zeta > 1$ (overdamped): returns sluggishly without oscillating.</li>
+<p>Critical damping prevents prolonged bouncing, but passenger cars are usually deliberately underdamped ($\zeta \approx 0.2$ to $0.4$), trading some oscillation for a softer ride.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $m = 300$ kg and $k = 19{,}200$ N/m. Find the value of $c$ that gives critical damping, and the displacement 0.50 s after release from rest at $x_0 = 5.0$ cm.</p>
+<p>Setting $\zeta = 1$:</p>
+$$c = 2\sqrt{(300)(19{,}200)} = 4800 \text{ N·s/m}$$
+<p>The repeated root is $r = -c/2m = -8.0$ s⁻¹, so $x = (A + Bt)e^{-8t}$. The initial conditions give $A = x_0$ and $B = 8x_0$:</p>
+$$x(0.50) = 5.0(1+4)e^{-4} \approx 0.46 \text{ cm}$$
+<p>Over 90% of the displacement is gone, with no overshoot.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Diagnosing shocks.</strong> For $\zeta < 1$, the complex roots show that successive peaks on the same side shrink by the factor</p>
+$$\frac{x_{n+1}}{x_n} = e^{-2\pi\zeta/\sqrt{1-\zeta^2}}$$
+<p>A healthy shock with $\zeta = 0.30$ leaves only 14% of the amplitude after one cycle. A worn one with $\zeta = 0.10$ leaves 53%, so the car keeps bouncing. This is the basis of the "bounce test."</p>
+<p><strong>Try it.</strong> The healthy car ($c = 0.30 \times 4800 = 1440$ N·s/m) takes on cargo, raising $m$ to 400 kg. What happens?</p>
+$$\zeta = \frac{1440}{2\sqrt{(400)(19{,}200)}} \approx 0.26$$
+<p>The damping ratio falls even though the shock is unchanged. The quantity $\sqrt{k/m}$, which sets the pace of oscillation, also drops from 8.0 to about 6.9 rad/s. A heavily loaded car therefore bounces more slowly, and its oscillations take longer to die out.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

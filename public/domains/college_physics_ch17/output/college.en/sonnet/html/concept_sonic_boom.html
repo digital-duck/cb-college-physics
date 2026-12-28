@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sonic Boom | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="sonic-boom">Sonic Boom</h2>
+<p>A <strong>sonic boom</strong> is the sudden pressure jump heard when the shock wave from a supersonic object sweeps past a listener. The object outruns its own sound, so the wavefronts it emits pile up and interfere constructively along a cone, called the <strong>Mach cone</strong>, that trails behind it.</p>
+<p>To find the cone's shape, let the object move at speed $v$ through air with sound speed $c$. In a time $t$, a wavefront emitted at point $P$ grows to radius $ct$, while the object travels a distance $vt$ from $P$. The cone is tangent to this sphere, and a radius meets a tangent at a right angle. The resulting right triangle gives the half-angle $\theta$ of the cone:</p>
+$$\sin\theta = \frac{ct}{vt} = \frac{1}{M}, \qquad M = \frac{v}{c}$$
+<p>Here $M$ is the <strong>Mach number</strong>. A cone forms only when $M > 1$, and it narrows as $M$ increases. The boom is not a one-time event at the moment of "breaking the sound barrier." The cone travels with the object for as long as it remains supersonic. (This model treats the shock as a weak sound wave; very close to the object, strong shocks travel faster than $c$.)</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A jet flies level at Mach 2.0, at altitude $h = 10{,}000$ m. Assume a uniform sound speed $c = 300$ m/s. How long after the jet passes directly overhead do you hear the boom?</p>
+<p>The half-angle is $\theta = \sin^{-1}(1/2) = 30^\circ$. When the cone reaches you, the jet is a horizontal distance $x$ past you, where $\tan\theta = h/x$:</p>
+$$x = \frac{10{,}000}{\tan 30^\circ} \approx 17{,}300 \text{ m}$$
+<p>The jet's speed is $v = 600$ m/s, so</p>
+$$t = \frac{x}{v} = \frac{17{,}300}{600} \approx 29 \text{ s}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>Now reverse the problem. A jet passes overhead at $h = 5{,}000$ m, and the boom arrives $12$ s later. Taking $c = 340$ m/s, how fast is it flying?</p>
+<p>Both $v$ and $\theta$ are unknown, but they are linked. Combine $t = h/(v\tan\theta)$ with $v = c/\sin\theta$:</p>
+$$t = \frac{h\cos\theta}{c} \quad\Longrightarrow\quad \cos\theta = \frac{ct}{h} = \frac{(340)(12)}{5000} = 0.816$$
+<p>Thus $\theta \approx 35.3^\circ$, giving $M = 1/\sin\theta \approx 1.73$ and $v = Mc \approx 588$ m/s.</p>
+<p><strong>Strategy:</strong> Draw the cone at the instant it touches the observer, label $h$, $x$, and $\theta$, then connect the geometry to motion using $x = vt$. Notice that the delay $t$ is <em>not</em> simply $h/c$, because the sound you hear left the jet before it was overhead and traveled along a slant path.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

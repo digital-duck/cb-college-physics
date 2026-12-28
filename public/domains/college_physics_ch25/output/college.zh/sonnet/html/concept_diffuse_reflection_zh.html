@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diffuse Reflection | College Physics Ch25</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="diffuse-reflection">Diffuse Reflection</h2>
+<p><strong>漫反射</strong>是指光射到粗糙表面后向各个方向散开的现象。漫反射并不违反反射定律：粗糙表面可看作大量朝向各异的微小平面，每条光线在入射点处仍满足 $\theta_r=\theta_i$，但各点法线方向不同，所以平行入射光会射向四面八方。正因如此，我们能从不同角度看见纸张、墙壁等物体。</p>
+<p>理想漫反射面称为<strong>朗伯面</strong>，其发光强度满足<strong>朗伯余弦定律</strong>：</p>
+$$I(\theta)=I_0\cos\theta$$
+<p>其中 $\theta$ 是观察方向与法线的夹角。设表面面积为 $A$，照度为 $E$，反射率为 $\rho$，则反射光通量 $\Phi=\rho EA$。在半球面上积分：</p>
+$$\Phi=\int_0^{2\pi}\!\int_0^{\pi/2} I_0\cos\theta\,\sin\theta\,d\theta\,d\phi=\pi I_0$$
+<p>因此 $I_0=\rho EA/\pi$。观察者看到的亮度是单位投影面积上的发光强度：</p>
+$$L=\frac{I(\theta)}{A\cos\theta}=\frac{\rho E}{\pi}$$
+<p>$\cos\theta$ 被约去，说明<strong>朗伯面从任何角度看都一样亮</strong>。</p>
+<h3 id="例题">例题</h3>
+<p>一块白板面积 $A=0.50\ \text{m}^2$，反射率 $\rho=0.80$，表面照度 $E=400\ \text{lx}$。求 $\theta=60^\circ$ 方向的发光强度和白板亮度。</p>
+<p><strong>解：</strong></p>
+<li>反射光通量：$\Phi=0.80\times400\times0.50=160\ \text{lm}$</li>
+<li>法向发光强度：$I_0=160/\pi\approx50.9\ \text{cd}$</li>
+<li>$60^\circ$ 方向：$I=I_0\cos60^\circ\approx25.5\ \text{cd}$</li>
+<li>亮度：$L=0.80\times400/\pi\approx102\ \text{cd/m}^2$</li>
+<p>注意：斜看时发光强度减半，但看到的投影面积也减半，所以亮度不变。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 台灯可视为发光强度 $I_s=200\ \text{cd}$ 的点光源，位于桌面上方 $h=2.0\ \text{m}$ 处。桌面某点与灯正下方相距 $d=1.5\ \text{m}$，反射率为 $0.60$，可视为朗伯面。求该点亮度。</p>
+<p><strong>思路：</strong> 先求入射照度（平方反比定律和入射角余弦），再求漫反射亮度。</p>
+<li>光源到该点的距离：$r=\sqrt{2.0^2+1.5^2}=2.5\ \text{m}$</li>
+<li>入射角余弦：$\cos\alpha=h/r=0.80$</li>
+<li>照度：$E=\dfrac{I_s\cos\alpha}{r^2}=\dfrac{200\times0.80}{6.25}=25.6\ \text{lx}$</li>
+<li>亮度：$L=\dfrac{0.60\times25.6}{\pi}\approx4.9\ \text{cd/m}^2$</li>
+<p><strong>要点：</strong> 入射角 $\alpha$ 影响表面接收到多少光；对朗伯面而言，观察角 $\theta$ 不影响看到的亮度。解题时务必区分这两个角。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch25: Geometric Optics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

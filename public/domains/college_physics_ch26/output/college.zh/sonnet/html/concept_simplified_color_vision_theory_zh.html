@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simplified Color Vision Theory | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="simplified-color-vision-theory">Simplified Color Vision Theory</h2>
+<p><strong>定义。</strong> 简化的色觉理论（三色理论）认为：人眼有 S、M、L 三类视锥细胞，敏感峰值分别约在 430、535、565 nm，三者的敏感范围相互重叠；大脑根据三者响应的组合产生色觉。设入射光的功率谱为 $P(\lambda)$，第 $i$ 类视锥的敏感度为 $s_i(\lambda)$，则其响应为</p>
+$$c_i=\int P(\lambda)\,s_i(\lambda)\,d\lambda,\qquad i\in\{L,M,S\}$$
+<p>单个视锥只输出一个数值，无法区分“波长改变”和“强度改变”。在本模型中，颜色感觉完全由向量 $(c_L,c_M,c_S)$ 决定。</p>
+<p><strong>定理（同色异谱）。</strong> 存在物理上不同、看起来却相同的光谱。</p>
+<p><strong>证明要点：</strong> 映射 $T:P\mapsto(c_L,c_M,c_S)$ 是线性的，它把无穷维的光谱空间映到至多三维的空间，因此必有非零函数 $N$ 使 $T(N)=0$。取处处为正的光谱 $P$（在有界的可见光波段上），当 $N$ 有界且 $\varepsilon$ 足够小时，$P+\varepsilon N$ 仍非负，并且 $T(P+\varepsilon N)=T(P)$。$\qquad\blacksquare$</p>
+<p><strong>例题。</strong> 用 630 nm 红光和 530 nm 绿光匹配 580 nm 黄光。下表是为便于计算而设的示意数值（单位强度下的响应）：</p>
+<p>| 光 | L | M | S | |---|---|---|---| | 红 630 | 0.30 | 0.05 | 0 | | 绿 530 | 0.80 | 0.90 | 0 | | 黄 580 | 0.95 | 0.65 | 0 |</p>
+<p>设红、绿光强度为 $a,b$，令各视锥响应相等：</p>
+$$0.30a+0.80b=0.95,\qquad 0.05a+0.90b=0.65$$
+<p>解得 $a\approx1.46$，$b\approx0.64$。两个系数均非负，所以这一混合光可以实现。尽管其中没有任何 580 nm 成分，在本模型中它与纯黄光无法分辨。显示屏正是利用这一原理，用红、绿、蓝子像素呈现黄色。</p>
+<p><strong>解题应用。</strong> 某人缺失 M 视锥（绿色盲的一种），匹配结果会怎样？</p>
+<p>此时只需满足 L 方程（S 响应均为零）：$0.30a+0.80b=0.95$。一个方程、两个未知数，非负解有无穷多个。例如只用红光（$a\approx3.17,\ b=0$）或只用绿光（$a=0,\ b\approx1.19$），都能匹配黄光。因此该观察者无法凭颜色区分这三种光。设计图表时，应同时用形状、标签或明暗差异传递信息，不能只靠红绿区分。</p>
+<p><strong>解题步骤：</strong> 列出各光源的视锥响应，令目标与混合光的响应相等，解方程组，再检查强度是否非负。若解出负值，说明这组原色无法直接混出目标色。</p>
+<p><strong>模型的局限：</strong> 实际色觉还涉及拮抗加工（红–绿、蓝–黄）、环境适应和周围颜色的对比，仅凭三个视锥响应不能完全预测主观感受。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Range Of Radiation | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="range-of-radiation">Range Of Radiation</h2>
+<p><strong>Definition.</strong> The <em>range</em> $R$ of a charged particle is the average distance it travels in a material before coming to rest. The particle slows mainly through many small electric interactions with the material's electrons. For a heavy, non-relativistic particle, the energy lost per unit length follows</p>
+$$-\frac{dE}{dx}\propto\frac{z^2 n_e}{v^2}\,L(v),$$
+<p>where $z$ is the particle's charge number, $v$ its speed, $n_e$ the material's electron density, and $L(v)$ a slowly varying logarithmic factor. A short step therefore has length $dx=dE/|dE/dx|$. Adding these steps from the initial energy $E_0$ down to zero gives</p>
+$$R=\int_0^{E_0}\frac{dE}{|dE/dx|}.$$
+<p>Since $E=\tfrac12 Mv^2$ for a particle of mass $M$, treating $L$ as constant gives</p>
+$$R \propto \frac{E_0^2}{z^2 M n_e}.$$
+<p>Greater energy increases range, while greater charge or electron density reduces it. At equal <em>speed</em>, $R\propto M/z^2$ in a given material.</p>
+<p>This idea of a sharp range does not apply to photons, which have no definite stopping distance. Electrons scatter so much that their penetration depth is less than their path length.</p>
+<p><strong>Worked example.</strong> A 10 MeV proton travels about 1.23 mm in water. How far does a 40 MeV alpha particle travel?</p>
+<p>The alpha particle has about 4 times the proton's mass and 4 times its energy, so their speeds match. With $z=2$:</p>
+$$R_\alpha \approx R_p\,\frac{M_\alpha/M_p}{z^2}=1.23\text{ mm}\times\frac{4}{4}= 1.23\text{ mm}.$$
+<p>The alpha needs four times the energy to reach the same depth.</p>
+<p><strong>Problem-solving application.</strong> In proton therapy, a tumor lies 15 cm deep in water-like tissue. What beam energy is needed?</p>
+<p>Because $L$ does vary with speed, a better empirical fit for protons in water is $R\approx 0.0022\,E^{1.77}$ ($R$ in cm, $E$ in MeV). Solving for energy:</p>
+$$E=\left(\frac{15}{0.0022}\right)^{1/1.77}\approx 147\text{ MeV}.$$
+<p>Protons lose the most energy per centimeter near the end of their path, where they are slow, so this choice concentrates dose at the tumor.</p>
+<p>Now suppose 1 cm of that path is bone, with about 1.7 times the electron density of water. Neglecting the difference in $L$, the bone slows protons as much as 1.7 cm of water would. The calculation must therefore use a depth of $15+0.7=15.7$ cm of water, requiring about 150 MeV. Without this correction, the beam would stop short of the target.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diffuse Reflection | College Physics Ch25</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="diffuse-reflection">Diffuse Reflection</h2>
+<p><strong>Diffuse reflection</strong> is the scattering of light from a rough surface into many directions. Each ray still obeys the law of reflection, $\theta_r=\theta_i$, at the point it strikes. However, the surface normal varies from point to point on a microscopic scale, so parallel incoming rays leave in different directions. (In materials such as paper or paint, light also scatters beneath the surface before re-emerging.)</p>
+<p>The standard idealization is a <strong>Lambertian surface</strong>, which has the same <em>radiance</em> $L$ (power per unit projected area per unit solid angle) in every viewing direction. The intensity from a small patch therefore follows <strong>Lambert's cosine law</strong>,</p>
+$$I(\theta_r)=I_0\cos\theta_r,$$
+<p>where $\theta_r$ is measured from the average surface normal.</p>
+<p>To relate $L$ to the incoming irradiance $E$ (power per unit area), let $\rho$ be the fraction of light reflected (the <em>albedo</em>). The reflected power per unit area must equal the integral over the hemisphere:</p>
+$$\rho E=\int_0^{2\pi}\!\!\int_0^{\pi/2}L\cos\theta\,\sin\theta\,d\theta\,d\phi=\pi L\quad\Rightarrow\quad L=\frac{\rho E}{\pi}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A small lamp with radiant intensity $50\ \text{W/sr}$ is $2.0\ \text{m}$ from a point on a matte wall $(\rho=0.80)$. Light arrives at $60^\circ$ from the normal. Find the wall's radiance.</p>
+<p>The inverse-square law and the tilt of the surface give</p>
+$$E=\frac{I_s\cos\theta_i}{r^2}=\frac{(50)(\cos60^\circ)}{(2.0)^2}=6.25\ \text{W/m}^2$$
+<p>Then</p>
+$$L=\frac{(0.80)(6.25)}{\pi}\approx1.6\ \text{W m}^{-2}\text{sr}^{-1}$$
+<p>The incidence angle affects $L$, but the viewing angle does not.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A detector with aperture area $A_d=1.0\ \text{cm}^2$ faces a $1.0\ \text{cm}^2$ patch of this wall from $d=1.0\ \text{m}$ away. How much power does it receive at $\theta_r=0^\circ$ and at $60^\circ$?</p>
+<p><strong>Strategy:</strong> Multiply radiance by the patch's <em>projected</em> area and the detector's solid angle:</p>
+$$P\approx L\,(A\cos\theta_r)\,\frac{A_d}{d^2}$$
+<p>At $0^\circ$:</p>
+$$P=(1.59)(10^{-4})(10^{-4})\approx1.6\times10^{-8}\ \text{W}$$
+<p>At $60^\circ$, $\cos\theta_r=0.5$, so $P\approx8.0\times10^{-9}\ \text{W}$.</p>
+<p><strong>Interpret:</strong> The detector receives half the power from the tilted patch, yet the wall does not look dimmer. The patch also appears half as large, so power per unit apparent area is unchanged. When solving problems, keep the two cosines separate: $\cos\theta_i$ determines how much light the surface <em>receives</em>, while $\cos\theta_r$ determines how large the patch <em>appears</em> to the observer.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch25: Geometric Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

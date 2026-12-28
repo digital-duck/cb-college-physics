@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poiseuilles Law | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="poiseuille-s-law">Poiseuille's Law</h2>
+<p><strong>Poiseuille's law</strong> gives the volume flow rate $Q$ of a fluid in steady, laminar flow through a rigid cylindrical tube:</p>
+$$Q=\frac{(P_2-P_1)\pi r^4}{8\eta l}$$
+<p>Here $P_2$ is the upstream pressure, $P_1$ the downstream pressure, $r$ the inner radius, $l$ the length, and $\eta$ the viscosity (the fluid's internal friction). The law assumes an incompressible Newtonian fluid (constant $\eta$), no slip at the wall, and fully developed flow.</p>
+<p><strong>Why the fourth power?</strong> Let $\Delta P=P_2-P_1$. Consider a central cylinder of fluid with radius $s$, moving at speed $v(s)$ at its edge. In steady flow, the pressure force on it balances the viscous drag on its side:</p>
+$$\Delta P\,\pi s^2=-\eta\frac{dv}{ds}(2\pi s l)$$
+<p>Integrating with $v(r)=0$ gives a parabolic velocity profile:</p>
+$$v(s)=\frac{\Delta P}{4\eta l}(r^2-s^2)$$
+<p>Adding the flow through thin rings yields</p>
+$$Q=\int_0^r v(s)\,2\pi s\,ds=\frac{\pi\,\Delta P\,r^4}{8\eta l}$$
+<p>A wider tube has more cross-sectional area ($\propto r^2$) <em>and</em> a higher average speed ($\propto r^2$).</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Water ($\eta=1.0\times10^{-3}\ \text{Pa·s}$) flows through a needle with $r=0.25$ mm and $l=4.0$ cm under $\Delta P=4.0$ kPa. Assuming laminar flow, find $Q$.</p>
+<p>Convert to SI units, then substitute:</p>
+$$Q=\frac{\pi(4000)(2.5\times10^{-4})^4}{8(1.0\times10^{-3})(0.040)}=1.5\times10^{-7}\ \text{m}^3/\text{s}$$
+<p>This is about $0.15$ mL/s, or roughly $9$ mL per minute.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> Plaque reduces an artery's radius by 20%. What happens to the flow at fixed $\Delta P$? What pressure difference would restore it?</p>
+<p><strong>Strategy:</strong> Use ratios so that unknown constants cancel.</p>
+$$\frac{Q_{\text{new}}}{Q_{\text{old}}}=(0.80)^4=0.41$$
+<p>Flow falls by about 59%. Restoring it requires</p>
+$$\frac{\Delta P_{\text{new}}}{\Delta P_{\text{old}}}=\frac{1}{0.41}\approx 2.4$$
+<p>Real arteries are elastic and blood is not perfectly Newtonian, so treat this as an estimate.</p>
+<p><strong>Try it:</strong> One tube is replaced by $N$ parallel tubes of equal length, each with half its radius. How large must $N$ be to carry the same total flow at the same $\Delta P$? (Answer: $N=16$, even though just 4 tubes would match the cross-sectional area.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

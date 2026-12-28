@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phase Angle | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="phase-angle">Phase Angle</h2>
+<p><strong>Definition.</strong> In a sinusoidal AC circuit at steady state, the <strong>phase angle</strong> $\phi$ is the angular offset between the source voltage and the current. If</p>
+$$i(t)=I_0\sin(\omega t), \qquad v(t)=V_0\sin(\omega t+\phi),$$
+<p>then for a series RLC circuit, the voltage across the resistor is in phase with $i$, the inductor voltage leads by $90^\circ$, and the capacitor voltage lags by $90^\circ$. Adding these as phasors (rotating vectors) gives a right triangle with horizontal leg $R$ and vertical leg $X = X_L - X_C$, where $X_L=\omega L$ and $X_C = 1/(\omega C)$. The hypotenuse is the impedance $Z=\sqrt{R^2+X^2}$, so</p>
+$$\cos\phi=\frac{R}{Z}, \qquad \tan\phi=\frac{X_L-X_C}{R}.$$
+<p>The sign of $\phi$ matters. If $\phi>0$, the circuit is <strong>inductive</strong> and voltage leads current. If $\phi<0$, it is <strong>capacitive</strong> and current leads voltage. If $\phi=0$, the circuit is at <strong>resonance</strong>. Cosine cannot distinguish $+\phi$ from $-\phi$, so use tangent to find the sign.</p>
+<pre class="mermaid">flowchart LR
+    A["Find X_L and X_C"] --> B["Net reactance X = X_L - X_C"]
+    B --> C["phi = arctan(X / R)"]
+    C --> D{"Sign of phi?"}
+    D -->|Positive| E["Voltage leads current"]
+    D -->|Negative| F["Current leads voltage"]
+    D -->|Zero| G["Resonance"]</pre>
+<p><em>How to find the phase angle of a series RLC circuit and interpret its sign.</em></p>
+<p><strong>Worked example.</strong> A series circuit has $R=40\ \Omega$, $X_L=70\ \Omega$, and $X_C=100\ \Omega$. Then $X=-30\ \Omega$ and $Z=\sqrt{40^2+30^2}=50\ \Omega$. So $\cos\phi = 40/50=0.80$ and $\phi=\arctan(-30/40)\approx-36.9^\circ$. The current leads the source voltage by $36.9^\circ$.</p>
+<p><strong>Problem-solving application.</strong> A motor, modeled as a series RL circuit, draws $5.0\ \text{A}$ rms from a $120\ \text{V}$ rms, $60\ \text{Hz}$ supply with $\cos\phi=0.60$. What series capacitor brings it to resonance?</p>
+<li>Impedance: $Z = 120/5.0 = 24\ \Omega$.</li>
+<li>Components: $R=Z\cos\phi=14.4\ \Omega$ and $X_L=Z\sin\phi=24(0.80)=19.2\ \Omega$.</li>
+<li>Resonance requires $X_C=X_L$, so $C=\dfrac{1}{2\pi(60)(19.2)}\approx 1.38\times10^{-4}\ \text{F}=138\ \mu\text{F}$.</li>
+<li>Check the effect: now $Z=R$, so $I = 120/14.4 = 8.33\ \text{A}$. Average power $P=V_{\text{rms}}I_{\text{rms}}\cos\phi$ rises from $360\ \text{W}$ to $1000\ \text{W}$.</li>
+<p>Notice the design consequence: the capacitor raises both current and power. A real motor needing fixed voltage would instead use a <strong>parallel</strong> capacitor, which reduces line current while leaving the motor's operating conditions unchanged.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

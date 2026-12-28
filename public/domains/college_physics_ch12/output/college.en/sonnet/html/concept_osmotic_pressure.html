@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Osmotic Pressure | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="osmotic-pressure">Osmotic Pressure</h2>
+<p><strong>Definition.</strong> When a semipermeable membrane (permeable to solvent but not solute) separates pure solvent from a solution, solvent flows into the solution. The <strong>osmotic pressure</strong> $\Pi$ is the extra pressure that must be applied to the solution to halt this net flow.</p>
+<p>The flow occurs because dissolved solute lowers the solvent's chemical potential $\mu$. Equilibrium is restored when added pressure raises it back:</p>
+$$\mu^*(P) = \mu^*(P+\Pi) + RT\ln x_s$$
+<p>Here $x_s$ is the solvent's mole fraction, and the solution is assumed ideal. Since $(\partial \mu^*/\partial P)_T = V_m$, the solvent's molar volume (taken as constant), this becomes $\Pi V_m = -RT\ln x_s$. For a dilute solution, $-\ln x_s \approx n_{\text{solute}}/n_{\text{solvent}}$, which gives the <strong>van 't Hoff equation</strong>:</p>
+$$\Pi = iMRT$$
+<p>Here $M$ is molarity, $T$ is absolute temperature, $R = 0.08314\ \text{L·bar·mol}^{-1}\text{K}^{-1}$, and the van 't Hoff factor $i$ counts the particles produced per formula unit.</p>
+<pre class="mermaid">flowchart LR
+    A["Pure solvent (pressure P)"] -->|osmosis| M["Semipermeable membrane"]
+    M --> B["Solution (pressure P)"]
+    C["Extra pressure Π on solution"] -->|halts net flow| B</pre>
+<p><em>Solvent moves toward the solution unless an extra pressure Π opposes it.</em></p>
+<p><strong>Worked example.</strong> Find $\Pi$ for $0.100\ \text{M}$ glucose against pure water at $298\ \text{K}$. Glucose does not dissociate, so $i = 1$:</p>
+$$\Pi = (1)(0.100)(0.08314)(298) = 2.48\ \text{bar}$$
+<p>This modest concentration can support a water column about 25 m high.</p>
+<p><strong>Problem-solving application: desalination.</strong> What minimum pressure is needed to push fresh water out of seawater, modeled as $0.60\ \text{M}$ NaCl at $298\ \text{K}$?</p>
+<li><strong>Count particles.</strong> NaCl dissociates into two ions, so ideally $i = 2$.</li>
+<li><strong>Apply the equation.</strong> $\Pi = (2)(0.60)(0.08314)(298) \approx 30\ \text{bar}$.</li>
+<li><strong>Interpret.</strong> Reverse osmosis requires an applied pressure <em>greater</em> than $\Pi$. Real plants use roughly 55–80 bar, partly because the remaining brine grows more concentrated as water is removed.</li>
+<p>If half the water is recovered and no salt crosses the membrane, the brine reaches $1.20\ \text{M}$, so $\Pi$ at the outlet doubles to about $59\ \text{bar}$.</p>
+<p><strong>Watch for:</strong> when solutions sit on <em>both</em> sides, the back pressure depends on the difference in particle concentration: $\Delta\Pi = RT(i_1M_1 - i_2M_2)$. Also, ion pairing makes the effective $i$ of concentrated salts less than ideal.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

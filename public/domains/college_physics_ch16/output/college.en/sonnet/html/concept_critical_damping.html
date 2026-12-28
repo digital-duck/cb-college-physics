@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Damping | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="critical-damping">Critical Damping</h2>
+<p><strong>Definition.</strong> Start from the familiar damped oscillator, with mass $m>0$, damping coefficient $b$, and spring constant $k>0$:</p>
+$$m\ddot{x} + b\dot{x} + kx = 0$$
+<p>Its characteristic equation, $mr^2 + br + k = 0$, has roots</p>
+$$r = \frac{-b \pm \sqrt{b^2 - 4mk}}{2m}$$
+<p><strong>Critical damping</strong> is the boundary case where the square root vanishes. This happens when $b$ equals</p>
+$$b_c = 2\sqrt{mk}$$
+<p>The root is then repeated, $r = -\omega_0$, where $\omega_0 = \sqrt{k/m}$ is the natural frequency, and the general solution is</p>
+$$x(t) = (C_1 + C_2 t)\,e^{-\omega_0 t}$$
+<p>If $b<b_c$, the roots are complex and the system oscillates. If $b>b_c$, there are two real roots, and the one with magnitude less than $\omega_0$ delays the return. Critical damping therefore gives the fastest long-term decay without oscillation. Since $C_1 + C_2t$ has at most one zero, the system can cross equilibrium at most once, and only if its initial velocity toward equilibrium is large enough. Released from rest, it never crosses.</p>
+<p><strong>Worked example.</strong> Let $m = 2\ \text{kg}$ and $k = 50\ \text{N/m}$. The mass is released from rest at $x_0 = 0.10\ \text{m}$.</p>
+<p>Then $b_c = 2\sqrt{(2)(50)} = 20\ \text{kg/s}$ and $\omega_0 = 5\ \text{s}^{-1}$.</p>
+<p>From $x(0)=x_0$ we get $C_1 = x_0$. From $\dot{x}(0) = C_2 - \omega_0 C_1 = 0$ we get $C_2 = \omega_0 x_0$. So</p>
+$$x(t) = 0.10\,(1 + 5t)\,e^{-5t}\ \text{m}$$
+<p>At $t = 1\ \text{s}$, $x = 0.60\,e^{-5} \approx 0.0040\ \text{m}$, about 4% of the initial displacement.</p>
+<p><strong>Problem-solving application.</strong> A $1200\ \text{kg}$ recoiling gun barrel uses a spring with $k = 4.8\times10^4\ \text{N/m}$. It must return without slamming past its firing position. Find the damping coefficient and the time to come within 5% of equilibrium, assuming it starts from rest at maximum recoil.</p>
+<li>Required damping: $b_c = 2\sqrt{(1200)(4.8\times10^4)} \approx 1.52\times10^4\ \text{kg/s}$.</li>
+<li>Natural frequency: $\omega_0 = \sqrt{40} \approx 6.32\ \text{s}^{-1}$.</li>
+<li>Set $u = \omega_0 t$ and solve $(1+u)e^{-u} = 0.05$. Algebra alone won't isolate $u$, so test values. The left side is about $0.052$ at $u=4.7$ and $0.048$ at $u=4.8$. Narrowing this interval gives $u\approx4.74$.</li>
+<li>Therefore $t \approx 4.74/6.32 \approx 0.75\ \text{s}$.</li>
+<p><strong>Check your design.</strong> If wear reduces $b$ below $b_c$, the barrel oscillates and overshoots. Engineers who cannot tolerate any overshoot often choose $b$ slightly above $b_c$, accepting a slightly slower return.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

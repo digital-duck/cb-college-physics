@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotational Kinematics | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rotational-kinematics">Rotational Kinematics</h2>
+<p><strong>Definition.</strong> Rotational kinematics describes how a rotating object's angle $\theta$ (rad), angular velocity $\omega = d\theta/dt$ (rad/s), and angular acceleration $\alpha = d\omega/dt$ (rad/s²) change in time, without reference to the torques causing the motion. When $\alpha$ is <strong>constant</strong>, four equations apply:</p>
+<p>| Rotational | Translational analog | Omits | |---|---|---| | $\omega = \omega_0 + \alpha t$ | $v = v_0 + at$ | $\Delta\theta$ | | $\Delta\theta = \omega_0 t + \tfrac12 \alpha t^2$ | $\Delta x = v_0 t + \tfrac12 at^2$ | $\omega$ | | $\omega^2 = \omega_0^2 + 2\alpha\,\Delta\theta$ | $v^2 = v_0^2 + 2a\,\Delta x$ | $t$ | | $\Delta\theta = \tfrac12(\omega_0 + \omega)t$ | $\Delta x = \tfrac12(v_0+v)t$ | $\alpha$ |</p>
+<p><strong>Derivation.</strong> Integrating $d\omega/dt = \alpha$ from $0$ to $t$ gives the first equation. Integrating $d\theta/dt = \omega_0 + \alpha t$ gives the second. Solving the first for $t$ and substituting into the second yields the third. Substituting $\alpha = (\omega-\omega_0)/t$ into the second gives the fourth.</p>
+<p><strong>Worked example.</strong> A wheel starts from rest and accelerates at $4.0\ \text{rad/s}^2$ for $5.0$ s. Then</p>
+$$\omega = 0 + (4.0)(5.0) = 20\ \text{rad/s}, \qquad \Delta\theta = \tfrac12(4.0)(5.0)^2 = 50\ \text{rad}$$
+<p>This is $50/2\pi \approx 8.0$ revolutions.</p>
+<p><strong>Problem-solving application.</strong> A grinding wheel spinning at $1800$ rpm is switched off and stops after $90$ revolutions with constant angular acceleration. Find $\alpha$ and the stopping time.</p>
+<li><strong>Convert units.</strong> $\omega_0 = 1800 \times \dfrac{2\pi}{60} = 60\pi\ \text{rad/s}$, and $\Delta\theta = 90 \times 2\pi = 180\pi$ rad. The final velocity is $\omega = 0$.</li>
+<li><strong>Choose equations by the missing variable.</strong> Time is unknown and not yet needed, so use the third:</li>
+$$0 = (60\pi)^2 + 2\alpha(180\pi) \;\Rightarrow\; \alpha = -10\pi \approx -31\ \text{rad/s}^2$$
+<li><strong>Find the time.</strong> From the first equation, $0 = 60\pi - 10\pi t$, so $t = 6.0$ s.</li>
+<li><strong>Check.</strong> The average angular velocity is $30\pi$ rad/s, and $(30\pi)(6.0) = 180\pi$ rad, as required.</li>
+<p>The negative $\alpha$ means the angular acceleration opposes the initial rotation.</p>
+<p><strong>Connecting to linear motion.</strong> A point at radius $r$ has arc length $s = r\theta$, speed $v = r\omega$, and tangential acceleration $a_t = r\alpha$, all requiring radian measure. If the grinding wheel has $r = 0.10$ m, its rim initially moves at $(0.10)(60\pi) \approx 19$ m/s. The point also has centripetal acceleration $a_c = r\omega^2$, which changes as $\omega$ changes, even when $\alpha$ is constant.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

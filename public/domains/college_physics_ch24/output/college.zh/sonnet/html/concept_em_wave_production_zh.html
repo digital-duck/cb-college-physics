@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Em Wave Production | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="em-wave-production">Em Wave Production</h2>
+<p><strong>定义。</strong> 电磁波由<strong>加速运动的电荷</strong>产生。静止电荷只有静电场，匀速直线运动的电荷虽然同时有电场和磁场，但不向远处辐射能量。当电荷加速时，场的变化以光速 $c$ 向外传播：变化的电场产生磁场，变化的磁场又产生电场。在远离波源处，$\vec E$、$\vec B$ 与传播方向两两垂直，且 $E=cB$。</p>
+<p>若电荷做简谐振动 $x(t)=x_0\cos\omega t$，则辐射波的频率等于振动频率 $f=\omega/2\pi$，真空中波长为 $\lambda=c/f$。</p>
+<p><strong>定理（拉莫尔公式）。</strong> 速度远小于 $c$ 的点电荷 $q$，以加速度 $a$ 运动时的辐射功率为</p>
+$$P=\frac{q^2a^2}{6\pi\varepsilon_0c^3}$$
+<p><strong>推论。</strong> 简谐振动电荷的平均辐射功率与 $\omega^4$ 成正比。</p>
+<p><strong>证明：</strong> 对 $x(t)$ 求二阶导数得 $a=-\omega^2x_0\cos\omega t$。由于 $\cos^2\omega t$ 的周期平均值为 $\tfrac12$，有 $\langle a^2\rangle=\omega^4x_0^2/2$。代入拉莫尔公式：</p>
+$$\langle P\rangle=\frac{q^2x_0^2\,\omega^4}{12\pi\varepsilon_0c^3}\qquad\blacksquare$$
+<p><strong>例题。</strong> 某调频电台的天线中，电子以 $100\ \text{MHz}$ 的频率往复振荡。求辐射波的波长，以及半波天线的大致长度。</p>
+<p><strong>解：</strong> 波的频率等于电荷振荡频率，故</p>
+$$\lambda=\frac{c}{f}=\frac{3.00\times10^8}{1.00\times10^8}=3.00\ \text{m}$$
+<p>半波天线长度约为 $L=\lambda/2=1.50\ \text{m}$。</p>
+<p><strong>解题应用：天空为什么是蓝色的？</strong> 阳光的电场驱使空气分子中的电子受迫振动，这些电子再向各个方向辐射（散射）光。比较波长 $450\ \text{nm}$ 的蓝光与 $700\ \text{nm}$ 的红光。</p>
+<p><strong>思路：</strong></p>
+<li>可见光频率远低于这些电子的固有频率，因此在入射电场强度相同时，振幅 $x_0$ 近似与频率无关。</li>
+<li>由推论，$\langle P\rangle\propto\omega^4\propto1/\lambda^4$。</li>
+<li>因此</li>
+$$\frac{P_{\text{蓝}}}{P_{\text{红}}}=\left(\frac{700}{450}\right)^4\approx5.9$$
+<p>蓝光的散射强度约为红光的 6 倍，所以背向太阳观察天空时，散射光偏蓝。</p>
+<p><strong>自测。</strong> 若天线中电荷的振幅不变、频率加倍，波长和平均辐射功率如何变化？（答：波长减半，功率变为原来的 $2^4=16$ 倍。）</p>
+<p><strong>易错提醒：</strong> “加速”包括速度方向的改变。即使速率恒定，做圆周运动的电荷也有向心加速度，因此同样会辐射电磁波。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

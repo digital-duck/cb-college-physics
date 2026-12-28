@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spring Potential Energy | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spring-potential-energy">Spring Potential Energy</h2>
+<p><strong>弹性势能</strong>是弹簧因形变而储存的能量。设 $x$ 是弹簧<strong>相对自然长度</strong>的形变量，$k$ 是劲度系数（单位 N/m）。在弹性限度内，弹簧遵循胡克定律 $F_s=-kx$，负号表示弹力总是指向平衡位置。</p>
+<p>缓慢拉伸弹簧时，外力大小为 $kx'$，随形变量线性增大，因此不能直接用“力 × 距离”，而要积分：</p>
+$$U_s=W_{\text{外}}=\int_0^x kx'\,dx'=\frac{1}{2}kx^2$$
+<p>它等于 $F$–$x$ 图像中直线下方的三角形面积。由于 $x$ 取平方，拉伸与压缩相同距离时储能相同；形变量加倍，能量变为四倍。</p>
+<h3 id="例题">例题</h3>
+<p>光滑水平面上，$k=200\ \text{N/m}$ 的弹簧被压缩 $0.10\ \text{m}$，将 $0.50\ \text{kg}$ 的木块由静止弹出。求木块离开弹簧时的速度。</p>
+<p>储存的能量为</p>
+$$U_s=\tfrac12(200)(0.10)^2=1.0\ \text{J}$$
+<p>没有摩擦，弹性势能全部转化为动能：</p>
+$$1.0=\tfrac12(0.50)v^2\quad\Rightarrow\quad v=2.0\ \text{m/s}$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> $0.50\ \text{kg}$ 的小球从竖直弹簧顶端上方 $h=0.40\ \text{m}$ 处由静止落下，弹簧 $k=200\ \text{N/m}$。忽略空气阻力和碰撞损失，取 $g=9.8\ \text{m/s}^2$，求最大压缩量 $x$。</p>
+<p><strong>分析：</strong> 选取初、末两个速度都为零的状态。小球下降的总高度是 $h+x$，而不只是 $h$。减少的重力势能全部转化为弹性势能：</p>
+$$mg(h+x)=\tfrac12kx^2$$
+<p>代入数值得</p>
+$$100x^2-4.9x-1.96=0$$
+<p>取正根，得 $x\approx 0.17\ \text{m}$。负根不符合这里“$x$ 表示压缩量”的设定。</p>
+<p><strong>检查与反思：</strong> $U_s=\tfrac12(200)(0.167)^2\approx 2.8\ \text{J}$，与 $mg(h+x)\approx 2.8\ \text{J}$ 一致。注意，最大压缩处并不是速度最大处。速度最大时合力为零，即 $kx=mg$，此时 $x\approx 0.025\ \text{m}$。</p>
+<p><strong>常见错误：</strong> 形变量从 $x_1$ 增至 $x_2$ 时，能量增量是 $\tfrac12k(x_2^2-x_1^2)$，而不是 $\tfrac12k(x_2-x_1)^2$。例如，上述弹簧从伸长 $0.10\ \text{m}$ 拉到 $0.20\ \text{m}$，需再做功 $3.0\ \text{J}$，而非 $1.0\ \text{J}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

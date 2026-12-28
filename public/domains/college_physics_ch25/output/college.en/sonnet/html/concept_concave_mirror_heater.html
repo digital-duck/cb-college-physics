@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Concave Mirror Heater | College Physics Ch25</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="concave-mirror-heater">Concave Mirror Heater</h2>
+<p>A <strong>concave mirror heater</strong> uses a converging spherical mirror to redirect radiation, either concentrating it onto a target or sending it out as a directed beam. For a mirror with radius of curvature $R$, rays close to and parallel to the principal axis (<em>paraxial</em> rays) reflect through the focal point at</p>
+$$f = \frac{R}{2}$$
+<p>Object distance $d_o$, image distance $d_i$, and magnification $m$ obey</p>
+$$\frac{1}{d_o}+\frac{1}{d_i}=\frac{1}{f}, \qquad m=-\frac{d_i}{d_o}$$
+<p><strong>Why $f=R/2$.</strong> Let a ray parallel to the axis strike the mirror at point $P$, where the normal is the radius from the center $C$. By the law of reflection and parallel-line geometry, triangle $CPF$ has two equal angles $\theta$, where $F$ is the axis crossing. It is therefore isosceles, and $CF = \dfrac{R}{2\cos\theta}$. As $\theta \to 0$, $CF \to R/2$. Wider mirrors violate this limit, smearing the focus (<strong>spherical aberration</strong>).</p>
+<p>The design follows from where you place things:</p>
+<li><strong>Solar collector:</strong> the source is very distant, so $d_i \approx f$. Put the target at the focus.</li>
+<li><strong>Room heater:</strong> put the heating element at the focus, so reflected rays leave nearly parallel.</li>
+<pre class="mermaid">flowchart LR
+    S["Distant Sun"] -->|parallel rays| M1["Concave mirror"]
+    M1 -->|converge| T["Target at focus"]
+    H["Element at focus"] -->|diverging rays| M2["Concave mirror"]
+    M2 -->|near-parallel beam| R["Room"]</pre>
+<p><em>The same mirror geometry, used to collect radiation (top or first path) or to project it (second path).</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A solar cooker mirror has $R = 1.20\ \text{m}$ and aperture diameter $D = 0.60\ \text{m}$. Sunlight of intensity $900\ \text{W/m}^2$ arrives along the axis, and the reflectivity is $0.85$.</p>
+<p>The focal length is $f = 0.60\ \text{m}$. The power delivered is</p>
+$$P = 0.85\,(900)\,\pi(0.30)^2 \approx 216\ \text{W}$$
+<p>The Sun's angular diameter is about $0.0093$ rad, so the focal spot is an image of diameter $f(0.0093) \approx 5.6\ \text{mm}$, not a point.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> How long would this cooker take to heat $0.50\ \text{kg}$ of water from $20^\circ\text{C}$ to $100^\circ\text{C}$, if 60% of the focused power enters the water?</p>
+<p><strong>Strategy:</strong> Equate useful energy supplied to heat required.</p>
+$$0.60\,P\,t = mc\,\Delta T$$
+$$t = \frac{(0.50)(4186)(80)}{0.60(216)} \approx 1.29\times10^3\ \text{s} \approx 22\ \text{min}$$
+<p><strong>Check your reasoning:</strong> Doubling $D$ quadruples the collecting area and cuts the time to about one quarter, assuming the same efficiency. Changing $R$ at fixed $D$ does not change the collected power, but it changes the spot size and the target position. In the paraxial model, a shorter $f$ gives a smaller, more intense spot, but strong curvature increases aberration. Large collectors therefore often use parabolic mirrors, which focus all axis-parallel rays to one point.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch25: Geometric Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

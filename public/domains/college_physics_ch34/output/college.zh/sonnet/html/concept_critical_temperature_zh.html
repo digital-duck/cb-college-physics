@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Temperature | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="critical-temperature">Critical Temperature</h2>
+<p><strong>临界温度</strong> $T_c$ 是材料发生超导转变的温度。在零外磁场下，当温度降至 $T_c$ 及以下时，材料进入超导态，直流电阻率变为零：</p>
+$$\rho(T)=0 \quad (T<T_c)$$
+<p>超导态还会排斥内部磁场（迈斯纳效应），因此它不只是“电阻极小的导体”。</p>
+<p>$T_c$ 取决于材料本身，例如汞约为 $4.15\ \mathrm{K}$，铅约为 $7.19\ \mathrm{K}$，而 $\mathrm{YBa_2Cu_3O_7}$ 约为 $92\ \mathrm{K}$。外加磁场会压低转变温度。对第一类超导体，破坏超导态所需的<strong>临界磁场</strong>近似满足经验关系：</p>
+$$H_c(T)=H_c(0)\left[1-\left(\frac{T}{T_c}\right)^2\right],\qquad 0\le T\le T_c$$
+<h3 id="例题">例题</h3>
+<p>铅的 $T_c=7.19\ \mathrm{K}$，$\mu_0H_c(0)=80.3\ \mathrm{mT}$。求液氦温度 $4.20\ \mathrm{K}$ 下的临界磁场。</p>
+<p><strong>解：</strong></p>
+$$\mu_0H_c(4.20\ \mathrm{K})=80.3\left[1-\left(\frac{4.20}{7.19}\right)^2\right]\mathrm{mT}\approx 52.9\ \mathrm{mT}$$
+<p>可见温度低于 $T_c$ 并不足以保证超导，外磁场还必须低于该温度下的临界值。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：</strong> 某铅屏蔽件处于 $40.0\ \mathrm{mT}$ 的磁场中（忽略几何形状造成的磁场增强），要保持超导，温度上限是多少？</p>
+<p><strong>思路：</strong> 令 $H_c(T)$ 等于外场，反解温度：</p>
+$$T_{\max}=T_c\sqrt{1-\frac{H}{H_c(0)}}=7.19\sqrt{1-\frac{40.0}{80.3}}\ \mathrm{K}\approx 5.09\ \mathrm{K}$$
+<p>因此须有 $T<5.09\ \mathrm{K}$。液氦（$4.20\ \mathrm{K}$）可以胜任，液氮（$77\ \mathrm{K}$）则不行。</p>
+<p><strong>问题二：</strong> 在传统超导体的 BCS 理论中，电子通过晶格振动配对。最简单的情形下，同位素质量 $M$ 与 $T_c$ 满足 $T_c\propto M^{-1/2}$（同位素效应）。若平均原子质量为 $199.5\ \mathrm{u}$ 的汞样品 $T_c=4.185\ \mathrm{K}$，预测 $203.4\ \mathrm{u}$ 样品的 $T_c$。</p>
+<p><strong>解：</strong></p>
+$$T_c'=4.185\sqrt{\frac{199.5}{203.4}}\ \mathrm{K}\approx 4.145\ \mathrm{K}$$
+<p>较重的原子振动频率较低，使 $T_c$ 略微下降。这一现象是晶格振动参与超导配对的重要证据。但指数 $1/2$ 并非普适定律，许多材料会偏离它，不能直接套用于铜氧化物高温超导体。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

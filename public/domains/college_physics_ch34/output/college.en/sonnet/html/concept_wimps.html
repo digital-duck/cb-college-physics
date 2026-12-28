@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wimps | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="wimps">Wimps</h2>
+<p><strong>Definition.</strong> A <em>WIMP</em> (weakly interacting massive particle) is a hypothetical, electrically neutral, stable (or very long-lived) particle proposed to make up dark matter. It interacts through gravity and the weak force, or a comparably feeble force, and typically has a mass $m_\chi$ of a few GeV to several TeV. WIMPs need not be leptons: the best-known candidate, the supersymmetric <em>neutralino</em>, is not one, and other models propose bosons.</p>
+<p>The key theoretical idea is <strong>thermal freeze-out</strong>. In the hot early universe, WIMPs were continually created and annihilated. Their number density $n$ obeys</p>
+$$\frac{dn}{dt} + 3Hn = -\langle\sigma v\rangle\left(n^2 - n_{\text{eq}}^2\right)$$
+<p>where $H$ is the expansion rate, $n_{\text{eq}}$ the equilibrium density, and $\langle\sigma v\rangle$ the thermally averaged annihilation cross section times speed. Once $n\langle\sigma v\rangle \lesssim H$, annihilation effectively stops and a relic population remains. An approximate solution is</p>
+$$\Omega_\chi h^2 \approx \frac{3\times10^{-27}\ \text{cm}^3/\text{s}}{\langle\sigma v\rangle}$$
+<p>Here $\Omega_\chi$ is the WIMP fraction of the critical density and $h$ is the Hubble constant in units of $100$ km/s/Mpc. Stronger annihilation leaves <em>fewer</em> survivors.</p>
+<p><strong>Worked example.</strong> What cross section reproduces the observed dark matter density, $\Omega h^2 \approx 0.12$?</p>
+$$\langle\sigma v\rangle \approx \frac{3\times10^{-27}}{0.12} = 2.5\times10^{-26}\ \text{cm}^3/\text{s}$$
+<p>This is about what a weak-scale particle would naturally have, a coincidence called the <strong>WIMP miracle</strong>.</p>
+<p><strong>Problem-solving application.</strong> Direct-detection experiments look for a WIMP striking a nucleus of mass $m_N$. In an elastic, nonrelativistic collision, the maximum recoil energy is</p>
+$$E_{\max} = \frac{2\mu^2v^2}{m_N}, \qquad \mu = \frac{m_\chi m_N}{m_\chi+m_N}$$
+<p><em>Problem:</em> Find $E_{\max}$ for $m_\chi = 100$ GeV/$c^2$, a xenon nucleus ($m_N \approx 122$ GeV/$c^2$), and $v = 220$ km/s.</p>
+<li>Reduced mass: $\mu = (100)(122)/222 \approx 55$ GeV/$c^2$.</li>
+<li>Speed ratio: $v/c \approx 7.3\times10^{-4}$.</li>
+<li>Energy: $E_{\max} = \dfrac{2(55)^2(7.3\times10^{-4})^2}{122}\ \text{GeV} \approx 2.6\times10^{-5}$ GeV, or about <strong>26 keV</strong>.</li>
+<p>Such a tiny, rare signal explains why detectors use tonnes of liquid xenon deep underground, shielded from background radiation. So far, no WIMP detection has been confirmed. These null results rule out many combinations of mass and interaction strength, but not the whole WIMP idea.</p>
+<p><strong>Try it:</strong> Repeat the calculation with $m_\chi = 10$ GeV/$c^2$. Why are light WIMPs harder to detect with a fixed energy threshold?</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

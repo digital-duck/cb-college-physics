@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spherical Aberration | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spherical-aberration">Spherical Aberration</h2>
+<p><strong>球面像差</strong>（简称球差）是指：平行于主光轴的光线经球面透镜折射后，离轴远的边缘光线与靠近光轴的近轴光线不会聚于同一点。它的成因不是材料缺陷，而是球面几何本身，因此单色光也会产生球差。</p>
+<p>考虑一个平凸透镜，平面朝向入射光，球面半径为 $R$，折射率为 $n$，外部为空气。高度为 $h$ 的光线垂直穿过平面，只在球面发生折射：</p>
+$$\sin\theta_1=\frac{h}{R},\qquad \sin\theta_2=n\sin\theta_1$$
+<p>出射光线与光轴的交点到球面顶点的距离为</p>
+$$L(h)=\frac{h}{\tan(\theta_2-\theta_1)}-\left(R-\sqrt{R^2-h^2}\right)$$
+<p>当 $h\to 0$ 时，$L\to R/(n-1)$，即近轴焦距 $f$。<strong>纵向球差</strong>定义为 $\Delta(h)=f-L(h)$。对 $h/R$ 作泰勒展开并保留最低阶项，得</p>
+$$\Delta(h)\approx\frac{n^2h^2}{2(n-1)R}$$
+<p>可见球差近似与孔径高度的<strong>平方</strong>成正比。</p>
+<h3 id="例题">例题</h3>
+<p>设 $n=1.50$，$R=100\ \text{mm}$，则 $f=200\ \text{mm}$。分别计算两条光线：</p>
+<p>| $h$ (mm) | $\theta_2-\theta_1$ | $L$ (mm) | $\Delta$ (mm) | |---|---|---|---| | 10 | $2.89^\circ$ | 197.74 | 2.26 | | 30 | $9.29^\circ$ | 178.87 | 21.13 |</p>
+<p>高度增至 3 倍，球差增至约 9.4 倍，与 $h^2$ 规律（9 倍）接近；偏差来自高阶项。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 要求上述透镜的纵向球差不超过 $0.50\ \text{mm}$，通光直径最大是多少？</p>
+<p><strong>解：</strong> 令</p>
+$$\frac{(1.5)^2h^2}{2(0.5)(100)}\le 0.50$$
+<p>解得 $h\le 4.71\ \text{mm}$，故最大直径约为 $9.4\ \text{mm}$。</p>
+<p><strong>权衡：</strong> 缩小光阑能抑制球差，但进光量与 $h^2$ 成正比，图像会变暗；孔径过小还会使衍射效应变得显著。</p>
+<p>若不想牺牲进光量，可以采用以下方法：</p>
+<li><strong>翻转透镜</strong>：让凸面朝向平行入射光，使两个界面分担偏折。本例中球差可降至原来的约四分之一。</li>
+<li><strong>非球面透镜</strong>：改变边缘曲率，使各高度的光线会聚于同一点。</li>
+<li><strong>组合透镜</strong>：用正、负透镜使球差相互抵消。</li>
+<p><strong>自测：</strong> 若孔径高度减半，球差和进光量各变为多少？（答：均约为原来的四分之一。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

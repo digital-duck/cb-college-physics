@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetic Field Lines | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetic-field-lines-磁场线">Magnetic Field Lines（磁场线）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>磁场线</strong>是描绘磁场 $\vec{B}$ 的一族假想曲线，满足：</p>
+<li><strong>方向</strong>：曲线上任一点的切线方向即该点 $\vec{B}$ 的方向（小磁针 N 极所指方向）。</li>
+<li><strong>强弱</strong>：单位垂直面积穿过的线数正比于 $|\vec{B}|$，线越密，场越强。</li>
+<li><strong>闭合</strong>：磁体外部从 N 极到 S 极，内部从 S 极回到 N 极。</li>
+<li><strong>不相交</strong>：否则交点处 $\vec{B}$ 会有两个方向。</li>
+<p>闭合性源于<strong>磁场的高斯定律</strong>：对任意闭合曲面 $S$，</p>
+$$\oint_S \vec{B}\cdot d\vec{A}=0$$
+<p>即进入曲面的磁通量等于穿出的磁通量。磁场没有“起点”或“终点”，也就是尚未发现磁单极子。（严格地说，该定律保证场线没有源和汇；复杂电流产生的场线未必首尾精确相接。）</p>
+<pre class="mermaid">flowchart LR
+    N["N 极"] -->|"磁体外部"| S["S 极"]
+    S -->|"磁体内部"| N</pre>
+<p><em>条形磁铁的磁场线构成闭合回路：外部由 N 到 S，内部由 S 到 N。</em></p>
+<h3 id="例题">例题</h3>
+<p><strong>问题</strong>：长直导线通有电流 $I=10\ \text{A}$。求距导线 $r_1=2.0\ \text{cm}$ 和 $r_2=4.0\ \text{cm}$ 处的磁感应强度，并说明场线形状。</p>
+<p><strong>解</strong>：由对称性，场线是以导线为圆心的同心圆，方向由右手螺旋定则确定。沿半径 $r$ 的圆应用安培环路定理：</p>
+$$B(2\pi r)=\mu_0 I\quad\Rightarrow\quad B=\frac{\mu_0 I}{2\pi r}$$
+<p>代入 $\mu_0=4\pi\times10^{-7}\ \text{T·m/A}$，得 $B_1=1.0\times10^{-4}\ \text{T}$，$B_2=5.0\times10^{-5}\ \text{T}$。距离加倍，场强减半，因此画图时同心圆的间距应向外逐渐增大。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：两根平行长直导线相距 $d=6.0\ \text{cm}$，电流同向，$I_1=5\ \text{A}$，$I_2=10\ \text{A}$。何处磁场为零？该处附近能否有场线相交？</p>
+<p><strong>思路</strong>：</p>
+<li><strong>判断方向</strong>：由右手定则，两导线之间的两个场方向相反；外侧则方向相同。故零点只能在两线之间。</li>
+<li><strong>列方程</strong>：设零点距导线 1 为 $x$：</li>
+$$\frac{\mu_0 I_1}{2\pi x}=\frac{\mu_0 I_2}{2\pi(d-x)}$$
+<li><strong>求解</strong>：$5(6.0-x)=10x$，得 $x=2.0\ \text{cm}$。零点靠近电流较小的导线，符合预期。</li>
+<li><strong>解释图像</strong>：场线图上，零点附近的线可能看似交叉。但该点 $\vec{B}=0$，没有确定方向，所以与“非零场处场线不相交”并不矛盾。</li>
+<p><strong>自测</strong>：若两电流反向，零点在哪里？（答：导线 1 外侧，距导线 1 为 $6.0\ \text{cm}$ 处。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

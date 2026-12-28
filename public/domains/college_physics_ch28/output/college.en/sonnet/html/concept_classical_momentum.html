@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classical Momentum | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="classical-momentum">Classical Momentum</h2>
+<p><strong>Definition.</strong> The classical (Newtonian) momentum of a particle of mass $m$ moving with velocity $\vec v$ is</p>
+$$\vec p = m\vec v,$$
+<p>a vector pointing along the velocity, with units of $\text{kg·m/s}$. For a system, the total momentum is the vector sum $\vec P = \sum_i m_i \vec v_i$.</p>
+<p>Newton's second law in momentum form is $\vec F_{\text{net}} = d\vec p/dt$. Integrating over time gives the <strong>impulse–momentum theorem</strong>:</p>
+$$\vec J = \int_{t_1}^{t_2} \vec F_{\text{net}}\,dt = \Delta \vec p.$$
+<p>In a two-body interaction, Newton's third law says $\vec F_{12} = -\vec F_{21}$, so $d(\vec p_1 + \vec p_2)/dt = 0$ when no external force acts. Internal forces cancel in pairs, so <strong>total momentum is conserved</strong> whenever the net external force is zero.</p>
+<p>The formula $p = mv$ is a low-speed approximation. Relativity gives $p = \gamma mv$, where $\gamma = 1/\sqrt{1 - v^2/c^2} \approx 1 + v^2/(2c^2)$. At $v = 0.01c$, the error in $mv$ is only about $0.005\%$.</p>
+<p><strong>Worked example.</strong> A $1200\ \text{kg}$ car moving east at $20\ \text{m/s}$ strikes a stationary $1800\ \text{kg}$ van, and they lock together. Find their common speed.</p>
+<p>External horizontal forces are negligible during the brief collision, so</p>
+$$(1200)(20) + 0 = (1200 + 1800)\,v_f \quad\Rightarrow\quad v_f = 8.0\ \text{m/s east}.$$
+<p>Kinetic energy falls from $240\ \text{kJ}$ to $96\ \text{kJ}$. Momentum is conserved even though kinetic energy is not.</p>
+<p><strong>Problem-solving application.</strong> A $0.15\ \text{kg}$ ball arrives at $40\ \text{m/s}$ and leaves the bat at $50\ \text{m/s}$ in the opposite direction. Contact lasts $1.2\ \text{ms}$. What average force does the bat exert?</p>
+<li><strong>Choose a positive direction:</strong> the outgoing direction, so $v_i = -40$ and $v_f = +50\ \text{m/s}$.</li>
+<li><strong>Find the momentum change:</strong> $\Delta p = 0.15\,[50 - (-40)] = 13.5\ \text{kg·m/s}$.</li>
+<li><strong>Apply impulse:</strong> $F_{\text{avg}} = \Delta p/\Delta t = 13.5/0.0012 \approx 1.1 \times 10^4\ \text{N}$.</li>
+<p>Gravity (about $1.5\ \text{N}$) is negligible, so this net force is essentially the bat's force. Subtracting speeds $(50 - 40)$ would give a result nine times too small.</p>
+<p><strong>Strategy.</strong> Define the system, check for external impulse, choose axes, and conserve each momentum component separately. Use energy conservation as an additional equation only if the collision is elastic.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

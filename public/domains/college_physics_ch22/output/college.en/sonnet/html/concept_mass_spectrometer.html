@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mass Spectrometer | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mass-spectrometer">Mass Spectrometer</h2>
+<p>A <strong>mass spectrometer</strong> separates ions according to their mass-to-charge ratio, $m/q$. In the design considered here, it has two stages.</p>
+<p><strong>1. Velocity selector.</strong> Ions pass through perpendicular electric and magnetic fields, $E$ and $B_s$, arranged so that their forces on the ion oppose each other. An ion travels straight through the exit slit only if the forces balance:</p>
+$$qE = qvB_s \quad\Rightarrow\quad v = \frac{E}{B_s}$$
+<p>This speed is independent of both mass and charge.</p>
+<p><strong>2. Deflection chamber.</strong> The selected ions enter a uniform magnetic field $B$ perpendicular to their velocity. The magnetic force does no work, so the speed stays constant while the force supplies the centripetal acceleration:</p>
+$$qvB = \frac{mv^2}{r} \quad\Rightarrow\quad r = \frac{mv}{qB}$$
+<p>Combining the two stages gives</p>
+$$\frac{m}{q} = \frac{rBB_s}{E}$$
+<p>After a semicircle, an ion strikes the detector a distance $d = 2r$ from the entrance.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Let $E = 3.0\times10^4\ \text{V/m}$, $B_s = 0.10\ \text{T}$, and $B = 0.50\ \text{T}$. How far apart do singly charged $^{20}\text{Ne}^+$ (19.99 u) and $^{22}\text{Ne}^+$ (21.99 u) land?</p>
+<p>The selected speed is $v = E/B_s = 3.0\times10^5\ \text{m/s}$. Using $1\ \text{u} = 1.6605\times10^{-27}\ \text{kg}$ and $q = 1.602\times10^{-19}\ \text{C}$:</p>
+$$r_{20} = \frac{(19.99)(1.6605\times10^{-27})(3.0\times10^5)}{(1.602\times10^{-19})(0.50)} = 0.1243\ \text{m}$$
+<p>Since $r \propto m$ here, $r_{22} = r_{20}(21.99/19.99) = 0.1367\ \text{m}$. The separation on the detector is the difference in <em>diameters</em>:</p>
+$$\Delta d = 2(r_{22} - r_{20}) \approx 2.5\ \text{cm}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Identify an unknown.</strong> With the same settings, a singly charged ion lands at $d = 29.8\ \text{cm}$. What is it?</p>
+<p>Work backward with $r = 0.149\ \text{m}$:</p>
+$$m = \frac{qBr}{v} = \frac{(1.602\times10^{-19})(0.50)(0.149)}{3.0\times10^5} = 3.98\times10^{-26}\ \text{kg} \approx 24\ \text{u}$$
+<p>This is consistent with $^{24}\text{Mg}^+$. However, the instrument measures only $m/q$: a doubly charged ion of mass 48 u would land at the same spot. You need independent information about the charge or the sample to decide.</p>
+<p><strong>Strategy checklist:</strong></p>
+<li>Find $v$ from the selector.</li>
+<li>Convert detector distance to radius ($r = d/2$).</li>
+<li>Solve for $m/q$, using SI units.</li>
+<li>Check the charge state ($q = ne$) before naming the ion.</li>
+<p><strong>Try it:</strong> If $B$ is doubled while the selector is unchanged, what happens to the isotope separation? Since $r \propto 1/B$, it is halved. A stronger deflection field makes the instrument more compact but crowds the peaks together.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

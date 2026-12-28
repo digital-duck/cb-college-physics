@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Synchrotron Radiation | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="synchrotron-radiation">Synchrotron Radiation</h2>
+<p><strong>Synchrotron radiation</strong> is the electromagnetic radiation emitted by a relativistic charged particle whose path is bent by a magnetic field. The force $q\vec v\times\vec B$ is perpendicular to the velocity, so the speed stays constant, but the changing direction is an acceleration, and accelerating charges radiate. (At non-relativistic speeds this is called <em>cyclotron radiation</em>.)</p>
+<p>For a particle of charge $q$ and mass $m$ with Lorentz factor $\gamma = E/mc^2$, moving on a circle of radius $\rho$ at speed $v=\beta c$, the relativistic Larmor (Liénard) formula gives the radiated power</p>
+$$P=\frac{q^2 c}{6\pi\varepsilon_0}\frac{\beta^4\gamma^4}{\rho^2},\qquad \rho=\frac{p}{|q|B}.$$
+<p>Integrating over one revolution ($T = 2\pi\rho/\beta c$) gives the energy lost per turn:</p>
+$$U_0=\frac{q^2\beta^3\gamma^4}{3\varepsilon_0\,\rho}.$$
+<p>Two consequences drive applications:</p>
+<li><strong>Mass dependence:</strong> at fixed energy and radius, $P\propto m^{-4}$, so electrons radiate vastly more than protons.</li>
+<li><strong>Beaming:</strong> the light is concentrated in a forward cone of half-angle about $1/\gamma$, sweeping past an observer like a searchlight. The resulting short pulses contain a broad spectrum, characterized by the critical frequency $\omega_c = \tfrac{3}{2}\gamma^3 c/\rho$.</li>
+<h3 id="worked-example">Worked example</h3>
+<p>A $3.0\ \text{GeV}$ electron circulates in bending magnets with $\rho = 10\ \text{m}$. Find $U_0$.</p>
+<p>Here $\gamma = 3000/0.511 \approx 5870$ and $\beta\approx 1$. For electrons, the formula reduces to</p>
+$$U_0\,[\text{keV}] \approx 88.5\,\frac{E^4\,[\text{GeV}^4]}{\rho\,[\text{m}]} = 88.5\times\frac{81}{10}\approx 717\ \text{keV}.$$
+<p>The critical photon energy is $\hbar\omega_c \approx 6.0\ \text{keV}$, in the X-ray range.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> This ring stores a $0.40\ \text{A}$ beam. What RF power must replace the radiated energy? What happens if the beam energy is doubled at the same radius?</p>
+<p><strong>Strategy:</strong> Each electron loses $U_0$ per turn, and current counts the charge passing a point each second. Therefore $I/e$ electron-turns occur per second, and</p>
+$$P_{\text{beam}}=\frac{I}{e}U_0 = (0.40\ \text{A})(717\ \text{kV}) \approx 287\ \text{kW}.$$
+<p>Doubling $E$ multiplies $U_0$ by $2^4=16$, requiring about $4.6\ \text{MW}$ at the same current. The required magnetic field also doubles.</p>
+<p><strong>Design insight:</strong> This steep $E^4/\rho$ scaling explains why high-energy circular electron colliders need enormous radii, and why linear colliders are attractive. Light sources, by contrast, exploit the loss to produce intense X-rays for imaging proteins and materials.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamental Units | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="fundamental-units">Fundamental Units</h2>
+<p><strong>定义。</strong> 基本单位（fundamental units）是<strong>仅由其测量程序来定义</strong>的单位。它们不再借助其他单位表达，而是单位体系的“起点”。本书使用四个基本单位：</p>
+<p>| 物理量 | 单位 | 符号 | |---|---|---| | 长度 | 米 | m | | 质量 | 千克 | kg | | 时间 | 秒 | s | | 电流 | 安培 | A |</p>
+<p>其他单位称为<strong>导出单位</strong>，由基本单位按物理定律组合而成。例如由 $F=ma$ 得</p>
+$$1\ \text{N} = 1\ \text{kg}\cdot\text{m}\cdot\text{s}^{-2}$$
+<p>补充说明：现行国际单位制（2019年起）通过固定物理常数的数值来规定这些单位。例如，秒由铯-133原子的跃迁频率确定，米由真空光速 $c$ 确定。实际测量时，仍要依靠依据这些规定设计的操作程序。</p>
+<pre class="mermaid">graph TD
+    s["秒 s"] --> v["速度 m/s"]
+    m["米 m"] --> v
+    v --> a["加速度 m/s²"]
+    s --> a
+    a --> F["力 N"]
+    kg["千克 kg"] --> F
+    s --> C["电荷量 C"]
+    A["安培 A"] --> C</pre>
+<p><em>图：导出单位由基本单位逐层组合而成。</em></p>
+<p><strong>例题。</strong> 用基本单位表示能量单位焦耳（J）。</p>
+<p>功的定义为 $W=Fd$，因此</p>
+$$1\ \text{J} = 1\ \text{N}\cdot\text{m} = 1\ \text{kg}\cdot\text{m}^2\cdot\text{s}^{-2}$$
+<p>用动能公式 $E_k=\tfrac12 mv^2$ 检验：$\text{kg}\cdot(\text{m/s})^2$ 给出相同结果。系数 $\tfrac12$ 没有单位。</p>
+<p><strong>解题应用：量纲分析。</strong> 物理方程两边的单位必须一致。这一原则可用来检查公式，甚至推测公式的形式。</p>
+<p><strong>问题：</strong> 单摆周期 $T$ 可能取决于摆长 $L$、摆球质量 $m$ 和重力加速度 $g$。求它们的关系。</p>
+<p><strong>第一步</strong>，设 $T = k\,L^{a} m^{b} g^{c}$，其中 $k$ 是无单位常数。</p>
+<p><strong>第二步</strong>，写出两边的单位：</p>
+$$\text{s}^1 = \text{m}^{a}\,\text{kg}^{b}\,(\text{m}\cdot\text{s}^{-2})^{c}$$
+<p><strong>第三步</strong>，比较各基本单位的指数：</p>
+<li>s：$1=-2c$</li>
+<li>kg：$0=b$</li>
+<li>m：$0=a+c$</li>
+<p>解得 $c=-\tfrac12$，$a=\tfrac12$，$b=0$，所以</p>
+$$T = k\sqrt{\frac{L}{g}}$$
+<p><strong>结论：</strong> 周期与摆球质量无关。量纲分析无法确定 $k$；小角度摆动的力学分析给出 $k=2\pi$。</p>
+<p><strong>自测：</strong> 电荷量满足 $Q=It$，电压满足 $V=W/Q$。请用基本单位表示伏特。（答案：$\text{kg}\cdot\text{m}^2\cdot\text{s}^{-3}\cdot\text{A}^{-1}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

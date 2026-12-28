@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conventional Current | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="conventional-current">Conventional Current</h2>
+<p><strong>定义。</strong> <strong>约定电流</strong>（常规电流）的方向规定为<strong>正电荷移动的方向</strong>。在金属导线中，实际移动的是带负电的电子，因此电流方向与电子漂移方向<strong>相反</strong>。在电源外部，电流由正极流向负极。</p>
+<p>取定一个正方向后，电流是单位时间内通过某截面的净电荷量：</p>
+$$I=\frac{dq}{dt}$$
+<p>对单一种类的载流子，有</p>
+$$I=nqv_dA$$
+<p>其中 $n$ 为载流子数密度，$q$ 为单个载流子的电荷（含正负号），$v_d$ 为漂移速度（沿正方向为正），$A$ 为截面积。若 $q$ 和 $v_d$ 同时变号，乘积 $qv_d$ 不变。所以，<strong>负电荷向左运动与等量正电荷向右运动，给出相同的电流</strong>。</p>
+<p><strong>例题。</strong> 铜导线中的电流为 $2.0\ \text{A}$，方向向右，$A=1.0\ \text{mm}^2$，$n=8.5\times10^{28}\ \text{m}^{-3}$。求电子的漂移速度和 $10\ \text{s}$ 内通过某截面的电子数。</p>
+<p>电子电荷 $q=-e=-1.6\times10^{-19}\ \text{C}$，取向右为正：</p>
+$$v_d=\frac{I}{nqA}=\frac{2.0}{(8.5\times10^{28})(-1.6\times10^{-19})(1.0\times10^{-6})}\approx-1.5\times10^{-4}\ \text{m/s}$$
+<p>负号表示电子<strong>向左</strong>漂移，速率约 $0.15\ \text{mm/s}$。电子数为</p>
+$$N=\frac{It}{e}=\frac{2.0\times10}{1.6\times10^{-19}}=1.25\times10^{20}$$
+<p><strong>解题应用。</strong> 某电解液中，每秒有 $3.0\times10^{18}$ 个 $\text{Na}^+$ 向右通过某截面，同时有 $2.0\times10^{18}$ 个 $\text{Cl}^-$ 向左通过。求电流。</p>
+<p>解题步骤：</p>
+<li><strong>选正方向</strong>：向右。</li>
+<li><strong>判断各载流子的贡献</strong>：正离子向右，贡献为正；负离子向左，负负得正，贡献也为正。</li>
+<li><strong>求和</strong>：</li>
+$$I=(3.0\times10^{18}+2.0\times10^{18})(1.6\times10^{-19})=0.80\ \text{A}$$
+<p>电流方向向右。常见错误是因两种离子运动方向相反而将数值相减，得到错误的 $0.16\ \text{A}$。</p>
+<p><strong>使用提示。</strong> 分析电路（如基尔霍夫定律）或用 $\vec F=I\vec L\times\vec B$ 判断安培力时，应统一使用约定电流。但在霍尔效应中，载流子的正负会决定霍尔电压的极性，此时必须区分实际运动的是哪种电荷。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

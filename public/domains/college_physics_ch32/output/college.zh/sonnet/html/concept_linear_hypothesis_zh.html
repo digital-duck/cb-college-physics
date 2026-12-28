@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Hypothesis | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-hypothesis">Linear Hypothesis</h2>
+<p><strong>线性假说</strong>（又称线性无阈模型，LNT）假定：辐射诱发癌症或遗传缺陷的<strong>超额风险</strong>与剂量成正比，即使剂量很低也是如此，因此不存在“安全阈值”：</p>
+$$R(D)=\alpha D,\qquad D\ge 0$$
+<p>其中 $D$ 为有效剂量（单位 Sv），$\alpha$ 为风险系数，$R$ 是在本底风险之外<strong>额外增加</strong>的概率。国际放射防护委员会（ICRP）第103号出版物对全体人群给出的标称值为：癌症 $\alpha\approx 5.5\times10^{-2}\ \text{Sv}^{-1}$，遗传效应 $\alpha\approx 0.2\times10^{-2}\ \text{Sv}^{-1}$。</p>
+<p>需要注意，这是一个用于辐射防护的<strong>假设</strong>，而非已证实的定律。高剂量数据（如原爆幸存者）支持风险随剂量上升；但在约 100 mSv 以下，效应太小，难以从统计上与本底区分，学界对此仍有争论。</p>
+<p><strong>重要推论（集体剂量）</strong>：若 $N$ 个人分别接受剂量 $D_i$，则超额病例的期望数为</p>
+$$E=\sum_{i=1}^{N}\alpha D_i=\alpha S,\qquad S=\sum_{i=1}^{N}D_i$$
+<p>证明只需利用期望的可加性，再提出公因子 $\alpha$。因此在该模型下，$E$ 只取决于集体剂量 $S$，与剂量如何分配无关。</p>
+<h3 id="例题">例题</h3>
+<p>某患者接受一次有效剂量为 10 mSv 的CT检查，估计其超额癌症风险。</p>
+$$R=(5.5\times10^{-2}\ \text{Sv}^{-1})(0.010\ \text{Sv})=5.5\times10^{-4}$$
+<p>即约 0.055%，相当于每1万人中约5.5例。这是人群平均估计，不能当作对某个个体的精确预测。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>一项检修任务的总剂量为 1 人·Sv。方案甲：100名工人各受 10 mSv；方案乙：1000名工人各受 1 mSv。应如何比较？</p>
+<p><strong>按线性假说</strong>：两方案的 $S$ 相同，故期望病例数都是 $E=0.055$。但方案甲中每人的风险为 $5.5\times10^{-4}$，是方案乙的10倍。所以分摊剂量降低了个人风险，却没有降低总体期望危害。要减少总危害，必须减小 $S$，例如增加屏蔽、缩短受照时间或增大与源的距离。</p>
+<p><strong>若改用阈值模型</strong>（假设阈值为 5 mSv，仅作对比）：方案乙中每人都低于阈值，预测超额病例为零；方案甲则仍有风险。可见，模型选择会直接改变决策结论。</p>
+<p><strong>解题提醒</strong>：先把 mSv 换算为 Sv，再区分个人风险 $R$ 与期望病例数 $E$。此外，ICRP不建议用极微小剂量乘以庞大人口来推算实际死亡人数，因为低剂量区的不确定性会使这种结果缺乏可靠意义。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

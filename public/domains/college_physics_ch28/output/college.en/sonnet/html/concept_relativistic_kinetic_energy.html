@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relativistic Kinetic Energy | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="relativistic-kinetic-energy">Relativistic Kinetic Energy</h2>
+<p><strong>Definition.</strong> An object of rest mass $m$ moving at speed $v$ has kinetic energy</p>
+$$KE = (\gamma - 1)mc^2, \qquad \gamma = \frac{1}{\sqrt{1-v^2/c^2}}$$
+<p>Here $\gamma mc^2$ is the total energy and $mc^2$ is the rest energy, so kinetic energy is the difference between them.</p>
+<p><strong>Where it comes from.</strong> Kinetic energy is the net work needed to accelerate an object from rest. For motion along a line, $F = dp/dt$ with relativistic momentum $p = \gamma mv$. Integrating by parts,</p>
+$$KE = \int F\,dx = \int v\,dp = pv - \int_0^v p\,dv' = \gamma mv^2 + \frac{mc^2}{\gamma} - mc^2$$
+<p>Substituting $v^2 = c^2(1 - 1/\gamma^2)$ gives $KE = (\gamma-1)mc^2$.</p>
+<p><strong>Two limits.</strong> For $v \ll c$, the binomial expansion gives</p>
+$$\gamma = 1 + \frac{v^2}{2c^2} + \frac{3v^4}{8c^4} + \cdots$$
+<p>so $KE \approx \tfrac12 mv^2$. As $v \to c$, $\gamma \to \infty$, so no finite amount of work can bring a massive object to light speed.</p>
+<p><strong>Worked example.</strong> Find the kinetic energy of an electron ($mc^2 = 0.511$ MeV) moving at $0.80c$.</p>
+<li>$\gamma = 1/\sqrt{1-0.80^2} = 1.667$</li>
+<li>$KE = (1.667 - 1)(0.511\text{ MeV}) = 0.341$ MeV</li>
+<p>The classical formula gives $\tfrac12 (0.511)(0.80)^2 = 0.164$ MeV, less than half the correct value.</p>
+<p><strong>Problem-solving application.</strong> An electron is accelerated from rest through $1.00$ MV. How fast is it moving?</p>
+<p><em>Strategy:</em> Find $\gamma$ from the energy first, then solve for $v$.</p>
+<p>The electron gains $KE = 1.00$ MeV, so</p>
+$$\gamma = 1 + \frac{KE}{mc^2} = 1 + \frac{1.00}{0.511} = 2.96$$
+$$\frac{v}{c} = \sqrt{1 - \frac{1}{\gamma^2}} = 0.941$$
+<p><em>Check:</em> Classical mechanics would predict $v/c = \sqrt{2KE/mc^2} = 1.98$, which is impossible. As a rule of thumb, use the relativistic formula whenever $KE$ is more than a few percent of $mc^2$.</p>
+<p><strong>Your turn.</strong> How much work takes an electron from rest to $0.90c$? How much more takes it from $0.90c$ to $0.99c$?</p>
+<p><em>Answers:</em> Use $W = \Delta KE = (\gamma_f - \gamma_i)mc^2$. The first step needs $0.661$ MeV; the second needs $2.45$ MeV. The second speed increase is one-tenth as large, yet costs nearly four times as much energy.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

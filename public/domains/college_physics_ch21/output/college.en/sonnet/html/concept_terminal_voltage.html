@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal Voltage | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="terminal-voltage">Terminal Voltage</h2>
+<p><strong>Terminal voltage</strong>, $V_T$, is the potential difference across the output terminals of a source, such as a battery or generator. A real source has <strong>internal resistance</strong> $r$, so it behaves like an ideal emf $\mathcal{E}$ in series with a small resistor. When the source delivers current $I$, some energy per unit charge is dissipated inside it:</p>
+$$V_T = \mathcal{E} - Ir$$
+<p>With no current (open circuit), $V_T = \mathcal{E}$. As the current increases, $V_T$ falls. If the source drives an external resistance $R$, then $V_T = IR$. Equating the two expressions gives</p>
+$$I = \frac{\mathcal{E}}{R + r}, \qquad V_T = \mathcal{E}\,\frac{R}{R+r}$$
+<p>If an external supply instead forces current <em>backward</em> through the source (charging a battery), the sign changes: $V_T = \mathcal{E} + Ir$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A battery with $\mathcal{E} = 12.0\ \text{V}$ and $r = 0.50\ \Omega$ is connected to a $5.5\ \Omega$ resistor. Find the terminal voltage.</p>
+<p>First find the current, using the <em>total</em> resistance:</p>
+$$I = \frac{12.0}{5.5 + 0.50} = 2.00\ \text{A}$$
+<p>Then subtract the internal drop:</p>
+$$V_T = 12.0 - (2.00)(0.50) = 11.0\ \text{V}$$
+<p><strong>Check:</strong> $IR = (2.00)(5.5) = 11.0\ \text{V}$. The remaining $1.0\ \text{V}$ is dropped inside the battery, heating it.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A battery's $\mathcal{E}$ and $r$ are unknown. Its terminal voltage is $8.40\ \text{V}$ at $1.50\ \text{A}$ and $7.60\ \text{V}$ at $3.50\ \text{A}$. What load resistance gives $V_T = 8.00\ \text{V}$?</p>
+<p><strong>Strategy:</strong> $V_T$ is linear in $I$, with slope $-r$ and vertical intercept $\mathcal{E}$. Two measurements therefore determine both.</p>
+$$r = -\frac{\Delta V_T}{\Delta I} = -\frac{7.60 - 8.40}{3.50 - 1.50} = 0.40\ \Omega$$
+$$\mathcal{E} = V_T + Ir = 8.40 + (1.50)(0.40) = 9.00\ \text{V}$$
+<p>Now find the current that produces $8.00\ \text{V}$:</p>
+$$I = \frac{\mathcal{E} - V_T}{r} = \frac{9.00 - 8.00}{0.40} = 2.50\ \text{A}$$
+<p>The required load is</p>
+$$R = \frac{V_T}{I} = \frac{8.00}{2.50} = 3.20\ \Omega$$
+<p><strong>Interpretation:</strong> A voltmeter reading on an unloaded battery can look healthy even when $r$ is large, because almost no current flows. Testing the battery <em>under load</em> reveals the internal voltage drop. This is why a weak car battery may read about $12\ \text{V}$ at rest yet fail to start the engine, which demands a very large current.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

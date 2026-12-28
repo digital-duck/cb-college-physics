@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fine Structure | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="fine-structure">Fine Structure</h2>
+<p><strong>精细结构</strong>（fine structure）是指原子能级因电子自旋与相对论效应而发生的微小分裂，它使原本的一条谱线分成靠得很近的几条，例如双线。</p>
+<p>其核心机制是<strong>自旋–轨道耦合</strong>：在电子的静止参考系中，原子核绕电子运动并产生磁场，该磁场与电子的自旋磁矩相互作用。计入托马斯进动后，</p>
+$$H_{SO}=\frac{1}{2m^2c^2}\,\frac{1}{r}\frac{dV}{dr}\,\mathbf{L}\cdot\mathbf{S}$$
+<p>定义总角动量 $\mathbf{J}=\mathbf{L}+\mathbf{S}$。由 $J^2=L^2+S^2+2\,\mathbf{L}\cdot\mathbf{S}$ 可得</p>
+$$\langle\mathbf{L}\cdot\mathbf{S}\rangle=\frac{\hbar^2}{2}\left[j(j+1)-l(l+1)-s(s+1)\right]$$
+<p>因此当 $l\ge1$ 时，$j=l\pm\tfrac12$ 对应两个不同的能量；$l=0$ 时没有自旋–轨道分裂。</p>
+<p>对氢原子，还须加上相对论动能修正和达尔文项。三者合并后，一阶微扰结果为</p>
+$$\Delta E_{fs}=E_n\frac{\alpha^2}{n^2}\left(\frac{n}{j+1/2}-\frac34\right),\qquad \alpha\approx\frac{1}{137}$$
+<h3 id="例题-氢原子-2p-能级的分裂">例题：氢原子 $2p$ 能级的分裂</h3>
+<p>已知 $n=2$，$E_2=-3.40\ \text{eV}$。括号内的值在 $j=\tfrac12$ 时为 $\tfrac54$，在 $j=\tfrac32$ 时为 $\tfrac14$，两者相差 $1$，故</p>
+$$\Delta E=|E_2|\frac{\alpha^2}{4}\approx4.53\times10^{-5}\ \text{eV}$$
+<p>$2p_{3/2}$ 能级较高。对 $\lambda\approx121.6\ \text{nm}$ 的莱曼 α 线，波长差为</p>
+$$\Delta\lambda\approx\frac{\lambda^2\,\Delta E}{hc}\approx5.4\times10^{-4}\ \text{nm}$$
+<p>可见需要高分辨率光谱仪才能分辨。</p>
+<h3 id="解题应用-由钠双线反推内部磁场">解题应用：由钠双线反推内部磁场</h3>
+<p><strong>问题：</strong> 钠的 D 线为 $589.00\ \text{nm}$ 和 $589.59\ \text{nm}$（$3p\to3s$）。求 $3p$ 能级的分裂，并估算价电子感受到的等效磁场。</p>
+<p><strong>思路：</strong> 两条谱线的末态相同，所以光子能量差就是 $3p_{3/2}$ 与 $3p_{1/2}$ 的能级差：</p>
+$$\Delta E=hc\left(\frac{1}{\lambda_1}-\frac{1}{\lambda_2}\right)\approx2.1\times10^{-3}\ \text{eV}$$
+<p>自旋磁矩约为一个玻尔磁子 $\mu_B$，它在磁场中两种取向的能量差为 $\Delta E\approx2\mu_BB$，于是</p>
+$$B\approx\frac{\Delta E}{2\mu_B}=\frac{2.1\times10^{-3}}{2\times5.79\times10^{-5}}\ \text{T}\approx18\ \text{T}$$
+<p>这是一个半经典估算，但它说明原子内部磁场非常强。钠的分裂远大于氢 $2p$，主要原因是钠的价电子能穿透内层电子云，感受到更强的核电场。</p>
+<p><strong>自测：</strong> 若写成 $H_{SO}=A\,\mathbf{L}\cdot\mathbf{S}/\hbar^2$，请证明 $3p$ 的分裂为 $\tfrac32A$，并求钠的 $A$。（答案：约 $1.4\times10^{-3}\ \text{eV}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

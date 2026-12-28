@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boson | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="boson">Boson</h2>
+<p>A <strong>boson</strong> is a particle whose intrinsic spin quantum number is zero or a positive integer, $s = 0, 1, 2, \dots$ Elementary examples include the photon, gluons, and the $W$ and $Z$ bosons (all spin 1, all force carriers) and the Higgs boson (spin 0).</p>
+<p>The <strong>spin-statistics theorem</strong>, proved using relativistic quantum field theory, states that the wavefunction of identical bosons is unchanged when any two are exchanged:</p>
+$$\psi(x_1, x_2) = +\psi(x_2, x_1)$$
+<p>Fermions (half-integer spin) instead pick up a minus sign. If two particles occupy single-particle states $a$ and $b$, with $a \neq b$, the boson state is</p>
+$$\psi = \frac{1}{\sqrt{2}}\left[\phi_a(x_1)\phi_b(x_2) + \phi_b(x_1)\phi_a(x_2)\right]$$
+<p>Setting $a = b$ still gives a nonzero state, $\phi_a(x_1)\phi_a(x_2)$. The corresponding fermion state, with a minus sign, vanishes. Bosons therefore do <strong>not</strong> obey the Pauli exclusion principle: any number can share one state.</p>
+<h3 id="worked-example-counting-states">Worked example: counting states</h3>
+<p>Place two particles into two states, $a$ and $b$, with every allowed arrangement equally likely. What is the probability of finding both in the same state?</p>
+<p>| Particle type | Allowed arrangements | P(same state) | |---|---|---| | Distinguishable | $aa, ab, ba, bb$ | $2/4 = 1/2$ | | Identical bosons | $aa,\ bb,\ (ab+ba)$ | $2/3$ | | Identical fermions | $(ab-ba)$ | $0$ |</p>
+<p>Bosons are more likely to be found together than distinguishable particles, purely because of how quantum states are counted.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem 1.</strong> Is a neutral ${}^{87}\text{Rb}$ atom a boson?</p>
+<p>A composite particle containing an even number of fermions has integer spin and behaves as a boson, provided its internal structure is not disturbed. This atom has 37 protons, 50 neutrons, and 37 electrons, for a total of $124$. The number is even, so it <strong>is a boson</strong>.</p>
+<p><strong>Problem 2.</strong> In thermal equilibrium, the mean number of bosons in a state of energy $E$ follows the Bose–Einstein distribution:</p>
+$$\langle n \rangle = \frac{1}{e^{(E-\mu)/k_BT} - 1}$$
+<p>Here $\mu$ is the chemical potential, $T$ is temperature, and $k_B$ is Boltzmann's constant. Find $\langle n \rangle$ when $(E-\mu)/k_BT = 0.1$.</p>
+$$\langle n \rangle = \frac{1}{e^{0.1}-1} \approx 9.5$$
+<p>One state holds about 9.5 particles on average, which is impossible for fermions. As $\mu$ approaches the lowest energy level at low temperature, that level's occupation can become enormous. This is <strong>Bose–Einstein condensation</strong>, first achieved in a dilute atomic gas in 1995 using ${}^{87}\text{Rb}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

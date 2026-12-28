@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Baryon | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="baryon">Baryon</h2>
+<p>A <strong>baryon</strong> is a hadron (a particle bound by the strong force) whose net quark content is three quarks, $qqq$. Each quark has baryon number $B=+\tfrac13$, so a baryon has $B=+1$, and an antibaryon ($\bar q\bar q\bar q$) has $B=-1$. In general,</p>
+$$B=\tfrac13\,(n_q-n_{\bar q}).$$
+<p>Three quarks give half-integer spin ($\tfrac12, \tfrac32, \dots$), so baryons are fermions. Each quark carries a "color" charge, and the three combine into a color-neutral state.</p>
+<p>Every observed decay conserves $B$. An unstable baryon's decay products must therefore include a net of one baryon, usually a single lighter baryon plus mesons or leptons. The proton, $uud$, is the lightest baryon and has never been observed to decay. So the statement that a baryon "always decays to another baryon" applies to <em>unstable</em> baryons.</p>
+<pre class="mermaid">flowchart LR
+    X["Xi minus (dss), B = +1"] --> L["Lambda (uds), B = +1"]
+    X --> P1["pi minus, B = 0"]
+    L --> p["proton (uud), B = +1"]
+    L --> P2["pi minus, B = 0"]</pre>
+<p><em>A decay cascade: baryon number passes down the chain until it reaches the stable proton.</em></p>
+<h3 id="worked-example">Worked example</h3>
+<p>Can a free neutron ($udd$) decay via $n \to p + e^- + \bar\nu_e$?</p>
+<p>| Quantity | Before | After | |---|---|---| | Baryon number $B$ | $1$ | $1+0+0=1$ | | Charge $Q$ | $0$ | $+1-1+0=0$ | | Electron lepton number $L_e$ | $0$ | $0+1-1=0$ |</p>
+<p>Energy must also be available. Using rest energies in MeV:</p>
+$$Q_{\text{value}} = 939.57-(938.27+0.511)\approx 0.78\ \text{MeV}>0.$$
+<p>The decay is allowed. At the quark level, the weak interaction changes $d\to u$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> Which is possible for a $\Lambda^0$ at rest (1115.7 MeV): (a) $\Lambda^0\to\pi^++\pi^-$, (b) $\Lambda^0\to p+K^-$, or (c) $\Lambda^0\to p+\pi^-$?</p>
+<p><strong>Strategy.</strong> Check $B$, then charge, then energy.</p>
+<li><strong>(a)</strong> $B: 1\to 0$. Forbidden, even though charge and energy work.</li>
+<li><strong>(b)</strong> $B: 1\to1$ and $Q: 0\to0$. However, the products need $938.3+493.7=1432.0$ MeV, more than is available. Forbidden.</li>
+<li><strong>(c)</strong> $B$ and $Q$ are conserved, and $1115.7-(938.3+139.6)=37.8$ MeV is released as kinetic energy. <strong>Allowed.</strong></li>
+<p>Option (c) changes strangeness from $-1$ to $0$, so it must proceed by the weak interaction. This explains the $\Lambda^0$'s relatively long lifetime of about $2.6\times10^{-10}$ s.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

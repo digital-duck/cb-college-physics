@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relativistic Momentum | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="relativistic-momentum">Relativistic Momentum</h2>
+<p><strong>Relativistic momentum</strong> is the momentum of a particle with mass $m$ (its rest mass) moving at velocity $\vec{u}$:</p>
+$$\vec{p} = \gamma m\vec{u}, \qquad \gamma = \frac{1}{\sqrt{1-u^2/c^2}}$$
+<p>The classical formula $\vec{p}=m\vec{u}$ fails at high speeds: if total $m\vec{u}$ is conserved in a collision in one inertial frame, relativistic velocity addition shows it generally is not conserved in another. The fix is to differentiate position with respect to the particle's own <strong>proper time</strong> $\tau$, on which all observers agree. Since $dt = \gamma\,d\tau$,</p>
+$$\vec{p} = m\frac{d\vec{x}}{d\tau} = \gamma m \vec{u}$$
+<p>When $u \ll c$, $\gamma \approx 1 + \frac{u^2}{2c^2} \approx 1$, recovering $m\vec{u}$. As $u \to c$, $\gamma \to \infty$, so $p \to \infty$. Force is still $\vec{F} = d\vec{p}/dt$, so a finite force acting for a finite time gives only finite momentum. A massive particle therefore never reaches $c$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the momentum of an electron ($m = 9.11\times10^{-31}$ kg) moving at $0.800c$.</p>
+<li>$\gamma = 1/\sqrt{1-0.640} = 1/0.600 = 1.667$</li>
+<li>$u = 0.800(3.00\times10^8) = 2.40\times10^8$ m/s</li>
+<li>$p = \gamma m u = (1.667)(9.11\times10^{-31})(2.40\times10^8) = 3.64\times10^{-22}$ kg·m/s</li>
+<p>The classical result, $2.19\times10^{-22}$ kg·m/s, is too small by 40%.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A proton's momentum is $p = 3mc$. How fast is it moving? What constant force, applied from rest, would produce this momentum in $1.00\ \mu\text{s}$?</p>
+<p><strong>Strategy:</strong> Solve $p=\gamma mu$ for $u$. Squaring gives $p^2(1-u^2/c^2) = m^2u^2$, so</p>
+$$u = \frac{c\,(p/mc)}{\sqrt{1+(p/mc)^2}}$$
+<p><strong>Speed:</strong> $u = 3c/\sqrt{10} = 0.949c$.</p>
+<p><strong>Force:</strong> For constant force along the motion, $p = Ft$. With $m = 1.67\times10^{-27}$ kg,</p>
+$$F = \frac{3mc}{t} = \frac{3(1.67\times10^{-27})(3.00\times10^8)}{1.00\times10^{-6}} = 1.50\times10^{-12}\ \text{N}$$
+<p><strong>Check:</strong> Doubling the time gives $p = 6mc$ but only $u = 6c/\sqrt{37} = 0.986c$. Momentum grows steadily while speed levels off below $c$. Note that $F = ma$ would be wrong here: acceleration decreases even though the force is constant.</p>
+<p><strong>Tip:</strong> When a problem gives force and time, find $p$ first, then convert to speed.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

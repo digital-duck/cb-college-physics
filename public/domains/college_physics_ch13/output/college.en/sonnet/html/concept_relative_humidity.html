@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relative Humidity | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="relative-humidity">Relative Humidity</h2>
+<p><strong>Relative humidity</strong> (RH) compares how much water vapor air holds with the saturation amount at the same temperature:</p>
+$$\text{RH} = \frac{p_w}{p_s(T)} \times 100\% = \frac{\rho_v}{\rho_{vs}(T)} \times 100\%$$
+<p>Here $p_w$ is the partial pressure of water vapor, $p_s(T)$ is the saturation vapor pressure, and $\rho_v$, $\rho_{vs}$ are the corresponding vapor densities. The two ratios agree when vapor behaves as an ideal gas, since $\rho_v = p_w M/(RT)$.</p>
+<p><em>Saturation</em> is the equilibrium in which evaporation and condensation over a flat surface of pure water occur at equal rates. Because $p_s$ rises steeply with temperature (by roughly 6–7% per °C near room temperature), RH can change even when the water content does not.</p>
+<p>The <strong>dew point</strong> $T_d$ is the temperature to which air must be cooled at constant pressure to reach saturation. It satisfies $p_s(T_d) = p_w$.</p>
+<p>| $T$ (°C) | 5 | 10 | 15 | 20 | 25 | 30 | |---|---|---|---|---|---|---| | $p_s$ (kPa) | 0.872 | 1.228 | 1.705 | 2.339 | 3.170 | 4.247 |</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Air at $25\,^\circ\text{C}$ has $p_w = 1.705$ kPa. Find its RH and dew point.</p>
+$$\text{RH} = \frac{1.705}{3.170} \times 100\% \approx 53.8\%$$
+<p>The table shows $p_s = 1.705$ kPa at $15\,^\circ\text{C}$, so $T_d = 15\,^\circ\text{C}$. A surface colder than this will collect condensation.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Outdoor air at $5\,^\circ\text{C}$ and 80% RH is heated indoors to $20\,^\circ\text{C}$. What is the new RH? How much water must be added to a $50\ \text{m}^3$ room to reach 45% RH?</p>
+<p><strong>Step 1: Find the conserved quantity.</strong> With no water added or removed, and total pressure constant, the mole fraction of vapor is fixed, so $p_w$ is unchanged:</p>
+$$p_w = 0.80(0.872) = 0.698\ \text{kPa}$$
+<p><strong>Step 2: Recompute RH.</strong></p>
+$$\text{RH} = \frac{0.698}{2.339} \approx 29.8\%$$
+<p><strong>Step 3: Find the added mass.</strong> The target pressure is $0.45(2.339) = 1.053$ kPa, so $\Delta p_w = 0.355$ kPa. Treating the room's final state with the ideal gas law ($M = 0.018$ kg/mol):</p>
+$$\Delta m = \frac{\Delta p_w V M}{RT} = \frac{(355)(50)(0.018)}{(8.314)(293.15)} \approx 0.13\ \text{kg}$$
+<p>About 130 mL of water must be evaporated, ignoring air leakage and absorption by furnishings.</p>
+<p><strong>Strategy:</strong> Convert RH to $p_w$, determine what stays constant, then convert back at the new temperature. Never carry RH itself across a temperature change.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

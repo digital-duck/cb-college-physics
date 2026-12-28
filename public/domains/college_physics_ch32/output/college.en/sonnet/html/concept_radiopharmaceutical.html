@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radiopharmaceutical | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radiopharmaceutical">Radiopharmaceutical</h2>
+<p><strong>Definition.</strong> A radiopharmaceutical is a radioactive nuclide joined to (or serving as) a chemical that the body directs to a particular organ, tissue, or process. The chemistry decides <em>where</em> the dose goes; the nucleus decides <em>what it does there</em>. Gamma or positron emitters are used for imaging because their photons escape the body. Beta or alpha emitters are used for therapy because they deposit energy over short distances. For example, $^{18}$F-fluorodeoxyglucose (FDG), a glucose analog, accumulates in cells that consume glucose rapidly, including many tumors.</p>
+<p>The amount present is measured as <strong>activity</strong> $A$ (decays per second, in becquerels). The body removes activity in two independent ways: physical decay (half-life $T_p$) and biological clearance (half-life $T_b$), here modeled as exponential. Their rate constants add, $\lambda_{\text{eff}} = \lambda_p + \lambda_b$, and since $\lambda = \ln 2 / T$,</p>
+$$\frac{1}{T_{\text{eff}}} = \frac{1}{T_p} + \frac{1}{T_b}, \qquad A(t) = A_0 \, 2^{-t/T_{\text{eff}}}$$
+<p><strong>Worked example.</strong> A patient receives 800 MBq of a $^{99\text{m}}$Tc tracer ($T_p = 6.0$ h) that clears biologically with $T_b = 3.0$ h. How much activity remains in the body after 4.0 h?</p>
+$$\frac{1}{T_{\text{eff}}} = \frac{1}{6.0} + \frac{1}{3.0} = \frac{1}{2.0} \;\Rightarrow\; T_{\text{eff}} = 2.0 \text{ h}$$
+$$A(4.0) = 800 \times 2^{-4.0/2.0} = 200 \text{ MBq}$$
+<p>Note that $T_{\text{eff}}$ is always shorter than both $T_p$ and $T_b$, which makes a useful check.</p>
+<p><strong>Problem-solving application.</strong> A clinic needs a 370 MBq FDG dose at 2:00 p.m. ($T_p = 110$ min). What activity must the pharmacy dispense at 11:00 a.m.?</p>
+<p><em>Strategy:</em> Before injection, the vial is outside the body, so only physical decay applies. We are also working backward in time, so the activity must be <em>larger</em> earlier. With $t = 180$ min,</p>
+$$A_0 = A(t)\, 2^{t/T_p} = 370 \times 2^{180/110} \approx 1150 \text{ MBq}$$
+<p>The pharmacy must prepare about three times the administered dose. This is why short-lived tracers are produced close to where they are used.</p>
+<p><strong>Try it.</strong> A therapy agent has $T_p = 8.0$ days and $T_b = 24$ days. How long until only 12.5% of the initial activity remains in the body? (Find $T_{\text{eff}} = 6.0$ days. Since $12.5\% = (1/2)^3$, the answer is 18 days.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

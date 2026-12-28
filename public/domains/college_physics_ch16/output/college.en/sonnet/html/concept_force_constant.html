@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Force Constant | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="force-constant">Force Constant</h2>
+<p><strong>Definition.</strong> For an ideal spring stretched or compressed a distance $x$ from its relaxed length, <strong>Hooke's law</strong> states</p>
+$$F = -kx$$
+<p>where $F$ is the force exerted by the spring and $k$ is the <strong>force constant</strong>, measured in newtons per meter (N/m). The minus sign shows that the force opposes the displacement. A large $k$ means a stiff spring, and a small $k$ means a soft one.</p>
+<p>The force constant tells you how much additional force is needed for each additional meter of deformation. On a graph of applied force against displacement, $k$ is the slope of the line. Because the relationship is linear, you can also work with changes:</p>
+$$\Delta F_{\text{applied}} = k\,\Delta x$$
+<p>This holds only while the spring stays within its linear range. Stretching it too far can change its stiffness or permanently deform it.</p>
+<p><strong>Worked example.</strong> A $0.50$ kg mass hung at rest from a spring stretches it $0.098$ m. The spring force balances gravity, so</p>
+$$k = \frac{mg}{x} = \frac{(0.50)(9.8)}{0.098} = 50\ \text{N/m}$$
+<p>Now you can make predictions. Hanging an additional $0.20$ kg from the spring stretches it farther by</p>
+$$\Delta x = \frac{\Delta m\,g}{k} = \frac{(0.20)(9.8)}{50} \approx 0.039\ \text{m}$$
+<p><strong>Problem-solving application.</strong> A $1200$ kg car rests equally on four identical vertical suspension springs. Engineers want it to sink no more than $3.0$ cm when $300$ kg of passengers, evenly distributed, climb in. How stiff must each spring be?</p>
+<p><em>Step 1: Model one corner.</em> Each spring initially supports $300$ kg and takes on an additional $75$ kg.</p>
+<p><em>Step 2: Apply the design limit.</em> The extra compression must satisfy $\Delta x \le 0.030$ m, so</p>
+$$k \ge \frac{\Delta m\,g}{\Delta x_{\max}} = \frac{(75)(9.8)}{0.030} \approx 2.5\times10^4\ \text{N/m}$$
+<p><em>Step 3: Check the total compression.</em> Choosing $k = 2.5\times10^4$ N/m, each loaded spring supports $375$ kg:</p>
+$$x = \frac{(375)(9.8)}{2.5\times10^4} \approx 0.15\ \text{m}$$
+<p>The suspension must therefore allow about $15$ cm of compression from the spring's relaxed length, even though the passengers account for only about $3$ cm of it. A stiffer spring would reduce sag, but it would also generally give a harsher ride.</p>
+<p><strong>Try it:</strong> Cut a uniform spring of constant $k$ in half. Using the fact that each half stretches by half of the total amount under the same force, show that each half has constant $2k$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

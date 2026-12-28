@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Camera Lens | College Physics Ch25</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="camera-lens">Camera Lens</h2>
+<p><strong>Definition.</strong> A camera lens is a converging lens system, with effective focal length $f>0$, that forms a real, inverted image on a sensor or film. When the object distance $d_o$ exceeds $f$, rays leaving one object point reconverge at one image point. In the thin-lens approximation,</p>
+$$\frac{1}{f}=\frac{1}{d_o}+\frac{1}{d_i},\qquad m=\frac{h_i}{h_o}=-\frac{d_i}{d_o}$$
+<p>where $d_i$ is the image distance, $h_o$ and $h_i$ are object and image heights, and $m$ is the magnification. A negative $m$ means the image is inverted.</p>
+<p>Solving for the image distance gives $d_i = \dfrac{f d_o}{d_o - f}$. So $d_i>0$ when $d_o>f$, and $d_i\to f$ as $d_o\to\infty$. A camera therefore focuses by changing the lens-to-sensor spacing (or, equivalently, the lens's effective focal length).</p>
+<pre class="mermaid">flowchart LR
+    A["Object (distance greater than f)"] --> B["Converging lens"]
+    B --> C["Rays reconverge at distance d_i"]
+    C --> D["Sensor: real, inverted image"]</pre>
+<p><em>Light path from an object through a camera lens to the sensor.</em></p>
+<p><strong>Worked example.</strong> A $50\ \text{mm}$ lens photographs a person $1.70\ \text{m}$ tall standing $3.00\ \text{m}$ away. Find the image position and height.</p>
+$$d_i=\frac{(50)(3000)}{3000-50}=50.85\ \text{mm}$$
+$$h_i = m h_o = -\frac{50.85}{3000}(1700\ \text{mm}) = -28.8\ \text{mm}$$
+<p>The sensor must sit $50.85\ \text{mm}$ from the lens, $0.85\ \text{mm}$ farther than for a very distant scene. On a "full-frame" sensor ($36\times24\ \text{mm}$), the $28.8\ \text{mm}$ image fits only if the camera is turned vertically.</p>
+<p><strong>Problem-solving application.</strong> <em>How far away must that person stand to fit within the $24\ \text{mm}$ sensor height (horizontal orientation)?</em></p>
+<li><strong>Set the condition.</strong> The image is inverted, so $m=-24/1700$.</li>
+<li><strong>Relate $m$ to $d_o$.</strong> Substituting $d_i$ into $m=-d_i/d_o$ gives $m=-\dfrac{f}{d_o-f}$.</li>
+<li><strong>Solve.</strong></li>
+$$d_o=f\left(1+\frac{1}{|m|}\right)=50\left(1+\frac{1700}{24}\right)\approx 3.59\ \text{m}$$
+<p>The person must be at least $3.59\ \text{m}$ away.</p>
+<p><strong>Check and extend.</strong> Since $d_o \gg f$, $|m|\approx f/d_o$. Image size is thus nearly proportional to focal length: from the same spot, a $100\ \text{mm}$ lens makes the image about twice as tall. Try it: what is the longest focal length that fits the person from $3.00\ \text{m}$? Use $f=d_o|m|/(1+|m|)$; you should get about $41.8\ \text{mm}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch25: Geometric Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

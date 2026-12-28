@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resting Membrane Potential | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="resting-membrane-potential">Resting Membrane Potential</h2>
+<p>The <strong>resting membrane potential</strong> $V_m$ is the voltage across an unstimulated cell's membrane, measured inside relative to outside. It is often about $-70$ mV in neurons and near $-90$ mV in skeletal muscle and some neurons and glia.</p>
+<p>The Na⁺/K⁺ pump keeps K⁺ concentrated inside and Na⁺ outside. At rest, the membrane is far more permeable to K⁺. As K⁺ diffuses out, it leaves negative charge behind, creating a Coulomb force that pulls K⁺ back.</p>
+<p>For a single ion, equilibrium occurs when electrical work balances the free energy of diffusion:</p>
+$$zFE = RT\ln\frac{[\text{ion}]_o}{[\text{ion}]_i}$$
+<p>Solving for $E$ gives the <strong>Nernst equation</strong>. At $37^\circ$C it becomes</p>
+$$E \approx \frac{61.5\text{ mV}}{z}\log_{10}\frac{[\text{ion}]_o}{[\text{ion}]_i}$$
+<p>With several permeant ions, $V_m$ is a steady state rather than an equilibrium. For K⁺ and Na⁺, the <strong>Goldman–Hodgkin–Katz (GHK) equation</strong>, with $\alpha = P_{Na}/P_K$, is</p>
+$$V_m \approx 61.5\text{ mV}\,\log_{10}\frac{[K^+]_o+\alpha[Na^+]_o}{[K^+]_i+\alpha[Na^+]_i}$$
+<h3 id="worked-example">Worked example</h3>
+<p>Let $[K^+]_o=4$, $[K^+]_i=140$, $[Na^+]_o=145$, and $[Na^+]_i=12$ (all mM), with $\alpha=0.05$.</p>
+<p>The individual equilibrium potentials are</p>
+$$E_K = 61.5\log_{10}\frac{4}{140}\approx -95\text{ mV},\qquad E_{Na}=61.5\log_{10}\frac{145}{12}\approx +67\text{ mV}$$
+<p>The combined potential is</p>
+$$V_m = 61.5\log_{10}\frac{4+0.05(145)}{140+0.05(12)}\approx -68\text{ mV}$$
+<p>$V_m$ lies much closer to $E_K$ because K⁺ permeability dominates. Reducing $\alpha$ to $0.01$ gives $V_m\approx-87$ mV.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A patient's extracellular K⁺ rises from 4 to 8 mM (hyperkalemia). With $\alpha=0.05$, what happens to $V_m$?</p>
+<p><strong>Solution:</strong> Only $[K^+]_o$ changes:</p>
+$$V_m = 61.5\log_{10}\frac{8+7.25}{140.6}\approx -59\text{ mV}$$
+<p>The cell <strong>depolarizes</strong> by about 9 mV. A weaker K⁺ concentration gradient means less outward diffusion, so less internal negativity is needed to oppose it.</p>
+<p>This moves $V_m$ toward the firing threshold. However, sustained depolarization also inactivates voltage-gated Na⁺ channels, which can <em>reduce</em> excitability. This is one reason severe hyperkalemia can dangerously disrupt heart rhythm.</p>
+<p><strong>Strategy:</strong> Identify which concentration or permeability changed, then predict the direction before calculating. Increasing an ion's permeability pulls $V_m$ toward that ion's equilibrium potential.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Net Work | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="net-work">Net Work</h2>
+<p><strong>定义。</strong> 净功（net work）是作用在物体上的所有力做功的代数和。对质点或只做平动的刚体，各力作用点的位移相同，由积分的线性性质可得</p>
+$$W_{\text{net}}=\int_{A}^{B}\Big(\sum_i \vec F_i\Big)\cdot d\vec r=\sum_i\int_A^B \vec F_i\cdot d\vec r=\sum_i W_i$$
+<p>因此可以“先求合力再算功”，也可以“先分别算功再相加”。恒力沿直线做功时，$W_i=F_i d\cos\theta_i$。功是标量，但有正负。</p>
+<p><strong>动能定理。</strong> $W_{\text{net}}=\Delta K=\tfrac12 mv_B^2-\tfrac12 mv_A^2$</p>
+<p><em>证明：</em> 由牛顿第二定律 $\vec F_{\text{net}}=m\,d\vec v/dt$，且 $d\vec r=\vec v\,dt$，故</p>
+$$W_{\text{net}}=\int m\frac{d\vec v}{dt}\cdot\vec v\,dt=\int d\Big(\tfrac12 mv^2\Big)=\Delta K \qquad \blacksquare$$
+<p>注意：对可形变系统（如起跳的人），各力作用点位移不同，上述等式不能直接套用。</p>
+<pre class="mermaid">flowchart LR
+    A["受力分析"] --> B["分别计算各力的功"]
+    A --> C["求合力"]
+    B --> D["净功：代数和"]
+    C --> E["净功：合力沿路径积分"]
+    D --> F["动能变化量"]
+    E --> F</pre>
+<p><em>图：计算净功的两条等价路径，结果都等于动能变化量。</em></p>
+<p><strong>例题。</strong> $10\ \text{kg}$ 的箱子从静止出发，受 $50\ \text{N}$、与水平方向成 $37^\circ$ 角斜向上的拉力，移动 $5\ \text{m}$。动摩擦因数 $\mu=0.2$，取 $g=9.8\ \text{m/s}^2$，$\cos37^\circ=0.8$，$\sin37^\circ=0.6$。求末速度。</p>
+<li>支持力：$N=98-50(0.6)=68\ \text{N}$</li>
+<li>拉力做功：$W_F=50(5)(0.8)=200\ \text{J}$</li>
+<li>摩擦力做功：$W_f=-0.2(68)(5)=-68\ \text{J}$</li>
+<li>重力和支持力垂直于位移，不做功</li>
+<p>所以 $W_{\text{net}}=132\ \text{J}$。由 $132=\tfrac12(10)v^2$，得 $v\approx5.14\ \text{m/s}$。</p>
+<p><strong>解题应用。</strong> $2\ \text{kg}$ 滑块从静止沿 $30^\circ$ 斜面下滑 $4\ \text{m}$，随后进入水平面。两段的 $\mu$ 均为 $0.25$，忽略衔接处的能量损失。它在水平面上能滑多远？</p>
+<p>斜面段：</p>
+$$W_{\text{net}}=mgL\sin30^\circ-\mu mg\cos30^\circ L\approx39.2-17.0=22.2\ \text{J}$$
+<p>水平段只有摩擦力做功，末动能为零。对这一段用动能定理：</p>
+$$-\mu mgd=0-22.2\ \text{J}\quad\Rightarrow\quad d\approx4.54\ \text{m}$$
+<p><strong>解题要点：</strong> 明确研究对象与始末状态，逐一检查每个力的功的正负。当题目涉及力、位移和速率而不问时间时，优先考虑动能定理。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

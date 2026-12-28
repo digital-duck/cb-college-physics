@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Horizon | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="event-horizon">Event Horizon</h2>
+<p><strong>事件视界</strong>（event horizon）是黑洞周围的一个边界面。在它之内，任何物质和信号（包括光）都无法到达远处的观测者。它不是实体表面，而是时空中的"单向膜"：只能进，不能出。</p>
+<p>对不旋转、不带电的球对称黑洞，视界半径称为<strong>史瓦西半径</strong>。可以先用牛顿力学做启发式推导：令逃逸速度等于光速 $c$，</p>
+$$\frac12 mc^2-\frac{GMm}{r}=0\quad\Longrightarrow\quad r_s=\frac{2GM}{c^2}$$
+<p>这个结果恰好正确，但推导本身并不严格，因为光不能用牛顿动能描述。严格依据是广义相对论的史瓦西度规：</p>
+$$ds^2=-\left(1-\frac{r_s}{r}\right)c^2dt^2+\left(1-\frac{r_s}{r}\right)^{-1}dr^2+r^2d\Omega^2$$
+<p>考虑径向光线（$ds^2=0,\ d\Omega=0$），得</p>
+$$\frac{dr}{dt}=\pm c\left(1-\frac{r_s}{r}\right)$$
+<p>当 $r\to r_s$ 时，$dr/dt\to 0$：在远处观测者的坐标时间中，光线趋近视界却永远到不了。但自由下落者会在有限的固有时间内穿过视界，可见 $r=r_s$ 处的发散只是坐标奇点；$r=0$ 处才是物理奇点。</p>
+<h3 id="例题">例题</h3>
+<p><strong>求太阳质量（$M_\odot=1.99\times10^{30}\,\text{kg}$）黑洞的视界半径。</strong></p>
+$$r_s=\frac{2(6.67\times10^{-11})(1.99\times10^{30})}{(3.00\times10^8)^2}\approx 2.95\times10^3\ \text{m}$$
+<p>即约 $2.95\ \text{km}$。由于 $r_s\propto M$，可直接记为 $r_s\approx 2.95\,(M/M_\odot)\ \text{km}$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：黑洞质量多大时，视界内的"平均密度"等于水的密度？</strong></p>
+<p><strong>第一步</strong>，建立关系式。这里把平均密度定义为 $M$ 除以半径为 $r_s$ 的欧几里得球体积（仅是名义值）：</p>
+$$\bar\rho=\frac{M}{\frac43\pi r_s^3}=\frac{3c^6}{32\pi G^3M^2}$$
+<p><strong>第二步</strong>，分析标度：$\bar\rho\propto M^{-2}$，黑洞越大，平均密度越低。</p>
+<p><strong>第三步</strong>，代入数值。太阳质量时 $\bar\rho\approx1.84\times10^{19}\ \text{kg/m}^3$，令 $\bar\rho=10^3\ \text{kg/m}^3$：</p>
+$$M=M_\odot\sqrt{\frac{1.84\times10^{19}}{10^3}}\approx1.36\times10^8\,M_\odot$$
+<p><strong>结论</strong>：超大质量黑洞的形成条件未必意味着极端高密度。</p>
+<p><strong>自测</strong>：银河系中心黑洞质量约 $4.3\times10^6\,M_\odot$。求 $r_s$，并与日地距离 $1.50\times10^8\ \text{km}$ 比较。（答案：约 $1.27\times10^7\ \text{km}$，约为日地距离的 $8.5\%$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

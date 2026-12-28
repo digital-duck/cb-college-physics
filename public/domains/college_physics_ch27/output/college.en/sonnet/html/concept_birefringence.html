@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Birefringence | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="birefringence">Birefringence</h2>
+<p><strong>Birefringence</strong> is the property of an optically anisotropic material, such as calcite or quartz, whereby the refractive index depends on the light's polarization and direction of travel. An unpolarized beam entering such a crystal generally splits into two beams with perpendicular polarizations.</p>
+<p>A <em>uniaxial</em> crystal has one special direction, the <strong>optic axis</strong>. The <strong>ordinary (o) wave</strong> is polarized perpendicular to the plane containing the optic axis and the propagation direction, and always experiences index $n_o$. The <strong>extraordinary (e) wave</strong> is polarized in that plane. For a wave normal at angle $\theta$ to the optic axis, its index $n(\theta)$ satisfies</p>
+$$\frac{1}{n^2(\theta)}=\frac{\cos^2\theta}{n_o^2}+\frac{\sin^2\theta}{n_e^2}$$
+<p>Thus $n(0^\circ)=n_o$ (no birefringence along the axis) and $n(90^\circ)=n_e$. The birefringence is quantified by $\Delta n=n_e-n_o$.</p>
+<h3 id="worked-example-splitting-in-calcite">Worked example: splitting in calcite</h3>
+<p>Light in air strikes calcite at $45^\circ$. The optic axis lies in the surface, perpendicular to the plane of incidence, so both rays obey Snell's law (not true of e-rays in general). Use $n_o=1.658$ and $n_e=1.486$.</p>
+$$\sin\theta_o=\frac{\sin45^\circ}{1.658}\Rightarrow\theta_o=25.3^\circ,\qquad \sin\theta_e=\frac{\sin45^\circ}{1.486}\Rightarrow\theta_e=28.4^\circ$$
+<p>After a depth $d=1.00$ cm, the rays are separated along the crystal face by</p>
+$$\Delta x=d(\tan\theta_e-\tan\theta_o)\approx0.70\text{ mm}$$
+<h3 id="problem-solving-application-designing-a-wave-plate">Problem-solving application: designing a wave plate</h3>
+<p><strong>Problem:</strong> Using quartz ($n_o=1.544$, $n_e=1.553$), convert linearly polarized light with $\lambda=589$ nm into circularly polarized light.</p>
+<p><strong>Strategy:</strong> At normal incidence, with the optic axis in the plate's face, the two waves do not separate spatially, but they travel at different speeds. They accumulate a phase difference</p>
+$$\delta=\frac{2\pi}{\lambda}\,|\Delta n|\,d$$
+<p>Circular polarization requires equal amplitudes and $\delta=\pi/2$ (plus any multiple of $\pi$).</p>
+<p><strong>Solution:</strong> Orient the incoming polarization at $45^\circ$ to the optic axis to give equal amplitudes. Then set $\delta=\pi/2$:</p>
+$$d=\frac{\lambda}{4|\Delta n|}=\frac{589\times10^{-9}}{4(0.009)}\approx16.4\ \mu\text{m}$$
+<p>This is a <strong>quarter-wave plate</strong>. Because such a thin plate is fragile, a thicker one with $d=(m+\tfrac14)\lambda/|\Delta n|$, for integer $m$, also works, although it is more sensitive to changes in wavelength and temperature.</p>
+<p><strong>Check your understanding:</strong> What does doubling $d$ to $32.7\ \mu$m do? Now $\delta=\pi$, a half-wave plate, and the output is linearly polarized, rotated $90^\circ$ from the input.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

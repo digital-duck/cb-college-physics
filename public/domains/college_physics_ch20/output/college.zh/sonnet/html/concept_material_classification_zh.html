@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Classification | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="material-classification">Material Classification</h2>
+<p><strong>定义。</strong> 材料按电阻率 $\rho$（单位 $\Omega\cdot\text{m}$）分为三类。$\rho$ 是材料本身的属性，与样品形状无关。下表给出室温下的典型数量级，各类之间的界限是近似的。</p>
+<p>| 类别 | $\rho$（$\Omega\cdot\text{m}$） | 载流子 | 升温时 $\rho$ | |---|---|---|---| | 导体 | $10^{-8}\sim10^{-6}$ | 大量自由电荷 | 金属：增大 | | 半导体 | $10^{-5}\sim10^{6}$ | 少量自由电子和空穴 | 本征半导体：减小 | | 绝缘体 | $>10^{8}$ | 电荷几乎全被束缚 | 通常减小 |</p>
+<p><strong>微观根源。</strong> 设载流子数密度为 $n$，电荷量大小为 $q$，迁移率为 $\mu$（漂移速度 $v_d=\mu E$）。电流密度 $J=nqv_d=nq\mu E$，与 $J=E/\rho$ 比较得</p>
+$$\rho=\frac{1}{nq\mu}$$
+<p>若电子和空穴同时导电，则 $\rho=1/[e(n\mu_n+p\mu_p)]$。不同材料的 $n$ 可相差十几个数量级以上，这是 $\rho$ 差异悬殊的主要原因。</p>
+<p><strong>例题。</strong> 三根导线长 $L=1.0\ \text{m}$，横截面积 $A=1.0\ \text{mm}^2=1.0\times10^{-6}\ \text{m}^2$，材料分别为铜（$\rho=1.7\times10^{-8}$）、纯硅（约 $3\times10^{3}$）和玻璃（约 $10^{12}$），单位均为 $\Omega\cdot\text{m}$。求各自电阻。</p>
+<p>由 $R=\rho L/A$ 得：铜 $0.017\ \Omega$，硅 $3\times10^{9}\ \Omega$，玻璃 $10^{18}\ \Omega$。几何尺寸完全相同，电阻却相差约 $20$ 个数量级。</p>
+<p><strong>解题应用：鉴别未知样品。</strong> 圆柱样品长 $2.0\ \text{cm}$，直径 $2.0\ \text{mm}$，两端加 $5.0\ \text{V}$ 电压时电流为 $3.9\ \text{mA}$。它属于哪类材料？</p>
+<li>求电阻：$R=V/I\approx1.28\times10^{3}\ \Omega$。</li>
+<li>求面积（注意半径为 $1.0\ \text{mm}$）：$A=\pi r^2\approx3.14\times10^{-6}\ \text{m}^2$。</li>
+<li>求电阻率：$\rho=RA/L\approx0.20\ \Omega\cdot\text{m}$。</li>
+<li>判断：该值落在半导体范围内。</li>
+<p><strong>验证思路。</strong> 可加热样品并保持电压不变。若电流明显增大，说明载流子数增加的影响超过了迁移率下降的影响，符合半导体特征。</p>
+<p><strong>常见误区。</strong> 不能只凭电阻 $R$ 分类。细长的金属丝电阻可能大于短粗的半导体块，必须先换算成 $\rho$ 再比较。</p>
+<p><strong>练习。</strong> 铜的 $\mu\approx4.4\times10^{-3}\ \text{m}^2/(\text{V}\cdot\text{s})$，请估算其自由电子数密度。（答案：$n=1/(\rho e\mu)\approx8.4\times10^{28}\ \text{m}^{-3}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

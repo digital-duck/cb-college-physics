@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inflationary Scenario | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inflationary-scenario">Inflationary Scenario</h2>
+<p><strong>定义。</strong> 暴胀情景（inflationary scenario）认为，在大爆炸后约 $10^{-35}\,\mathrm{s}$ 到 $10^{-32}\,\mathrm{s}$ 之间，宇宙经历了一段指数膨胀，尺度因子 $a(t)$ 增大约 $10^{50}$ 倍（教科书的典型数值；具体倍数依模型而定）。</p>
+<p>其数学根源是弗里德曼方程。若能量密度由近似恒定的真空能 $\rho_v$ 主导，并忽略曲率项，则</p>
+$$H^2=\left(\frac{\dot a}{a}\right)^2=\frac{8\pi G}{3}\rho_v=\text{常数}\;\Rightarrow\; a(t)=a_i\,e^{H(t-t_i)}$$
+<p>膨胀倍数常用 <strong>e 折数</strong> $N=\ln(a_f/a_i)=H\,\Delta t$ 表示。</p>
+<p><strong>它解决什么问题？</strong> 宇宙微波背景辐射（CMBR）在全天的温度约为 $2.725\,\mathrm{K}$，起伏仅约 $10^{-5}$。但在无暴胀的标准模型中，天空上相距超过约 $2^\circ$ 的区域在辐射发出时从未有过因果联系，无法达到热平衡，这就是<strong>视界问题</strong>。暴胀的解释是：今天的整个可观测宇宙源自一个极小的、早已达到热平衡的区域，随后被急剧拉大。</p>
+<p><strong>例题。</strong> 求膨胀 $10^{50}$ 倍所需的 e 折数和哈勃参数。</p>
+$$N=\ln 10^{50}=50\ln 10\approx 115$$
+<p>取 $\Delta t\approx 10^{-32}\,\mathrm{s}$，得</p>
+$$H=\frac{N}{\Delta t}\approx 1.15\times10^{34}\,\mathrm{s^{-1}}$$
+<p>倍增时间为 $\ln 2/H\approx 6\times10^{-35}\,\mathrm{s}$，即暴胀期间尺度约翻倍 $50/\log_{10}2\approx 166$ 次。</p>
+<p><strong>解题应用。</strong> 暴胀还能解释<strong>平坦性问题</strong>：为何今天的密度参数 $\Omega$ 如此接近 1？由弗里德曼方程可得</p>
+$$|\Omega-1|=\frac{|k|c^2}{a^2H^2}$$
+<p><em>问题：</em> 若暴胀前 $|\Omega-1|\approx 1$，暴胀后它是多少？</p>
+<p><em>解：</em> 暴胀期间 $H$ 恒定，故 $|\Omega-1|\propto a^{-2}$：</p>
+$$|\Omega-1|_f\approx 1\times(10^{50})^{-2}=10^{-100}$$
+<p>无论初始曲率如何（只要不极端），空间都被“拉平”。这好比把气球吹得极大后，局部表面看起来就是平面。</p>
+<p><strong>解题要点：</strong> 先判断 $H$ 是否恒定。若恒定，用指数律；若处于辐射主导期，则 $a\propto t^{1/2}$，此时 $|\Omega-1|\propto t$ 反而随时间增大，这正是没有暴胀时需要极端精细调节初始条件的原因。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipotential Lines | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="equipotential-lines">Equipotential Lines</h2>
+<h3 id="定义">定义</h3>
+<p><strong>等势线</strong>是平面内电势 $V$ 处处相等的点构成的曲线，即 $V(x,y)=C$。在三维空间中，相应的集合是<strong>等势面</strong>。</p>
+<p>电荷 $q_0$ 从 $A$ 移到 $B$ 时，静电场做功为</p>
+$$W_{\text{场}}=q_0(V_A-V_B)$$
+<p>若 $A$、$B$ 在同一等势线上，则 $W_{\text{场}}=0$。</p>
+<p><strong>定理：电场线与等势线处处垂直。</strong></p>
+<p><strong>证明：</strong> 沿等势线取任意微小位移 $d\vec{l}$，有 $dV=-\vec{E}\cdot d\vec{l}=0$。当 $\vec{E}\neq 0$ 且 $d\vec{l}\neq 0$ 时，点积为零意味着 $\vec{E}\perp d\vec{l}$。$\qquad\blacksquare$</p>
+<p>由 $\vec{E}=-\nabla V$ 还可知：电场指向电势降低最快的方向；按相同电势差绘制等势线时，线越密处场强越大。</p>
+<h3 id="例题">例题</h3>
+<p>真空中有一点电荷 $q=+5.0\ \text{nC}$。求 $90\ \text{V}$ 与 $45\ \text{V}$ 等势线的半径，以及把 $q_0=+2.0\ \text{nC}$ 的电荷从前者移到后者时电场做的功。</p>
+<p><strong>解：</strong> 取无穷远处电势为零，则 $V=kq/r$，故等势线是以点电荷为圆心的圆：</p>
+$$r=\frac{kq}{V},\qquad kq\approx 45\ \text{V·m}$$
+<p>因此 $r_{90}=0.50\ \text{m}$，$r_{45}=1.0\ \text{m}$。电场做功</p>
+$$W_{\text{场}}=(2.0\times10^{-9})(90-45)=9.0\times10^{-8}\ \text{J}$$
+<p>结果只取决于起点和终点的电势，与路径无关。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>匀强电场 $E=200\ \text{V/m}$ 沿 $+x$ 方向。将一个电子从 $A(0,0)$ 缓慢移到 $B(0.030\ \text{m},\,0.040\ \text{m})$，外力需做多少功？</p>
+<p><strong>思路：</strong> 等势线垂直于电场，即直线 $x=\text{常数}$。所以可把路径分解为两段：沿 $y$ 方向的一段不做功，只需计算沿 $x$ 方向的一段。</p>
+$$V_B-V_A=-E\,\Delta x=-200\times0.030=-6.0\ \text{V}$$
+<p>电子动能不变，故</p>
+$$W_{\text{外}}=q_0(V_B-V_A)=(-1.6\times10^{-19})(-6.0)=9.6\times10^{-19}\ \text{J}$$
+<p>注意不能用直线距离 $0.050\ \text{m}$ 代替沿场方向的距离 $0.030\ \text{m}$。</p>
+<p><strong>易错点：</strong> $V=0$ 不代表 $E=0$。例如，等量异号点电荷连线的中垂线是 $V=0$ 的等势线，但线上的电场并不为零，其方向垂直于中垂线，由正电荷一侧指向负电荷一侧。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

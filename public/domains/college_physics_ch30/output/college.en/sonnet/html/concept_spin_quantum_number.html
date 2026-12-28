@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spin Quantum Number | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spin-quantum-number">Spin Quantum Number</h2>
+<p><strong>Definition.</strong> Spin is an intrinsic angular momentum carried by a particle. It is not literal rotation of a tiny ball. The spin quantum number $s$ fixes the magnitude of the spin vector $\mathbf{S}$, and the spin magnetic quantum number $m_s$ fixes its component along a chosen axis $z$:</p>
+$$|\mathbf{S}| = \sqrt{s(s+1)}\,\hbar, \qquad S_z = m_s\hbar, \qquad m_s = -s, -s+1, \dots, s$$
+<p>Electrons, protons, and neutrons all have $s = \tfrac12$, so $m_s = +\tfrac12$ ("spin up") or $-\tfrac12$ ("spin down"). These rules follow from the quantum algebra of angular momentum, which permits half-integer values.</p>
+<p>Because an electron is charged, spin gives it a magnetic moment with $\mu_z \approx -g_s\mu_B m_s$, where $g_s \approx 2.002$ and $\mu_B = 9.274\times10^{-24}\ \text{J/T}$. In a magnetic field $B$ along $z$, the energy is $E = -\mu_z B \approx g_s \mu_B m_s B$.</p>
+<p><strong>Worked example.</strong> Find the angle between an electron's spin and the $z$-axis when $m_s = +\tfrac12$.</p>
+$$|\mathbf{S}| = \sqrt{\tfrac12\cdot\tfrac32}\,\hbar = \tfrac{\sqrt3}{2}\hbar, \qquad \cos\theta = \frac{S_z}{|\mathbf{S}|} = \frac{1/2}{\sqrt3/2} = \frac{1}{\sqrt3}$$
+<p>So $\theta \approx 54.7^\circ$. For $m_s = -\tfrac12$, $\theta \approx 125.3^\circ$. The spin never points exactly along $z$, because $|S_z| < |\mathbf{S}|$. The components $S_x$ and $S_y$ are not simultaneously definite with $S_z$, although $S_x^2 + S_y^2 = \tfrac34\hbar^2 - \tfrac14\hbar^2 = \tfrac12\hbar^2$.</p>
+<p><strong>Problem-solving application.</strong> <em>What photon frequency flips an electron's spin in a $1.00\ \text{T}$ field?</em></p>
+<li><strong>Identify the levels.</strong> Since $E \propto m_s$, spin down ($m_s=-\tfrac12$) is the lower state.</li>
+<li><strong>Find the gap.</strong> With $\Delta m_s = 1$:</li>
+$$\Delta E = g_s\mu_B B = (2.002)(9.274\times10^{-24})(1.00) = 1.857\times10^{-23}\ \text{J}$$
+<li><strong>Match the photon energy.</strong></li>
+$$f = \frac{\Delta E}{h} = \frac{1.857\times10^{-23}}{6.626\times10^{-34}} \approx 2.80\times10^{10}\ \text{Hz} = 28.0\ \text{GHz}$$
+<p>This microwave frequency is the basis of electron spin resonance. Doubling $B$ doubles $f$.</p>
+<p><strong>Counting states.</strong> For an orbital specified by $(n, \ell, m_\ell)$, $m_s$ has two choices. The Pauli exclusion principle forbids two electrons from sharing all four quantum numbers, so each orbital holds at most two. A subshell therefore holds $2(2\ell+1)$ electrons, and a shell holds</p>
+$$\sum_{\ell=0}^{n-1} 2(2\ell+1) = 2n^2$$
+<p>For $n=3$, this gives $2+6+10 = 18$ states.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

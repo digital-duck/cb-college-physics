@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Probability Cloud | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="probability-cloud">Probability Cloud</h2>
+<p><strong>定义。</strong> 量子力学不再认为电子沿确定的轨道绕核运动，而是用波函数 $\psi(\mathbf r)$ 描述它的状态。根据<strong>玻恩定则</strong>，在体积元 $dV$ 内发现电子的概率为</p>
+$$dP=|\psi(\mathbf r)|^2\,dV,\qquad \int_{\text{全空间}}|\psi|^2\,dV=1$$
+<p><strong>概率云</strong>就是概率密度 $|\psi|^2$ 的直观图像：云越浓处，单位体积内测到电子的概率越大。它并不表示电子被“抹开”成一团物质。每次位置测量只得到一个点，对大量同样制备的原子进行测量，这些点才汇成云状分布。</p>
+<p>对球对称状态，常需知道电子与核相距 $r$ 的概率。半径 $r$、厚 $dr$ 的球壳体积为 $4\pi r^2dr$，因此<strong>径向概率密度</strong>为</p>
+$$P(r)=4\pi r^2|\psi(r)|^2$$
+<p><strong>例题。</strong> 氢原子基态为 $\psi_{1s}=\dfrac{1}{\sqrt{\pi a_0^3}}e^{-r/a_0}$，其中 $a_0\approx 0.0529\ \text{nm}$ 是玻尔半径。求电子最可能出现的距离。</p>
+<p><strong>解：</strong></p>
+$$P(r)=\frac{4r^2}{a_0^3}e^{-2r/a_0}$$
+<p>求导得</p>
+$$P'(r)=\frac{8r}{a_0^3}\left(1-\frac{r}{a_0}\right)e^{-2r/a_0}$$
+<p>令 $P'(r)=0$，可知极大值位于 $r=a_0$。</p>
+<p>注意：$|\psi_{1s}|^2$ 在原子核处（$r=0$）最大，但 $P(0)=0$，因为半径趋于零的球壳几乎没有体积。“单位体积概率最大的点”与“最可能的距离”是两个不同的问题。</p>
+<p><strong>解题应用。</strong> 经典物理中，总能量为 $E$ 的电子不能到达势能 $V(r)>E$ 的区域。氢原子基态有 $E=-\dfrac{e^2}{8\pi\varepsilon_0a_0}$，而 $V(r)=-\dfrac{e^2}{4\pi\varepsilon_0r}$，所以经典边界是 $r=2a_0$。电子出现在边界之外的概率是多少？</p>
+<p><strong>思路：</strong> 对径向概率密度积分。令 $x=r/a_0$：</p>
+$$P(r>2a_0)=\int_2^\infty 4x^2e^{-2x}\,dx$$
+<p>分部积分两次：</p>
+$$P=\Big[-e^{-2x}(2x^2+2x+1)\Big]_2^\infty=13e^{-4}\approx 0.238$$
+<p>即约有 $23.8\%$ 的概率在经典禁区内发现电子。玻尔的固定圆轨道模型无法给出这一结果。</p>
+<p><strong>自测：</strong> 用同样的方法证明 $P(r<a_0)=1-5e^{-2}\approx 0.323$。可见 $a_0$ 虽是最可能半径，电子却有约三分之二的概率位于它之外。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

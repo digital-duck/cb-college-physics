@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joule | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="joule">Joule</h2>
+<p><strong>Definition.</strong> The <strong>joule</strong> (J) is the SI unit of work and energy. One joule is the work done when a force of one newton moves its point of application one meter in the direction of the force:</p>
+$$1\ \text{J} = 1\ \text{N·m} = 1\ \text{kg·m}^2/\text{s}^2$$
+<p>The joule is the one new idea here; the physics relationships used below are review. Recall that a constant force $F$ acting through a displacement $d$, at angle $\theta$ between them, does work</p>
+$$W = Fd\cos\theta$$
+<p>Only the force component along the motion does work. The familiar kinetic energy, $K = \tfrac12 mv^2$, and gravitational potential energy near Earth's surface, $U = mgh$, are also measured in joules, so work and these energies can be directly added, subtracted, and compared. (Torque, if you have met it, also has units of N·m, but it is not an energy and is not expressed in joules.)</p>
+<p>For scale, lifting a 102 g apple (weight about 1 N) straight up by 1 m takes about 1 J.</p>
+<p><strong>Worked example.</strong> You pull a sled 8.0 m across level snow with a 50 N force directed $37^\circ$ above the horizontal. How much work do you do?</p>
+$$W = (50\ \text{N})(8.0\ \text{m})\cos 37^\circ \approx 319\ \text{J} \approx 3.2\times10^2\ \text{J}$$
+<p>The vertical component of your pull does no work because the sled has no vertical displacement.</p>
+<p><strong>Problem-solving application.</strong> Suppose the sled has mass 20 kg, starts from rest, and experiences 25 N of friction. How fast is it moving after 8.0 m?</p>
+<p><em>Strategy:</em> keep an energy budget in joules, using the previously learned work–energy theorem, $W_{\text{net}} = \Delta K$.</p>
+<li>Friction opposes the motion ($\theta = 180^\circ$): $W_f = -(25)(8.0) = -200\ \text{J}$.</li>
+<li>Gravity and the normal force are perpendicular to the motion, so each does zero work.</li>
+<li>Net work: $W_{\text{net}} = 319 - 200 = 119\ \text{J}$.</li>
+<li>Set this equal to the change in kinetic energy:</li>
+$$119 = \tfrac12(20)v^2 \quad\Rightarrow\quad v \approx 3.5\ \text{m/s}$$
+<p><em>Check the units:</em> $\sqrt{\text{J/kg}} = \sqrt{\text{m}^2/\text{s}^2} = \text{m/s}$.</p>
+<p><strong>Try it.</strong> From what height must a 0.50 kg ball be dropped, ignoring air resistance, to have 20 J of kinetic energy just before landing? Set $mgh = 20\ \text{J}$ with $g = 9.8\ \text{m/s}^2$. You should find $h \approx 4.1\ \text{m}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

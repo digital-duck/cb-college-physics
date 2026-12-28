@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radiation | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radiation">Radiation</h2>
+<p><strong>Definition.</strong> Radiation is energy transfer by electromagnetic waves. Unlike conduction and convection, it requires no medium, so it works across a vacuum. Every object above absolute zero emits it. The <strong>Stefan–Boltzmann law</strong> gives the power emitted by a surface:</p>
+$$P_{\text{emit}} = \varepsilon \sigma A T^4$$
+<p>Here $\sigma = 5.67\times10^{-8}\ \text{W·m}^{-2}\text{K}^{-4}$, $A$ is surface area, $T$ is absolute temperature in <strong>kelvin</strong>, and $\varepsilon$ is the emissivity ($0 \le \varepsilon \le 1$), a number describing how effectively the surface emits compared with a perfect emitter ($\varepsilon = 1$).</p>
+<p>Objects also absorb radiation from their surroundings. Suppose a surface is small compared with its large surroundings at temperature $T_s$, and its emissivity is the same at all the wavelengths involved. Then it absorbs the fraction $\varepsilon$ of the radiation arriving from them, and the net power lost is</p>
+$$P_{\text{net}} = \varepsilon \sigma A \left(T^4 - T_s^4\right)$$
+<p>There is no net transfer when $T = T_s$, as thermal equilibrium requires.</p>
+<p><strong>Worked example.</strong> A person has skin area $1.5\ \text{m}^2$, surface temperature $306\ \text{K}$, and infrared emissivity $0.97$, in a room whose walls are at $293\ \text{K}$. Find the net radiative loss.</p>
+$$P_{\text{net}} = (0.97)(5.67\times10^{-8})(1.5)\left(306^4 - 293^4\right) \approx 115\ \text{W}$$
+<p>This is comparable to a resting body's metabolic output (about $100\ \text{W}$), which explains why you can feel chilly near cold walls even when the air is warm. Clothing reduces the loss by lowering the outer surface temperature.</p>
+<p><strong>Problem-solving application.</strong> <em>A flat plate in space faces the Sun directly, receiving intensity $S = 1360\ \text{W/m}^2$. Its back is perfectly insulated. What steady temperature does it reach?</em></p>
+<p><em>Strategy:</em> At steady state, absorbed power equals emitted power. Let $f$ be the fraction of sunlight the plate absorbs and $\varepsilon$ its emissivity for infrared:</p>
+$$f S A = \varepsilon \sigma A T^4 \quad\Longrightarrow\quad T = \left(\frac{f S}{\varepsilon \sigma}\right)^{1/4}$$
+<p>For a perfect absorber and emitter ($f = \varepsilon = 1$), $T \approx 394\ \text{K}$. A white coating with $f = 0.2$ and $\varepsilon = 0.9$ gives $T \approx 270\ \text{K}$.</p>
+<p>Notice that $f$ and $\varepsilon$ can differ because sunlight and the plate's own emission occupy different wavelength bands. Spacecraft engineers exploit this difference to control temperature.</p>
+<p><strong>Check your reasoning:</strong> Doubling $T$ multiplies emitted power by $2^4 = 16$. Always convert to kelvin <em>before</em> raising to the fourth power.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

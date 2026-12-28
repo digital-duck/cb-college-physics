@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shm Equations Of Motion | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="shm-equations-of-motion">Shm Equations Of Motion</h2>
+<p><strong>定义。</strong> 质量为 $m$ 的物体连在劲度系数为 $k$ 的弹簧上，忽略阻力，以平衡位置为原点。由胡克定律和牛顿第二定律得运动方程：</p>
+$$\frac{d^2x}{dt^2}=-\frac{k}{m}x=-\omega^2x,\qquad \omega=\sqrt{\frac{k}{m}}$$
+<p>即加速度与位移成正比、方向相反。若 $t=0$ 时物体在 $x=X$ 处由静止释放，则解为：</p>
+$$x(t)=X\cos\frac{2\pi t}{T},\quad v(t)=-v_{\max}\sin\frac{2\pi t}{T},\quad a(t)=-\omega^2X\cos\frac{2\pi t}{T}$$
+<p>其中 $v_{\max}=\omega X$。对 $x(t)$ 求两次导数可得 $a=-(2\pi/T)^2x$，与运动方程比较，得</p>
+$$T=\frac{2\pi}{\omega}=2\pi\sqrt{\frac{m}{k}}$$
+<p>可见周期与振幅无关。</p>
+<p><strong>例题。</strong> 设 $m=0.50\ \text{kg}$，$k=200\ \text{N/m}$，$X=0.040\ \text{m}$，由静止释放。求 $t=T/8$ 时的运动状态。</p>
+<p>先求常量：$\omega=20\ \text{rad/s}$，$T\approx0.314\ \text{s}$，$v_{\max}=0.80\ \text{m/s}$。此时相位 $2\pi t/T=\pi/4$，所以：</p>
+<li>$x=0.040\cos(\pi/4)\approx0.028\ \text{m}$</li>
+<li>$v=-0.80\sin(\pi/4)\approx-0.57\ \text{m/s}$</li>
+<li>$a=-\omega^2x\approx-11\ \text{m/s}^2$</li>
+<p>负号表示速度和加速度都指向负方向，物体正加速返回平衡位置。</p>
+<p><strong>解题应用：任意初始条件。</strong> 若初速度不为零，应使用通解 $x=X\cos(\omega t+\varphi)$，此时 $v=-\omega X\sin(\omega t+\varphi)$。</p>
+<p><strong>问题：</strong> 某振子 $\omega=20\ \text{rad/s}$，$t=0$ 时 $x_0=0.030\ \text{m}$，$v_0=+0.80\ \text{m/s}$。何时首次到达正向最远点？</p>
+<p><strong>第一步，求振幅。</strong> 利用 $\cos^2\varphi+\sin^2\varphi=1$：</p>
+$$X=\sqrt{x_0^2+\left(\frac{v_0}{\omega}\right)^2}=0.050\ \text{m}$$
+<p><strong>第二步，求初相位。</strong> $\cos\varphi=x_0/X=0.60$，$\sin\varphi=-v_0/(\omega X)=-0.80$，故 $\varphi\approx-0.93\ \text{rad}$。两个式子要同时使用，才能确定象限。</p>
+<p><strong>第三步，列条件。</strong> 到达 $x=+X$ 要求相位为零：$\omega t+\varphi=0$，所以 $t\approx0.046\ \text{s}$。</p>
+<p><strong>检验：</strong> $v_0>0$，说明物体起初正向远离平衡位置，应在四分之一周期（约 $0.079\ \text{s}$）内到达最远点，结果合理。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

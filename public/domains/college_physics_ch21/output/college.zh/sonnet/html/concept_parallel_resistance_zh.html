@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallel Resistance | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="并联电阻">并联电阻</h2>
+<p><strong>定义。</strong> 若多个电阻的两端分别接在同一对节点上，它们就是<strong>并联</strong>的，每个电阻两端的电压 $U$ 相同。能与这组电阻产生相同总电流的单一电阻，称为等效电阻 $R_p$。</p>
+<p><strong>推导。</strong> 由基尔霍夫电流定律，总电流等于各支路电流之和；再对每条支路用欧姆定律：</p>
+$$I=I_1+I_2+\cdots+I_n=\frac{U}{R_1}+\frac{U}{R_2}+\cdots+\frac{U}{R_n}$$
+<p>又因 $I=U/R_p$，两边约去 $U$，得</p>
+$$\frac{1}{R_p}=\sum_{i=1}^{n}\frac{1}{R_i}$$
+<p>两个电阻时可简写为 $R_p=\dfrac{R_1R_2}{R_1+R_2}$。</p>
+<p><strong>性质：$R_p$ 小于任何一个支路电阻。</strong> 证明：当 $n\ge 2$ 且各电阻为正值时，对任意 $k$，都有 $\dfrac{1}{R_p}>\dfrac{1}{R_k}$，故 $R_p<R_k$。直观地说，每增加一条支路，就为电流多开了一条通道。</p>
+<h3 id="例题">例题</h3>
+<p>将 $6\,\Omega$、$3\,\Omega$、$2\,\Omega$ 三个电阻并联在 $12\,\text{V}$ 电源上，求等效电阻和总电流。</p>
+$$\frac{1}{R_p}=\frac16+\frac13+\frac12=1\ \Omega^{-1}\quad\Rightarrow\quad R_p=1\,\Omega$$
+<p>总电流 $I=U/R_p=12\,\text{A}$。</p>
+<p><strong>检验：</strong> 各支路电流为 $2\,\text{A}$、$4\,\text{A}$、$6\,\text{A}$，相加确为 $12\,\text{A}$；且 $R_p$ 小于最小电阻 $2\,\Omega$。注意，电阻越小的支路，分得的电流越大。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一（反向设计）：</strong> 手头有一个 $12\,\Omega$ 电阻，要得到 $4\,\Omega$ 的等效电阻，应并联多大的电阻？</p>
+$$\frac{1}{R_x}=\frac14-\frac1{12}=\frac16\quad\Rightarrow\quad R_x=6\,\Omega$$
+<p><strong>问题二（安全限制）：</strong> 家用电路电压为 $220\,\text{V}$，断路器额定电流为 $10\,\text{A}$。每台电器可视为 $110\,\Omega$ 的电阻，最多能同时使用几台？</p>
+<p>$n$ 个相同电阻并联时 $R_p=R/n$，因此</p>
+$$I=\frac{nU}{R}=2n\ (\text{A})\le 10\quad\Rightarrow\quad n\le 5$$
+<p>最多 $5$ 台。接入的电器越多，总电阻越小，总电流越大，这正是插排过载的原因。</p>
+<p><strong>解题提示：</strong> 先确认各电阻是否真的连接在同一对节点之间；计算完 $\sum 1/R_i$ 后别忘了取倒数；最后检查 $R_p$ 是否小于最小的支路电阻。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

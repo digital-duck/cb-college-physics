@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Static Friction | College Physics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="静摩擦力">静摩擦力</h2>
+<p><strong>定义。</strong> 两个接触面没有相对滑动时，沿接触面阻碍<strong>相对运动趋势</strong>的力称为静摩擦力 $f_s$。它的大小不是固定值，而是由平衡条件或牛顿第二定律决定，但不能超过上限：</p>
+$$0 \le f_s \le \mu_s N$$
+<p>其中 $\mu_s$ 是静摩擦系数，$N$ 是法向力。只有在“即将滑动”的临界状态，才有 $f_s = \mu_s N$。静摩擦力的方向与接触面间的相对运动趋势相反，未必与物体的运动方向相反。例如人向前走时，地面对脚的静摩擦力就指向前方。</p>
+<p><strong>例题。</strong> 质量 $10\ \text{kg}$ 的箱子静置于水平地面，$\mu_s=0.50$，动摩擦系数 $\mu_k=0.40$，取 $g=9.8\ \text{m/s}^2$。分别用 $30\ \text{N}$ 和 $60\ \text{N}$ 的力水平推它，求摩擦力。</p>
+<p>先求最大静摩擦力：$f_{s,\max}=\mu_s mg = 49\ \text{N}$。</p>
+<li>推力 $30\ \text{N}<49\ \text{N}$：箱子保持静止，$f_s=30\ \text{N}$（而不是 $49\ \text{N}$）。</li>
+<li>推力 $60\ \text{N}>49\ \text{N}$：箱子滑动，应改用动摩擦力 $f_k=\mu_k mg=39.2\ \text{N}$，加速度 $a=(60-39.2)/10\approx 2.1\ \text{m/s}^2$。</li>
+<p><strong>解题应用：怎样拉最省力？</strong> 改用与水平面成 $\theta$ 角的力 $F$ 斜向上拉这只箱子。要使它开始滑动，至少需要多大的力？</p>
+<p>竖直方向平衡给出 $N=mg-F\sin\theta$。可见斜向上拉会减小法向力，因此不能直接套用 $N=mg$。临界状态下：</p>
+$$F\cos\theta=\mu_s(mg-F\sin\theta)\quad\Rightarrow\quad F(\theta)=\frac{\mu_s mg}{\cos\theta+\mu_s\sin\theta}$$
+<p>要使 $F$ 最小，需使分母最大。对分母求导并令其为零：</p>
+$$-\sin\theta+\mu_s\cos\theta=0\quad\Rightarrow\quad\tan\theta=\mu_s$$
+<p>因此</p>
+$$F_{\min}=\frac{\mu_s mg}{\sqrt{1+\mu_s^2}}$$
+<p>代入数据得 $\theta\approx 26.6^\circ$，$F_{\min}\approx 43.8\ \text{N}$，小于水平推动所需的临界值 $49\ \text{N}$。</p>
+<p><strong>解题步骤小结：</strong></p>
+<li>画受力图，由垂直于接触面方向的方程求 $N$。</li>
+<li>假设物体静止，求出维持静止所需的 $f_s$。</li>
+<li>检验 $f_s\le\mu_s N$：若成立，假设正确；若不成立，物体发生滑动，改用 $f_k=\mu_k N$ 重新计算。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch5: Further Applications of Newton's Laws: Friction, Drag, and Elasticity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

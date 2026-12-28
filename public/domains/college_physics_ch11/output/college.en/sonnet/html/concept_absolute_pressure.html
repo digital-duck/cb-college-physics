@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absolute Pressure | College Physics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="absolute-pressure">Absolute Pressure</h2>
+<p><strong>Absolute pressure</strong> is pressure measured relative to a perfect vacuum, where the pressure is zero. It equals the sum of the pressure a gauge reads and the surrounding atmospheric pressure:</p>
+$$P_{\text{abs}} = P_{\text{gauge}} + P_{\text{atm}}$$
+<p>A gauge reads the <em>difference</em> from its surroundings, so a flat tire reads $0$ even though it still contains air at about $1$ atm. Gauge pressure is negative under partial vacuum, but absolute pressure of a gas can never be negative. At sea level, standard atmospheric pressure is $P_{\text{atm}} = 101.3 \text{ kPa}$.</p>
+<p>For a static liquid of constant density $\rho$, open to the atmosphere, the gauge pressure at depth $h$ is $\rho g h$, so</p>
+$$P_{\text{abs}} = P_{\text{atm}} + \rho g h$$
+<h3 id="worked-example">Worked Example</h3>
+<p>Find the absolute pressure $12.0 \text{ m}$ below the surface of a freshwater lake ($\rho = 1000 \text{ kg/m}^3$, $g = 9.81 \text{ m/s}^2$).</p>
+<p>The gauge pressure is</p>
+$$P_{\text{gauge}} = (1000)(9.81)(12.0) = 1.177 \times 10^5 \text{ Pa} = 117.7 \text{ kPa}$$
+<p>Adding the atmosphere:</p>
+$$P_{\text{abs}} = 117.7 + 101.3 = 219.0 \text{ kPa}$$
+<p>This is a little more than twice the surface pressure.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A car tire's gauge reads $220 \text{ kPa}$ on a $7^\circ\text{C}$ morning. After highway driving, the air inside reaches $47^\circ\text{C}$. Assuming constant volume and no leaks, what will the gauge read? Take $P_{\text{atm}} = 101 \text{ kPa}$.</p>
+<p><strong>Strategy:</strong> Gas laws require <em>absolute</em> pressure and <em>absolute</em> temperature. Convert both, solve, then convert back.</p>
+<li>Convert: $P_1 = 220 + 101 = 321 \text{ kPa}$, with $T_1 = 280 \text{ K}$ and $T_2 = 320 \text{ K}$.</li>
+<li>At constant volume and amount of gas, the ideal gas law gives $P_1/T_1 = P_2/T_2$, so</li>
+$$P_2 = 321 \times \frac{320}{280} = 366.9 \text{ kPa}$$
+<li>Return to gauge pressure: $366.9 - 101 \approx 266 \text{ kPa}$.</li>
+<p><strong>Check the common mistake:</strong> Applying the ratio directly to the gauge reading gives $220 \times \frac{320}{280} \approx 251 \text{ kPa}$, which is too low by about $15 \text{ kPa}$. Using Celsius temperatures would be even worse, predicting a pressure increase by a factor of $47/7 \approx 6.7$.</p>
+<p><strong>Rule of thumb:</strong> Use absolute pressure whenever an equation involves a <em>ratio</em> of pressures or the state of a gas. Gauge pressure is convenient for net forces on walls that have atmosphere on the other side.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch11: Fluid Statics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotational Work | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rotational-work">Rotational Work</h2>
+<p><strong>Rotational work</strong> is the energy a torque transfers to an object as the object turns. For a constant torque $\tau$ about a fixed axis, acting through an angular displacement $\theta$,</p>
+$$W = \tau\theta$$
+<p>where $\theta$ is in <strong>radians</strong>. This is the rotational analog of $W = Fd$, and it follows directly from it. A force with tangential component $F_t$, applied at radius $r$, moves its point of application an arc length $ds = r\,d\theta$, so</p>
+$$dW = F_t\,ds = (F_t r)\,d\theta = \tau\,d\theta \quad\Longrightarrow\quad W = \int_{\theta_i}^{\theta_f} \tau(\theta)\,d\theta$$
+<p>Work is positive when the torque acts in the direction of rotation and negative when it opposes it. The <strong>rotational work–energy theorem</strong> states that for a rigid body with moment of inertia $I$ about a fixed axis,</p>
+$$W_{\text{net}} = \tfrac{1}{2}I\omega_f^2 - \tfrac{1}{2}I\omega_i^2$$
+<p><em>Proof:</em> Since $\tau_{\text{net}} = I\,\dfrac{d\omega}{dt}$ and $d\theta = \omega\,dt$, we have $\tau_{\text{net}}\,d\theta = I\omega\,d\omega$. Integrating from $\omega_i$ to $\omega_f$ gives the result.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A flywheel (solid disk, $M = 20$ kg, $R = 0.30$ m) starts from rest. A rope wrapped around its rim is pulled with a constant 45 N force while bearing friction exerts an opposing torque of $1.5\ \text{N·m}$. Find its angular speed after 5 revolutions.</p>
+<li><strong>Angle:</strong> $\theta = 5(2\pi) = 31.4$ rad</li>
+<li><strong>Net torque:</strong> $\tau_{\text{net}} = (45)(0.30) - 1.5 = 12.0\ \text{N·m}$</li>
+<li><strong>Net work:</strong> $W_{\text{net}} = (12.0)(31.4) = 377$ J</li>
+<li><strong>Energy:</strong> $I = \tfrac{1}{2}MR^2 = 0.90\ \text{kg·m}^2$, so $377 = \tfrac{1}{2}(0.90)\,\omega_f^2$, giving $\omega_f = 28.9$ rad/s</li>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Stopping distance.</strong> The rope is now removed. How many revolutions does the flywheel make before stopping?</p>
+<p>Only friction does work, and it must remove all 377 J:</p>
+$$-(1.5)\,\theta = 0 - 377 \quad\Longrightarrow\quad \theta = 251\ \text{rad} \approx 40\ \text{revolutions}$$
+<p>No time or angular acceleration was needed. Use work–energy methods when a problem connects torques, angles, and speeds.</p>
+<p><strong>Variable torque.</strong> A torsion spring resists twisting with torque magnitude $\kappa\theta$. The work <em>you</em> do to wind it from $0$ to $\theta_0$ is</p>
+$$W = \int_0^{\theta_0} \kappa\theta\,d\theta = \tfrac{1}{2}\kappa\theta_0^2$$
+<p>Using $\tau_{\text{final}}\,\theta_0$ would double the answer, because $W = \tau\theta$ applies only to constant torque.</p>
+<p><strong>Try it:</strong> With $\kappa = 4.0\ \text{N·m/rad}$, how much work winds the spring through one full turn? (Answer: about 79 J.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

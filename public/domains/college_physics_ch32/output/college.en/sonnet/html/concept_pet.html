@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pet | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pet">Pet</h2>
+<p><strong>Positron emission tomography (PET)</strong> maps where a radioactive tracer has gone in the body. A nucleus such as $^{18}\text{F}$ emits a positron, which travels a short distance (typically under a few millimetres in tissue), slows, and annihilates with an electron. If the pair is essentially at rest, conservation of energy and momentum requires two photons travelling in opposite directions, each with energy</p>
+$$E_\gamma = m_e c^2 = 0.511\ \text{MeV}.$$
+<p>A ring of detectors records a <strong>coincidence</strong> when two such photons arrive within a few nanoseconds of each other. The annihilation is then assumed to lie on the straight <strong>line of response (LOR)</strong> joining the two detectors. Computer reconstruction combines millions of LORs into an image. Resolution is limited by detector size, positron range, and the slight deviation from $180^\circ$ caused by the pair's residual momentum.</p>
+<h3 id="worked-example-time-of-flight">Worked example: time of flight</h3>
+<p>Time-of-flight PET also estimates <em>where</em> on the LOR the event occurred. Suppose detector A fires $400\ \text{ps}$ before detector B. Let $d$ be the distance of the event from the midpoint, toward A. The two path lengths differ by $2d$, so</p>
+$$d = \frac{c\,\Delta t}{2} = \frac{(3.00\times10^{8}\ \text{m/s})(4.00\times10^{-10}\ \text{s})}{2} = 0.060\ \text{m}.$$
+<p>The event was about $6.0\ \text{cm}$ from the centre, on A's side. Timing uncertainty spreads this estimate along the LOR, so reconstruction is still needed.</p>
+<h3 id="problem-solving-application-attenuation-correction">Problem-solving application: attenuation correction</h3>
+<p><strong>Problem.</strong> An LOR crosses $L = 30\ \text{cm}$ of water-like tissue with attenuation coefficient $\mu = 0.096\ \text{cm}^{-1}$ at $0.511\ \text{MeV}$. What fraction of photon pairs escapes without interacting?</p>
+<p><strong>Solution.</strong> Let the annihilation occur a distance $x$ from one surface. <em>Both</em> photons must survive, and their survival events are independent, so multiply:</p>
+$$P = e^{-\mu x}\cdot e^{-\mu(L-x)} = e^{-\mu L}.$$
+<p>The position $x$ cancels: every point on a given LOR suffers the same attenuation. Here,</p>
+$$P = e^{-(0.096)(30)} = e^{-2.88} \approx 0.056.$$
+<p>Only about $5.6\%$ of pairs survive, so the measured count must be multiplied by $1/P \approx 18$. Because $P$ depends only on the tissue along the line, a CT scan can supply $\mu$ values for each LOR. For non-uniform tissue,</p>
+$$P = \exp\left(-\int_{\text{LOR}} \mu(s)\,ds\right).$$
+<p><strong>Check your understanding:</strong> If the path were only $15\ \text{cm}$, would the correction factor be halved? No. It equals $e^{\mu L}$, so halving $L$ takes its <em>square root</em>, giving about $4.2$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neutrino Oscillations | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="neutrino-oscillations-中微子振荡">Neutrino Oscillations（中微子振荡）</h2>
+<p><strong>定义</strong>：中微子振荡是指以某一味（$\nu_e,\nu_\mu,\nu_\tau$）产生的中微子，在传播一段距离后有一定概率被探测为另一味。原因是味本征态并非质量本征态，而是后者的量子叠加。</p>
+<p><strong>定理（两味振荡公式）</strong>：设混合角为 $\theta$：</p>
+$$\nu_e=\cos\theta\,\nu_1+\sin\theta\,\nu_2,\qquad \nu_\mu=-\sin\theta\,\nu_1+\cos\theta\,\nu_2$$
+<p><strong>证明</strong>：取 $\hbar=c=1$。初态为 $\nu_e$，各质量态分别获得相位 $e^{-iE_it}$，因此</p>
+$$A(\nu_e\to\nu_\mu)=\sin\theta\cos\theta\left(e^{-iE_2t}-e^{-iE_1t}\right)$$
+<p>中微子极端相对论性且动量相同时，$E_i\approx p+\dfrac{m_i^2}{2E}$，传播距离 $L\approx t$。对振幅取模方得</p>
+$$P(\nu_e\to\nu_\mu)=\sin^2 2\theta\,\sin^2\!\left(\frac{\Delta m^2L}{4E}\right),\quad \Delta m^2=m_2^2-m_1^2\qquad\blacksquare$$
+<p>换成实验常用单位，相位为 $1.267\,\Delta m^2[\text{eV}^2]\,L[\text{km}]/E[\text{GeV}]$。</p>
+<p>若 $\Delta m^2=0$，则 $P=0$。因此振荡要求质量<strong>不相等</strong>，从而至少有一种中微子质量非零。但它只能测出质量平方差，不能给出绝对质量。</p>
+<p><strong>例题</strong>：T2K 实验中 $L=295$ km，$E=0.6$ GeV。取 $\Delta m^2=2.5\times10^{-3}\ \text{eV}^2$，$\sin^22\theta\approx1$，求 $\nu_\mu$ 的存活概率。</p>
+<p>相位为 $1.267\times2.5\times10^{-3}\times295/0.6\approx1.557$，接近 $\pi/2$。故</p>
+$$P_{\text{存活}}=1-\sin^2(1.557)\approx 0.0002$$
+<p>在两味近似下，这一能量的 $\nu_\mu$ 几乎全部转化为其他味。</p>
+<p><strong>解题应用：探测器应放在哪里？</strong> 反应堆发出 $E=4$ MeV 的 $\bar\nu_e$，仍取上述 $\Delta m^2$，而 $\sin^22\theta_{13}\approx0.085$。</p>
+<li><strong>建立条件</strong>：第一次振荡极大要求相位等于 $\pi/2$。</li>
+<li><strong>统一单位</strong>：$E=0.004$ GeV。</li>
+<li><strong>求解距离</strong>：</li>
+$$L=\frac{(\pi/2)(0.004)}{1.267\times2.5\times10^{-3}}\approx1.98\ \text{km}$$
+<li><strong>预测信号</strong>：存活概率为 $1-0.085\approx0.915$，即事例数比无振荡时少约 8.5%。</li>
+<p>由于效应较小，实验通常同时设置近端与远端探测器，通过比较两处计数来抵消反应堆通量的不确定性。</p>
+<p><strong>练习</strong>：若能量加倍而距离不变，相位变为多少？此时存活概率是多少？（答：$\pi/4$；约 $0.958$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

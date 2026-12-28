@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Neutron Star | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="neutron-star">Neutron Star</h2>
+<p><strong>定义。</strong> 中子星是大质量恒星（初始质量约 $8$–$20\,M_\odot$，界限为近似值）的铁核坍缩、引发超新星爆发后留下的致密残骸。坍缩中，电子与质子结合（$p+e^-\to n+\nu_e$），使物质变得富含中子。典型质量约 $1.4\,M_\odot$，半径约 $12\ \text{km}$。</p>
+<p>抵抗引力的并不只是强力。支撑来自<strong>中子简并压</strong>（泡利不相容原理）与<strong>核力在极短距离上的排斥</strong>；强力在稍大距离上其实表现为吸引。</p>
+<p><strong>标度定律。</strong> 流体静力平衡要求中心压强 $P\sim GM^2/R^4$。若只考虑非相对论性简并中子气，则 $P=K\rho^{5/3}$，其中 $\rho\sim M/R^3$。令两者相等：</p>
+$$\frac{GM^2}{R^4}\sim K\frac{M^{5/3}}{R^5}\;\Rightarrow\; R\sim\frac{K}{G}M^{-1/3}$$
+<p>即质量越大，半径越小。真实中子星的物态方程受核力显著影响，此式只是理想化近似。广义相对论还给出质量上限（TOV 极限，约 $2$–$2.3\,M_\odot$），超过后通常坍缩为黑洞。</p>
+<p><strong>例题。</strong> 取 $M=2.8\times10^{30}\ \text{kg}$、$R=1.2\times10^4\ \text{m}$，求平均密度，并判断能否忽略相对论效应。</p>
+$$\rho=\frac{3M}{4\pi R^3}\approx3.9\times10^{17}\ \text{kg/m}^3$$
+<p>这已超过原子核饱和密度（约 $2.7\times10^{17}\ \text{kg/m}^3$）。再看致密度：</p>
+$$\frac{2GM}{Rc^2}\approx0.35$$
+<p>该值远非 $\ll1$，所以精确计算必须使用广义相对论。</p>
+<p><strong>解题应用：为什么脉冲星转得这么快？</strong> 设坍缩前星核半径 $R_i=3000\ \text{km}$，自转周期 $P_i=1000\ \text{s}$，坍缩后 $R_f=12\ \text{km}$。求新周期。</p>
+<p><strong>思路：</strong> 假设质量与角动量守恒，且星体始终是均匀球体，则 $I=\tfrac25MR^2$，$I\omega$ 守恒给出</p>
+$$P_f=P_i\left(\frac{R_f}{R_i}\right)^2=1000\times(4\times10^{-3})^2=0.016\ \text{s}$$
+<p><strong>合理性检验：</strong> 赤道物质不被甩出，要求 $\omega^2R\le GM/R^2$，即</p>
+$$P_{\min}=2\pi\sqrt{\frac{R^3}{GM}}\approx0.6\ \text{ms}$$
+<p>（牛顿近似）。$16\ \text{ms}>0.6\ \text{ms}$，结果自洽。</p>
+<p><strong>练习：</strong> 若同一过程中磁通量 $BR^2$ 守恒，初始磁场 $B_i=100\ \text{T}$，求 $B_f$。（答案：$6.25\times10^{6}\ \text{T}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

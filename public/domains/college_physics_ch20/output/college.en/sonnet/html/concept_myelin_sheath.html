@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myelin Sheath | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="myelin-sheath">Myelin Sheath</h2>
+<p><strong>Definition.</strong> A <em>myelin sheath</em> is a layered, lipid-rich wrapping around certain axons, formed by Schwann cells in the peripheral nervous system and oligodendrocytes in the central nervous system. It is interrupted by short, exposed gaps called <em>nodes of Ranvier</em>, where voltage-gated Na⁺ channels are concentrated.</p>
+<p>Myelin works by changing the axon's electrical properties. Its many membrane layers raise the membrane resistance $r_m$ (less current leaks out) and lower the capacitance $c_m$ (less charge is needed to change the voltage). With axial resistance $r_i$ (all quantities per unit length), passive cable theory gives the length constant</p>
+$$\lambda = \sqrt{r_m / r_i}, \qquad V(x) = V_0\, e^{-x/\lambda}$$
+<p>for a steady signal. A larger $\lambda$ lets the depolarization at one node spread passively to the next and still exceed threshold. The action potential is regenerated only at nodes, a process called <em>saltatory conduction</em>. This is faster, uses less ATP (fewer ions must be pumped back), and limits cross-talk between neighboring axons.</p>
+<pre class="mermaid">flowchart LR
+    A["Node 1: action potential"] -->|"passive spread under myelin"| B["Node 2: regenerated"]
+    B -->|"passive spread under myelin"| C["Node 3: regenerated"]</pre>
+<p><em>Saltatory conduction: the signal spreads passively between nodes and is regenerated at each one.</em></p>
+<p><strong>Worked example.</strong> A node depolarizes by $V_0 = 100$ mV above rest. The next node is $1$ mm away, threshold is $15$ mV above rest, and $\lambda = 2$ mm. Using the steady-state approximation:</p>
+$$V(1) = 100\,e^{-1/2} \approx 61 \text{ mV}$$
+<p>This exceeds $15$ mV, so the next node fires. The ratio $61/15 \approx 4$ is called the <em>safety factor</em>.</p>
+<p><strong>Problem-solving application.</strong> Demyelinating diseases such as multiple sclerosis damage this insulation. Suppose damage reduces $\lambda$ to $0.4$ mm. How far can the signal travel and still trigger a node?</p>
+<p>Set $V(x)$ equal to threshold and solve:</p>
+$$100\,e^{-x/0.4} = 15 \;\Rightarrow\; x = 0.4 \ln\!\left(\tfrac{100}{15}\right) \approx 0.76 \text{ mm}$$
+<p>The next node is $1$ mm away, where $V = 100\,e^{-2.5} \approx 8$ mV. This is below threshold, so conduction is blocked.</p>
+<p><strong>Try it:</strong> What is the smallest $\lambda$ that still allows conduction here? Solving $100\,e^{-1/\lambda} = 15$ gives $\lambda = 1/\ln(100/15) \approx 0.53$ mm. This model is simplified (it ignores time dependence and contributions from earlier nodes), but it shows why partial myelin loss may be tolerated while severe loss stops the signal entirely.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

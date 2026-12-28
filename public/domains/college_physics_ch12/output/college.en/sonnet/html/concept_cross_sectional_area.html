@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cross Sectional Area | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cross-sectional-area">Cross Sectional Area</h2>
+<p>The <strong>cross-sectional area</strong> $A$ of a conduit is the area of the surface that the flow passes through, measured on a plane <strong>perpendicular to the flow direction</strong>. Common shapes are:</p>
+$$A_{\text{circle}}=\frac{\pi D^2}{4},\qquad A_{\text{annulus}}=\frac{\pi}{4}\left(D_o^2-D_i^2\right),\qquad A_{\text{rectangle}}=wh$$
+<p>Its importance comes from the <strong>volumetric flow rate</strong> $Q$ (volume per unit time). For a surface $S$ with unit normal $\hat n$,</p>
+$$Q=\int_S \vec v\cdot\hat n\,dA = \bar v A,$$
+<p>where $\bar v$ is the average velocity normal to a flat perpendicular section. If you cut the pipe at an angle $\theta$ to the perpendicular, the cut area grows to $A/\cos\theta$, but the normal velocity component shrinks to $v\cos\theta$. Their product is unchanged, and the perpendicular section is simply the most convenient choice.</p>
+<p>For steady flow, mass cannot accumulate between two sections, so $\rho_1A_1\bar v_1=\rho_2A_2\bar v_2$. For an incompressible fluid ($\rho$ constant), this gives the <strong>continuity equation</strong>:</p>
+$$A_1\bar v_1=A_2\bar v_2$$
+<pre class="mermaid">flowchart LR
+    A["Section 1: large area A1, low speed v1"] -->|"same flow rate Q"| B["Section 2: small area A2, high speed v2"]</pre>
+<p><em>Continuity in a narrowing pipe: as area decreases, average speed increases.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Water flows at $\bar v_1 = 1.5\ \text{m/s}$ through a pipe of diameter $D_1=0.10\ \text{m}$ that narrows to $D_2=0.050\ \text{m}$. Find $Q$ and $\bar v_2$.</p>
+$$A_1=\frac{\pi(0.10)^2}{4}=7.85\times10^{-3}\ \text{m}^2,\qquad Q=A_1\bar v_1=1.18\times10^{-2}\ \text{m}^3/\text{s}$$
+$$\bar v_2=\bar v_1\left(\frac{D_1}{D_2}\right)^2=1.5(2)^2=6.0\ \text{m/s}$$
+<p>Halving the diameter <strong>quarters</strong> the area, so the speed quadruples.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A rectangular air duct must carry $Q=0.60\ \text{m}^3/\text{s}$ with speed no greater than $5.0\ \text{m/s}$. Its height is fixed at $0.25\ \text{m}$. What is the minimum width? What diameter would a round duct need?</p>
+<p><strong>Strategy:</strong> The speed limit sets a minimum area; geometry then sets the dimensions.</p>
+$$A_{\min}=\frac{Q}{\bar v_{\max}}=\frac{0.60}{5.0}=0.12\ \text{m}^2$$
+$$w_{\min}=\frac{A_{\min}}{h}=\frac{0.12}{0.25}=0.48\ \text{m}$$
+$$D_{\min}=\sqrt{\frac{4A_{\min}}{\pi}}=0.39\ \text{m}$$
+<p><strong>Check:</strong> Always use the area actually open to flow. A pipe's inner diameter, not its outer diameter, determines $A$. In a partially filled channel, only the wetted region counts.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saturation Vapor Density | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="saturation-vapor-density">Saturation Vapor Density</h2>
+<p><strong>饱和水汽密度</strong> $\rho_s$ 是指在给定温度下，水汽与平液面达到动态平衡（蒸发速率等于凝结速率）时，单位体积中的水汽质量。此时相对湿度为 100%。人们常说这是"空气最多能容纳的水汽量"，但 $\rho_s$ 实际上主要由温度决定，即使抽走空气，结果也几乎不变。</p>
+<p>将水汽视为理想气体：</p>
+$$\rho_s=\frac{e_s}{R_vT},\qquad R_v\approx 461.5\ \mathrm{J/(kg\cdot K)}$$
+<p>其中 $e_s$ 是饱和水汽压，$T$ 是热力学温度。$e_s$ 随温度的变化由<strong>克劳修斯–克拉珀龙方程</strong>给出。由相平衡条件得 $de_s/dT=L/(T\,\Delta v)$；忽略液态水的比容，取 $\Delta v\approx R_vT/e_s$，并假设汽化潜热 $L$ 为常数，积分得：</p>
+$$e_s(T)\approx e_0\exp\left[\frac{L}{R_v}\left(\frac{1}{T_0}-\frac{1}{T}\right)\right]$$
+<p>可见 $\rho_s$ 随温度升高近似按指数增长。相对湿度则为 $\mathrm{RH}=\rho/\rho_s\times100\%$，其中 $\rho$ 是实际水汽密度。</p>
+<p>| 温度 (°C) | 10 | 15 | 20 | 30 | |---|---|---|---|---| | $\rho_s$ (g/m³) | 9.4 | 12.8 | 17.3 | 30.4 |</p>
+<h3 id="例题">例题</h3>
+<p>一个 $50\ \mathrm{m^3}$ 的密闭刚性房间，温度 20 °C，相对湿度 60%。求水汽总质量。</p>
+$$\rho=0.60\times17.3\approx10.4\ \mathrm{g/m^3}$$
+$$m=\rho V=10.4\times50=520\ \mathrm{g}$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 将该房间冷却，何时开始结露？若降至 10 °C，会凝结出多少水？</p>
+<p><strong>思路：</strong> 房间密闭且体积不变，所以凝结前 $\rho$ 保持不变；当 $\rho_s(T)$ 降到等于 $\rho$ 时开始结露。</p>
+<li><strong>求露点：</strong> $\rho=10.4\ \mathrm{g/m^3}$ 介于 10 °C 与 15 °C 的饱和值之间，线性插值得</li>
+$$T_d\approx10+5\times\frac{10.4-9.4}{12.8-9.4}\approx11.5\ ^\circ\mathrm{C}$$
+<li><strong>求凝结量：</strong> 10 °C 时，水汽密度最多为 $9.4\ \mathrm{g/m^3}$，因此</li>
+$$\Delta m=(10.4-9.4)\times50=50\ \mathrm{g}$$
+<p><strong>反向思考：</strong> 若改为升温到 30 °C，水汽质量不变，但 $\mathrm{RH}=10.4/30.4\approx34\%$。这说明冬季供暖后室内为何显得干燥。</p>
+<p><strong>注意：</strong> 若过程是等压的（如与外界相通的空气团），气体体积会随温度变化，$\rho$ 不再守恒，此时应改用"水汽压不变"来求露点。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

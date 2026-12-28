@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phosphorescence | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="phosphorescence">Phosphorescence</h2>
+<p><strong>磷光</strong>（phosphorescence）是指体系从<strong>亚稳态</strong>退激时发出的缓慢光辐射，激发光撤去很久之后仍可持续。在分子中，典型过程为：基态单重态 $S_0$ 吸收光子到达激发单重态 $S_1$，经<strong>系间窜越</strong>（ISC）转入三重态 $T_1$，再由 $T_1$ 回到 $S_0$ 并发光。最后一步要求电子自旋翻转，属于<strong>自旋禁阻</strong>跃迁，只能借助自旋–轨道耦合微弱地发生，因此寿命常达毫秒至秒级；荧光则通常只有纳秒级。由于 $T_1$ 的能量低于 $S_1$，磷光波长一般长于荧光。（某些夜光材料的长余辉源于晶体缺陷俘获载流子，衰减往往不是单指数。）</p>
+<p><strong>衰减定律。</strong> 设 $T_1$ 的粒子数为 $N(t)$，辐射与非辐射速率常数分别为 $k_r$、$k_{nr}$。激发停止后，若各分子独立衰变，则</p>
+$$\frac{dN}{dt}=-(k_r+k_{nr})N \;\Rightarrow\; N(t)=N_0e^{-t/\tau},\quad \tau=\frac{1}{k_r+k_{nr}}$$
+<p>发光强度 $I(t)=k_rN(t)$ 按同一指数规律衰减。磷光量子产率（每吸收一个光子所发出的磷光光子数）为</p>
+$$\Phi_p=\Phi_{\text{ISC}}\,k_r\tau$$
+<h3 id="例题">例题</h3>
+<p>某材料 $k_r=0.20\ \text{s}^{-1}$，$k_{nr}=0.30\ \text{s}^{-1}$，$\Phi_{\text{ISC}}=0.50$。求寿命、量子产率，以及强度降到初值 1% 所需时间。</p>
+<p><strong>解：</strong></p>
+<li>寿命：$\tau = 1/(0.20+0.30)=2.0\ \text{s}$</li>
+<li>量子产率：$\Phi_p=0.50\times0.20\times2.0=0.20$</li>
+<li>由 $e^{-t/\tau}=0.01$ 得 $t=\tau\ln100\approx 9.2\ \text{s}$</li>
+<h3 id="解题应用-为什么低温下磷光更明显">解题应用：为什么低温下磷光更明显？</h3>
+<p>某分子在 77 K 时 $\tau=4.0\ \text{s}$，室温下 $\tau=2.0\ \text{ms}$。假设 $k_r$ 与温度无关，且 77 K 时 $k_{nr}\approx0$。求室温下的 $k_{nr}$ 和 $k_r\tau$。</p>
+<p><strong>思路：</strong> 先用低温数据确定 $k_r$，再代入室温数据。</p>
+<li>77 K：$k_r\approx 1/4.0=0.25\ \text{s}^{-1}$</li>
+<li>室温总速率：$1/(2.0\times10^{-3})=500\ \text{s}^{-1}$</li>
+<li>因此 $k_{nr}=500-0.25\approx 500\ \text{s}^{-1}$</li>
+<li>$k_r\tau=0.25\times 2.0\times10^{-3}=5\times10^{-4}$</li>
+<p><strong>结论：</strong> 室温下，进入 $T_1$ 的分子仅约 0.05% 通过发磷光退激，其余能量主要经分子振动、碰撞或氧气猝灭耗散。因此，要增强室温磷光，可将分子嵌入刚性基质并隔绝氧气以降低 $k_{nr}$，或引入重原子以增强自旋–轨道耦合。注意重原子同时影响 $\Phi_{\text{ISC}}$、$k_r$ 和非辐射过程，实际效果需综合判断。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High Temperature Superconductor | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="high-temperature-superconductor">High Temperature Superconductor</h2>
+<p>A <strong>superconductor</strong> is a material that, below a <strong>critical temperature</strong> $T_c$, has zero DC electrical resistance and expels magnetic flux from its interior (the <strong>Meissner effect</strong>). Here, a <strong>high-temperature superconductor (HTS)</strong> is a ceramic superconductor with $T_c > 77\ \text{K}$, the boiling point of nitrogen at atmospheric pressure. (Some texts use a lower cutoff, near 30 K.) A standard example is $\mathrm{YBa_2Cu_3O_{7-\delta}}$ (YBCO), with $T_c \approx 92\ \text{K}$.</p>
+<p>Staying below $T_c$ is not enough. Superconductivity also fails if the magnetic field or current density exceeds a critical value, and these limits depend on temperature. HTS materials are <strong>type II</strong>: magnetic flux can partially penetrate them as thin vortices, which must be pinned in place to avoid energy loss.</p>
+<h3 id="worked-example-why-77-k-matters">Worked Example: Why 77 K Matters</h3>
+<p>A cryostat absorbs heat at $10\ \text{W}$. How much liquid boils away per day? Vaporizing one liter absorbs about $161\ \text{kJ}$ for nitrogen but only $2.6\ \text{kJ}$ for helium.</p>
+<p>The heat absorbed is</p>
+$$Q = Pt = (10\ \text{W})(86{,}400\ \text{s}) = 864\ \text{kJ}$$
+<p>Therefore</p>
+$$V_{\mathrm{N_2}} = \frac{864}{161} \approx 5.4\ \text{L}, \qquad V_{\mathrm{He}} = \frac{864}{2.6} \approx 330\ \text{L}$$
+<p>For the same heat leak, helium boils off about 60 times faster by volume.</p>
+<h3 id="problem-solving-application-designing-a-cable">Problem-Solving Application: Designing a Cable</h3>
+<p>A DC cable must carry $2000\ \text{A}$. Each YBCO tape has critical current $I_c = 150\ \text{A}$ at 77 K, and the design limits each tape to 70% of $I_c$.</p>
+<p><strong>How many tapes are needed?</strong> Each may carry $0.70(150) = 105\ \text{A}$, so</p>
+$$N = \left\lceil \frac{2000}{105} \right\rceil = 20$$
+<p><strong>How much warming can the cable tolerate?</strong> Assume that near this operating range, and in the cable's own magnetic field, $I_c$ falls linearly to zero at $T_c$:</p>
+$$I_c(T) \approx (150\ \text{A})\,\frac{92 - T}{92 - 77}$$
+<p>With equal sharing, each tape carries $100\ \text{A}$. Setting $I_c(T) = 100\ \text{A}$ gives</p>
+$$T_{\max} = 82\ \text{K}$$
+<p>The cooling system therefore has only a 5 K margin, even though $T_c$ is 10 K above that limit. If any section exceeds 82 K, it develops resistance and heats itself, which can trigger a runaway failure called a <strong>quench</strong>. Practical designs must monitor temperature and provide a backup metal path for the current.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

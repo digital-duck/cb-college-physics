@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spring Constant | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spring-constant">Spring Constant</h2>
+<p>The <strong>spring constant</strong> $k$ is the proportionality constant in Hooke's law, $F = kx$, where $F$ is the magnitude of the force applied to a spring and $x$ is its stretch or compression measured from its natural (unloaded) length. It measures <strong>stiffness</strong>: the force required per unit of deformation, in newtons per meter (N/m). The spring itself pushes back with a force of the same size, opposite to the displacement, so with direction included, $F_s = -kx$.</p>
+<p>A larger $k$ means a stiffer spring. On a graph of $F$ versus $x$, $k$ is the slope, so</p>
+$$k = \frac{\Delta F}{\Delta x}.$$
+<p>This form is useful when the natural length is unknown. It holds only while the graph is a straight line; if a spring is stretched too far, a single constant no longer describes it.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $0.50\ \text{kg}$ mass hung from a vertical spring stretches it $7.0\ \text{cm}$ and comes to rest. Find $k$.</p>
+<p>Because the mass is at rest, the spring force balances gravity:</p>
+$$kx = mg \quad\Rightarrow\quad k = \frac{(0.50)(9.81)}{0.070} \approx 70\ \text{N/m}$$
+<p>Note the conversion from centimeters to meters. The result says that each additional meter of stretch would require about $70\ \text{N}$, assuming the spring stayed linear that far. For this spring, it is more practical to say that each centimeter requires about $0.70\ \text{N}$.</p>
+<h3 id="problem-solving-application-designing-a-platform">Problem-Solving Application: Designing a Platform</h3>
+<p><strong>Problem.</strong> A platform must compress no more than $4.0\ \text{cm}$ under a $600\ \text{N}$ load. You have identical springs with $k = 5000\ \text{N/m}$. How many are needed side by side, with the load centered so they share it equally?</p>
+<p><strong>Solve.</strong> At the maximum allowed compression, each spring supports</p>
+$$F = kx = (5000)(0.040) = 200\ \text{N}.$$
+<p>The springs together must support the full load, so</p>
+$$n \ge \frac{600}{200} = 3.$$
+<p><strong>Check.</strong> With three springs, each carries $200\ \text{N}$ and compresses $200/5000 = 0.040\ \text{m}$, exactly the limit. In practice, a fourth spring would provide a safety margin.</p>
+<p><strong>What about stacking them?</strong> Springs placed end to end do not share the load: each one feels the full $600\ \text{N}$ and compresses $12\ \text{cm}$. Stacking adds these compressions, making the platform sag even more.</p>
+<p><strong>Strategy.</strong> Apply $F = kx$ to one spring at a time, after identifying the force that spring actually carries. The same reasoning shows why cutting a uniform spring in half <em>doubles</em> $k$: under the same force, each half stretches only half as much as the original.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

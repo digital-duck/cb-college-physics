@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit Conversion | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="单位换算">单位换算</h2>
+<p><strong>定义。</strong> 单位换算是把同一个物理量改用另一种单位来表示。做法是乘以<strong>换算因子</strong>：一个分子与分母代表同一数量的分式。例如 $1\ \text{km}=1000\ \text{m}$，所以</p>
+$$\frac{1000\ \text{m}}{1\ \text{km}}=1$$
+<p>乘以 $1$ 不改变物理量本身，只改变它的数值和单位。单位可以像代数因子一样约分，因此选择换算因子的原则是：<strong>要消去的单位放在它原来位置的对面，要保留的单位放在目标位置。</strong></p>
+<p><strong>例题。</strong> 把 $72\ \text{km/h}$ 换算为 $\text{m/s}$。</p>
+$$72\ \frac{\text{km}}{\text{h}}\times\frac{1000\ \text{m}}{1\ \text{km}}\times\frac{1\ \text{h}}{3600\ \text{s}}=20\ \frac{\text{m}}{\text{s}}$$
+<p>$\text{km}$ 与 $\text{h}$ 都被约去，只剩 $\text{m/s}$。如果某个单位没有消掉，通常说明换算因子放反了。</p>
+<p><strong>注意乘方。</strong> 面积和体积单位换算时，整个因子都要乘方。例如水银密度：</p>
+$$13.6\ \frac{\text{g}}{\text{cm}^3}\times\frac{1\ \text{kg}}{1000\ \text{g}}\times\left(\frac{100\ \text{cm}}{1\ \text{m}}\right)^{3}=1.36\times10^{4}\ \frac{\text{kg}}{\text{m}^3}$$
+<pre class="mermaid">flowchart LR
+    A["写出已知量和单位"] --> B["确定目标单位"]
+    B --> C["选择换算因子"]
+    C --> D["约分单位"]
+    D --> E{"只剩目标单位？"}
+    E -- "否" --> C
+    E -- "是" --> F["计算并检查数量级"]</pre>
+<p><em>单位换算的解题流程：先用单位检验算式，再进行数值计算。</em></p>
+<p><strong>解题应用。</strong> 一个水池长 $4.0\ \text{m}$、宽 $2.5\ \text{m}$，要注水到 $1.5\ \text{m}$ 深。水管流量为 $0.50\ \text{L/s}$，需要多少小时？</p>
+<li>求体积：$V=4.0\times2.5\times1.5=15\ \text{m}^3$。</li>
+<li>连续换算。流量的倒数 $\dfrac{1\ \text{s}}{0.50\ \text{L}}$ 把体积转为时间：</li>
+$$15\ \text{m}^3\times\frac{1000\ \text{L}}{1\ \text{m}^3}\times\frac{1\ \text{s}}{0.50\ \text{L}}\times\frac{1\ \text{h}}{3600\ \text{s}}\approx 8.3\ \text{h}$$
+<li>检查：每小时注水 $1800\ \text{L}$，$8$ 小时约 $14{,}400\ \text{L}$，接近所需的 $15{,}000\ \text{L}$，结果合理。</li>
+<p><strong>适用范围。</strong> 单纯乘以换算因子只适用于零点相同的比例单位。摄氏度与华氏度的零点不同，换算温度读数时还须平移：$T_F=\frac{9}{5}T_C+32$，其中 $T_F$ 和 $T_C$ 分别是华氏和摄氏读数。</p>
+<p><strong>练习。</strong> 将 $90\ \text{km/h}$ 换算为 $\text{m/s}$，再求以此速度行驶 $40\ \text{s}$ 的路程。（答案：$25\ \text{m/s}$；$1.0\ \text{km}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

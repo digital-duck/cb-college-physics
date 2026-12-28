@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Greenhouse Effect | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="greenhouse-effect">Greenhouse Effect</h2>
+<p>The <strong>greenhouse effect</strong> is the warming of a planet's surface that occurs because atmospheric gases absorb infrared (IR) radiation emitted by the surface and re-emit it, partly back downward. Sunlight, mostly visible and near-IR, passes largely through the atmosphere. Earth's thermal radiation peaks near $10\ \mu\text{m}$, where gases such as $\mathrm{H_2O}$, $\mathrm{CO_2}$ and $\mathrm{CH_4}$ absorb strongly.</p>
+<p>The quantitative tool is energy balance. In steady state, power absorbed equals power emitted, and a blackbody emits flux $\sigma T^4$, where $\sigma = 5.67\times10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$. With solar constant $S$ and albedo (reflected fraction) $\alpha$, sunlight is intercepted over area $\pi R^2$ but spread over $4\pi R^2$:</p>
+$$\frac{S(1-\alpha)}{4} = \sigma T_e^4$$
+<p>Here $T_e$ is the <strong>effective temperature</strong>, the temperature at which the planet radiates to space.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Take $S = 1361\ \mathrm{W\,m^{-2}}$ and $\alpha = 0.30$. The absorbed flux is $F = 1361(0.70)/4 \approx 238\ \mathrm{W\,m^{-2}}$, so</p>
+$$T_e = \left(\frac{238}{5.67\times10^{-8}}\right)^{1/4} \approx 255\ \mathrm{K}$$
+<p>This is $-18^\circ$C, but Earth's mean surface temperature is about $288$ K. The $33$ K difference is the greenhouse effect.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> Model the atmosphere as one layer that is transparent to sunlight and absorbs a fraction $\varepsilon$ of surface IR. Find the surface temperature $T_s$.</p>
+<p><strong>Solution:</strong> By Kirchhoff's law, the layer also has emissivity $\varepsilon$, so it emits $\varepsilon\sigma T_a^4$ both up and down.</p>
+<li>Layer balance: $\varepsilon\sigma T_s^4 = 2\varepsilon\sigma T_a^4$</li>
+<li>Surface balance: $\sigma T_s^4 = F + \varepsilon\sigma T_a^4$</li>
+<p>The first equation gives $T_a^4 = T_s^4/2$. Substituting into the second:</p>
+$$T_s = \frac{T_e}{(1-\varepsilon/2)^{1/4}}$$
+<p>For $\varepsilon = 0$, $T_s = T_e$. For $\varepsilon = 1$, $T_s = 2^{1/4}(255) \approx 303$ K. Setting $T_s = 288$ K gives $\varepsilon \approx 0.77$.</p>
+<p>Increasing greenhouse gas concentrations raises $\varepsilon$ in this model, and therefore raises $T_s$. The real atmosphere has many layers, convection and wavelength-dependent absorption, so use this model for insight rather than climate prediction.</p>
+<pre class="mermaid">flowchart TD
+    Sun["Sun"] -->|"sunlight F"| Surface["Surface at Ts"]
+    Surface -->|"infrared emission"| Atm["Atmosphere at Ta"]
+    Surface -->|"IR escaping directly"| Space["Space"]
+    Atm -->|"emission upward"| Space
+    Atm -->|"back radiation"| Surface</pre>
+<p><em>Energy flows in the one-layer model: the atmosphere returns part of the surface's infrared emission as back radiation.</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

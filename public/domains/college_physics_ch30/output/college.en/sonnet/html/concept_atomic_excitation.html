@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Atomic Excitation | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="atomic-excitation">Atomic Excitation</h2>
+<p><strong>Atomic excitation</strong> is the process in which an atom absorbs energy and an electron moves from a lower energy level to a higher one. Because bound electrons can occupy only discrete levels, the atom can accept only particular amounts of energy. For absorption of a photon,</p>
+$$E_{\text{photon}} = hf = \frac{hc}{\lambda} = E_{\text{upper}} - E_{\text{lower}}$$
+<p>Here $h$ is Planck's constant, $f$ is frequency, $\lambda$ is wavelength, and $hc \approx 1240\ \text{eV·nm}$. The match must be essentially exact (within a narrow linewidth). A colliding free electron behaves differently: it can transfer just the required energy and keep the remainder, so it only needs <em>at least</em> $\Delta E$.</p>
+<p>For hydrogen and one-electron ions of nuclear charge $Z$, the levels are</p>
+$$E_n = -\frac{(13.6\ \text{eV})Z^2}{n^2}, \qquad n = 1, 2, 3, \ldots$$
+<p>The state $n=1$ is the <strong>ground state</strong>; higher values of $n$ are <strong>excited states</strong>. Supplying at least $|E_n|$ removes the electron entirely, which is <strong>ionization</strong>. Excited states are usually short-lived (often around $10^{-8}$ s), and the atom returns to lower levels, typically by emitting photons.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>What wavelength excites hydrogen from $n=1$ to $n=3$?</p>
+<p>The level energies are $E_1 = -13.6$ eV and $E_3 = -13.6/9 = -1.51$ eV, so</p>
+$$\Delta E = E_3 - E_1 = 12.09\ \text{eV}$$
+$$\lambda = \frac{1240\ \text{eV·nm}}{12.09\ \text{eV}} \approx 102.6\ \text{nm}$$
+<p>This photon is in the ultraviolet.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Ground-state hydrogen atoms are bombarded by electrons with 12.5 eV of kinetic energy. Which emission wavelengths can appear?</p>
+<p><strong>Step 1: Find the highest reachable level.</strong> Reaching $n=2, 3, 4$ requires $10.20$, $12.09$, and $12.75$ eV. The highest accessible level is therefore $n=3$. (Recoil energy of the heavy atom is negligible.)</p>
+<p><strong>Step 2: List the downward transitions.</strong> These are $3\to1$, $3\to2$, and $2\to1$.</p>
+<p><strong>Step 3: Convert each energy gap to wavelength.</strong></p>
+<p>| Transition | $\Delta E$ (eV) | $\lambda$ (nm) | Region | |---|---|---|---| | $3\to1$ | 12.09 | 103 | Ultraviolet | | $2\to1$ | 10.20 | 122 | Ultraviolet | | $3\to2$ | 1.89 | 656 | Visible (red) |</p>
+<p><strong>Check yourself:</strong> A 12.5 eV <em>photon</em> would not excite these atoms, because it matches no level gap and is below the 13.6 eV ionization energy. Always identify the energy source before solving.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

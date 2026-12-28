@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stokes Law | College Physics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="stokes-law">Stokes Law</h2>
+<p><strong>斯托克斯定律</strong>指出：半径为 $r$ 的刚性小球以速度 $v$ 在黏度为 $\eta$ 的流体中缓慢运动时，所受黏性阻力为</p>
+$$F_s = 6\pi r\eta v$$
+<p>方向与相对运动方向相反。适用条件是：流体无限延展且为牛顿流体，球面无滑移，并且雷诺数远小于 1：</p>
+$$Re=\frac{2\rho_f v r}{\eta}\ll 1$$
+<p>其中 $\rho_f$ 为流体密度。决定定律能否使用的是 $Re$，而不只是流体“稠密”与否。</p>
+<p><strong>理论来源</strong>：当 $Re\ll1$ 时，惯性项可以忽略，纳维–斯托克斯方程简化为线性的斯托克斯方程：</p>
+$$\eta\nabla^2\mathbf{u}=\nabla p,\qquad \nabla\cdot\mathbf{u}=0$$
+<p>在球面无滑移、远处为均匀来流的边界条件下求解，再对球面应力积分，可得压力贡献 $2\pi r\eta v$，切应力贡献 $4\pi r\eta v$，两者之和即 $6\pi r\eta v$。</p>
+<h3 id="例题-钢珠在甘油中下落">例题：钢珠在甘油中下落</h3>
+<p>已知 $r=1.0\ \text{mm}$，钢的密度 $\rho_p=7800\ \text{kg/m}^3$，甘油的 $\rho_f=1260\ \text{kg/m}^3$、$\eta=1.41\ \text{Pa·s}$。求终端速度。</p>
+<p>匀速下落时，重力与浮力、阻力平衡：</p>
+$$\frac43\pi r^3\rho_p g=\frac43\pi r^3\rho_f g+6\pi r\eta v_t$$
+<p>解得</p>
+$$v_t=\frac{2r^2(\rho_p-\rho_f)g}{9\eta}$$
+<p>代入数据得 $v_t\approx 1.01\times10^{-2}\ \text{m/s}$。</p>
+<p><strong>检验</strong>：$Re\approx0.018\ll1$，结果可信。</p>
+<h3 id="解题应用-何时公式失效">解题应用：何时公式失效？</h3>
+<p>求半径 $0.10\ \text{mm}$ 的水滴在空气中的终端速度。取 $\eta=1.8\times10^{-5}\ \text{Pa·s}$，$\rho_f=1.2\ \text{kg/m}^3$，$\rho_p=1000\ \text{kg/m}^3$。</p>
+<p><strong>第一步</strong>，直接套用公式：$v_t\approx1.21\ \text{m/s}$。</p>
+<p><strong>第二步</strong>，检验假设：$Re\approx16$，远不满足 $Re\ll1$。因此这个答案<strong>无效</strong>。此时惯性效应使实际阻力大于斯托克斯预测值，真实终端速度更小（约 $0.7\ \text{m/s}$）。</p>
+<p><strong>第三步</strong>，估计适用范围。由于 $v_t\propto r^2$，所以 $Re\propto r^3$。令 $Re=1$：</p>
+$$r\approx0.10\times16^{-1/3}\ \text{mm}\approx0.040\ \text{mm}$$
+<p>即水滴半径应明显小于约 $40\ \mu\text{m}$，云雾滴常可满足这一条件。</p>
+<p><strong>解题要诀</strong>：先列受力平衡，再求速度，最后务必回代检验 $Re$。反过来，若在实验中测得 $v_t$，也可由 $\eta=2r^2(\rho_p-\rho_f)g/(9v_t)$ 求黏度，这就是落球黏度计的原理。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch5: Further Applications of Newton's Laws: Friction, Drag, and Elasticity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

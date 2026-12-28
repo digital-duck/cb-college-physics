@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitch | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pitch">Pitch</h2>
+<p><strong>Definition.</strong> <strong>Pitch</strong> is the perceived highness or lowness of a sound. It is determined mainly by the wave's <strong>frequency</strong> $f$, measured in hertz (Hz): higher frequency is heard as higher pitch. Frequency is a physical, measurable property of the wave, while pitch is a perception in the listener. Loudness and waveform can shift perceived pitch slightly, but for most problems frequency is the controlling variable. Typical human hearing spans about $20\ \text{Hz}$ to $20{,}000\ \text{Hz}$.</p>
+<p>The key idea in this section is that pitch perception is approximately <strong>logarithmic</strong>: equal frequency <em>ratios</em> sound like equal pitch steps. For example, doubling $f$ raises the pitch by one <strong>octave</strong>, whether you go from $110$ to $220\ \text{Hz}$ or from $440$ to $880\ \text{Hz}$.</p>
+<p>The same ratio idea explains musical tuning. In twelve-tone equal temperament, the octave is split into 12 equal ratios called semitones. Each semitone multiplies frequency by $2^{1/12}$, so the frequency $n$ semitones above $f_0$ is</p>
+$$f_n = f_0 \cdot 2^{n/12}$$
+<p><strong>Worked example.</strong> Concert A is $440\ \text{Hz}$. Find the frequency of the C that is 3 semitones above it, and its wavelength in air ($v = 343\ \text{m/s}$).</p>
+<p>Apply the semitone ratio three times:</p>
+$$f_3 = 440 \cdot 2^{3/12} \approx 523.3\ \text{Hz}$$
+<p>Then use the familiar wave relation $v = f\lambda$:</p>
+$$\lambda = \frac{v}{f_3} = \frac{343}{523.3} \approx 0.656\ \text{m}$$
+<p><strong>Problem-solving application.</strong> A guitar string sounds at $215\ \text{Hz}$ but should sound at $220\ \text{Hz}$. How far out of tune is it, in semitones?</p>
+<p><em>Strategy:</em> Pitch distance depends on the frequency ratio, so set the ratio equal to $2^{n/12}$ and solve for $n$:</p>
+$$\frac{220}{215} = 2^{n/12}$$
+$$n = 12\log_2\left(\frac{220}{215}\right) \approx 0.40$$
+<p>The string is flat by about $0.40$ semitone, so it must be tuned upward. Notice that the $5\ \text{Hz}$ difference alone does not tell you this. The same $5\ \text{Hz}$ gap near $880\ \text{Hz}$ would be a much smaller pitch error, because the ratio would be closer to 1.</p>
+<p><strong>Try it:</strong> About how many semitones separate $440\ \text{Hz}$ from $660\ \text{Hz}$? Solving $660/440 = 2^{n/12}$ gives $n = 12\log_2(1.5) \approx 7.02$, or about 7 semitones. Musicians call this interval a perfect fifth.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

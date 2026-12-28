@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Self Inductance | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="self-inductance">Self Inductance</h2>
+<p><strong>Definition.</strong> A current-carrying coil creates a magnetic field that passes through the coil's own turns. If the current changes, the flux changes, and by Faraday's law the coil induces an emf in itself. When there are no magnetic materials with nonlinear behavior nearby, the total flux linkage is proportional to the current:</p>
+$$N\Phi_B = LI$$
+<p>The constant $L$ is the <strong>self inductance</strong>, measured in henries ($1\ \text{H} = 1\ \text{V·s/A}$). Applying Faraday's law, $\mathcal{E} = -\,d(N\Phi_B)/dt$, gives</p>
+$$\mathcal{E} = -L\frac{dI}{dt} \qquad \left(\text{average: } \mathcal{E} = -L\frac{\Delta I}{\Delta t}\right)$$
+<p>The minus sign expresses Lenz's law: the emf opposes the <em>change</em> in current, not the current itself. A large steady current induces no emf.</p>
+<p><strong>Inductance of a long solenoid.</strong> For $N$ turns, length $\ell$, and cross-sectional area $A$, the interior field is $B = \mu_0 NI/\ell$. Therefore</p>
+$$L = \frac{N\Phi_B}{I} = \frac{N(BA)}{I} = \frac{\mu_0 N^2 A}{\ell}$$
+<p>Inductance depends on geometry and core material, not on the current. Because $L \propto N^2$, doubling the turns at fixed length and area quadruples $L$: each turn produces more total field, and there are more turns to link it.</p>
+<p><strong>Worked example.</strong> An air-core solenoid has $N = 500$, $\ell = 0.25$ m, and $A = 4.0\times10^{-4}\ \text{m}^2$. Its current rises uniformly from 0 to 2.0 A in 5.0 ms.</p>
+$$L = \frac{(4\pi\times10^{-7})(500)^2(4.0\times10^{-4})}{0.25} = 5.0\times10^{-4}\ \text{H}$$
+$$|\mathcal{E}| = L\left|\frac{\Delta I}{\Delta t}\right| = (5.0\times10^{-4})\left(\frac{2.0}{5.0\times10^{-3}}\right) = 0.20\ \text{V}$$
+<p>The emf acts against the source, opposing the increase.</p>
+<p><strong>Problem-solving application.</strong> A relay coil with $L = 0.80$ H carries 0.50 A. Its electronic switch can withstand at most 50 V of induced emf. How quickly may the current be shut off?</p>
+<p><em>Strategy:</em> The voltage limit caps the rate of change, so solve for $\Delta t$:</p>
+$$\Delta t \ge \frac{L\,|\Delta I|}{|\mathcal{E}|_{\max}} = \frac{(0.80)(0.50)}{50} = 8.0\ \text{ms}$$
+<p>This assumes the current falls at a uniform rate. If the switch instead opened in $10\ \mu\text{s}$, the average emf would be</p>
+$$|\mathcal{E}| = (0.80)\frac{0.50}{10^{-5}} = 4.0\times10^{4}\ \text{V}$$
+<p>That is enough to cause arcing or destroy a transistor. The induced emf points in the direction that tries to keep current flowing. Engineers therefore place a "flyback" diode across the coil, giving the current a safe path to decay gradually.</p>
+<p><strong>Check your reasoning:</strong> To reduce the spike, you can lower $L$, reduce the current being interrupted, or lengthen the switching time.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

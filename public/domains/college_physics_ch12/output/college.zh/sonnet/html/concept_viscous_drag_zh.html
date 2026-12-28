@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Viscous Drag | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="viscous-drag">Viscous Drag</h2>
+<p><strong>黏性阻力</strong>是物体在黏性流体中运动时受到的、与相对速度方向相反的阻力。对于半径为 $r$ 的刚性小球，若它以速度 $v$ 在无限大、静止的流体中运动，且流动为层流，则<strong>斯托克斯定律</strong>给出</p>
+$$F_s = 6\pi r\eta v$$
+<p>其中 $\eta$ 是流体的动力黏度（单位 $\mathrm{Pa\cdot s}$）。该定律的适用条件是雷诺数很小：</p>
+$$\mathrm{Re}=\frac{\rho_f v(2r)}{\eta}\ll 1$$
+<p>小球在流体中下落时，受重力、浮力和阻力作用。取向下为正：</p>
+$$m\frac{dv}{dt}=(m-\rho_f V)g-6\pi r\eta v$$
+<p>若从静止释放，解为</p>
+$$v(t)=v_t\left(1-e^{-t/\tau}\right),\qquad \tau=\frac{m}{6\pi r\eta}$$
+<p>当合力趋于零时，速度趋于<strong>终端速度</strong>。代入 $V=\frac{4}{3}\pi r^3$ 与球体密度 $\rho_s$，得</p>
+$$v_t=\frac{2r^2(\rho_s-\rho_f)g}{9\eta}$$
+<h3 id="例题">例题</h3>
+<p>半径 $1.0\ \mathrm{mm}$ 的钢球（$\rho_s=7800\ \mathrm{kg/m^3}$）在甘油（$\rho_f=1260\ \mathrm{kg/m^3}$，$\eta=1.41\ \mathrm{Pa\cdot s}$）中下落，求终端速度。</p>
+$$v_t=\frac{2(1.0\times10^{-3})^2(7800-1260)(9.8)}{9(1.41)}\approx 1.01\times10^{-2}\ \mathrm{m/s}$$
+<p><strong>检验：</strong> $\mathrm{Re}\approx 0.018\ll1$，斯托克斯定律适用。时间常数 $\tau=\dfrac{2r^2\rho_s}{9\eta}\approx 1.2\ \mathrm{ms}$，可见小球几乎立即达到终端速度。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 空气（$\eta=1.8\times10^{-5}\ \mathrm{Pa\cdot s}$，$\rho_f=1.2\ \mathrm{kg/m^3}$）中，半径 $10\ \mu\mathrm{m}$ 的云滴与半径 $1\ \mathrm{mm}$ 的雨滴，能否都用上述公式？</p>
+<p><strong>思路：</strong> 先假设定律成立并算出 $v_t$，再用 $\mathrm{Re}$ 反过来检验假设。</p>
+<p>| 水滴半径 | 计算所得 $v_t$ | $\mathrm{Re}$ | 结论 | |---|---|---|---| | $10\ \mu\mathrm{m}$ | $1.2\ \mathrm{cm/s}$ | $0.016$ | 适用 | | $1\ \mathrm{mm}$ | $121\ \mathrm{m/s}$ | $1.6\times10^4$ | 不适用 |</p>
+<p>雨滴的结果严重偏离实际（实际约为 $6$–$7\ \mathrm{m/s}$）。此时惯性效应显著，应改用近似与 $v^2$ 成正比的阻力模型：$F_D=\frac12 C_D\rho_f A v^2$。</p>
+<p>注意 $v_t\propto r^2$ 仅在斯托克斯区成立：此区间内半径加倍，终端速度变为原来的四倍。反过来，若测得小球的 $v_t$，即可由 $\eta=\dfrac{2r^2(\rho_s-\rho_f)g}{9v_t}$ 求出液体黏度，这就是<strong>落球黏度计</strong>的原理。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Base Of Support | College Physics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="base-of-support">Base Of Support</h2>
+<p><strong>支撑面</strong>（base of support, BOS）是由物体与地面的所有接触点向外围成的最小凸多边形（凸包）。它不仅包括接触部分本身，也包括其间的空地。例如双脚分开站立时，两脚之间的区域也属于支撑面。</p>
+<p><strong>稳定条件</strong>：在水平地面上静止的物体，其重心的竖直投影必须落在支撑面内。</p>
+<p>这一条件可由平衡方程推出。设各接触点位置为 $x_i$，地面支持力为 $N_i\ge 0$（地面只能推，不能拉），重心水平位置为 $x_c$。由力和力矩平衡得</p>
+$$\sum N_i = mg,\qquad \sum N_i x_i = mg\,x_c \;\Rightarrow\; x_c=\frac{\sum N_i x_i}{\sum N_i}$$
+<p>所以 $x_c$ 是各接触点位置的加权平均，且权重非负，它不可能超出接触点围成的范围。若投影恰好在边缘，物体处于临界状态，轻微扰动就可能使其翻倒。</p>
+<h3 id="例题">例题</h3>
+<p>一个质量 $50\ \text{kg}$ 的均匀柜子，底面沿推力方向宽 $0.60\ \text{m}$，重心高 $h=0.90\ \text{m}$。取 $g=9.8\ \text{m/s}^2$。</p>
+<p><strong>(1) 在高 $H=1.5\ \text{m}$ 处水平推，多大的力会使它开始翻倒？</strong></p>
+<p>临界时支持力集中在前缘，以前缘为转轴，重力臂 $d=0.30\ \text{m}$：</p>
+$$FH=mgd \Rightarrow F=\frac{50\times 9.8\times 0.30}{1.5}=98\ \text{N}$$
+<p>要先翻倒而不是滑动，需满足最大静摩擦力大于 $F$，即 $\mu_s>F/(mg)=0.20$。</p>
+<p><strong>(2) 放在斜面上且不下滑，倾角多大时翻倒？</strong></p>
+<p>当重心的竖直投影越过下缘时翻倒：</p>
+$$\tan\theta_c=\frac{d}{h}=\frac{0.30}{0.90}\Rightarrow\theta_c\approx 18.4^\circ$$
+<p>可见<strong>支撑面越宽、重心越低，物体越稳定</strong>。</p>
+<h3 id="解题应用-背包会让人后仰吗">解题应用：背包会让人后仰吗？</h3>
+<p>以脚跟为 $x=0$，脚尖为 $x=25\ \text{cm}$。人的质量为 $60\ \text{kg}$，重心在 $x=10\ \text{cm}$；背包重心在 $x=-12\ \text{cm}$。假设身体姿势不变，背包最重可为多少？</p>
+<p><strong>思路</strong>：确定支撑面 → 求系统总重心 → 检查是否越界。</p>
+$$x_c=\frac{60(10)+m(-12)}{60+m}\ge 0 \Rightarrow m\le 50\ \text{kg}$$
+<p>若 $m=15\ \text{kg}$，则 $x_c=5.6\ \text{cm}$，仍能站稳，但离脚跟更近，抵抗向后扰动的余量由 $10\ \text{cm}$ 减为 $5.6\ \text{cm}$。人背重物时自然前倾，正是为了把总重心移回支撑面中部。</p>
+<p><strong>练习</strong>：若背包重心移到 $x=-20\ \text{cm}$，最大质量是多少？（答案：$30\ \text{kg}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch9: Statics and Torque (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gamma Rays | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gamma-rays">Gamma Rays</h2>
+<p><strong>Gamma rays</strong> are high-energy photons emitted by atomic nuclei during radioactive decay or induced nuclear processes. They occupy the high-frequency end of the electromagnetic spectrum, typically above about $10^{19}$ Hz. (Particle annihilation and violent astrophysical events also produce them.) A gamma ray and an X-ray of the same frequency are physically identical; the names usually indicate only their origin.</p>
+<p>Each photon carries energy</p>
+$$E = hf = \frac{hc}{\lambda}$$
+<p>where $h = 6.626\times10^{-34}$ J·s and $c = 3.00\times10^{8}$ m/s.</p>
+<p>Gamma emission often follows another decay that leaves the nucleus in an excited state (marked $^*$). The nucleus then drops to a lower energy level:</p>
+$${}^{A}_{Z}\text{X}^* \rightarrow {}^{A}_{Z}\text{X} + \gamma$$
+<p>Neither the mass number $A$ nor the atomic number $Z$ changes.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Cobalt-60 beta-decays to excited nickel-60, which emits a $1.17$ MeV gamma ray and then a $1.33$ MeV one. Find the frequency and wavelength of the first.</p>
+<p>Convert the energy to joules:</p>
+$$E = (1.17\times10^{6}\ \text{eV})(1.602\times10^{-19}\ \text{J/eV}) = 1.87\times10^{-13}\ \text{J}$$
+<p>Then</p>
+$$f = \frac{E}{h} = 2.83\times10^{20}\ \text{Hz}, \qquad \lambda = \frac{c}{f} = 1.06\times10^{-12}\ \text{m}$$
+<p>This wavelength is roughly $1/100$ the diameter of an atom.</p>
+<h3 id="problem-solving-application-shielding">Problem-Solving Application: Shielding</h3>
+<p>Gamma photons are removed from a narrow beam at random. Each thin layer $dx$ removes the same fraction of them, so $dI = -\mu I\,dx$, which integrates to</p>
+$$I(x) = I_0 e^{-\mu x}$$
+<p>Here $\mu$ is the <strong>linear attenuation coefficient</strong>, which depends on both the material and the photon energy.</p>
+<p><strong>Problem:</strong> How much lead reduces a cobalt-60 beam to 5% of its initial intensity? Use $\mu \approx 0.67\ \text{cm}^{-1}$, appropriate for the average photon energy of $1.25$ MeV.</p>
+<p><strong>Solution:</strong> Set $I/I_0 = 0.05$ and take the natural logarithm:</p>
+$$x = \frac{\ln(1/0.05)}{\mu} = \frac{\ln 20}{0.67\ \text{cm}^{-1}} \approx 4.5\ \text{cm}$$
+<p><strong>Check:</strong> The <strong>half-value layer</strong> is $x_{1/2} = \ln 2/\mu \approx 1.0$ cm. Four half-value layers leave $6.25\%$ and five leave $3.1\%$, so an answer between 4 and 5 cm makes sense.</p>
+<p><strong>Design caution:</strong> In thick, wide shields, some scattered photons still reach the far side. This <em>buildup</em> means real shielding must be thicker than the narrow-beam formula predicts.</p>
+<p><strong>Try it:</strong> What thickness would give 1% transmission? (Answer: about $6.9$ cm.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

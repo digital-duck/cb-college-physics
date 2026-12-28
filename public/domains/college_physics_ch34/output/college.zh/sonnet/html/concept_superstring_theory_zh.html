@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Superstring Theory | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="superstring-theory-超弦理论">Superstring Theory（超弦理论）</h2>
+<p><strong>定义</strong>：超弦理论认为，基本粒子并非零维的点，而是长度约在普朗克尺度（$\sim10^{-35}\,\text{m}$）附近的一维弦；弦的不同振动模式表现为不同的质量和自旋。理论引入<strong>超对称</strong>（联系玻色子与费米子），自洽性要求时空为 $D=10$ 维。</p>
+<p>弦扫过的二维曲面称为<strong>世界面</strong>，其动力学由 Nambu–Goto 作用量描述：</p>
+$$S=-T\int d^2\sigma\,\sqrt{-\det\left(\partial_a X^\mu\,\partial_b X_\mu\right)},\qquad T=\frac{1}{2\pi\alpha'}$$
+<p>即经典运动使世界面面积取极值。量子化后（自然单位 $\hbar=c=1$），闭弦的质量谱（左右移动激发数须相等，$N=\tilde N$）为</p>
+$$M^2=\frac{4}{\alpha'}N,\qquad N=0,1,2,\dots$$
+<p>$N=0$ 的无质量态中包含自旋为2的粒子，即<strong>引力子</strong>。这就是弦论能容纳引力、有望统一四种力的关键。</p>
+<pre class="mermaid">flowchart LR
+    A["一维弦"] --> B["开弦"]
+    A --> C["闭弦"]
+    B --> D["规范玻色子（如光子型）"]
+    C --> E["引力子"]
+    A --> F["高激发态：大质量粒子"]</pre>
+<p><em>弦的类型与振动模式决定所呈现的粒子（开弦见于含开弦的理论，如 I 型）。</em></p>
+<p><strong>例题</strong>：取 $\sqrt{\alpha'}=10^{-34}\,\text{m}$，求第一激发层（$N=1$）的质量能量。</p>
+<p>由 $M=2\sqrt{N}/\sqrt{\alpha'}$，并用 $\hbar c\approx1.97\times10^{-16}\,\text{GeV·m}$ 换算单位：</p>
+$$Mc^2=\frac{2\hbar c}{\sqrt{\alpha'}}\approx\frac{3.94\times10^{-16}}{10^{-34}}\,\text{GeV}\approx3.9\times10^{18}\,\text{GeV}$$
+<p><strong>解题应用</strong>：现实中只观测到 $3+1$ 维，其余6维须<strong>紧致化</strong>。设某一维卷成半径 $R$ 的圆，波函数单值性要求 $e^{ip(y+2\pi R)}=e^{ipy}$，故动量量子化为 $p=n/R$。弦还能绕圆缠绕 $w$ 圈，于是</p>
+$$M^2=\frac{n^2}{R^2}+\frac{w^2R^2}{\alpha'^2}+\frac{2}{\alpha'}(N+\tilde N-2),\qquad N-\tilde N=nw$$
+<p>（此式为较简单的玻色弦版本，用以展示机制。）</p>
+<p><strong>问题</strong>：证明谱在 $R\to\alpha'/R$ 下不变。</p>
+<p><strong>解</strong>：代入 $R'=\alpha'/R$，第一项变为 $n^2R^2/\alpha'^2$，第二项变为 $w^2/R^2$。再交换 $n\leftrightarrow w$，原式复原，且约束 $N-\tilde N=nw$ 不变。$\blacksquare$</p>
+<p>这称为 <strong>T 对偶</strong>：半径极大与极小的空间在物理上可以等价。</p>
+<p><strong>现状</strong>：五种自洽的超弦理论通过对偶关系相联，被认为是11维 <strong>M 理论</strong>的不同极限。但超弦理论至今<strong>没有实验证实</strong>，它是“万有理论”的候选者，而非已确立的定律。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

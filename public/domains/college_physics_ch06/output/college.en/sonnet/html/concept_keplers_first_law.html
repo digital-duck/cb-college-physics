@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keplers First Law | College Physics Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="keplers-first-law">Keplers First Law</h2>
+<p><strong>Definition.</strong> Each planet (or satellite) moves in an ellipse with the Sun (or parent body) at <strong>one focus</strong>. In polar coordinates centred on that focus,</p>
+$$r(\theta)=\frac{a(1-e^2)}{1+e\cos\theta}$$
+<p>Here $a$ is the semi-major axis, $0\le e<1$ is the eccentricity, and $\theta$ (the true anomaly) is measured from <strong>periapsis</strong>, the closest point. Setting $\theta=0$ and $\theta=\pi$ gives</p>
+$$r_p=a(1-e),\qquad r_a=a(1+e),$$
+<p>where $r_a$ is the <strong>apoapsis</strong> distance. A circle is the special case $e=0$. The other focus is empty.</p>
+<p><strong>Why an ellipse?</strong> For gravity, $\ddot{\mathbf r}=-\mu\,\mathbf r/r^3$ with $\mu=GM$. Because the force is central, the angular momentum per unit mass, $h=r^2\dot\theta$, is constant. Assume $h\neq0$ and substitute $u=1/r$. The radial equation becomes</p>
+$$\frac{d^2u}{d\theta^2}+u=\frac{\mu}{h^2}\;\Rightarrow\; u=\frac{\mu}{h^2}\,(1+e\cos\theta).$$
+<p>This is a conic section. <em>Bound</em> orbits (negative energy) have $e<1$, so they are ellipses. The result relies on an inverse-square force and treats the parent as fixed (much more massive than the orbiter).</p>
+<pre class="mermaid">flowchart LR
+    A["Periapsis: r = a(1 − e)"] --- F["Focus: parent body"]
+    F --- C["Centre of ellipse"]
+    C --- G["Empty focus"]
+    G --- B["Apoapsis: r = a(1 + e)"]</pre>
+<p><em>Order of points along the major axis (spacing not to scale).</em></p>
+<p><strong>Worked example.</strong> A satellite orbits Earth with perigee altitude $400$ km and apogee altitude $4000$ km. Find $a$ and $e$.</p>
+<p>Distances are measured from Earth's centre, so add $R_E\approx6371$ km: $r_p=6771$ km and $r_a=10371$ km. Then</p>
+$$a=\frac{r_p+r_a}{2}=8571\text{ km},\qquad e=\frac{r_a-r_p}{r_a+r_p}=\frac{3600}{17142}\approx0.210.$$
+<p><strong>Problem-solving application.</strong> What is this satellite's altitude at $\theta=90^\circ$?</p>
+<p>Since $\cos90^\circ=0$,</p>
+$$r=a(1-e^2)=8571\,(1-0.210^2)\approx8193\text{ km},$$
+<p>so the altitude is about $1820$ km. This is <em>not</em> the average of the two altitudes ($2200$ km), because the focus is offset from the ellipse's centre by $ae=1800$ km.</p>
+<p><strong>Strategy for orbit problems:</strong></p>
+<li>Convert altitudes to distances from the parent's centre.</li>
+<li>Use $r_p$ and $r_a$ to find $a$ and $e$.</li>
+<li>Apply $r(\theta)$ for any other position.</li>
+<p><strong>Check yourself:</strong> if a comet has $a=10$ AU and $e=0.9$, then $r_p=1$ AU and $r_a=19$ AU.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch6: Uniform Circular Motion and Gravitation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

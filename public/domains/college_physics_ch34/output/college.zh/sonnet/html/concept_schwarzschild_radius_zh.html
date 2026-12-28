@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Schwarzschild Radius | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="schwarzschild-radius">Schwarzschild Radius</h2>
+<p><strong>定义</strong>　对质量为 $M$、不旋转、不带电的球对称天体，史瓦西半径为</p>
+$$R_s=\frac{2GM}{c^2}$$
+<p>其中 $G=6.674\times10^{-11}\ \mathrm{N\,m^2\,kg^{-2}}$，$c=2.998\times10^8\ \mathrm{m/s}$。若天体的全部质量被压缩到 $R_s$ 以内，半径 $r=R_s$ 处就形成<strong>事件视界</strong>：其内部发出的任何信号（包括光）都无法到达远方。</p>
+<p><strong>由来</strong>　爱因斯坦场方程的史瓦西真空解为</p>
+$$ds^2=-\left(1-\frac{R_s}{r}\right)c^2dt^2+\left(1-\frac{R_s}{r}\right)^{-1}dr^2+r^2d\Omega^2$$
+<p>在弱引力极限下要求 $g_{tt}\approx-(1+2\Phi/c^2)$，代入牛顿势 $\Phi=-GM/r$，即得 $R_s=2GM/c^2$。在 $r=R_s$ 处，静止时钟的快慢因子 $\sqrt{1-R_s/r}$ 趋于零；该处度规分量的发散只是坐标奇点，换用其他坐标即可消除。</p>
+<p>顺带一提，令牛顿逃逸速度 $\sqrt{2GM/r}$ 等于 $c$ 也得到同一公式。这是便于记忆的巧合，并非严格推导。</p>
+<p><strong>例题</strong>　求太阳（$M_\odot=1.989\times10^{30}\ \mathrm{kg}$）的史瓦西半径。</p>
+$$R_s=\frac{2(6.674\times10^{-11})(1.989\times10^{30})}{(2.998\times10^8)^2}\approx2.95\times10^3\ \mathrm{m}$$
+<p>即约 $3\ \mathrm{km}$。由于 $R_s\propto M$，可得实用换算式：</p>
+$$R_s\approx 2.95\,\frac{M}{M_\odot}\ \mathrm{km}$$
+<p><strong>解题应用</strong>　某星系中心黑洞质量为 $4.0\times10^6M_\odot$。(a) 求 $R_s$；(b) 求视界内的“平均密度”；(c) 多大质量时该密度等于水的密度？</p>
+<p><strong>(a)</strong> $R_s\approx2.95\times4.0\times10^6\ \mathrm{km}=1.18\times10^{10}\ \mathrm{m}$，约为 $0.08$ 天文单位。</p>
+<p><strong>(b)</strong> 按欧几里得球体积定义名义密度：</p>
+$$\bar\rho=\frac{M}{\frac43\pi R_s^3}=\frac{3c^6}{32\pi G^3M^2}$$
+<p>代入 $M=7.96\times10^{36}\ \mathrm{kg}$，得 $\bar\rho\approx1.2\times10^6\ \mathrm{kg/m^3}$。</p>
+<p><strong>(c)</strong> 因 $\bar\rho\propto M^{-2}$，令 $\bar\rho=1.0\times10^3\ \mathrm{kg/m^3}$：</p>
+$$M=4.0\times10^6M_\odot\times\sqrt{\frac{1.2\times10^6}{1.0\times10^3}}\approx1.4\times10^8M_\odot$$
+<p><strong>结论</strong>　黑洞不一定“极其致密”：质量越大，名义平均密度越低。解题时先利用比例关系 $R_s\propto M$、$\bar\rho\propto M^{-2}$，往往比重复代入常数更快。注意，旋转黑洞的视界半径更小，需用克尔解，不能直接套用本公式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

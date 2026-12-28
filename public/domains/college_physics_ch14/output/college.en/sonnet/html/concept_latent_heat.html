@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Latent Heat | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="latent-heat">Latent Heat</h2>
+<p><strong>Latent heat</strong> $L$ is the energy per unit mass that a substance absorbs or releases while changing phase at constant temperature and pressure:</p>
+$$Q = mL \qquad [L] = \text{J/kg}$$
+<p>This one quantity covers every phase change; only its value depends on the substance and the transition. For melting or freezing it is called the latent heat of fusion, written $L_f$. For boiling or condensing it is the latent heat of vaporization, $L_v$. Heat is absorbed during melting and boiling and released during freezing and condensing.</p>
+<p>The temperature holds steady because the added energy goes into overcoming intermolecular attractions rather than raising the average kinetic energy of the molecules. For water at atmospheric pressure, $L_f = 3.34\times10^5$ J/kg and $L_v = 2.26\times10^6$ J/kg.</p>
+<p>Within a single phase, temperature does change, so use the familiar specific heat relation, $Q = mc\,\Delta T$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How much heat turns 0.200 kg of ice at $-10^\circ$C into water at $20^\circ$C?</strong> Use $c_{\text{ice}} = 2100$ and $c_{\text{water}} = 4186$ J/(kg·K).</p>
+<p>Split the process at each phase boundary:</p>
+<li>Warm the ice: $Q_1 = (0.200)(2100)(10) = 4.20$ kJ</li>
+<li>Melt the ice: $Q_2 = (0.200)(3.34\times10^5) = 66.8$ kJ</li>
+<li>Warm the water: $Q_3 = (0.200)(4186)(20) = 16.7$ kJ</li>
+<p>The total is $Q = Q_1+Q_2+Q_3 \approx 87.7$ kJ. Melting accounts for about three quarters of it.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>You drop 0.050 kg of ice at $0^\circ$C into 0.200 kg of water at $25^\circ$C in an insulated cup. What is the final state?</strong></p>
+<p>Don't assume all the ice melts. First compare the heat the water can give up with the heat the ice needs.</p>
+<li>Available by cooling the water to $0^\circ$C: $(0.200)(4186)(25) = 20.9$ kJ</li>
+<li>Needed to melt all the ice: $(0.050)(3.34\times10^5) = 16.7$ kJ</li>
+<p>Since $20.9 > 16.7$, all the ice melts. The remaining 4.23 kJ warms the combined 0.250 kg of water from $0^\circ$C:</p>
+$$T_f = \frac{4230}{(0.250)(4186)} \approx 4.0^\circ\text{C}$$
+<p>Now double the ice to 0.100 kg. Melting it all would require 33.4 kJ, more than the water can supply. The final temperature is therefore $0^\circ$C, and the melted mass is</p>
+$$m = \frac{20{,}930}{3.34\times10^5} \approx 0.063 \text{ kg}$$
+<p>leaving about 0.037 kg of ice. Blindly solving for $T_f$ as if everything melted would give a negative temperature, a sign that the assumed final phase was wrong.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

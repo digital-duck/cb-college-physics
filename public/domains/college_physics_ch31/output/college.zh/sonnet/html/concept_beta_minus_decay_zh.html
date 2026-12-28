@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beta Minus Decay | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="beta-minus-decay">Beta Minus Decay</h2>
+<p><strong>定义。</strong> β⁻衰变（负贝塔衰变）是原子核内一个中子转变为质子，同时放出一个电子和一个反电子中微子的过程：</p>
+$$n \to p + e^- + \bar{\nu}_e,\qquad {}^{A}_{Z}\mathrm{X} \to {}^{A}_{Z+1}\mathrm{Y} + e^- + \bar{\nu}_e$$
+<p>它由弱相互作用引起（夸克层面为 $d \to u$），常见于中子相对过多的核素。衰变前后质量数 $A$、电荷、轻子数和总能量都守恒。放出的电子是衰变时产生的，并非原本就存在于核内。</p>
+<p><strong>衰变能定理。</strong> 若 $M$ 表示中性原子质量，则</p>
+$$Q = \left[M_X - M_Y\right]c^2$$
+<p><em>证明：</em> 忽略电子结合能的差异和中微子质量，核质量为 $M_X - Zm_e$ 和 $M_Y - (Z+1)m_e$。因此</p>
+$$Q = \left[(M_X - Zm_e) - (M_Y-(Z+1)m_e) - m_e\right]c^2 = (M_X-M_Y)c^2 \qquad \blacksquare$$
+<p>仅当 $Q>0$ 时，衰变才能自发发生。</p>
+<p><strong>例题。</strong> 求 ${}^{14}\mathrm{C}$ 衰变的 $Q$ 值。已知 $M({}^{14}\mathrm{C})=14.003242\,u$，$M({}^{14}\mathrm{N})=14.003074\,u$，$1\,u = 931.5\ \mathrm{MeV}/c^2$。</p>
+<p>衰变方程为 ${}^{14}_{6}\mathrm{C} \to {}^{14}_{7}\mathrm{N} + e^- + \bar{\nu}_e$，于是</p>
+$$Q = (0.000168)(931.5)\ \mathrm{MeV} \approx 0.156\ \mathrm{MeV}$$
+<p>这些能量主要由电子和反中微子分享（子核反冲动能极小）。所以电子动能不是单一值，而是从 $0$ 到约 $Q$ 连续分布。历史上，正是这一连续能谱促使泡利提出中微子假说。</p>
+<p><strong>解题应用。</strong> ${}^{238}_{92}\mathrm{U}$ 经一系列 α 衰变和 β⁻ 衰变，最终变为稳定的 ${}^{206}_{82}\mathrm{Pb}$。两种衰变各发生几次？</p>
+<p><em>思路：</em> 只有 α 衰变改变质量数，所以先用 $A$ 守恒，再用 $Z$ 守恒。设 α 衰变 $a$ 次，β⁻ 衰变 $b$ 次：</p>
+$$238 = 206 + 4a \;\Rightarrow\; a = 8$$
+$$92 = 82 + 2a - b \;\Rightarrow\; b = 6$$
+<p>即 8 次 α 衰变和 6 次 β⁻ 衰变。</p>
+<p><strong>自测。</strong> ${}^{3}_{1}\mathrm{H}$ 发生 β⁻ 衰变后生成什么？若测得某个电子的动能远小于 $Q$，其余能量去了哪里？（答案：${}^{3}_{2}\mathrm{He}$；主要被反中微子带走。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

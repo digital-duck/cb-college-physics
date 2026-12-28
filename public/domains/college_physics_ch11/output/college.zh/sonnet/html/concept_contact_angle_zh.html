@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Angle | College Physics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="contact-angle">Contact Angle</h2>
+<p><strong>定义。</strong> 液滴静置在固体表面上时，在固、液、气三相交界的接触线处，液面切线与固体表面之间<strong>穿过液体内部</strong>量得的夹角 $\theta$，称为接触角。$\theta<90^\circ$ 表示液体润湿固体，$\theta>90^\circ$ 表示不润湿。</p>
+<p>设 $\gamma_{SV}$、$\gamma_{SL}$、$\gamma_{LV}$ 分别为固–气、固–液、液–气界面张力。对光滑、均匀的刚性表面，接触线在水平方向受力平衡，得到<strong>杨氏方程</strong>：</p>
+$$\gamma_{SV}=\gamma_{SL}+\gamma_{LV}\cos\theta$$
+<p>单位面积的黏附功为 $W_a=\gamma_{SV}+\gamma_{LV}-\gamma_{SL}$，内聚功为 $W_c=2\gamma_{LV}$。代入杨氏方程得</p>
+$$W_a=\gamma_{LV}(1+\cos\theta),\qquad \cos\theta=\frac{2W_a}{W_c}-1$$
+<p>可见 $\theta$ 反映黏附与内聚的相对强弱，分界点 $\theta=90^\circ$ 对应 $W_a=W_c/2$，而不是 $W_a=W_c$。</p>
+<p><strong>例题。</strong> 水滴在聚四氟乙烯上，$\gamma_{LV}=72.8$、$\gamma_{SV}=18.5$、$\gamma_{SL}=41.0$（单位均为 $\text{mN/m}$）。求 $\theta$ 和 $W_a$。</p>
+$$\cos\theta=\frac{18.5-41.0}{72.8}\approx-0.309,\qquad \theta\approx108^\circ$$
+$$W_a=72.8\times(1-0.309)\approx50.3\ \text{mJ/m}^2$$
+<p>$W_a$ 小于 $W_c/2=72.8\ \text{mJ/m}^2$，所以水不润湿该表面。</p>
+<p><strong>解题应用：毛细现象。</strong> 半径为 $r$ 的细管中，弯月面两侧的压强差与液柱重力平衡，液面高度差为</p>
+$$h=\frac{2\gamma_{LV}\cos\theta}{\rho g r}$$
+<p>取水的 $\rho=1000\ \text{kg/m}^3$，$g=9.8\ \text{m/s}^2$，$r=0.50\ \text{mm}$。</p>
+<li><strong>洁净玻璃管</strong>（$\theta\approx0^\circ$）：$h\approx2.97\ \text{cm}$，液面上升。</li>
+<li><strong>聚四氟乙烯管</strong>（$\theta=108^\circ$）：$h\approx2.97\times(-0.309)\approx-0.92\ \text{cm}$，负号表示液面下降。</li>
+<li><strong>反向求解</strong>：若某管（半径相同）中水只上升 $1.50\ \text{cm}$，则 $\cos\theta=1.50/2.97\approx0.505$，即 $\theta\approx60^\circ$。</li>
+<p><strong>解题提示：</strong> 先确认 $\theta$ 是在液体一侧量取的，再由 $\cos\theta$ 的符号判断液面升降。若算得 $(\gamma_{SV}-\gamma_{SL})/\gamma_{LV}>1$，则不存在满足杨氏方程的平衡接触角，液体将完全铺展。实际表面的粗糙度和污染还会造成<strong>接触角滞后</strong>，即液滴前进角大于后退角。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch11: Fluid Statics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

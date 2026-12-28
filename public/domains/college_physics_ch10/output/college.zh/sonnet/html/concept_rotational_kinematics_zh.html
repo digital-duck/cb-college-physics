@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rotational Kinematics | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rotational-kinematics">Rotational Kinematics</h2>
+<p><strong>定义。</strong> 转动运动学描述刚体绕固定轴转动时，角位置 $\theta$、角速度 $\omega=\dfrac{d\theta}{dt}$、角加速度 $\alpha=\dfrac{d\omega}{dt}$ 与时间 $t$ 之间的关系。当 $\alpha$ 为<strong>常量</strong>时，对 $\alpha=d\omega/dt$ 积分得第一式，再积分一次得第二式。记 $t=0$ 时角速度为 $\omega_0$，$\Delta\theta=\theta-\theta_0$：</p>
+<p>| 转动方程 | 平动对应式 | 不含的量 | |---|---|---| | $\omega=\omega_0+\alpha t$ | $v=v_0+at$ | $\Delta\theta$ | | $\Delta\theta=\omega_0 t+\frac12\alpha t^2$ | $\Delta x=v_0t+\frac12at^2$ | $\omega$ | | $\omega^2=\omega_0^2+2\alpha\,\Delta\theta$ | $v^2=v_0^2+2a\,\Delta x$ | $t$ | | $\Delta\theta=\frac12(\omega_0+\omega)t$ | $\Delta x=\frac12(v_0+v)t$ | $\alpha$ |</p>
+<p>第三式由前两式消去 $t$ 得到；第四式表明，匀角加速时平均角速度等于初、末角速度的平均值。</p>
+<p>使用时先规定正转向，角度用弧度。解题要诀：列出已知量和待求量，选择不含那个"既未知又不求"的量的方程。</p>
+<p><strong>例题。</strong> 砂轮由静止匀加速，$5.0\ \text{s}$ 后达到 $1800\ \text{rpm}$。求 $\alpha$ 和转过的圈数。</p>
+<p>先换算单位：$\omega=1800\times\dfrac{2\pi}{60}=60\pi\ \text{rad/s}$。</p>
+$$\alpha=\frac{\omega-\omega_0}{t}=12\pi\approx 37.7\ \text{rad/s}^2$$
+$$\Delta\theta=\tfrac12(0+60\pi)(5.0)=150\pi\ \text{rad}$$
+<p>即 $150\pi/2\pi=75$ 圈。</p>
+<p><strong>解题应用：当转向发生反转。</strong> 飞轮初角速度为 $20\ \text{rad/s}$，电机持续施加反向力矩，使 $\alpha=-4.0\ \text{rad/s}^2$。求前 $8.0\ \text{s}$ 内的角位移和实际转过的总角度。</p>
+<p>角位移可直接计算：</p>
+$$\Delta\theta=20(8)+\tfrac12(-4)(8^2)=32\ \text{rad}$$
+<p>但总角度不是 $32\ \text{rad}$。令 $\omega=0$，得 $t=5.0\ \text{s}$，飞轮在此刻反转，须分段计算：</p>
+<li>$0$ 至 $5\ \text{s}$：$\Delta\theta_1=\frac12(20+0)(5)=50\ \text{rad}$</li>
+<li>$5$ 至 $8\ \text{s}$：$\Delta\theta_2=\frac12(0-12)(3)=-18\ \text{rad}$</li>
+<p>总角度为 $|\Delta\theta_1|+|\Delta\theta_2|=68\ \text{rad}$，而角位移为 $\Delta\theta_1+\Delta\theta_2=32\ \text{rad}$。</p>
+<p><strong>检查习惯：</strong> 若减速来自摩擦刹车而非电机，飞轮会在 $5\ \text{s}$ 时停住，不会反转，此后 $\alpha=0$，答案应为 $50\ \text{rad}$。套公式前，务必确认 $\alpha$ 在整个时间段内是否保持不变。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

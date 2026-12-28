@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Streamlines | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="streamlines">Streamlines</h2>
+<p><strong>Definition.</strong> A <em>streamline</em> is a curve that is everywhere tangent to the fluid's velocity field $\mathbf{v}(x,y,z,t)$ at a given instant. If $d\mathbf{r} = (dx, dy, dz)$ is a small step along the curve, then $d\mathbf{r} \times \mathbf{v} = \mathbf{0}$, or equivalently</p>
+$$\frac{dx}{v_x} = \frac{dy}{v_y} = \frac{dz}{v_z}$$
+<p>where all components are nonzero.</p>
+<p>In <strong>steady flow</strong> ($\partial \mathbf{v}/\partial t = 0$), a streamline is also the path followed by a small volume of fluid. In unsteady flow, the two generally differ. Laminar flow has smooth, orderly streamlines. In turbulent flow, the velocity fluctuates rapidly and irregularly, so particle paths become tangled and the smooth steady pattern breaks up.</p>
+<p>Two streamlines cannot cross where the velocity is nonzero, since the fluid there would need two directions at once. They can meet at a <em>stagnation point</em>, where $\mathbf{v} = \mathbf{0}$.</p>
+<p><strong>Worked example.</strong> Find the streamlines of the steady two-dimensional flow $v_x = kx$, $v_y = -ky$, with $k>0$.</p>
+<p>Set up the streamline equation:</p>
+$$\frac{dy}{dx} = \frac{v_y}{v_x} = -\frac{y}{x}$$
+<p>Separate variables and integrate:</p>
+$$\int \frac{dy}{y} = -\int \frac{dx}{x} \;\Rightarrow\; \ln|y| = -\ln|x| + c \;\Rightarrow\; xy = C$$
+<p>The streamlines are hyperbolas. For $x, y>0$, fluid moves right and downward, as if a jet were striking a flat wall at $y=0$. The origin is a stagnation point.</p>
+<p><strong>Problem-solving application.</strong> Streamline spacing reveals speed. A bundle of streamlines forms a <em>stream tube</em> that fluid cannot leave through its sides. For steady, incompressible flow, conservation of mass gives</p>
+$$A_1 v_1 = A_2 v_2$$
+<p>where $v_1$ and $v_2$ are average speeds across cross-sections of area $A_1$ and $A_2$.</p>
+<p><em>Problem:</em> Water flows at $1.5\ \text{m/s}$ through a hose of diameter $2.0\ \text{cm}$ and exits a nozzle of diameter $0.50\ \text{cm}$. Find the exit speed.</p>
+<p>Since $A \propto d^2$,</p>
+$$v_2 = v_1\left(\frac{d_1}{d_2}\right)^2 = 1.5 \times (4.0)^2 = 24\ \text{m/s}$$
+<p>The streamlines crowd together in the nozzle, signaling faster flow. If the flow is also nonviscous, Bernoulli's equation along a streamline, $p + \tfrac{1}{2}\rho v^2 + \rho g h = \text{constant}$, then shows that at equal height the faster region has lower pressure.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

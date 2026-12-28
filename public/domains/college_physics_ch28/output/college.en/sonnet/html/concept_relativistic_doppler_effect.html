@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relativistic Doppler Effect | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="relativistic-doppler-effect">Relativistic Doppler Effect</h2>
+<p>The <strong>relativistic Doppler effect</strong> is the change in the observed wavelength of light caused by relative motion between source and observer. Recession stretches the wavelength (<strong>redshift</strong>), and approach compresses it (<strong>blueshift</strong>). Light needs no medium, so only the relative velocity $v$ matters.</p>
+<p><strong>Where the formula comes from.</strong> Let the source emit wave crests with period $T_0$ in its own rest frame, so $\lambda_0 = cT_0$. Suppose it recedes at speed $v$, and define $\beta = v/c$. In the observer's frame, time dilation stretches the emission period to $\gamma T_0$, where $\gamma = 1/\sqrt{1-\beta^2}$. Between emissions, the previous crest travels $c\gamma T_0$ toward the observer while the source moves $v\gamma T_0$ away. The crest spacing is therefore</p>
+$$\lambda = (c+v)\gamma T_0 = \lambda_0\,\frac{1+\beta}{\sqrt{1-\beta^2}} = \lambda_0\sqrt{\frac{1+\beta}{1-\beta}}$$
+<p>Here $\beta>0$ means recession and $\beta<0$ means approach. This result applies to motion along the line of sight. For purely transverse motion (at the instant of emission, in the observer's frame), time dilation alone gives $\lambda=\gamma\lambda_0$.</p>
+<p>Astronomers often report the <strong>redshift</strong> $z = (\lambda-\lambda_0)/\lambda_0$. When $|\beta|\ll 1$, $z\approx\beta$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A galaxy's hydrogen line, emitted at $\lambda_0 = 656.3$ nm, is observed at $721.9$ nm. How fast is it receding, treating the shift as purely due to relative motion?</p>
+<p>Let $r=\lambda/\lambda_0 = 1.100$. Solving the Doppler formula for $\beta$ gives</p>
+$$\beta = \frac{r^2-1}{r^2+1} = \frac{1.210-1}{1.210+1} = 0.0950$$
+<p>So $v \approx 2.85\times10^7$ m/s, directed away from us. The approximation $\beta\approx z=0.100$ would overestimate the speed by about 5%.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> How fast must a spacecraft travel for its pilot to see a red beacon ($650$ nm) as green ($530$ nm)?</p>
+<p><strong>Strategy.</strong></p>
+<li><em>Predict the sign.</em> The wavelength decreases, so the ship must approach and $\beta<0$.</li>
+<li><em>Form the ratio.</em> $r = 530/650 = 0.815$.</li>
+<li><em>Solve.</em></li>
+$$\beta = \frac{0.665-1}{0.665+1} = -0.201$$
+<li><em>Interpret.</em> The ship must approach at about $0.20c$, or $6.0\times10^7$ m/s.</li>
+<p><strong>Check your understanding.</strong> After passing the beacon, the ship recedes at the same speed. The ratio inverts to $1/r$, so the pilot sees $650/0.815 \approx 797$ nm, which is infrared and invisible to the eye. Notice that the two shifts are reciprocal in ratio, not equal in nanometers: $-120$ nm approaching versus $+147$ nm receding.</p>
+<p><strong>Caution.</strong> For very distant galaxies, redshift arises from the expansion of space. Converting a large cosmological $z$ into a speed with this special-relativistic formula is not physically valid.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

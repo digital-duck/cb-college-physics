@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Energy Theorem | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="work-energy-theorem">Work Energy Theorem</h2>
+<p><strong>Definition.</strong> The work–energy theorem states that the net work done on a particle (or on a rigid body that translates without rotating) equals the change in its kinetic energy:</p>
+$$W_{\text{net}} = \Delta K = \tfrac{1}{2}mv_f^2 - \tfrac{1}{2}mv_i^2$$
+<p>Here $W_{\text{net}} = \int \vec{F}_{\text{net}} \cdot d\vec{r}$ is the sum of the work done by <em>all</em> forces. For a constant force along a straight path, each contribution is $W = Fd\cos\theta$.</p>
+<p><strong>Derivation.</strong> For motion in one dimension, apply Newton's second law and the chain rule, $a = \dfrac{dv}{dt} = v\dfrac{dv}{dx}$:</p>
+$$W_{\text{net}} = \int_{x_i}^{x_f} ma\,dx = \int_{v_i}^{v_f} mv\,dv = \tfrac{1}{2}mv_f^2 - \tfrac{1}{2}mv_i^2$$
+<p>The force need not be constant. The theorem relates speed to position without requiring you to find the time.</p>
+<p><strong>Worked example.</strong> A $5.0\ \text{kg}$ crate starts from rest and is pushed $6.0\ \text{m}$ by a horizontal $40\ \text{N}$ force. The coefficient of kinetic friction is $0.30$. Find its final speed.</p>
+<p>Friction has magnitude $f = \mu_k mg = (0.30)(5.0)(9.8) = 14.7\ \text{N}$. Gravity and the normal force do no work because they are perpendicular to the motion. Therefore</p>
+$$W_{\text{net}} = (40 - 14.7)(6.0) = 151.8\ \text{J}$$
+$$151.8 = \tfrac{1}{2}(5.0)v_f^2 \quad\Rightarrow\quad v_f \approx 7.8\ \text{m/s}$$
+<p><strong>Problem-solving application.</strong> A spring ($k = 800\ \text{N/m}$), compressed by $0.15\ \text{m}$, launches a $0.50\ \text{kg}$ block that is not attached to it. The floor has $\mu_k = 0.25$ everywhere. How far does the block travel before stopping?</p>
+<p><em>Strategy:</em> Choose the initial and final states cleverly. The block is at rest in both, so $\Delta K = 0$, and you can skip calculating its launch speed.</p>
+<p>The spring force varies with position, so integrate to find its work:</p>
+$$W_s = \int_0^{0.15} kx\,dx = \tfrac{1}{2}(800)(0.15)^2 = 9.0\ \text{J}$$
+<p>Friction does work $W_f = -\mu_k mgd = -1.225d$. Then</p>
+$$9.0 - 1.225d = 0 \quad\Rightarrow\quad d \approx 7.3\ \text{m}$$
+<p>This distance is measured from the release point and includes the $0.15\ \text{m}$ spent in contact with the spring.</p>
+<p><strong>A checklist for new problems:</strong></p>
+<li>Define the system and the initial and final positions.</li>
+<li>Identify every force and the sign of its work.</li>
+<li>Set the total work equal to $\Delta K$ and solve.</li>
+<li>Check the result: negative net work must mean the object slowed down.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

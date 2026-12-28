@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Density | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="critical-density">Critical Density</h2>
+<p><strong>Definition.</strong> The <em>critical density</em> $\rho_c$ is the average matter density that is just enough to halt cosmic expansion, when there is no cosmological constant ($\Lambda = 0$). The expansion speed then approaches zero only as time goes to infinity, and space is geometrically flat.</p>
+<p>A Newtonian argument gives the correct result. Consider a galaxy of mass $m$ at distance $r$ from an arbitrary center, in a uniform universe of density $\rho$. Only the mass inside radius $r$, $M = \tfrac{4}{3}\pi r^3\rho$, exerts a net pull. By Hubble's law, $v = Hr$, so the galaxy's total energy is</p>
+$$E = \tfrac{1}{2}m(Hr)^2 - \frac{GMm}{r} = mr^2\left(\tfrac{1}{2}H^2 - \tfrac{4}{3}\pi G\rho\right).$$
+<p>The borderline case is $E = 0$, which gives</p>
+$$\boxed{\rho_c = \frac{3H^2}{8\pi G}}$$
+<p>General relativity's Friedmann equation yields the same expression. The ratio $\Omega_m = \rho/\rho_c$ classifies a matter-only universe:</p>
+<p>| Density | Geometry | Fate | |---|---|---| | $\Omega_m > 1$ | closed | recollapses | | $\Omega_m = 1$ | flat | expands forever, slowing toward zero | | $\Omega_m < 1$ | open | expands forever |</p>
+<p><strong>Worked example.</strong> Find $\rho_c$ today for $H_0 = 70\ \text{km s}^{-1}\text{Mpc}^{-1}$.</p>
+<p>Convert to SI units, using $1\ \text{Mpc} = 3.086\times10^{22}$ m:</p>
+$$H_0 = \frac{70\times 10^3}{3.086\times10^{22}} = 2.27\times10^{-18}\ \text{s}^{-1}$$
+<p>Then</p>
+$$\rho_c = \frac{3(2.27\times10^{-18})^2}{8\pi(6.67\times10^{-11})} = 9.2\times10^{-27}\ \text{kg/m}^3.$$
+<p>This is about 5.5 hydrogen atoms per cubic meter.</p>
+<p><strong>Problem-solving application.</strong> Measurements indicate that total matter (ordinary plus dark) has $\Omega_m \approx 0.3$.</p>
+<p><em>(a) What is the matter density?</em></p>
+$$\rho = 0.3\,\rho_c \approx 2.8\times10^{-27}\ \text{kg/m}^3$$
+<p><em>(b) If $\Lambda$ were zero, would expansion stop?</em> No. Since $\Omega_m < 1$, $E > 0$ and the universe would expand forever.</p>
+<p><em>(c) If $H_0$ were 10% larger, how would $\rho_c$ change?</em> Because $\rho_c \propto H^2$, it would increase by a factor of $1.1^2 = 1.21$, or 21%.</p>
+<p><strong>Caution.</strong> Our universe has $\Lambda \neq 0$. It is nearly flat because matter and dark energy <em>together</em> have a density close to $\rho_c$. With dark energy present, density alone no longer determines the universe's fate.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

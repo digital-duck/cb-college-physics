@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Positron Decay | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="positron-decay">Positron Decay</h2>
+<p><strong>Positron decay</strong> (or $\beta^+$ decay) is a process in which a proton in a nucleus converts into a neutron, emitting a positron $e^+$ (a particle with the electron's mass but positive charge) and an electron neutrino $\nu_e$:</p>
+$${}^{A}_{Z}\text{X} \rightarrow {}^{A}_{Z-1}\text{Y} + e^+ + \nu_e$$
+<p>The mass number $A$ stays fixed while the atomic number $Z$ drops by one, so charge and nucleon number are conserved. It typically occurs in proton-rich nuclei. A free proton cannot decay this way because it is lighter than a neutron; inside a nucleus, the difference in binding energy can supply the needed energy.</p>
+<p><strong>Energy condition.</strong> The released energy $Q$ comes from the lost rest mass. In terms of <em>neutral atomic</em> masses $M$,</p>
+$$Q = \left[M_X - M_Y - 2m_e\right]c^2$$
+<p>The $2m_e$ appears because the daughter atom needs one fewer orbital electron (one electron mass lost from the atom), and a positron of equal mass is also created. Decay is possible only if $Q>0$, meaning the atomic mass difference must exceed $2m_e$, equivalent to $1.022$ MeV of energy.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find $Q$ for ${}^{22}_{11}\text{Na} \rightarrow {}^{22}_{10}\text{Ne} + e^+ + \nu_e$, given $M_{\text{Na}} = 21.994437$ u, $M_{\text{Ne}} = 21.991385$ u, and $1\text{ u} = 931.494$ MeV$/c^2$.</p>
+<li>Mass difference: $21.994437 - 21.991385 = 0.003052$ u</li>
+<li>Convert to energy: $0.003052 \times 931.494 = 2.843$ MeV</li>
+<li>Subtract the threshold: $Q = 2.843 - 1.022 = 1.821$ MeV</li>
+<p>The positron and neutrino share this energy (nuclear recoil is negligible), so positrons emerge with kinetic energies ranging continuously from zero to a maximum.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1.</strong> Sodium-22 usually decays to an excited state of neon-22, 1.275 MeV above the ground state. What is the maximum positron kinetic energy?</p>
+<p>The excitation energy is unavailable to the emitted particles. The positron gets its maximum when the neutrino takes essentially none of the remainder:</p>
+$$K_{\max} = 1.821 - 1.275 = 0.546 \text{ MeV}$$
+<p><strong>Problem 2.</strong> Can ${}^{7}\text{Be}$ (7.016929 u) emit a positron to become ${}^{7}\text{Li}$ (7.016003 u)?</p>
+<p>The mass difference is $0.000926$ u, or $0.863$ MeV. This is below the 1.022 MeV threshold, so $Q = -0.159$ MeV and positron decay is forbidden. Notice that having a parent atom heavier than the daughter atom is not enough.</p>
+<p><strong>Application.</strong> Positron emission tomography (PET) uses positron-emitting nuclei, such as fluorine-18, as tracers. The emitted positrons lead to signals that can be detected outside the body, revealing where the tracer has collected.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

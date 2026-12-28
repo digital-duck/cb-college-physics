@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Exponential Decay Law | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="exponential-decay-law">Exponential Decay Law</h2>
+<p><strong>Definition.</strong> Each undecayed nucleus of a given isotope has the same constant probability per unit time, $\lambda$ (the <em>decay constant</em>), of decaying, regardless of its age. So in a large sample, the rate of loss is proportional to the number $N$ present:</p>
+$$\frac{dN}{dt} = -\lambda N$$
+<p>Separating variables and integrating from $N_0$ at $t=0$:</p>
+$$\int_{N_0}^{N}\frac{dN'}{N'} = -\lambda\int_0^t dt' \;\Rightarrow\; \ln\frac{N}{N_0} = -\lambda t \;\Rightarrow\; N(t) = N_0e^{-\lambda t}$$
+<p>The <strong>half-life</strong> $T_{1/2}$ is the time for half the nuclei to decay. Setting $N = N_0/2$ gives</p>
+$$T_{1/2} = \frac{\ln 2}{\lambda}, \qquad N = N_0\left(\tfrac{1}{2}\right)^{t/T_{1/2}}$$
+<p>The <strong>activity</strong> (decays per second, in becquerels) is $A = \lambda N$, so it decays by the same factor: $A = A_0e^{-\lambda t}$. The law is statistical: it predicts the expected number remaining, not when any particular nucleus will decay.</p>
+<pre class="mermaid">flowchart LR
+    A["t = 0: N₀"] -->|one half-life| B["N₀/2"]
+    B -->|one half-life| C["N₀/4"]
+    C -->|one half-life| D["N₀/8"]</pre>
+<p><em>Equal time intervals remove equal fractions, not equal numbers, of nuclei.</em></p>
+<p><strong>Worked example.</strong> Iodine-131 has $T_{1/2} = 8.02$ days. What fraction of a sample remains after 30.0 days?</p>
+$$\lambda = \frac{\ln 2}{8.02} = 0.0864\ \text{day}^{-1}$$
+$$\frac{N}{N_0} = e^{-(0.0864)(30.0)} = e^{-2.59} \approx 0.075$$
+<p>About 7.5% remains. As a check, 30 days is just under four half-lives, so the answer should be slightly above $1/16 = 6.25\%$.</p>
+<p><strong>Problem-solving application: radiocarbon dating.</strong> A wooden artifact has 35.0% of the carbon-14 activity of living wood. Given $T_{1/2} = 5730$ years, how old is it?</p>
+<li><strong>Identify the ratio.</strong> $A/A_0 = 0.350$. No absolute number of nuclei is needed.</li>
+<li><strong>Solve for time before substituting.</strong></li>
+$$t = -\frac{1}{\lambda}\ln\frac{A}{A_0} = -\frac{T_{1/2}}{\ln 2}\ln\frac{A}{A_0}$$
+<li><strong>Substitute.</strong></li>
+$$t = -\frac{5730}{0.693}\ln(0.350) \approx 8.68\times10^{3}\ \text{years}$$
+<li><strong>Sanity-check.</strong> The activity lies between 50% and 25%, so the age must be between one and two half-lives (5730 to 11,460 years). It is.</li>
+<p>This estimate assumes the atmosphere's carbon-14 level when the tree grew matches the reference value. Precise dating corrects for past variations using calibration curves.</p>
+<p><strong>Try it.</strong> A source's activity drops from 800 Bq to 100 Bq in 18 hours. Find its half-life. (Count the halvings: the answer is 6 hours.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

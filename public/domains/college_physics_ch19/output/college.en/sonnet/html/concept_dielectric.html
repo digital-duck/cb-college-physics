@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dielectric | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dielectric">Dielectric</h2>
+<p>A <strong>dielectric</strong> is an insulating material that, placed between the plates of a capacitor, becomes polarized. Its molecules stretch or rotate so that their positive ends shift slightly along the applied field and their negative ends shift against it. This leaves a layer of <strong>bound charge</strong> on each face of the material, which produces a field opposing the field of the plates.</p>
+<p>For a linear dielectric with <strong>dielectric constant</strong> $\kappa \ge 1$ filling the gap, the net field is reduced from the vacuum value $E_0$ produced by the same plate charge:</p>
+$$E = \frac{E_0}{\kappa}$$
+<p>Since $V = Ed$ and $C = Q/V$, reducing the field at fixed charge $Q$ lowers the voltage and raises the capacitance. For parallel plates of area $A$ and separation $d$:</p>
+$$C = \kappa C_0 = \frac{\kappa \varepsilon_0 A}{d}$$
+<p>The bound surface charge density follows from Gauss's law. With free density $\sigma$ on the plates, $E = (\sigma - \sigma_b)/\varepsilon_0 = \sigma/(\kappa\varepsilon_0)$, so</p>
+$$\sigma_b = \sigma\left(1 - \frac{1}{\kappa}\right)$$
+<h3 id="worked-example">Worked example</h3>
+<p>A capacitor has $A = 0.020\ \text{m}^2$, $d = 1.0\ \text{mm}$, and a dielectric with $\kappa = 5.0$.</p>
+$$C_0 = \frac{(8.85\times10^{-12})(0.020)}{1.0\times10^{-3}} = 177\ \text{pF}, \qquad C = 5.0\,C_0 = 885\ \text{pF}$$
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>The key question is always: <strong>what is held constant?</strong></p>
+<p>Charge the empty capacitor above to $12\ \text{V}$, so that $U_0 = \tfrac{1}{2}C_0V^2 = 12.7\ \text{nJ}$. Then insert the dielectric.</p>
+<p><strong>Case 1: Battery disconnected ($Q$ fixed).</strong> The charge has nowhere to go, so $Q = C_0(12\ \text{V}) = 2.12\ \text{nC}$.</p>
+$$V = \frac{Q}{C} = 2.4\ \text{V}, \qquad U = \frac{Q^2}{2C} = 2.55\ \text{nJ}$$
+<p>The energy <em>decreases</em>. The fringing field pulls the slab into the gap, doing work on it.</p>
+<p><strong>Case 2: Battery connected ($V$ fixed).</strong> The voltage stays at $12\ \text{V}$.</p>
+$$Q = CV = 10.6\ \text{nC}, \qquad U = \tfrac{1}{2}CV^2 = 63.7\ \text{nJ}$$
+<p>The energy <em>increases</em> because the battery pushes additional charge onto the plates.</p>
+<p><strong>Design check.</strong> A dielectric also has a <strong>dielectric strength</strong>, the maximum field it can withstand before it conducts. If this material's limit is $15\ \text{MV/m}$, the capacitor's maximum voltage is $V_{\max} = E_{\max}d = 15\ \text{kV}$. A good capacitor material therefore needs both a large $\kappa$ and a high breakdown field.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

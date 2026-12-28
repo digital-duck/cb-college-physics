@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacitors In Parallel | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="capacitors-in-parallel">Capacitors In Parallel</h2>
+<p><strong>Definition.</strong> Capacitors are connected <strong>in parallel</strong> when their terminals join the same two nodes, so every capacitor has the same voltage $V$ across it. The combination behaves like a single capacitor with equivalent capacitance</p>
+$$C_{\text{total}} = C_1 + C_2 + \cdots + C_n$$
+<p><strong>Why it works.</strong> Capacitance is defined by $Q = CV$. Each capacitor therefore stores $Q_i = C_i V$. By conservation of charge, the total charge supplied to the combination is the sum of these:</p>
+$$Q_{\text{total}} = \sum_{i=1}^{n} Q_i = \sum_{i=1}^{n} C_i V = V\sum_{i=1}^{n} C_i$$
+<p>Dividing by the common voltage gives $C_{\text{total}} = Q_{\text{total}}/V = \sum C_i$. Physically, for parallel-plate capacitors, connecting them side by side is like enlarging the plate area, which increases the charge stored per volt. This assumes ideal wires and negligible interaction between the capacitors.</p>
+<p><strong>Worked example.</strong> Capacitors of $2\ \mu\text{F}$, $3\ \mu\text{F}$, and $5\ \mu\text{F}$ are connected in parallel across a $12\ \text{V}$ battery.</p>
+<li>Equivalent capacitance: $C_{\text{total}} = 2 + 3 + 5 = 10\ \mu\text{F}$</li>
+<li>Individual charges: $Q_1 = 24\ \mu\text{C}$, $Q_2 = 36\ \mu\text{C}$, $Q_3 = 60\ \mu\text{C}$</li>
+<li>Total charge: $Q_{\text{total}} = (10\ \mu\text{F})(12\ \text{V}) = 120\ \mu\text{C}$, which matches the sum from step 2.</li>
+<li>Stored energy: $U = \tfrac{1}{2}C_{\text{total}}V^2 = \tfrac{1}{2}(10\ \mu\text{F})(12\ \text{V})^2 = 720\ \mu\text{J}$</li>
+<p>Notice that the largest capacitor holds the most charge, because $Q \propto C$ when $V$ is fixed.</p>
+<p><strong>Problem-solving application: sharing charge.</strong> A $6\ \mu\text{F}$ capacitor is charged to $20\ \text{V}$ and disconnected from its source. It is then connected in parallel with an uncharged $4\ \mu\text{F}$ capacitor, positive plate to positive plate. What is the final voltage?</p>
+<p>The key is that no battery is present, so $V$ is <em>not</em> held at $20\ \text{V}$. Instead, <strong>charge is conserved</strong>:</p>
+$$Q = (6\ \mu\text{F})(20\ \text{V}) = 120\ \mu\text{C}$$
+<p>Charge flows until both capacitors reach the same voltage:</p>
+$$V_f = \frac{Q}{C_1 + C_2} = \frac{120\ \mu\text{C}}{10\ \mu\text{F}} = 12\ \text{V}$$
+<p>Now compare energies:</p>
+$$U_i = \tfrac{1}{2}(6)(20)^2 = 1200\ \mu\text{J}, \qquad U_f = \tfrac{1}{2}(10)(12)^2 = 720\ \mu\text{J}$$
+<p>The missing $480\ \mu\text{J}$ does not violate energy conservation. It is dissipated as heat in the connecting wires' resistance, and possibly as radiation or a spark, while charge redistributes.</p>
+<p><strong>Strategy.</strong> First ask what stays fixed. With a battery connected, use the common voltage. For an isolated system, use conserved charge, then divide by $C_{\text{total}}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weak Nuclear Force | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="weak-nuclear-force">Weak Nuclear Force</h2>
+<p>The <strong>weak nuclear force</strong> is the fundamental interaction that can change one type, or <strong>flavor</strong>, of quark into another. This flavor change is the key idea of this section. It sets the weak force apart from the strong force, which binds quarks into protons and neutrons but never changes their flavor.</p>
+<p>A proton consists of two up quarks and one down quark $(uud)$, while a neutron consists of one up and two down quarks $(udd)$. An up quark has charge $+\tfrac{2}{3}$ and a down quark $-\tfrac{1}{3}$, in units of the elementary charge. Changing one quark's flavor therefore turns a neutron into a proton, or the reverse. The change occurs through a $W^+$ or $W^-$ boson, a particle that carries the weak force and transfers charge.</p>
+<h3 id="worked-example-neutron-decay">Worked Example: Neutron Decay</h3>
+<p>A free neutron undergoes beta-minus decay:</p>
+$$n \rightarrow p + e^- + \bar{\nu}_e$$
+<p>Here $\bar{\nu}_e$ is an antineutrino, a neutral particle with very little mass.</p>
+<p><strong>Find the quark that changes.</strong> Comparing $udd$ with $uud$ shows that one down quark becomes an up quark. It emits a short-lived $W^-$, which then produces the electron and antineutrino:</p>
+$$d \rightarrow u + W^-, \qquad W^- \rightarrow e^- + \bar{\nu}_e$$
+<p><strong>Check charge.</strong> For the quark step, $-\tfrac{1}{3} = (+\tfrac{2}{3}) + (-1)$. For the whole decay, $0 = (+1) + (-1) + 0$.</p>
+<p><strong>Check energy.</strong> The rest energy released is</p>
+$$(m_n - m_p - m_e)c^2 = 939.565 - 938.272 - 0.511 = 0.782\ \text{MeV}$$
+<p>Since this is positive, the decay can occur spontaneously.</p>
+<h3 id="problem-solving-application-a-medical-isotope">Problem-Solving Application: A Medical Isotope</h3>
+<p><strong>Problem.</strong> Fluorine-18 $(Z=9)$, used in PET scans, emits a positron $(e^+)$ and a neutrino $(\nu_e)$. Identify the daughter nucleus and the quark change.</p>
+<p><strong>Step 1: Balance charge.</strong> The positron carries away charge $+1$, so $Z$ falls from 9 to 8, which is oxygen. The total number of protons and neutrons stays at 18:</p>
+$${}^{18}_{9}\text{F} \rightarrow {}^{18}_{8}\text{O} + e^+ + \nu_e$$
+<p><strong>Step 2: Find the nucleon change.</strong> Fluorine-18 has 9 protons and 9 neutrons, while oxygen-18 has 8 protons and 10 neutrons. One proton has become a neutron.</p>
+<p><strong>Step 3: Find the flavor change.</strong> Going from $uud$ to $udd$, an up quark becomes a down quark:</p>
+$$u \rightarrow d + W^+, \qquad W^+ \rightarrow e^+ + \nu_e$$
+<p><strong>Sanity check.</strong> For the quark step, $+\tfrac{2}{3} = (-\tfrac{1}{3}) + (+1)$, so charge is conserved.</p>
+<p><strong>Strategy.</strong> For any beta-decay problem, balance charge to identify the daughter, determine which nucleon changed, and then compare quark contents to find the flavor change.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

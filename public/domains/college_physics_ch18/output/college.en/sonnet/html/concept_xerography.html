@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Xerography | College Physics Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="xerography">Xerography</h2>
+<p><strong>Xerography</strong> (Greek for "dry writing") is a copying process that turns a pattern of light into a pattern of electric charge, then makes that charge visible with a fine powder called <strong>toner</strong>. It relies on a <strong>photoconductor</strong>, a material that insulates in the dark but conducts when illuminated.</p>
+<p>The cycle has six steps. A corona wire <strong>charges</strong> the drum uniformly (taken as positive here). Light reflected from the original <strong>exposes</strong> the drum, so white areas discharge and dark areas keep their charge. Negatively charged toner <strong>develops</strong> this latent image. Positively charged paper <strong>transfers</strong> the toner, heat <strong>fuses</strong> it, and the drum is <strong>cleaned</strong>.</p>
+<p>The physics rests on two relations. If we model the photoconducting layer (thickness $d$, dielectric constant $\kappa$) as a parallel-plate capacitor with a grounded metal backing, a surface charge density $\sigma$ produces</p>
+$$E=\frac{\sigma}{\kappa\varepsilon_0},\qquad V=Ed=\frac{\sigma d}{\kappa\varepsilon_0}$$
+<p>A toner particle of mass $m$ and charge magnitude $q$ moves to the paper only if the electric pull toward the paper, $qE_t$ (where $E_t$ is the transfer field), exceeds the adhesion force holding it to the drum, $F_a$, plus any opposing weight.</p>
+<pre class="mermaid">flowchart LR
+    A[Charge drum] --> B[Expose to image]
+    B --> C[Develop with toner]
+    C --> D[Transfer to paper]
+    D --> E[Fuse with heat]
+    D --> F[Clean and discharge drum]
+    F --> A</pre>
+<p><em>The xerographic cycle: the paper leaves to be fused while the drum is reset for reuse.</em></p>
+<h3 id="worked-example">Worked example</h3>
+<p>A drum has $d = 25\ \mu\text{m}$ and $\kappa = 6.6$, and must be charged to $V = 800\ \text{V}$. Find $\sigma$.</p>
+$$\sigma=\frac{\kappa\varepsilon_0V}{d}=\frac{(6.6)(8.85\times10^{-12})(800)}{25\times10^{-6}}\approx1.9\times10^{-3}\ \text{C/m}^2$$
+<p>The internal field is $E = V/d = 3.2\times10^{7}\ \text{V/m}$. This is about ten times the breakdown field of air, but it exists inside the solid layer, which can withstand it.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A toner particle has $m = 1.0\times10^{-12}\ \text{kg}$ and $|q| = 1.5\times10^{-14}\ \text{C}$, with $F_a = 3.0\times10^{-8}\ \text{N}$. What minimum transfer field is needed?</p>
+<p><strong>Set up:</strong> In the worst case, gravity also opposes transfer:</p>
+$$qE_t \ge F_a + mg$$
+<p><strong>Solve:</strong> Here $mg \approx 9.8\times10^{-12}\ \text{N}$, thousands of times smaller than $F_a$, so it can be neglected:</p>
+$$E_t \ge \frac{3.0\times10^{-8}}{1.5\times10^{-14}} = 2.0\times10^{6}\ \text{V/m}$$
+<p><strong>Interpret:</strong> Adhesion, not gravity, controls transfer. Doubling the toner charge would halve the required field in this model, although in real toner a larger charge also tends to increase electrostatic adhesion.</p>
+<p><strong>Try it:</strong> If exposure leaves a region with 15% of its original charge, what is its potential? Since $V \propto \sigma$, it is $0.15(800) = 120\ \text{V}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch18: Electric Charge and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

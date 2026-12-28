@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interference Microscopy | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="interference-microscopy">Interference Microscopy</h2>
+<p><strong>Interference microscopy</strong> converts invisible phase differences into visible intensity differences. Light is split into an <strong>object beam</strong>, which passes through or reflects off the specimen, and a <strong>reference beam</strong>, which avoids it. When the two recombine, their interference reveals the <strong>optical path difference</strong> (OPD). For transmission through a specimen of refractive index $n_s$ and thickness $t$ in a medium of index $n_m$,</p>
+$$\text{OPD} = (n_s - n_m)\,t, \qquad \phi = \frac{2\pi}{\lambda}\,\text{OPD}$$
+<p>where $\lambda$ is the vacuum wavelength and $\phi$ is the phase difference. In reflection, light crosses a surface height $h$ twice, so in air $\text{OPD} = 2h$.</p>
+<p>Superposing two coherent waves and time-averaging gives the two-beam interference law:</p>
+$$I = I_1 + I_2 + 2\sqrt{I_1 I_2}\,\cos\phi$$
+<p>For equal beams $(I_1 = I_2)$, this becomes $I = I_{\max}\cos^2(\phi/2)$.</p>
+<p>Unlike phase-contrast microscopy, which mainly makes phase variations visible, interference microscopy allows them to be <em>measured</em>.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A cell with $n_s = 1.360$ and $t = 5.00\ \mu\text{m}$ sits in water $(n_m = 1.335)$. It is viewed with equal beams at $\lambda = 550$ nm, aligned so the background is bright.</p>
+<li>$\text{OPD} = (0.025)(5000\ \text{nm}) = 125$ nm</li>
+<li>$\phi = 2\pi(125/550) = 1.43$ rad</li>
+<li>$I/I_{\max} = \cos^2(0.714) = 0.57$</li>
+<p>The transparent cell appears at about 57% of the background brightness, so it is clearly visible.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A single OPD measurement cannot separate a cell's index from its thickness. In water $(n = 1.335)$, a cell gives an OPD of 150 nm. In a protein solution $(n = 1.350)$, it gives 90 nm. Find $n_s$ and $t$, assuming the cell does not change between measurements.</p>
+<p><strong>Solution:</strong> Write one equation per medium:</p>
+$$150 = (n_s - 1.335)\,t, \qquad 90 = (n_s - 1.350)\,t$$
+<p>Subtracting eliminates $n_s$: $60 = 0.015\,t$, so $t = 4000$ nm $= 4.00\ \mu$m. Substituting back gives $n_s = 1.335 + 150/4000 = 1.3725$.</p>
+<p><strong>Check for ambiguity:</strong> Because cosine is periodic and even, one intensity reading cannot distinguish $\phi$ from $2\pi m \pm \phi$ for integer $m$. Practical instruments resolve this by <strong>phase shifting</strong>: they record several images with known phase offsets added to the reference beam. Large steps may also require <em>phase unwrapping</em> or multiple wavelengths.</p>
+<p><strong>Try it:</strong> In reflection at 550 nm, a step on a silicon chip shifts the fringes by 0.30 of a fringe spacing. One full fringe corresponds to $h = \lambda/2$, so the step height is $0.30 \times 275 = 82.5$ nm, assuming it is less than one fringe.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

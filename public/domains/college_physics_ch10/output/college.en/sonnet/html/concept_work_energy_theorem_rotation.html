@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Energy Theorem Rotation | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="work-energy-theorem-rotation">Work Energy Theorem Rotation</h2>
+<p><strong>Definition.</strong> The net work done by external torques on a rigid body rotating about a fixed axis equals the change in its rotational kinetic energy:</p>
+$$W_{\text{net}}=\int_{\theta_i}^{\theta_f}\tau_{\text{net}}\,d\theta=\tfrac12 I\omega_f^2-\tfrac12 I\omega_i^2$$
+<p>Here $I$ is the moment of inertia about that axis, $\omega$ is angular velocity in rad/s, and $\theta$ is in radians.</p>
+<p><strong>Why it holds.</strong> For a rigid body and fixed axis, $I$ is constant and $\tau_{\text{net}}=I\alpha$. By the chain rule,</p>
+$$\alpha=\frac{d\omega}{dt}=\frac{d\omega}{d\theta}\frac{d\theta}{dt}=\omega\frac{d\omega}{d\theta}$$
+<p>Therefore</p>
+$$W_{\text{net}}=\int_{\theta_i}^{\theta_f} I\omega\frac{d\omega}{d\theta}\,d\theta=\int_{\omega_i}^{\omega_f}I\omega\,d\omega=\Delta KE_{\text{rot}} \qquad \blacksquare$$
+<p>The theorem relates torque, angle, and speed without involving time. For constant torque, $W=\tau\,\Delta\theta$. Torques that oppose the rotation do negative work.</p>
+<p><strong>Worked example.</strong> A solid disk ($M=4.0$ kg, $R=0.50$ m) starts from rest. A $6.0$ N tangential force pulls a string wrapped around its rim for $5.0$ revolutions. Find $\omega_f$, ignoring friction.</p>
+<li>Inertia: $I=\tfrac12MR^2=0.50\ \text{kg·m}^2$</li>
+<li>Torque: $\tau=FR=3.0\ \text{N·m}$</li>
+<li>Angle: $\Delta\theta=5.0(2\pi)=31.4$ rad</li>
+<li>Work: $W=\tau\Delta\theta=94.2$ J</li>
+<p>Setting $94.2=\tfrac12(0.50)\omega_f^2$ gives $\omega_f\approx 19$ rad/s.</p>
+<p><strong>Problem-solving application.</strong> A flywheel with $I=2.0\ \text{kg·m}^2$ spins at $30$ rad/s. A brake pad presses on its rim, at radius $0.25$ m, with normal force $N$. The coefficient of kinetic friction is $0.40$. What value of $N$ stops the wheel in $20$ revolutions?</p>
+<p><em>Plan:</em> The initial and final speeds and the angle are known, and time is not, so use work and energy.</p>
+<li>$\Delta KE=0-\tfrac12(2.0)(30)^2=-900$ J</li>
+<li>$\Delta\theta=20(2\pi)=125.7$ rad</li>
+<li>Friction opposes the motion, so $W=-\mu_k NR\,\Delta\theta=-(0.40)(N)(0.25)(125.7)=-12.57N$</li>
+<li>Equating work to $\Delta KE$ gives $N\approx 72$ N.</li>
+<p><em>Check:</em> Stopping in half the angle would require twice the force, about $143$ N.</p>
+<p><strong>Try it.</strong> If the initial speed doubles while $N$ stays the same, how many revolutions does stopping take? Since $KE\propto\omega^2$ and the braking torque is unchanged, the angle quadruples to $80$ revolutions.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

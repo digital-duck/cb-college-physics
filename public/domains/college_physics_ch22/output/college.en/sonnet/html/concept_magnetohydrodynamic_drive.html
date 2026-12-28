@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Magnetohydrodynamic Drive | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="magnetohydrodynamic-drive">Magnetohydrodynamic Drive</h2>
+<p>A <strong>magnetohydrodynamic (MHD) drive</strong> pushes a conducting fluid by passing an electric current through it at right angles to a magnetic field. The fluid experiences a Lorentz force per unit volume</p>
+$$\mathbf{f}=\mathbf{J}\times\mathbf{B},$$
+<p>where $\mathbf{J}$ is the current density and $\mathbf{B}$ is the magnetic field.</p>
+<p>Consider a rectangular duct with electrodes a distance $w$ apart, height $h$ along $\mathbf{B}$, and active length $\ell$ along the flow. A total current $I=Jh\ell$ crosses the duct, giving</p>
+$$F=IBw,\qquad \Delta p=\frac{F}{wh}=\frac{IB}{h}.$$
+<p>Here $\Delta p$ is the ideal pressure rise, ignoring friction.</p>
+<p>Motion through the field also induces a voltage $vBw$ that opposes the supply. For fluid speed $v$ and conductivity $\sigma$, the required voltage is</p>
+$$V=IR+vBw,\qquad R=\frac{w}{\sigma h\ell}.$$
+<p>The input power $VI$ therefore splits into Joule heating $I^2R$ and useful fluid power $Fv$. The ideal electrical efficiency is $\eta=Fv/(VI)=vBw/V$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A seawater thruster has $\sigma=4\ \text{S/m}$, $w=h=0.20\ \text{m}$, $\ell=2.0\ \text{m}$, $B=4.0\ \text{T}$, and $I=2000\ \text{A}$. The water moves at $5.0\ \text{m/s}$.</p>
+<li><strong>Thrust force:</strong> $F=(2000)(4.0)(0.20)=1600\ \text{N}$</li>
+<li><strong>Pressure rise:</strong> $\Delta p=1600/0.04=40\ \text{kPa}$</li>
+<li><strong>Resistance:</strong> $R=0.20/[(4)(0.20)(2.0)]=0.125\ \Omega$</li>
+<li><strong>Voltage:</strong> $V=(2000)(0.125)+(5.0)(4.0)(0.20)=254\ \text{V}$</li>
+<li><strong>Efficiency:</strong> $\eta=4/254\approx 1.6\%$</li>
+<p>The device draws 508 kW but delivers only 8 kW to the flow. The rest heats the water.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>What field would raise the efficiency to 30% at the same force, speed, and dimensions?</strong></p>
+<p>Since $F=IBw$, the current needed is $I=1600/(0.20B)=8000/B$. The resistive voltage is then $IR=1000/B$, while the induced voltage is $vBw=B$ (SI units). Thus</p>
+$$\eta=\frac{B}{B+1000/B}=\frac{B^2}{B^2+1000}.$$
+<p>Setting $\eta=0.30$ gives $B=\sqrt{300/0.7}\approx 21\ \text{T}$.</p>
+<p>This is an extremely strong field to maintain over a large volume, which explains a central obstacle to MHD ship propulsion. A stronger field helps because the same force needs less current, reducing $I^2R$ losses.</p>
+<p>Liquid metals such as sodium conduct millions of times better than seawater, making MHD pumps practical for them. With no impeller or moving seals in the fluid, such pumps suit hot, reactive coolants.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relativistic Velocity Addition | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="relativistic-velocity-addition">Relativistic Velocity Addition</h2>
+<p><strong>Definition.</strong> Suppose frame $S'$ moves at velocity $v$ relative to frame $S$, and an object moves at velocity $u'$ in $S'$, along the same line. Its velocity in $S$ is</p>
+$$u = \frac{v + u'}{1 + vu'/c^2}$$
+<p>Velocities are signed: choose a positive direction and keep it throughout.</p>
+<p><strong>Why it holds.</strong> The Lorentz transformations give</p>
+$$x = \gamma(x' + vt'), \qquad t = \gamma\left(t' + \frac{vx'}{c^2}\right), \qquad \gamma = \frac{1}{\sqrt{1-v^2/c^2}}$$
+<p>Take differentials, divide $dx$ by $dt$, and substitute $u' = dx'/dt'$. The factors of $\gamma$ cancel, leaving the formula above.</p>
+<p><strong>The speed limit.</strong> For $|v| < c$ and $|u'| < c$, algebra gives</p>
+$$c - u = \frac{c\,(c-v)(c-u')}{c^2 + vu'} > 0, \qquad c + u = \frac{c\,(c+v)(c+u')}{c^2 + vu'} > 0$$
+<p>Therefore $|u| < c$. If $u' = c$, then $u = c$: all these observers measure the same speed of light. When $vu' \ll c^2$, the denominator is nearly 1, recovering the everyday rule $u \approx v + u'$.</p>
+<p><strong>Worked example.</strong> A ship passes Earth at $0.60c$ and fires a probe forward at $0.70c$ relative to the ship. How fast is the probe relative to Earth?</p>
+$$u = \frac{0.60c + 0.70c}{1 + (0.60)(0.70)} = \frac{1.30c}{1.42} \approx 0.915c$$
+<p>Simple addition would give the impossible value $1.30c$.</p>
+<p><strong>Problem-solving application.</strong> Earth observers see rocket A moving right at $0.80c$ and rocket B moving left at $0.80c$. How fast does B move as measured by A?</p>
+<li><strong>Choose frames.</strong> Let $S$ be Earth and $S'$ be rocket A, so $v = +0.80c$.</li>
+<li><strong>Identify the unknown.</strong> B has $u = -0.80c$ in $S$; we need $u'$.</li>
+<li><strong>Invert the formula</strong> (equivalently, replace $v$ with $-v$):</li>
+$$u' = \frac{u - v}{1 - uv/c^2}$$
+<li><strong>Substitute.</strong></li>
+$$u' = \frac{-0.80c - 0.80c}{1 - (-0.80)(0.80)} = \frac{-1.60c}{1.64} \approx -0.976c$$
+<p>B approaches A at $0.976c$. Earth may see the gap between the rockets shrink at $1.60c$, but that is a <em>closing speed</em>, not the velocity of any object in Earth's frame.</p>
+<p><strong>Try it.</strong> Light travels at $c/n$ through water ($n = 1.33$), and the water flows at $v = 5.0\ \text{m/s}$ in the same direction. Show that the lab-frame speed is approximately</p>
+$$u \approx \frac{c}{n} + v\left(1 - \frac{1}{n^2}\right)$$
+<p><em>Hint:</em> use $(1+\epsilon)^{-1} \approx 1 - \epsilon$. The result explains Fizeau's 1851 measurement: moving water only partially "drags" light.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

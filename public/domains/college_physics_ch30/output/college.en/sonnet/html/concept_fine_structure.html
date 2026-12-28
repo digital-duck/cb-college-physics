@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fine Structure | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="fine-structure">Fine Structure</h2>
+<p><strong>Fine structure</strong> is the splitting of atomic energy levels, and therefore of spectral lines, into closely spaced components. Its best-known source is <strong>spin–orbit coupling</strong>. In the electron's rest frame, the orbiting nucleus produces a magnetic field, and the electron's spin magnetic moment has a different energy depending on its orientation in that field:</p>
+$$H_{SO}=\xi(r)\,\mathbf{L}\cdot\mathbf{S},\qquad \langle \mathbf{L}\cdot\mathbf{S}\rangle=\frac{\hbar^2}{2}\left[j(j+1)-l(l+1)-s(s+1)\right]$$
+<p>Here $\mathbf{J}=\mathbf{L}+\mathbf{S}$. For one electron with $l>0$, $j=l\pm\tfrac12$, so each level becomes a <strong>doublet</strong>.</p>
+<p>In hydrogen, relativistic corrections to the kinetic energy and the Darwin term (important for $l=0$) are just as large as spin–orbit coupling. Combining all three, to order $\alpha^2$ (where $\alpha\approx 1/137$), gives</p>
+$$E_{nj}=E_n\left[1+\frac{\alpha^2}{n^2}\left(\frac{n}{j+\frac12}-\frac34\right)\right],\qquad E_n=-\frac{13.6\ \text{eV}}{n^2}$$
+<pre class="mermaid">flowchart LR
+    A["Hydrogen n = 2, l = 1 (2p)"] --> B["2p, j = 3/2: shift −11 μeV"]
+    A --> C["2p, j = 1/2: shift −57 μeV"]
+    B --> D["1s, j = 1/2"]
+    C --> D</pre>
+<p><em>The two 2p levels decay to 1s, producing the Lyman-α doublet.</em></p>
+<h3 id="worked-example-hydrogen-2p">Worked example: hydrogen 2p</h3>
+<p>For $n=2$, $E_2=-3.40$ eV and $|E_2|\alpha^2/4=45.3\ \mu\text{eV}$.</p>
+<li>$j=\tfrac12$: $\Delta E=-45.3(2-\tfrac34)=-56.6\ \mu\text{eV}$</li>
+<li>$j=\tfrac32$: $\Delta E=-45.3(1-\tfrac34)=-11.3\ \mu\text{eV}$</li>
+<p>The separation is $45.3\ \mu\text{eV}$, or $\Delta f=\Delta E/h\approx 10.9$ GHz. At $\lambda=121.6$ nm, this gives $\Delta\lambda\approx\lambda^2\Delta f/c\approx 0.54$ pm.</p>
+<h3 id="problem-solving-application-sodium-d-lines">Problem-solving application: sodium D lines</h3>
+<p><strong>Problem:</strong> Sodium emits at 589.0 nm and 589.6 nm ($3p\to3s$). Find the $3p$ spin–orbit constant $A$, where $\Delta E_{SO}=\frac{A}{2}[j(j+1)-l(l+1)-s(s+1)]$.</p>
+<p><strong>Solution:</strong></p>
+<li>Convert wavelengths to a photon energy difference:</li>
+$$\Delta E=hc\left(\frac{1}{\lambda_1}-\frac{1}{\lambda_2}\right)=1240\left(\frac{1}{589.0}-\frac{1}{589.6}\right)\text{eV}\approx 2.14\ \text{meV}$$
+<li>With $l=1$ and $s=\tfrac12$, the shifts are $+A/2$ for $j=\tfrac32$ and $-A$ for $j=\tfrac12$.</li>
+<li>Their separation is $\tfrac32A$, so $A\approx 1.43$ meV.</li>
+<p><strong>Interpretation:</strong> The splitting is about 47 times that of hydrogen's $2p$, because sodium's valence electron penetrates the inner shells and experiences a much larger effective nuclear charge near the nucleus. Spin–orbit effects grow rapidly with atomic number.</p>
+<p><strong>Check yourself:</strong> Why does an $s$ level not split? Since $l=0$, only $j=\tfrac12$ is possible.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

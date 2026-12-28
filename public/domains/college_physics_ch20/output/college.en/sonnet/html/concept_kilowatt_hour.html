@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kilowatt Hour | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="kilowatt-hour">Kilowatt Hour</h2>
+<p><strong>Definition.</strong> A kilowatt hour (kWh) is the energy transferred when a power of $1\ \text{kW}$ is sustained for $1\ \text{h}$. It is a unit of <strong>energy</strong>, not power. Since $1\ \text{W} = 1\ \text{J/s}$,</p>
+$$1\ \text{kWh} = (1000\ \text{J/s})(3600\ \text{s}) = 3.6\times10^{6}\ \text{J}.$$
+<p>For constant power, $E = Pt$. If power varies with time, energy is the area under the power–time curve:</p>
+$$E = \int_{t_1}^{t_2} P(t)\,dt$$
+<p>With $P$ in kilowatts and $t$ in hours, $E$ comes out directly in kWh. Utilities bill in this unit because it gives household-sized numbers instead of millions of joules.</p>
+<p><strong>Worked example.</strong> A $1500\ \text{W}$ space heater runs for $4.0\ \text{h}$ each day. Find the energy used over 30 days and its cost at $\$0.16$ per kWh (an illustrative rate).</p>
+<li>Convert power: $1500\ \text{W} = 1.5\ \text{kW}$.</li>
+<li>Find total time: $t = (4.0)(30) = 120\ \text{h}$.</li>
+<li>Compute energy: $E = Pt = (1.5)(120) = 180\ \text{kWh}$.</li>
+<li>Compute cost: $180 \times \$0.16 = \$28.80$.</li>
+<p>In SI units, $E = 180 \times 3.6\times10^{6} = 6.48\times10^{8}\ \text{J}$.</p>
+<p><strong>Problem-solving application.</strong> An electric water heater draws $18\ \text{A}$ from a $240\ \text{V}$ supply. It must warm $150\ \text{kg}$ of water from $15^\circ\text{C}$ to $55^\circ\text{C}$. Assuming 90% efficiency, how much electrical energy is billed, and how long does heating take?</p>
+<p><em>Strategy:</em> find the useful heat, correct for efficiency, then divide by power.</p>
+<p>The useful heat, with $c = 4186\ \text{J/(kg·K)}$, is</p>
+$$Q = mc\,\Delta T = (150)(4186)(40) = 2.51\times10^{7}\ \text{J}.$$
+<p>The electrical input must be larger than this:</p>
+$$E = \frac{Q}{0.90} = 2.79\times10^{7}\ \text{J} = \frac{2.79\times10^{7}}{3.6\times10^{6}} \approx 7.75\ \text{kWh}.$$
+<p>For this resistive heater, the power is $P = IV = (18)(240) = 4320\ \text{W} = 4.32\ \text{kW}$. Therefore,</p>
+$$t = \frac{E}{P} = \frac{7.75}{4.32} \approx 1.8\ \text{h}.$$
+<p><strong>Check your reasoning.</strong> Units are the quickest test: $\text{kW}\times\text{h}$ gives energy, whereas "kW per hour" $(\text{kW/h})$ would describe how fast power changes. Also note that a high-power device is not necessarily the costliest. A $2\ \text{kW}$ kettle used for $0.1\ \text{h}$ consumes $0.2\ \text{kWh}$, while a $0.1\ \text{kW}$ device left on for $24\ \text{h}$ consumes $2.4\ \text{kWh}$, twelve times as much.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

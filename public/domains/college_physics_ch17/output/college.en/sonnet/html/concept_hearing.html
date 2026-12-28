@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hearing | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hearing">Hearing</h2>
+<p><strong>Hearing</strong> is the perception of sound: the ear converts pressure oscillations in a medium into nerve signals that the brain interprets. The outer ear funnels a wave to the eardrum, three small bones (the ossicles) transmit its vibration to the fluid-filled cochlea, and hair cells there produce electrical signals. Different positions along the cochlea respond most strongly to different frequencies.</p>
+<p>Young, healthy humans hear from about 20 Hz to 20,000 Hz, with the upper limit typically falling with age. Recall from the study of waves that frequency $f$, which largely determines perceived pitch, is related to wavelength $\lambda$ and wave speed $v$ by $\lambda = v/f$.</p>
+<p>Loudness depends strongly on the familiar wave intensity $I$ (power per unit area, in $\text{W/m}^2$). Because audible intensities span many powers of ten, we use one new quantity, the logarithmic <strong>sound level</strong> in decibels:</p>
+$$\beta = 10\log_{10}\left(\frac{I}{I_0}\right), \qquad I_0 = 10^{-12}\ \text{W/m}^2$$
+<p>Here $I_0$ is the approximate threshold of hearing near 1,000 Hz. Sensitivity varies with frequency, so two tones at the same decibel level may not sound equally loud.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Why is the ear especially sensitive near 3,000–4,000 Hz?</strong></p>
+<p>Model the ear canal as a tube about $L = 2.5$ cm long, open at the outer end and closed by the eardrum. As with any such tube, its fundamental resonance has $\lambda = 4L$. With $v = 343$ m/s:</p>
+$$f = \frac{v}{4L} = \frac{343}{4(0.025)} \approx 3{,}400\ \text{Hz}$$
+<p>Resonance boosts pressure variations near this frequency, matching the region of high sensitivity.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>A loudspeaker produces 100 dB at 2.0 m. How far away must you stand to reduce the level to 80 dB?</strong></p>
+<p>Assume a point source with no reflections or absorption, so the familiar inverse-square law applies: $I \propto 1/r^2$.</p>
+<li>Relate the change in level to an intensity ratio:</li>
+$$\beta_2 - \beta_1 = 10\log_{10}\left(\frac{I_2}{I_1}\right)$$
+<li>Substitute $-20 = 10\log_{10}(I_2/I_1)$, giving $I_2/I_1 = 10^{-2}$.</li>
+<li>Apply the inverse-square law:</li>
+$$\frac{I_2}{I_1} = \left(\frac{r_1}{r_2}\right)^2 = 10^{-2}$$
+<li>Solve: $r_2 = 10r_1 = 20$ m.</li>
+<p><strong>Check your reasoning:</strong> a 20 dB drop means one hundredth the intensity, <em>not</em> one fifth less sound. Indoors, reflections would likely keep the level above 80 dB at this distance.</p>
+<p><strong>Try it:</strong> How many identical, incoherent speakers are needed to raise the level by 10 dB? Since intensities add, you need $I_{\text{total}}/I_{\text{one}} = 10$, or ten speakers.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

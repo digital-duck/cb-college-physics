@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fundamental Units | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="fundamental-units">Fundamental Units</h2>
+<p><strong>Definition.</strong> A <em>fundamental</em> (base) <em>unit</em> is a unit defined solely by the procedure used to measure it, not as a combination of other units in the system. This text uses four:</p>
+<p>| Quantity | Unit | Symbol | Measurement basis (modern SI) | |---|---|---|---| | Length | meter | m | distance light travels in vacuum in $1/299{,}792{,}458$ s | | Mass | kilogram | kg | fixed value of Planck's constant $h$ | | Time | second | s | $9{,}192{,}631{,}770$ periods of a cesium-133 radiation | | Electric current | ampere | A | fixed value of the elementary charge $e$ |</p>
+<p>The modern definitions fix constants of nature, and some rely on other base units (the meter needs the second). They remain "fundamental" because each is realized through a measurement procedure and serves as a building block. All other units here are <strong>derived units</strong>, products of powers of the base units:</p>
+$$[Q] = \text{m}^a\,\text{kg}^b\,\text{s}^c\,\text{A}^d$$
+<p>Both sides of a physical equation must have the same exponents $a, b, c, d$. This requirement is called <em>dimensional consistency</em>.</p>
+<p><strong>Worked example.</strong> Express the volt in fundamental units, starting from $V = W/q$ (energy per charge).</p>
+<li>Force: $F = ma$, so $\text{N} = \text{kg·m·s}^{-2}$.</li>
+<li>Energy: $W = Fd$, so $\text{J} = \text{kg·m}^2\text{·s}^{-2}$.</li>
+<li>Charge: $q = It$, so $\text{C} = \text{A·s}$.</li>
+<li>Divide:</li>
+$$\text{V} = \frac{\text{J}}{\text{C}} = \text{kg·m}^2\text{·s}^{-3}\text{·A}^{-1}$$
+<p><strong>Problem-solving application.</strong> You recall that the speed of a wave on a stretched string depends on its tension $T$ (a force) and mass per length $\mu$, but you forget the formula. Assume</p>
+$$v = k\,T^{x}\mu^{y}$$
+<p>where $k$ is a dimensionless constant. Substitute fundamental units:</p>
+$$\text{m·s}^{-1} = (\text{kg·m·s}^{-2})^{x}(\text{kg·m}^{-1})^{y}$$
+<p>Match the exponents:</p>
+<li>kg: $0 = x + y$</li>
+<li>m: $1 = x - y$</li>
+<li>s: $-1 = -2x$</li>
+<p>The first two equations give $x = \tfrac12$ and $y = -\tfrac12$, and the third confirms it. Therefore</p>
+$$v = k\sqrt{\frac{T}{\mu}}$$
+<p>Dimensional analysis cannot determine $k$; theory or experiment shows that $k = 1$.</p>
+<p><strong>Try it.</strong> A string has $T = 80\ \text{N}$ and $\mu = 0.0050\ \text{kg/m}$. Then $v = \sqrt{80/0.0050} \approx 130\ \text{m/s}$. Checking units before calculating catches errors such as entering $\mu$ in g/m, which would make your answer wrong by a factor of $\sqrt{1000} \approx 32$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

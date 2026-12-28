@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Unified Theory | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="grand-unified-theory">Grand Unified Theory</h2>
+<p>A <strong>Grand Unified Theory (GUT)</strong> proposes that the strong, weak, and electromagnetic interactions are low-energy remnants of a single gauge interaction. The Standard Model has symmetry group $SU(3)_C \times SU(2)_L \times U(1)_Y$, with three independent couplings $g_3, g_2, g_1$. A GUT embeds this in one simple group, such as $SU(5)$ or $SO(10)$, with a single coupling $g_{\text{GUT}}$. The symmetry breaks below a scale $M_{\text{GUT}} \sim 10^{14}$–$10^{16}$ GeV.</p>
+<p>Unification is possible because couplings "run" with energy $Q$. With $\alpha_i = g_i^2/4\pi$, the one-loop solution is</p>
+$$\alpha_i^{-1}(Q) = \alpha_i^{-1}(M_Z) - \frac{b_i}{2\pi}\ln\frac{Q}{M_Z}.$$
+<p>For the Standard Model, $(b_1, b_2, b_3) = \left(\tfrac{41}{10}, -\tfrac{19}{6}, -7\right)$, where $\alpha_1$ includes the $SU(5)$ normalization factor $5/3$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>At $M_Z = 91.2$ GeV, $\alpha_1^{-1} \approx 59.0$ and $\alpha_2^{-1} \approx 29.6$. Where do they meet?</p>
+<p>Set $\alpha_1^{-1}(Q) = \alpha_2^{-1}(Q)$:</p>
+$$\ln\frac{Q}{M_Z} = \frac{2\pi\,(59.0 - 29.6)}{4.10 + 3.17} \approx 25.4$$
+<p>Therefore $Q = 91.2\,e^{25.4} \approx 1\times10^{13}$ GeV.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Test unification.</strong> A true GUT requires all three lines to meet at one point. Given $\alpha_3^{-1}(M_Z) \approx 8.5$, evaluate each coupling at $Q = 10^{13}$ GeV, where $\ln(Q/M_Z) \approx 25.4$:</p>
+<li>$\alpha_1^{-1} \approx 59.0 - 16.6 = 42.4$</li>
+<li>$\alpha_2^{-1} \approx 29.6 + 12.8 = 42.4$</li>
+<li>$\alpha_3^{-1} \approx 8.5 + 28.3 = 36.8$</li>
+<p>The third line misses, so minimal non-supersymmetric unification fails. New particles change the $b_i$. In the Minimal Supersymmetric Standard Model, $(b_1,b_2,b_3)=(\tfrac{33}{5},1,-3)$, and the couplings nearly meet around $2\times10^{16}$ GeV.</p>
+<p><strong>Test proton decay.</strong> GUTs place quarks and leptons in the same multiplets, so heavy bosons of mass $M_X$ can mediate $p \to e^+\pi^0$. Dimensional analysis gives</p>
+$$\tau_p \sim \frac{M_X^4}{\alpha_{\text{GUT}}^2\, m_p^5}.$$
+<p>Since $\tau_p \propto M_X^4$, raising $M_X$ tenfold lengthens the lifetime by $10^4$. Experiments find $\tau(p\to e^+\pi^0) > 10^{34}$ years, which rules out minimal $SU(5)$. No GUT has yet been experimentally confirmed. Gravity is not included.</p>
+<pre class="mermaid">flowchart TD
+    G["Single GUT force"] -->|"symmetry breaking near GUT scale"| S["Strong: SU(3)"]
+    G --> E["Electroweak: SU(2) x U(1)"]
+    E -->|"breaking near 100 GeV"| W["Weak"]
+    E --> M["Electromagnetic"]</pre>
+<p><em>As energy falls (top to bottom), symmetry breaking separates one proposed force into the three observed ones.</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

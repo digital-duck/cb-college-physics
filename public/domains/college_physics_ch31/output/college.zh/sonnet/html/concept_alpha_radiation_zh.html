@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Alpha Radiation | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="alpha-radiation">Alpha Radiation</h2>
+<p><strong>定义</strong>：α辐射是不稳定原子核放出的高速<strong>α粒子</strong>流。α粒子就是氦-4原子核 ${}^{4}_{2}\mathrm{He}$，含2个质子和2个中子，带电荷 $+2e$。α衰变的一般形式为</p>
+$$
+{}^{A}_{Z}\mathrm{X} \rightarrow {}^{A-4}_{Z-2}\mathrm{Y} + {}^{4}_{2}\mathrm{He}
+$$
+<p>衰变前后质量数和电荷数分别守恒。释放的能量（Q值）来自质量亏损：</p>
+$$
+Q=(m_X-m_Y-m_{\mathrm{He}})c^2
+$$
+<p>其中各质量可直接用原子质量，因为电子质量恰好抵消。只有 $Q>0$ 时，衰变才能自发发生。</p>
+<p>在常见的α、β、γ三种辐射中，α粒子电离能力最强，射程最短。原因是它电荷多、速度较慢，在单位路程上与电子的相互作用强，能量很快耗尽。</p>
+<p><strong>例题</strong>：求 ${}^{238}_{92}\mathrm{U}$ 发生α衰变时α粒子的动能。已知原子质量：U-238为 $238.050788\,\mathrm{u}$，Th-234为 $234.043601\,\mathrm{u}$，He-4为 $4.002603\,\mathrm{u}$；$1\,\mathrm{u}c^2=931.5\,\mathrm{MeV}$。</p>
+<p><strong>解</strong>：产物是 ${}^{234}_{90}\mathrm{Th}$。质量亏损为 $\Delta m=0.004584\,\mathrm{u}$，故 $Q\approx 4.27\,\mathrm{MeV}$。</p>
+<p>设母核原来静止。由动量守恒，两个产物的动量大小相等，均为 $p$。又因 $K=p^2/2m$，动能与质量成反比，所以</p>
+$$
+K_\alpha=Q\,\frac{m_Y}{m_Y+m_\alpha}\approx 4.27\times\frac{234}{238}\approx 4.20\,\mathrm{MeV}
+$$
+<p>其余约 $0.07\,\mathrm{MeV}$ 是钍核的反冲动能。注意：α粒子并没有带走全部能量。</p>
+<p><strong>解题应用</strong>：钋-210放出 $5.30\,\mathrm{MeV}$ 的α粒子，它在空气中的射程约为 $3.8\,\mathrm{cm}$。若每产生一对离子平均耗能 $34\,\mathrm{eV}$，它共能产生多少离子对？</p>
+$$
+N=\frac{5.30\times10^{6}}{34}\approx 1.6\times10^{5}
+$$
+<p>平均每厘米约 $4\times10^{4}$ 对，可见电离非常密集。</p>
+<p>这一结果也解释了防护原则：一张纸或皮肤表面的死细胞层就能挡住α粒子，所以体外α源的危险通常较小；但若α放射性物质被吸入或吞食，能量会集中沉积在附近的活细胞中，危害很大。</p>
+<p><strong>自测</strong>：${}^{226}_{88}\mathrm{Ra}$ 发生α衰变后生成什么核？（答案：${}^{222}_{86}\mathrm{Rn}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

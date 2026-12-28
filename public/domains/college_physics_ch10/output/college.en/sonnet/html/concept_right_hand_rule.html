@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Right Hand Rule | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="right-hand-rule">Right Hand Rule</h2>
+<p>A rotation takes place <em>in a plane</em>, and within that plane the direction of motion keeps changing. The one direction that stays fixed is the axis, so angular velocity $\vec\omega$, angular momentum $\vec L$, and torque $\vec\tau$ are drawn along it. The <strong>right-hand rule</strong> is the convention that picks which way they point: curl the fingers of your right hand in the direction of rotation, and your extended thumb points along the vector.</p>
+<p>For angular momentum of a particle and for torque, the rule is built into the cross product:</p>
+$$\vec L = \vec r \times \vec p, \qquad \vec\tau = \vec r \times \vec F$$
+<p>To find the direction of $\vec A \times \vec B$, point your right fingers along $\vec A$ and curl them toward $\vec B$ through the smaller angle $\theta$. Your thumb gives the direction, perpendicular to both vectors, and the magnitude is $AB\sin\theta$. Order matters: $\vec B \times \vec A = -\,\vec A \times \vec B$.</p>
+<p>With $x$ to the right, $y$ up the page, and $z$ out of the page, counterclockwise rotation corresponds to $+\hat z$ and clockwise to $-\hat z$.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A wrench lies along the $+x$ axis with its bolt at the origin. You push with $\vec F = (20\ \text{N})\,\hat y$ at $\vec r = (0.30\ \text{m})\,\hat x$. Find the torque.</p>
+$$\vec\tau = \vec r \times \vec F = (0.30)(20)(\hat x \times \hat y) = (6.0\ \text{N·m})\,\hat z$$
+<p>Your fingers point along $+x$ and curl toward $+y$, so your thumb points out of the page. The torque tends to turn the wrench counterclockwise.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> A turntable with moment of inertia $I = 0.50\ \text{kg·m}^2$ spins <strong>clockwise</strong>, viewed from above, at $12\ \text{rad/s}$. A brake applies a torque of magnitude $1.5\ \text{N·m}$. How long does it take to stop?</p>
+<p><strong>Step 1: Assign directions.</strong> Take $+z$ upward. Curling your fingers clockwise points your thumb down, so $\omega_z = -12\ \text{rad/s}$.</p>
+<p><strong>Step 2: Orient the torque.</strong> The brake opposes the rotation, so $\tau_z = +1.5\ \text{N·m}$.</p>
+<p><strong>Step 3: Apply Newton's second law for rotation.</strong></p>
+$$\alpha_z = \frac{\tau_z}{I} = \frac{+1.5}{0.50} = +3.0\ \text{rad/s}^2$$
+<p><strong>Step 4: Solve.</strong> Setting $0 = \omega_z + \alpha_z t$ gives</p>
+$$t = \frac{12}{3.0} = 4.0\ \text{s}$$
+<p><strong>Check.</strong> $\vec\alpha$ points opposite to $\vec\omega$, which is consistent with slowing down. A positive $\alpha_z$ does <em>not</em> automatically mean speeding up; compare its sign with that of $\omega_z$.</p>
+<p><strong>Common pitfall:</strong> using your left hand, often because your right is holding a pencil, reverses every answer.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

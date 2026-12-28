@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kinetic Theory Of Gases | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="kinetic-theory-of-gases">Kinetic Theory Of Gases</h2>
+<h3 id="定義">定義</h3>
+<p><strong>氣體動力論</strong>以大量分子的持續隨機運動與碰撞，解釋壓力、溫度等巨觀性質。</p>
+<p>理想氣體模型假設：分子數 $N$ 極大；分子本身的體積可忽略；除碰撞瞬間外無交互作用；碰撞為完全彈性；運動方向各向同性。</p>
+<p><strong>壓力公式的推導：</strong> 設邊長 $L$ 的立方容器內，一個質量 $m$ 的分子以速度分量 $v_x$ 撞擊器壁。每次碰撞傳給器壁的動量為 $2mv_x$，對同一面壁的兩次碰撞相隔 $2L/v_x$，故平均力為 $mv_x^2/L$。對 $N$ 個分子求和，除以面積 $L^2$，並利用各向同性 $\langle v_x^2\rangle=\frac13\langle v^2\rangle$，得</p>
+$$PV=\frac13 Nm\langle v^2\rangle$$
+<p>與理想氣體方程 $PV=Nk_BT$ 比較，可得</p>
+$$\left\langle \tfrac12 mv^2\right\rangle=\tfrac32 k_BT,\qquad v_{\rm rms}=\sqrt{\langle v^2\rangle}=\sqrt{\frac{3RT}{M}}$$
+<p>其中 $M$ 為莫耳質量。因此，絕對溫度是分子平均平移動能的量度。</p>
+<pre class="mermaid">flowchart LR
+    A["分子隨機運動"] --> B["與器壁彈性碰撞"]
+    B --> C["動量改變"]
+    C --> D["壓力"]
+    A --> E["平均平移動能"]
+    E --> F["溫度"]</pre>
+<p><em>圖：分子運動如何產生巨觀的壓力與溫度。</em></p>
+<h3 id="例題">例題</h3>
+<p>求 $300\ \mathrm{K}$ 時氮氣分子的方均根速率（$M=0.0280\ \mathrm{kg/mol}$）。</p>
+$$v_{\rm rms}=\sqrt{\frac{3(8.314)(300)}{0.0280}}\approx 517\ \mathrm{m/s}$$
+<p>注意 $M$ 必須用 $\mathrm{kg/mol}$。若誤用 $28.0$，答案會縮小約 $31.6$ 倍。</p>
+<h3 id="解題應用">解題應用</h3>
+<p><strong>問題：</strong> 剛性容器裝有氦氣，初壓 $100\ \mathrm{kPa}$、溫度 $300\ \mathrm{K}$。加熱至 $600\ \mathrm{K}$ 後，壓力、平均動能與 $v_{\rm rms}$ 如何改變？同溫下氦與氬何者較快？</p>
+<p><strong>策略：</strong> 先找出不變量（$N$、$V$），再判斷各量與 $T$、$M$ 的關係。</p>
+<li>$P\propto T$，故壓力變為 $200\ \mathrm{kPa}$。</li>
+<li>平均動能 $\propto T$，變為兩倍。</li>
+<li>$v_{\rm rms}\propto\sqrt T$，只變為 $\sqrt2\approx1.41$ 倍。</li>
+<li>同溫時兩者平均動能相等，但 $v_{\rm rms}\propto 1/\sqrt M$：</li>
+$$\frac{v_{\rm He}}{v_{\rm Ar}}=\sqrt{\frac{39.95}{4.00}}\approx3.16$$
+<p><strong>適用限制：</strong> 高壓或低溫時，分子體積與分子間吸引力不可忽略，應考慮凡得瓦方程等真實氣體模型。</p>
+<p><strong>自我檢測：</strong> 若溫度不變、體積減半，壓力為何加倍？（提示：分子速率分布不變，但單位面積的碰撞頻率加倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

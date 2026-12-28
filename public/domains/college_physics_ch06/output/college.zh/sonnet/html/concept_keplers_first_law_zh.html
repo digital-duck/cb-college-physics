@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Keplers First Law | College Physics Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="keplers-first-law">Keplers First Law</h2>
+<p><strong>开普勒第一定律</strong>：行星绕太阳（或卫星绕母天体）的轨道是一个<strong>椭圆</strong>，母天体位于其中<strong>一个焦点</strong>上，而不是椭圆中心。</p>
+<p>以焦点为极点，轨道方程为</p>
+$$r(\theta)=\frac{p}{1+e\cos\theta},\qquad p=a(1-e^2)$$
+<p>其中 $a$ 为半长轴，$e$ 为离心率（$0\le e<1$，$e=0$ 时为圆），$\theta$ 为从近心点量起的角度。由此得近心距 $r_p=a(1-e)$，远心距 $r_a=a(1+e)$。</p>
+<h3 id="为什么是椭圆">为什么是椭圆</h3>
+<p>设母天体质量 $M$ 远大于绕行体。引力指向焦点，故单位质量角动量 $h=r^2\dot\theta$ 守恒。令 $u=1/r$，牛顿运动方程化为</p>
+$$\frac{d^2u}{d\theta^2}+u=\frac{GM}{h^2}$$
+<p>其通解（选取 $\theta=0$ 为近心点）为</p>
+$$u=\frac{GM}{h^2}\,(1+e\cos\theta)$$
+<p>取倒数即得上述圆锥曲线，且 $p=h^2/GM$。束缚轨道（总能量为负）对应 $e<1$，即椭圆；$e=1$ 和 $e>1$ 则分别为抛物线和双曲线。</p>
+<h3 id="例题">例题</h3>
+<p>哈雷彗星的 $a=17.83\ \text{AU}$，$e=0.967$。求近日距、远日距及 $\theta=90^\circ$ 时的日心距。</p>
+<li>$r_p=17.83\times(1-0.967)\approx0.59\ \text{AU}$</li>
+<li>$r_a=17.83\times(1+0.967)\approx35.07\ \text{AU}$</li>
+<li>$r(90^\circ)=p=17.83\times(1-0.967^2)\approx1.16\ \text{AU}$</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：某转移轨道的近地点高度为 300 km，远地点高度为 35786 km，地球半径取 6371 km。求 $e$，以及 $\theta=90^\circ$ 时的高度。</p>
+<p><strong>第一步</strong>：把高度换成到<strong>地心</strong>（焦点）的距离：$r_p=6671$ km，$r_a=42157$ km。</p>
+<p><strong>第二步</strong>：联立 $r_p$、$r_a$ 的表达式：</p>
+$$a=\frac{r_p+r_a}{2}=24414\ \text{km},\qquad e=\frac{r_a-r_p}{r_a+r_p}\approx0.727$$
+<p><strong>第三步</strong>：$r(90^\circ)=a(1-e^2)\approx11519$ km，故高度约为 $5148$ km。</p>
+<p><strong>易错点</strong>：直接用高度代入椭圆公式；或把焦点当作中心（两者相距 $c=ae$，本题约为 17743 km）。</p>
+<p><strong>自测</strong>：若某卫星 $r_a=3r_p$，其离心率是多少？（答案：$e=0.5$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch6: Uniform Circular Motion and Gravitation (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

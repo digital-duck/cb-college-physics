@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nodes And Antinodes | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="波节与波腹">波节与波腹</h2>
+<p><strong>定义</strong>:在驻波中,始终保持零位移的点称为<strong>波节</strong>;振幅最大的点称为<strong>波腹</strong>。</p>
+<p>驻波由两列振幅、频率相同而传播方向相反的波叠加而成:</p>
+$$y = A\sin(kx-\omega t) + A\sin(kx+\omega t) = 2A\sin(kx)\cos(\omega t),\qquad k=\frac{2\pi}{\lambda}$$
+<p>结果中,位置与时间分离开来:$x$ 处的振幅为 $|2A\sin kx|$,$\cos\omega t$ 只控制各点随时间的振动。因此($m=0,1,2,\dots$):</p>
+<li><strong>波节</strong>:$\sin kx=0$,即 $x=\dfrac{m\lambda}{2}$</li>
+<li><strong>波腹</strong>:$|\sin kx|=1$,即 $x=\dfrac{(2m+1)\lambda}{4}$</li>
+<p>相邻波节(或相邻波腹)相距 $\lambda/2$,波节与相邻波腹相距 $\lambda/4$。注意,波腹并非时刻处于最大位移,当 $\cos\omega t=0$ 时,它也恰好经过平衡位置。</p>
+<p><strong>边界条件</strong>决定哪些驻波可以存在:弦的固定端必为波节。对长 $L$、两端固定的弦,长度须为半波长的整数倍:</p>
+$$L=\frac{n\lambda}{2},\qquad f_n=\frac{nv}{2L},\qquad n=1,2,3,\dots$$
+<h3 id="例题">例题</h3>
+<p>弦长 $1.2\ \text{m}$,两端固定,波速 $240\ \text{m/s}$,以第三谐波振动。求频率及波节、波腹的位置。</p>
+<p><strong>解</strong>:$\lambda = 2L/3 = 0.80\ \text{m}$,故 $f_3 = v/\lambda = 300\ \text{Hz}$。</p>
+<li>波节:$x = 0,\ 0.40,\ 0.80,\ 1.20\ \text{m}$(共 $n+1=4$ 个)</li>
+<li>波腹:$x = 0.20,\ 0.60,\ 1.00\ \text{m}$(共 $n=3$ 个)</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>:弦长 $0.90\ \text{m}$,波速 $270\ \text{m/s}$。手指轻触距一端 $0.30\ \text{m}$ 处后拨弦(即吉他的“泛音”奏法)。能听到的最低频率是多少?</p>
+<p><strong>思路</strong>:轻触点迫使该处成为波节,只有在此处本来就是波节的模式能够保留。</p>
+<li>波节条件:$0.30 = m\lambda/2$。</li>
+<li>代入 $\lambda = 2L/n = 1.80/n$,得 $m = n/3$。</li>
+<li>$m$ 须为整数,故 $n=3,6,9,\dots$</li>
+<li>最低频率:$f_3 = \dfrac{3\times 270}{2\times 0.90} = 450\ \text{Hz}$,是基频 $150\ \text{Hz}$ 的三倍。</li>
+<p><strong>追问</strong>:在该模式中,$x=0.10\ \text{m}$ 处的振幅是波腹振幅的多少?此时 $\lambda=0.60\ \text{m}$,$kx=\pi/3$,所以比值为 $\sin(\pi/3)=\dfrac{\sqrt3}{2}\approx 0.87$。</p>
+<p><strong>解题要诀</strong>:先由边界或约束条件确定波节、波腹的位置,再用 $\lambda/2$ 与 $\lambda/4$ 的间距关系求波长,最后由 $v=f\lambda$ 求频率。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

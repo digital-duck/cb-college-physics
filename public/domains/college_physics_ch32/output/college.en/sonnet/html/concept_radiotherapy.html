@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radiotherapy | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radiotherapy">Radiotherapy</h2>
+<p><strong>Radiotherapy</strong> treats cancer with ionizing radiation, which damages DNA directly or through free radicals produced in water. Cells with unrepaired double-strand breaks often die when they try to divide, so rapidly reproducing cells are especially vulnerable. Healthy tissues also tend to repair damage more reliably than tumors. Dose is energy absorbed per unit mass, measured in grays ($1\ \text{Gy} = 1\ \text{J/kg}$).</p>
+<p>The <strong>linear-quadratic model</strong> gives the fraction $S$ of cells surviving one dose $d$:</p>
+$$S = e^{-(\alpha d + \beta d^2)}$$
+<p>Here $\alpha$ and $\beta$ describe the tissue's sensitivity. Treatment is usually split into $n$ equal <strong>fractions</strong>. If repair between fractions is complete and cells do not regrow, then $S_n = S^n$. Taking $-\ln S_n$ and dividing by $\alpha$ gives the <strong>biologically effective dose</strong>:</p>
+$$\text{BED} = nd\left(1 + \frac{d}{\alpha/\beta}\right)$$
+<p>A low $\alpha/\beta$ means a tissue is particularly sensitive to large fractions.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A tumor has $\alpha = 0.3\ \text{Gy}^{-1}$, $\beta = 0.03\ \text{Gy}^{-2}$, and $10^9$ clonogenic cells (cells able to regrow the tumor). It receives 30 fractions of 2 Gy.</p>
+<p>Each fraction leaves $S = e^{-(0.6+0.12)} \approx 0.487$. After 30 fractions, $S_{30} = e^{-21.6} \approx 4.2\times10^{-10}$.</p>
+<p>The expected number of surviving clonogens is $10^9 S_{30} \approx 0.42$. Assuming a Poisson distribution, the probability that none survive (the <strong>tumor control probability</strong>) is $e^{-0.42} \approx 66\%$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> The standard schedule is 30 × 2 Gy. A clinic wants to use only 15 fractions without increasing late damage to nearby tissue ($\alpha/\beta = 3$ Gy). What dose per fraction is allowed? Assume this tissue receives the same dose as the tumor ($\alpha/\beta = 10$ Gy).</p>
+<p><strong>Step 1: Find the current limit.</strong></p>
+$$\text{BED}_{\text{late}} = 60\left(1+\tfrac{2}{3}\right) = 100\ \text{Gy}$$
+<p><strong>Step 2: Match it with 15 fractions.</strong></p>
+$$15d\left(1+\frac{d}{3}\right) = 100 \;\Rightarrow\; d^2 + 3d - 20 = 0$$
+<p>The positive root is $d \approx 3.22$ Gy, for a total of about 48.3 Gy.</p>
+<p><strong>Step 3: Check the tumor.</strong></p>
+$$\text{new: } 48.3\,(1 + 0.322) \approx 63.8\ \text{Gy} \qquad \text{standard: } 60\,(1.2) = 72\ \text{Gy}$$
+<p><strong>Interpretation:</strong> The shorter course is equally safe for late-responding tissue, according to the model, but weaker against this tumor. Precise beam targeting can change this trade-off by giving healthy tissue less dose than the tumor. Tumors with low $\alpha/\beta$, including many prostate cancers, can also favor fewer, larger fractions.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

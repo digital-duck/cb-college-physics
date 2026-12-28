@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ohmic Material | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ohmic-material">Ohmic Material</h2>
+<p><strong>Definition.</strong> An <strong>ohmic material</strong> is one whose resistance $R$, at fixed temperature and other physical conditions, does not depend on the applied voltage or the current through it. Its current is therefore directly proportional to voltage:</p>
+$$I = \frac{V}{R}, \qquad R = \text{constant}$$
+<p>Microscopically, this is the statement $\vec{J} = \sigma\vec{E}$: current density is proportional to electric field, with a conductivity $\sigma$ independent of $\vec{E}$. For a uniform wire of length $L$ and cross-sectional area $A$,</p>
+$$R = \frac{L}{\sigma A} = \frac{\rho L}{A},$$
+<p>where $\rho = 1/\sigma$ is the resistivity.</p>
+<p>The graph of $I$ versus $V$ is a straight line <strong>through the origin</strong> with slope $1/R$. Note that $R = V/I$ <em>defines</em> resistance for any device. Ohm's law is the additional, empirical claim that this ratio stays constant. Metals at constant temperature obey it well, while diodes do not.</p>
+<p><strong>Worked example.</strong> A resistor carries $0.15\ \text{A}$ at $3.0\ \text{V}$. Assuming it is ohmic, find the current at $-12\ \text{V}$.</p>
+$$R = \frac{3.0}{0.15} = 20\ \Omega, \qquad I = \frac{-12}{20} = -0.60\ \text{A}$$
+<p>The negative sign means the current reverses direction with the same proportionality.</p>
+<p><strong>Problem-solving application.</strong> You measure two unknown components:</p>
+<p>| $V$ (V) | 1.0 | 2.0 | 4.0 | |---|---|---|---| | $I_X$ (mA) | 5.0 | 10.0 | 20.0 | | $I_Y$ (mA) | 5.0 | 8.0 | 12.0 |</p>
+<p><em>Which is ohmic?</em> Compute $V/I$ at every point. For X, the ratio is $200\ \Omega$ each time, so X is ohmic over the tested range. For Y, the ratios are $200$, $250$, and about $333\ \Omega$, so Y is non-ohmic.</p>
+<p><em>Why might Y behave this way?</em> Its resistance rises as power $P = IV$ increases from $5$ to $48\ \text{mW}$. Self-heating, as in a lamp filament, is one possible explanation. To test it, apply very brief voltage pulses so the component has little time to warm. If $V/I$ then stays constant, the underlying material is ohmic at fixed temperature.</p>
+<p><em>Predict with care.</em> For X at $6.0\ \text{V}$, extrapolation gives $I = 6.0/200 = 30\ \text{mA}$. This assumes linearity continues beyond the data. Every real material departs from Ohm's law under sufficiently extreme fields or heating, so "ohmic" always refers to a particular operating range.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

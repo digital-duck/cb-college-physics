@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heat Pump | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="heat-pump">Heat Pump</h2>
+<p>A <strong>heat pump</strong> is a device that uses work $W$ to move heat $Q_c$ from a cold reservoir at temperature $T_c$ and deliver heat $Q_h$ to a hot reservoir at $T_h$. Energy conservation over one cycle gives</p>
+$$Q_h = Q_c + W$$
+<p>Its performance is measured by the <strong>coefficient of performance</strong>, the heat delivered per unit of work:</p>
+$$\text{COP} = \frac{Q_h}{W}$$
+<p><strong>Carnot limit.</strong> No heat pump operating between $T_c$ and $T_h$ can have a COP greater than $T_h/(T_h - T_c)$.</p>
+<p><em>Proof.</em> The second law requires that the total entropy of the reservoirs not decrease over a cycle:</p>
+$$\frac{Q_h}{T_h} - \frac{Q_c}{T_c} \ge 0$$
+<p>Substituting $Q_c = Q_h - W$ and rearranging gives</p>
+$$\text{COP} = \frac{Q_h}{W} \le \frac{T_h}{T_h - T_c}$$
+<p>Equality holds only for a reversible cycle. Temperatures must be in kelvin.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A house needs $8.0\ \text{kW}$ of heating to stay at $20^\circ\text{C}$ (293 K) when it is $-5^\circ\text{C}$ (268 K) outside. Its heat pump achieves 40% of the Carnot COP. How much electrical power does it use?</p>
+$$\text{COP} = 0.40 \times \frac{293}{293 - 268} \approx 4.69$$
+$$P = \frac{8.0\ \text{kW}}{4.69} \approx 1.71\ \text{kW}$$
+<p>The remaining $8.0 - 1.71 \approx 6.3\ \text{kW}$ is drawn from the cold outdoor air. An electric resistance heater would need the full $8.0\ \text{kW}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>How cold can it get before this pump can no longer keep up, if its maximum power input is 2.5 kW?</strong></p>
+<p>The house loses heat at a rate proportional to $\Delta T = T_h - T_c$. Since it loses $8.0\ \text{kW}$ when $\Delta T = 25\ \text{K}$, the loss rate is $0.32\,\Delta T$ (in kW). The required power is therefore</p>
+$$P = \frac{0.32\,\Delta T}{0.40\, T_h/\Delta T} = \frac{0.32\,(\Delta T)^2}{0.40\, T_h}$$
+<p>Setting $P = 2.5\ \text{kW}$ and $T_h = 293\ \text{K}$:</p>
+$$\Delta T = \sqrt{\frac{2.5 \times 0.40 \times 293}{0.32}} \approx 30\ \text{K}$$
+<p>The pump can keep up down to about $-10^\circ\text{C}$. Below that, backup heating is needed.</p>
+<p>Notice that $P \propto (\Delta T)^2$: colder weather increases the heat the house loses <em>and</em> makes each joule of heat more costly to pump. Doubling the temperature difference quadruples the power required. This is also why low-temperature heating systems, such as underfloor heating, improve efficiency: lowering the delivery temperature reduces the gap the pump must work across.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kirchhoffs Loop Rule | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="kirchhoffs-loop-rule">Kirchhoffs Loop Rule</h2>
+<p><strong>Definition.</strong> Kirchhoff's loop rule states that the algebraic sum of the potential changes around any closed loop is zero:</p>
+$$\sum_{k=1}^{n} \Delta V_k = 0$$
+<p><strong>Why it holds.</strong> In a steady (DC) circuit, the electrostatic field is conservative, so $\oint \vec{E}\cdot d\vec{\ell} = 0$. Each point therefore has a single potential $V$. Going around a loop through points $0, 1, \dots, n = 0$, the sum telescopes:</p>
+$$\sum_{k=1}^{n}(V_k - V_{k-1}) = V_n - V_0 = 0$$
+<p>Since $\Delta U = q\,\Delta V$, a charge completing the loop gains no net energy: what sources supply, other elements remove. A changing magnetic flux through the loop induces an emf that must be accounted for using Faraday's law.</p>
+<p><strong>Sign conventions.</strong> Pick a traversal direction and assume a direction for each current.</p>
+<p>| Element traversed | $\Delta V$ | |---|---| | Resistor, with the current | $-IR$ | | Resistor, against the current | $+IR$ | | Ideal battery, $-$ to $+$ | $+\mathcal{E}$ | | Ideal battery, $+$ to $-$ | $-\mathcal{E}$ |</p>
+<pre class="mermaid">flowchart LR
+    A["Point a"] -->|"Battery: +12 V"| B["Point b"]
+    B -->|"2 Ω resistor: −4 V"| C["Point c"]
+    C -->|"4 Ω resistor: −8 V"| A</pre>
+<p><em>Potential changes around a single loop carrying 2 A sum to zero.</em></p>
+<p><strong>Worked example.</strong> A $12\text{ V}$ battery drives resistors of $2\ \Omega$ and $4\ \Omega$ in series. Traversing with the current:</p>
+$$+12 - 2I - 4I = 0 \quad\Rightarrow\quad I = 2\text{ A}$$
+<p>The resistor drops are $4\text{ V}$ and $8\text{ V}$, which together equal the battery's $12\text{ V}$.</p>
+<p><strong>Problem-solving application.</strong> Two branches containing sources share a $4\ \Omega$ resistor, connected between nodes $X$ and $Y$. The left branch has a $10\text{ V}$ battery and $2\ \Omega$ resistor; the right has a $2\text{ V}$ battery and $4\ \Omega$ resistor. Both batteries have their positive terminals toward $X$. Find all currents.</p>
+<p>Let $I_1$ and $I_2$ flow from the left and right branches into $X$, and $I_3$ flow down the shared resistor. The junction rule (conservation of charge) gives $I_3 = I_1 + I_2$.</p>
+<p>Traverse each outer branch upward, then go down the shared resistor:</p>
+$$\text{Left: } 10 - 2I_1 - 4(I_1 + I_2) = 0 \;\Rightarrow\; 6I_1 + 4I_2 = 10$$
+$$\text{Right: } 2 - 4I_2 - 4(I_1 + I_2) = 0 \;\Rightarrow\; 4I_1 + 8I_2 = 2$$
+<p>Solving gives $I_1 = 2.25\text{ A}$, $I_2 = -0.875\text{ A}$, and $I_3 = 1.375\text{ A}$. The negative sign means $I_2$ actually flows opposite to the assumed direction, so the $2\text{ V}$ battery is being charged.</p>
+<p><strong>Check.</strong> $V_X - V_Y = 4I_3 = 5.5\text{ V}$. The left branch gives $10 - 2(2.25) = 5.5\text{ V}$, and the right gives $2 - 4(-0.875) = 5.5\text{ V}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

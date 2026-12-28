@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Two Dimensional Collision | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="two-dimensional-collision-二维碰撞">Two Dimensional Collision（二维碰撞）</h2>
+<p><strong>定义</strong>：二维碰撞是指物体在同一平面内发生、且速度方向不全在一条直线上的碰撞。动量是矢量，当系统所受合外冲量为零（或在极短的碰撞时间内可忽略）时，总动量守恒：</p>
+$$m_1\vec{v}_{1i}+m_2\vec{v}_{2i}=m_1\vec{v}_{1f}+m_2\vec{v}_{2f}$$
+<p>一个平面矢量方程等价于两个相互独立的分量方程：</p>
+$$x:\quad m_1v_{1ix}+m_2v_{2ix}=m_1v_{1fx}+m_2v_{2fx}$$
+$$y:\quad m_1v_{1iy}+m_2v_{2iy}=m_1v_{1fy}+m_2v_{2fy}$$
+<p>动能通常不守恒。仅当碰撞为<strong>弹性碰撞</strong>时，才能增加第三个（标量）方程 $\sum\tfrac12 mv_i^2=\sum\tfrac12 mv_f^2$。</p>
+<h3 id="例题">例题</h3>
+<p>光滑水平面上，质量 $m_1=2.0\,\text{kg}$ 的滑块以 $5.0\,\text{m/s}$ 沿 $+x$ 方向运动，撞击静止的 $m_2=3.0\,\text{kg}$ 滑块。碰后 $m_1$ 以 $3.0\,\text{m/s}$ 沿 $x$ 轴上方 $53.1^\circ$ 运动（取 $\cos53.1^\circ=0.60$，$\sin53.1^\circ=0.80$）。求 $m_2$ 的末速度。</p>
+<p><strong>x 方向</strong>：</p>
+$$2.0(5.0)=2.0(3.0)(0.60)+3.0\,v_{2x}\ \Rightarrow\ v_{2x}=2.13\,\text{m/s}$$
+<p><strong>y 方向</strong>（初始总动量为零）：</p>
+$$0=2.0(3.0)(0.80)+3.0\,v_{2y}\ \Rightarrow\ v_{2y}=-1.60\,\text{m/s}$$
+<p><strong>合成</strong>：</p>
+$$v_2=\sqrt{2.13^2+1.60^2}\approx2.67\,\text{m/s},\qquad\theta=\arctan\frac{-1.60}{2.13}\approx-36.9^\circ$$
+<p>即 $m_2$ 沿 $x$ 轴下方约 $36.9^\circ$ 运动。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>通用步骤</strong>：</p>
+<li>画出碰前、碰后示意图，选定坐标轴（常让某个初速度沿 $x$ 轴）。</li>
+<li>将每个速度分解为分量，注意正负号。</li>
+<li>分别列出 $x$、$y$ 方向的守恒方程。</li>
+<li>清点未知量：两个方程最多解两个未知量；若有三个，需要额外条件（如弹性碰撞）。</li>
+<li>合成结果，并检验动能。</li>
+<p><strong>检验例题</strong>：$K_i=\tfrac12(2.0)(5.0)^2=25\,\text{J}$，$K_f=\tfrac12(2.0)(3.0)^2+\tfrac12(3.0)(2.67)^2\approx19.7\,\text{J}$。$K_f<K_i$，故为非弹性碰撞，结果在物理上合理。若算出 $K_f>K_i$，而过程中没有爆炸等能量释放，则说明计算或题设有误。</p>
+<p><strong>进阶练习</strong>：两个等质量小球发生弹性碰撞，其中一个初始静止。试证明：若碰后两球都在运动，则它们的速度方向互相垂直。 <em>提示</em>：由动量守恒得 $\vec v=\vec v_1+\vec v_2$，两边平方后与动能守恒式 $v^2=v_1^2+v_2^2$ 比较，得 $\vec v_1\cdot\vec v_2=0$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

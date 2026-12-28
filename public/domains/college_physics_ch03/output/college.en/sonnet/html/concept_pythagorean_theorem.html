@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pythagorean Theorem | College Physics Ch03</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pythagorean-theorem">Pythagorean Theorem</h2>
+<p><strong>Definition.</strong> In a right triangle with legs $a$ and $b$ and hypotenuse $c$ (the side opposite the $90^\circ$ angle),</p>
+$$c^2 = a^2 + b^2 .$$
+<p><strong>Why it is true.</strong> Place four copies of the triangle inside a square of side $a+b$, one in each corner, so that their hypotenuses enclose a tilted region. That region has four sides of length $c$. Each of its angles is $180^\circ$ minus the two acute angles of the triangle, or $90^\circ$, so it is a square. Equating the total area with the sum of its parts gives</p>
+$$(a+b)^2 = 4\left(\tfrac{1}{2}ab\right) + c^2 .$$
+<p>Expanding the left side yields $a^2 + 2ab + b^2 = 2ab + c^2$, so $a^2 + b^2 = c^2$. ∎</p>
+<p>The <strong>converse</strong> also holds: if a triangle's sides satisfy $c^2 = a^2 + b^2$, the angle opposite $c$ is a right angle.</p>
+<p><strong>Vector magnitude.</strong> Perpendicular components of a vector act as the legs of a right triangle, so $\mathbf{v} = (v_x, v_y)$ has length $|\mathbf{v}| = \sqrt{v_x^2 + v_y^2}$. Applying the theorem twice extends this to three dimensions:</p>
+$$|\mathbf{v}| = \sqrt{v_x^2 + v_y^2 + v_z^2}.$$
+<p><strong>Worked example.</strong> A boat heads due north across a river at $4.0$ m/s relative to the water, while the current flows east at $3.0$ m/s. These velocities are perpendicular, so the speed relative to the ground is</p>
+$$v = \sqrt{3.0^2 + 4.0^2} = \sqrt{25} = 5.0 \text{ m/s}.$$
+<p>Note that the speeds do not simply add to $7.0$ m/s.</p>
+<p><strong>Problem-solving application.</strong> A drone flies from its launch pad to a point $60$ m east, $80$ m north, and $240$ m up. Can a radio with a $250$ m range still reach it?</p>
+<li><strong>Find the ground distance:</strong> $d = \sqrt{60^2 + 80^2} = 100$ m.</li>
+<li><strong>Combine with height</strong>, which is perpendicular to the ground: $r = \sqrt{100^2 + 240^2} = \sqrt{67600} = 260$ m.</li>
+<li><strong>Interpret:</strong> $260 > 250$, so the drone is out of range.</li>
+<p>Now reverse the problem: at the same ground position, what is the maximum altitude $h$ within range? Here the unknown is a leg, so subtract:</p>
+$$h = \sqrt{250^2 - 100^2} = \sqrt{52500} \approx 229 \text{ m}.$$
+<p><strong>Strategy check.</strong> Before calculating, confirm that the two directions are perpendicular and identify which side is the hypotenuse. The hypotenuse must be the longest side, but shorter than the sum of the legs. If the angle $\theta$ between two sides is not $90^\circ$, use the law of cosines, $c^2 = a^2 + b^2 - 2ab\cos\theta$, which reduces to the Pythagorean theorem when $\theta = 90^\circ$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch3: Two-Dimensional Kinematics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

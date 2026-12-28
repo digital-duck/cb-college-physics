@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Higgs Boson | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="higgs-boson">Higgs Boson</h2>
+<p><strong>定义</strong>：希格斯玻色子（Higgs boson）是希格斯场的量子激发，是自旋为 0、电中性的有质量粒子，质量约 $125\ \text{GeV}/c^2$，2012 年由欧洲核子研究中心（CERN）的 ATLAS 与 CMS 实验发现。它验证了<strong>希格斯机制</strong>：电弱对称性自发破缺使载力粒子 $W^\pm$、$Z$ 获得质量，而光子保持无质量。</p>
+<p>取自然单位 $c=1$，希格斯二重态 $\phi$ 的势能为</p>
+$$V(\phi)=-\mu^2|\phi|^2+\lambda|\phi|^4,\qquad \mu^2,\lambda>0$$
+<p>对 $|\phi|^2$ 求极值，得最低点 $|\phi|^2=\mu^2/2\lambda\equiv v^2/2$。可见真空中场值<strong>不为零</strong>。在真空附近令 $|\phi|=(v+h)/\sqrt2$ 并展开：</p>
+$$V=\text{常数}+\lambda v^2h^2+\lambda vh^3+\frac{\lambda}{4}h^4$$
+<p>与质量项 $\frac12 m_H^2h^2$ 比较，得 $m_H=\sqrt{2\lambda}\,v$。同理，场的动能项 $|D_\mu\phi|^2$ 代入 $v$ 后给出</p>
+$$m_W=\frac{gv}{2},\qquad m_Z=\frac{v}{2}\sqrt{g^2+g'^2},\qquad m_\gamma=0$$
+<p>其中 $g,g'$ 是电弱规范耦合常数。</p>
+<p><strong>例题</strong>：已知 $v=246\ \text{GeV}$，$m_H=125\ \text{GeV}$，$m_W=80.4\ \text{GeV}$，$m_Z=91.2\ \text{GeV}$。求 $\lambda$、$g$ 和弱混合角 $\theta_W$。</p>
+<p><strong>解</strong>：</p>
+$$\lambda=\frac{m_H^2}{2v^2}\approx0.13,\qquad g=\frac{2m_W}{v}\approx0.65$$
+<p>由 $\cos\theta_W=g/\sqrt{g^2+g'^2}=m_W/m_Z\approx0.882$，得 $\sin^2\theta_W\approx0.22$。这一关系把两种载力粒子的质量与电磁力、弱力的混合联系起来，体现了电弱统一。</p>
+<p><strong>解题应用</strong>：希格斯粒子寿命极短，只能从衰变产物反推。某事例记录到两个光子，能量为 $E_1=72\ \text{GeV}$、$E_2=65\ \text{GeV}$，夹角 $\theta=132^\circ$。它是否与希格斯衰变相符？</p>
+<p><strong>思路</strong>：利用四动量守恒，母粒子的不变质量满足</p>
+$$M^2=(E_1+E_2)^2-|\vec p_1+\vec p_2|^2=2E_1E_2(1-\cos\theta)$$
+<p>代入数据：</p>
+$$M=\sqrt{2(72)(65)(1-\cos132^\circ)}\approx125\ \text{GeV}$$
+<p>结果与 $m_H$ 相符。但单个事例不能证明它来自希格斯粒子，因为其他过程也会产生双光子。实验上需统计大量事例，在平滑本底上寻找 $125\ \text{GeV}$ 附近的峰。</p>
+<p><strong>注意</strong>：光子无质量，不与希格斯场直接耦合，$H\to\gamma\gamma$ 是通过 $W$ 玻色子、顶夸克等虚粒子圈发生的。另外，质子质量主要来自强相互作用能量，而非希格斯机制。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

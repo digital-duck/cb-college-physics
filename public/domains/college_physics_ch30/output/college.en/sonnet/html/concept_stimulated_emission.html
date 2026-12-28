@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stimulated Emission | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="stimulated-emission">Stimulated Emission</h2>
+<p><strong>Stimulated emission</strong> occurs when a photon of energy $h\nu = E_2 - E_1$ encounters an atom in the excited state $E_2$ and triggers it to drop to $E_1$, emitting a second photon. The new photon matches the first in frequency, direction, phase, and polarization. This cloning is the basis of the laser.</p>
+<h3 id="einstein-s-rate-law">Einstein's Rate Law</h3>
+<p>Let $N_1$ and $N_2$ be the number of atoms per unit volume in each level, and $\rho(\nu)$ the radiation energy density per unit frequency. Three processes connect the levels:</p>
+<p>| Process | Rate per unit volume | |---|---| | Absorption | $B_{12}\,\rho\, N_1$ | | Stimulated emission | $B_{21}\,\rho\, N_2$ | | Spontaneous emission | $A_{21} N_2$ |</p>
+<p>In thermal equilibrium, upward and downward rates balance:</p>
+$$B_{12}\rho N_1 = (A_{21} + B_{21}\rho)N_2$$
+<p>Requiring the resulting $\rho$ to match Planck's blackbody law at every temperature gives (with $g_i$ the number of states in level $i$)</p>
+$$g_1B_{12} = g_2B_{21}, \qquad \frac{A_{21}}{B_{21}} = \frac{8\pi h\nu^3}{c^3}$$
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How common is stimulated emission in a hot thermal source?</strong> Take $\lambda = 632.8$ nm and $T = 3000$ K.</p>
+<p>Combining Einstein's relations with Planck's law:</p>
+$$\frac{\text{stimulated}}{\text{spontaneous}} = \frac{B_{21}\rho}{A_{21}} = \frac{1}{e^{h\nu/k_BT}-1}$$
+<p>Here $h\nu = 1.96$ eV and $k_BT = 0.259$ eV, so $h\nu/k_BT = 7.58$ and the ratio is about $5\times10^{-4}$. Spontaneous emission dominates overwhelmingly.</p>
+<h3 id="problem-solving-application-designing-a-laser">Problem-Solving Application: Designing a Laser</h3>
+<p>For equal degeneracies, a beam travelling through a medium obeys</p>
+$$I(z) = I_0\,e^{\sigma (N_2 - N_1) z}$$
+<p>where $\sigma$ is the stimulated-emission cross section. Amplification requires a <strong>population inversion</strong>, $N_2 > N_1$, which needs an external energy "pump."</p>
+<p><strong>Problem.</strong> A laser rod has $\sigma = 2.8\times10^{-19}\ \text{cm}^2$, inversion $N_2 - N_1 = 1.0\times10^{17}\ \text{cm}^{-3}$, and length $L = 10$ cm. One mirror is perfectly reflecting. What minimum reflectivity $R$ must the other have to sustain lasing, ignoring other losses?</p>
+<p><strong>Solution.</strong></p>
+<li>Gain coefficient: $\gamma = \sigma(N_2-N_1) = 0.028\ \text{cm}^{-1}$</li>
+<li>A round trip crosses the rod twice: $G = e^{2\gamma L} = e^{0.56} = 1.75$</li>
+<li>Lasing requires gain to at least offset mirror loss: $RG \ge 1$</li>
+<li>Therefore $R \ge 1/1.75 = 0.57$</li>
+<p><strong>Check your reasoning:</strong> If pumping stopped and $N_2 < N_1$, the exponent would turn negative, and the rod would absorb light instead of amplifying it.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

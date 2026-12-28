@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Orbital Magnetic Field | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="orbital-magnetic-field">Orbital Magnetic Field</h2>
+<h3 id="定义">定义</h3>
+<p><strong>轨道磁场</strong>是电子绕原子核做轨道运动时，其等效电流环所产生的磁场。设电子（电荷量大小 $e$，质量 $m_e$）以速率 $v$ 沿半径 $r$ 做匀速圆周运动，则等效电流为</p>
+$$I=\frac{e}{T}=\frac{ev}{2\pi r}$$
+<p>由毕奥–萨伐尔定律，环上每个电流元到圆心的距离都是 $r$，且与径向垂直，故圆心处磁感应强度大小为</p>
+$$B=\frac{\mu_0}{4\pi}\frac{I(2\pi r)}{r^2}=\frac{\mu_0 I}{2r}$$
+<p>代入轨道角动量 $L=m_evr$，并注意电子带负电（电流方向与运动方向相反），得</p>
+$$\vec B=-\frac{\mu_0 e}{4\pi m_e r^3}\vec L,\qquad \vec\mu=I\pi r^2\,\hat n=-\frac{e}{2m_e}\vec L$$
+<p>其中 $\vec\mu$ 为轨道磁矩，$\hat n$ 为电流环的法向（按右手定则确定）。负号表明 $\vec B$、$\vec\mu$ 均与 $\vec L$ 反向。在远处（$z\gg r$），轴线上的场近似为磁偶极场 $B\approx\dfrac{\mu_0\mu}{2\pi z^3}$。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 在氢原子玻尔模型基态中，$r=5.29\times10^{-11}\ \text{m}$，$v=2.19\times10^{6}\ \text{m/s}$。求电子在原子核处产生的磁场。</p>
+<p><strong>解：</strong></p>
+$$I=\frac{(1.60\times10^{-19})(2.19\times10^{6})}{2\pi(5.29\times10^{-11})}\approx1.05\times10^{-3}\ \text{A}$$
+$$B=\frac{(4\pi\times10^{-7})(1.05\times10^{-3})}{2(5.29\times10^{-11})}\approx12.5\ \text{T}$$
+<p>这一磁场远强于普通磁铁，原因在于轨道半径极小。</p>
+<h3 id="解题应用-标度分析">解题应用：标度分析</h3>
+<p><strong>问题：</strong> 求玻尔模型 $n=2$ 能级的核处磁场。</p>
+<p><strong>思路：</strong> 不必重新代入全部数值，只需找出 $B$ 对 $n$ 的依赖关系。玻尔模型给出 $r_n\propto n^2$、$v_n\propto 1/n$，因此</p>
+$$I_n\propto\frac{v_n}{r_n}\propto n^{-3},\qquad B_n\propto\frac{I_n}{r_n}\propto n^{-5}$$
+<p>所以 $B_2=12.5/2^5\approx0.39\ \text{T}$。</p>
+<p>同理，$\mu_n\propto I_nr_n^2\propto n$，与角动量量子化 $L=n\hbar$ 一致。可见能级升高时，磁矩增大，核处磁场却迅速减弱。</p>
+<p><strong>适用范围：</strong> 玻尔模型是半经典图像。量子力学中，氢原子真实基态（$1s$）的轨道量子数 $l=0$，轨道角动量为零，因此轨道磁场也为零。上述 12.5 T 应理解为模型估算值；分析真实原子时，应先确定 $l$，只有 $l\neq0$ 的状态才有轨道磁矩。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Terminal Voltage | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="terminal-voltage">Terminal Voltage</h2>
+<p><strong>定义。</strong> 端电压（terminal voltage）$V_T$ 是电源接入电路工作时，两个输出端之间实际测得的电势差。实际电源内部存在内阻 $r$。电源电动势 $\mathcal{E}$ 表示它对每单位电荷提供的能量，其中一部分会在内阻上损耗。放电时，沿回路应用基尔霍夫电压定律：</p>
+$$\mathcal{E} - Ir - IR = 0 \quad\Longrightarrow\quad V_T = \mathcal{E} - Ir = IR = \frac{\mathcal{E}R}{R+r}$$
+<p>其中 $R$ 为外电路电阻。由此可知：电流越大，端电压越低；断路时 $I=0$，故 $V_T=\mathcal{E}$；短路时 $V_T=0$，电流达到 $I_{\max}=\mathcal{E}/r$。</p>
+<p><strong>例题。</strong> 一个电池的 $\mathcal{E}=12.0\ \text{V}$、$r=0.50\ \Omega$，外接 $R=5.5\ \Omega$ 的电阻。求端电压。</p>
+<p>先求电流：</p>
+$$I=\frac{\mathcal{E}}{R+r}=\frac{12.0}{6.0}=2.0\ \text{A}$$
+<p>再求端电压：</p>
+$$V_T = 12.0-(2.0)(0.50)=11.0\ \text{V}$$
+<p>检验：$IR=(2.0)(5.5)=11.0\ \text{V}$，结果一致。</p>
+<p><strong>解题应用：由测量值反推电源参数。</strong> 某电池输出 $0.50\ \text{A}$ 时，端电压为 $5.80\ \text{V}$；输出 $2.00\ \text{A}$ 时，端电压为 $5.20\ \text{V}$。求 $\mathcal{E}$、$r$ 及最大输出功率。</p>
+<p><strong>思路：</strong> $V_T$ 是 $I$ 的线性函数，$V_T$–$I$ 图像的斜率为 $-r$，纵截距为 $\mathcal{E}$。</p>
+$$r=-\frac{\Delta V_T}{\Delta I}=-\frac{5.20-5.80}{2.00-0.50}=0.40\ \Omega$$
+$$\mathcal{E}=5.80+(0.50)(0.40)=6.00\ \text{V}$$
+<p>外电路功率为</p>
+$$P=I^2R=\frac{\mathcal{E}^2R}{(R+r)^2}$$
+<p>令 $dP/dR=0$，即 $\dfrac{\mathcal{E}^2(r-R)}{(R+r)^3}=0$，得 $R=r$。因此</p>
+$$P_{\max}=\frac{\mathcal{E}^2}{4r}=\frac{36.0}{1.60}=22.5\ \text{W}$$
+<p>此时 $V_T=\mathcal{E}/2$，总功率有一半消耗在电池内部。所以“输出功率最大”并不等于“效率最高”。</p>
+<p><strong>注意电流方向。</strong> 给电池充电时，电流反向流过电源，此时 $V_T=\mathcal{E}+Ir$，端电压<strong>高于</strong>电动势。解题时应先判断电源是在放电还是充电，再确定 $Ir$ 前的符号。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

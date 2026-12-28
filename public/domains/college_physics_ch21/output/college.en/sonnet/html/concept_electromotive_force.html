@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electromotive Force | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electromotive-force">Electromotive Force</h2>
+<p>The <strong>electromotive force</strong> (emf, $\mathcal{E}$) of a source is the work it does per unit charge in moving charge through itself, using a chemical or other non-electrostatic mechanism:</p>
+$$\mathcal{E} = \frac{dW_{\text{source}}}{dq}$$
+<p>Despite its name, emf is not a force. It is measured in volts ($1\ \text{V} = 1\ \text{J/C}$) and equals the potential difference across the terminals when no current flows.</p>
+<p>A real source also has <strong>internal resistance</strong> $r$. Suppose it drives a current $I$ through an external resistor $R$. When charge $dq$ passes around the circuit, the energy supplied, $\mathcal{E}\,dq$, must equal the energy delivered to the load plus the energy dissipated inside the source:</p>
+$$\mathcal{E}\,dq = IR\,dq + Ir\,dq \quad\Longrightarrow\quad I = \frac{\mathcal{E}}{R+r}$$
+<p>The <strong>terminal voltage</strong> $V = IR$ is therefore</p>
+$$V = \mathcal{E} - Ir$$
+<p>This equals $\mathcal{E}$ only when $I = 0$ (or in an ideal source with $r = 0$).</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A battery reads $9.00\ \text{V}$ on open circuit. When connected to a $14.0\ \Omega$ resistor, its terminal voltage drops to $8.40\ \text{V}$. Find $r$.</p>
+<p>The open-circuit reading gives $\mathcal{E} = 9.00\ \text{V}$. The current through the load is</p>
+$$I = \frac{V}{R} = \frac{8.40}{14.0} = 0.600\ \text{A}$$
+<p>The "lost" voltage is across the internal resistance:</p>
+$$r = \frac{\mathcal{E} - V}{I} = \frac{0.60}{0.600} = 1.00\ \Omega$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> You cannot disconnect a source completely, but you measure $V = 5.80\ \text{V}$ at $I = 0.50\ \text{A}$ and $V = 5.20\ \text{V}$ at $I = 2.00\ \text{A}$. Find $\mathcal{E}$, $r$, and the short-circuit current.</p>
+<p><strong>Strategy:</strong> Both states obey $V = \mathcal{E} - Ir$, a line with intercept $\mathcal{E}$ and slope $-r$.</p>
+$$r = -\frac{\Delta V}{\Delta I} = -\frac{5.20 - 5.80}{2.00 - 0.50} = 0.40\ \Omega$$
+$$\mathcal{E} = V + Ir = 5.80 + (0.50)(0.40) = 6.00\ \text{V}$$
+<p>A short circuit means $V = 0$, so</p>
+$$I_{\text{sc}} = \frac{\mathcal{E}}{r} = \frac{6.00}{0.40} = 15\ \text{A}$$
+<p>This assumes $\mathcal{E}$ and $r$ stay constant, which real batteries may not at large currents because they heat up.</p>
+<p><strong>Check your reasoning:</strong> If an external charger forces $2.00\ \text{A}$ <em>backward</em> into this source, the sign of $I$ reverses:</p>
+$$V = \mathcal{E} + Ir = 6.00 + (2.00)(0.40) = 6.80\ \text{V}$$
+<p>A charger must therefore supply more than the emf in order to push charge into a battery.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

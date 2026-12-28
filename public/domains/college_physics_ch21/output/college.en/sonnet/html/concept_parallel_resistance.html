@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Parallel Resistance | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="parallel-resistance">Parallel Resistance</h2>
+<p><strong>Definition.</strong> Resistors are connected <strong>in parallel</strong> when both ends of each are joined to the same two nodes. Every resistor therefore has the same voltage $V$ across it, while the current splits among the branches. By charge conservation (Kirchhoff's current law), the total current is $I = I_1 + I_2 + \dots + I_n$. Applying Ohm's law, $I_k = V/R_k$, and defining the <strong>equivalent resistance</strong> by $I = V/R_p$ gives</p>
+$$\frac{V}{R_p} = \frac{V}{R_1} + \frac{V}{R_2} + \dots + \frac{V}{R_n} \quad\Longrightarrow\quad \frac{1}{R_p} = \sum_{k=1}^{n} \frac{1}{R_k}$$
+<p><strong>$R_p$ is smaller than the smallest resistor.</strong> Let $R_{\min}$ be the smallest of $n \ge 2$ positive resistances. The sum for $1/R_p$ contains $1/R_{\min}$ plus other positive terms, so $1/R_p > 1/R_{\min}$, and hence $R_p < R_{\min}$. Physically, each new branch adds another path for current.</p>
+<p>Two shortcuts are useful: for two resistors, $R_p = \dfrac{R_1R_2}{R_1+R_2}$; for $n$ equal resistors $R$, $R_p = R/n$.</p>
+<p><strong>Worked example.</strong> A $12\ \text{V}$ battery drives $6\ \Omega$, $12\ \Omega$, and $4\ \Omega$ resistors in parallel.</p>
+$$\frac{1}{R_p} = \frac{1}{6} + \frac{1}{12} + \frac{1}{4} = \frac{6}{12} \quad\Longrightarrow\quad R_p = 2\ \Omega$$
+<p>This is below $4\ \Omega$, as required. The branch currents are $2\ \text{A}$, $1\ \text{A}$, and $3\ \text{A}$. Their sum, $6\ \text{A}$, matches $V/R_p = 12/2$.</p>
+<p><strong>Problem-solving application.</strong> <em>A $12\ \text{V}$ supply is fused at $5\ \text{A}$. A $4\ \Omega$ heater is already connected. What is the smallest resistance you can add in parallel without exceeding the rating?</em></p>
+<li><strong>Find the constraint.</strong> The total resistance must satisfy $R_p \ge V/I_{\max} = 12/5 = 2.4\ \Omega$.</li>
+<li><strong>Apply the parallel rule.</strong></li>
+$$\frac{1}{4} + \frac{1}{R} \le \frac{1}{2.4}$$
+<li><strong>Solve.</strong> $\dfrac{1}{R} \le \dfrac{5}{12} - \dfrac{3}{12} = \dfrac{1}{6}$, so $R \ge 6\ \Omega$.</li>
+<li><strong>Check.</strong> The heater draws $3\ \text{A}$ and a $6\ \Omega$ load draws $2\ \text{A}$, for a total of exactly $5\ \text{A}$.</li>
+<p>Notice that a <em>smaller</em> added resistance draws <em>more</em> current. This is why plugging many devices into one household circuit can trip its breaker: each parallel device lowers the total resistance and raises the total current.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

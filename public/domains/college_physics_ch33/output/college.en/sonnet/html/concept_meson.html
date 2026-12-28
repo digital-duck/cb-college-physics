@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meson | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="meson">Meson</h2>
+<p>A <strong>meson</strong> is a hadron made of one quark and one antiquark, $q\bar{q}'$, bound by the strong force. Quarks carry baryon number $B=+\tfrac13$ and antiquarks $B=-\tfrac13$, so every meson has</p>
+$$B = \tfrac13 - \tfrac13 = 0.$$
+<p>No conservation of baryon number therefore forces a hadron to survive a meson's decay: a meson can end up entirely as leptons and/or photons. A baryon $(qqq,\ B=1)$ cannot, because its decay products must still include a baryon.</p>
+<p>The two quark spins combine to total spin $S=0$ or $1$. With orbital angular momentum $L$, the meson's total spin $J$ is an integer, so mesons are <strong>bosons</strong>. Parity is $P=(-1)^{L+1}$. Neutral mesons that are their own antiparticles also have charge-conjugation parity $C=(-1)^{L+S}$. Thus the lowest states $(L=0)$ are pseudoscalars $(J^P=0^-)$, such as pions and kaons, and vectors $(J^P=1^-)$, such as the $\rho$.</p>
+<h3 id="worked-example-charged-pion-decay">Worked example: charged pion decay</h3>
+<p>The $\pi^+$ is $u\bar{d}$, with charge $Q=\tfrac23+\tfrac13=+1$. Its main decay is $\pi^+\to\mu^+ + \nu_\mu$. Charge balances $(+1=+1+0)$, $B$ stays $0$, and muon lepton number balances $(0=-1+1)$.</p>
+<p>Find the muon's momentum in the pion's rest frame, using $m_\pi=139.57$ and $m_\mu=105.66\ \text{MeV}/c^2$ and neglecting the neutrino mass. The two momenta have equal magnitude $p$, so energy conservation reads</p>
+$$m_\pi c^2=\sqrt{(pc)^2+(m_\mu c^2)^2}+pc.$$
+<p>Solving,</p>
+$$pc=\frac{(m_\pi^2-m_\mu^2)c^2}{2m_\pi}\approx 29.8\ \text{MeV}.$$
+<p>The muon's kinetic energy is $m_\pi c^2 - pc - m_\mu c^2 \approx 4.1\ \text{MeV}$. Because this is a two-body decay, the value is the same every time.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A meson has $Q=-1$ and strangeness $S_{\text{str}}=-1$. Identify it. Can it decay with no hadrons in the final state?</p>
+<li><strong>Assign strangeness.</strong> $S_{\text{str}}=-1$ requires an $s$ quark, with charge $-\tfrac13$.</li>
+<li><strong>Balance charge.</strong> The antiquark must supply $-1-(-\tfrac13)=-\tfrac23$, so it is $\bar{u}$.</li>
+<li><strong>Identify.</strong> $s\bar{u}$ is the $K^-$.</li>
+<li><strong>Test a decay.</strong> $K^-\to\mu^-+\bar{\nu}_\mu$ conserves $Q$, $B$ and lepton number. Strangeness changes from $-1$ to $0$, so the decay must proceed through the <strong>weak interaction</strong>. This explains the kaon's relatively long lifetime, about $1.2\times10^{-8}$ s.</li>
+<p><strong>General strategy:</strong> use flavor quantum numbers to fix the quark content, check the exact conservation laws (energy, momentum, angular momentum, charge, $B$, lepton number), then use flavor changes to determine which interaction is responsible.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

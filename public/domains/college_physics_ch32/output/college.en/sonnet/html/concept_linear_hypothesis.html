@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linear Hypothesis | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="linear-hypothesis">Linear Hypothesis</h2>
+<p>The <strong>linear hypothesis</strong>, usually called the <strong>linear no-threshold (LNT) model</strong>, assumes that the <em>excess</em> risk of radiation-induced cancer or heritable genetic defects is directly proportional to dose, all the way down to zero:</p>
+$$R_{\text{excess}} = \alpha D$$
+<p>Here $R_{\text{excess}}$ is the added probability of harm, $D$ is the effective dose in sieverts (Sv), and $\alpha$ is the risk coefficient. The International Commission on Radiological Protection (ICRP Publication 103) gives nominal values for a whole population of $\alpha \approx 0.055\ \text{Sv}^{-1}$ for cancer and $0.002\ \text{Sv}^{-1}$ for heritable effects.</p>
+<p>The model has two consequences. There is <strong>no threshold</strong>, since any $D>0$ implies $R_{\text{excess}}>0$. Risks are also <strong>additive</strong>: $\alpha(D_1 + D_2) = \alpha D_1 + \alpha D_2$.</p>
+<p>LNT is a hypothesis, not an established law. Its motivation is that a single radiation track can damage DNA, and a misrepaired cell might start a cancer. Epidemiological data support a dose-response relationship at moderate and high doses, but below about $100\ \text{mSv}$ the predicted excess is too small to separate clearly from background cancer rates. Competing models propose a threshold, a linear-quadratic curve, or even a beneficial effect (hormesis).</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Problem:</strong> Estimate the excess cancer risk from a $10\ \text{mSv}$ CT scan.</p>
+<p><strong>Solution:</strong> Convert the dose to $0.010\ \text{Sv}$, then apply the model:</p>
+$$R_{\text{excess}} = (0.055\ \text{Sv}^{-1})(0.010\ \text{Sv}) = 5.5 \times 10^{-4}$$
+<p>This is $0.055\%$, or about 1 in 1800. It is a population-average estimate, not a personal prediction, since risk varies with age and sex.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A release exposes $1{,}000{,}000$ people to $0.1\ \text{mSv}$ each. How many excess cancers does LNT predict? What if a threshold of $1\ \text{mSv}$ existed?</p>
+<p><strong>Step 1.</strong> Find the collective dose:</p>
+$$S = ND = (10^6)(10^{-4}\ \text{Sv}) = 100\ \text{person·Sv}$$
+<p><strong>Step 2.</strong> Multiply by the risk coefficient:</p>
+$$E[\text{cases}] = \alpha S = (0.055)(100) = 5.5$$
+<p><strong>Step 3.</strong> Compare models. With a $1\ \text{mSv}$ threshold, every individual is below it, so the prediction is <strong>zero</strong>.</p>
+<p><strong>Interpretation:</strong> The choice of model, not the measured dose, determines whether the answer is zero or several cases. Those 5.5 cases would also be undetectable among the hundreds of thousands of cancers expected in this population anyway. For this reason, ICRP cautions against using tiny doses summed over large populations to forecast deaths. LNT is best used as a prudent tool for radiation protection, supporting the principle of keeping doses <strong>as low as reasonably achievable (ALARA)</strong>.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

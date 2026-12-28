@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quark Flavor | College Physics Ch33</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quark-flavor">Quark Flavor</h2>
+<p><strong>定义</strong></p>
+<p>夸克的“味”（flavor）是区分夸克种类的量子数。夸克共有六味，按质量递增分为三代，与轻子的三代 $(e,\nu_e)$、$(\mu,\nu_\mu)$、$(\tau,\nu_\tau)$ 一一对应：</p>
+<p>| 代 | 电荷 $Q=+\tfrac{2}{3}e$ | 电荷 $Q=-\tfrac{1}{3}e$ | |---|---|---| | 第一代 | 上 $u$ | 下 $d$ | | 第二代 | 粲 $c$（$C=+1$） | 奇异 $s$（$S=-1$） | | 第三代 | 顶 $t$（$T=+1$） | 底 $b$（$B'=-1$） |</p>
+<p>反夸克的电荷与味量子数全部反号。所有夸克的重子数均为 $B=\tfrac13$，电荷满足盖尔曼–西岛关系：</p>
+$$\frac{Q}{e}=I_3+\frac{B+S+C+B'+T}{2}$$
+<p>其中同位旋第三分量 $I_3$ 仅对 $u$（$+\tfrac12$）和 $d$（$-\tfrac12$）非零。</p>
+<p><strong>守恒规则</strong>：强相互作用和电磁相互作用保持每种味的净数目不变；只有弱相互作用中的带电流（交换 $W^\pm$）能改变味，且必然使电荷改变 $\pm1$。树图层次上不存在味改变中性流。</p>
+<p><strong>例题</strong></p>
+<p>求 $\Lambda^0$（$uds$）的电荷与奇异数，并判断衰变 $\Lambda^0\to p+\pi^-$ 由哪种相互作用主导。</p>
+<p><strong>解</strong>：$Q/e=\tfrac23-\tfrac13-\tfrac13=0$，$S=-1$。末态 $p=uud$，$\pi^-=d\bar u$，均不含奇异夸克，故 $S=0$，$\Delta S=+1$。味发生改变，因此只能是弱相互作用。夸克层次的过程为 $s\to u+W^-$，随后 $W^-\to d+\bar u$。这解释了 $\Lambda^0$ 寿命（约 $2.6\times10^{-10}\,\mathrm{s}$）为何远长于典型强衰变（约 $10^{-23}\,\mathrm{s}$）。</p>
+<p><strong>解题应用</strong></p>
+<p>判断反应 $\pi^-+p\to K^0+X$ 经强相互作用产生的粒子 $X$。</p>
+<li><strong>列出初态</strong>：$\pi^-(d\bar u)+p(uud)$，净夸克数为 $u:1,\ d:2,\ s:0$（反夸克计 $-1$）。</li>
+<li><strong>扣除已知末态</strong>：$K^0=d\bar s$，贡献 $d:1,\ s:-1$。</li>
+<li><strong>由味守恒求差</strong>：$X$ 的净含量为 $u:1,\ d:1,\ s:1$，即 $uds$。</li>
+<li><strong>结论</strong>：$X$ 可以是 $\Lambda^0$（或质量更大的 $\Sigma^0$）。</li>
+<p>奇异粒子在此成对出现（$S=+1$ 与 $S=-1$），称为“协同产生”。</p>
+<p><strong>自测</strong>：反应 $\pi^-+p\to \pi^0+\Lambda^0$ 能否经强相互作用发生？（提示：比较两侧的 $S$。答案：不能，因为 $\Delta S=-1$。）</p>
+<p><strong>进一步说明</strong>：弱作用的味本征态与质量本征态并不重合，二者由 CKM 矩阵 $V$ 联系。跃迁 $u_i\leftrightarrow d_j$ 的概率正比于 $|V_{ij}|^2$。由于 $|V_{ud}|\approx0.97$ 而 $|V_{us}|\approx0.22$，跨代跃迁受到明显压低。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch33: Particle Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

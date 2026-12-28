@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thrust | College Physics Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="thrust">Thrust</h2>
+<p><strong>Thrust</strong> is the reaction force on a body that expels mass. The engine pushes exhaust backward, and by Newton's third law the exhaust pushes the engine forward. No ground or air is needed to push against, so rockets work in vacuum.</p>
+<p><strong>Where the formula comes from.</strong> Consider a rocket of mass $m$ and velocity $v$ with no external forces. In a time $dt$ it ejects mass $d\mu$ at speed $v_e$ <em>relative to the rocket</em>. Conserving momentum,</p>
+$$mv = (m-d\mu)(v+dv) + d\mu\,(v-v_e).$$
+<p>Expanding and dropping the second-order term $d\mu\,dv$ gives $m\,dv = v_e\,d\mu$. Dividing by $dt$:</p>
+$$m\frac{dv}{dt} = \dot m\, v_e \equiv F_{\text{thrust}},$$
+<p>where $\dot m = d\mu/dt > 0$. This is the thrust of an ideal nozzle.</p>
+<pre class="mermaid">flowchart LR
+    E["Exhaust: mass flow leaves backward"] -- "pushes rocket forward (thrust)" --> R["Rocket accelerates forward"]
+    R -- "pushes exhaust backward" --> E</pre>
+<p><em>The action–reaction pair between a rocket and its exhaust.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $50{,}000\ \text{kg}$ rocket burns $250\ \text{kg/s}$ with $v_e = 3000\ \text{m/s}$. Find its initial vertical acceleration.</p>
+$$F = (250)(3000) = 7.5\times10^5\ \text{N}$$
+<p>Gravity also acts, so</p>
+$$a = \frac{F - mg}{m} = \frac{750{,}000 - 490{,}500}{50{,}000} \approx 5.19\ \text{m/s}^2.$$
+<p>As propellant burns, $m$ falls, so acceleration rises even though thrust is constant.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A $1200\ \text{kg}$ lunar lander, including $300\ \text{kg}$ of propellant, has $v_e = 2800\ \text{m/s}$. How long can it hover ($g = 1.62\ \text{m/s}^2$)?</p>
+<p><strong>Set up.</strong> Hovering requires thrust to equal the <em>current</em> weight:</p>
+$$\dot m v_e = mg \quad\Rightarrow\quad -\frac{dm}{dt} = \frac{g}{v_e}m.$$
+<p><strong>Solve.</strong> Separate variables and integrate from $m_0$ to $m_f$:</p>
+$$t = \frac{v_e}{g}\ln\frac{m_0}{m_f} = \frac{2800}{1.62}\ln\frac{1200}{900} \approx 497\ \text{s}.$$
+<p><strong>Check.</strong> Using the initial burn rate, $\dot m = m_0 g/v_e = 0.694\ \text{kg/s}$, would predict only $432\ \text{s}$. This underestimates the time because a lighter lander needs less thrust.</p>
+<p><strong>Your turn.</strong> A jet engine takes in air at speed $v_0$ and expels it at $v_e$, both measured relative to the engine. Neglecting fuel mass, show that $F = \dot m(v_e - v_0)$. Then explain why thrust vanishes if $v_e = v_0$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch4: Dynamics: Force and Newton's Laws of Motion (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Chaos | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="chaos">Chaos</h2>
+<p><strong>混沌</strong>（chaos）是指确定性系统对初始条件极端敏感，以致长期预测在实践中失效的行为。系统规则中没有任何随机性，但初始值的微小误差会被迅速放大。</p>
+<p>以离散系统 $x_{n+1}=f(x_n)$ 为例。按 Devaney 的定义，$f$ 在某不变集上是混沌的，须满足：</p>
+<li><strong>对初值敏感</strong>：存在常数 $\Delta>0$，使得任意点 $x$ 的任意小邻域内都有点 $y$，在某步 $n$ 满足 $|f^n(x)-f^n(y)|>\Delta$。</li>
+<li><strong>拓扑传递</strong>：从任一开区域出发的某些轨道，能到达任一其他开区域。</li>
+<li><strong>周期点稠密</strong>：任意点附近都有周期点。</li>
+<p>仅有敏感性并不够。例如实数轴上的 $f(x)=2x$ 会放大误差，但轨道只是单调地远离原点，并不混沌。</p>
+<p>定量上常用 <strong>Lyapunov 指数</strong>：</p>
+$$\lambda=\lim_{n\to\infty}\frac1n\sum_{i=0}^{n-1}\ln|f'(x_i)|$$
+<p>它给出误差的平均指数增长率：$|\delta_n|\approx|\delta_0|e^{\lambda n}$（适用于误差仍很小时）。有界系统中 $\lambda>0$ 是混沌的典型标志。</p>
+<h3 id="例题-logistic-映射">例题：Logistic 映射</h3>
+<p>考察 $x_{n+1}=4x_n(1-x_n)$，$x_n\in[0,1]$。</p>
+<p>令 $x_0=\sin^2\theta$。由倍角公式，</p>
+$$x_1=4\sin^2\theta\cos^2\theta=\sin^2 2\theta$$
+<p>归纳可得精确解 $x_n=\sin^2(2^n\theta)$。</p>
+<p>可见每迭代一步，角度 $\theta$ 的误差就<strong>翻倍</strong>：$\delta\theta_n=2^n\,\delta\theta_0$。对典型轨道，$\lambda=\ln 2>0$。即使有精确公式，只要 $\theta$ 的测量有误差，长期预测依然会失败。</p>
+<h3 id="解题应用-预测时限">解题应用：预测时限</h3>
+<p><strong>问题</strong>：上述系统的初始误差为 $\delta_0=10^{-6}$，可容忍误差为 $0.1$。大约能可靠预测多少步？若测量精度提高一百万倍呢？</p>
+<p><strong>解</strong>：令 $\delta_0 2^n=0.1$，得</p>
+$$n=\log_2\frac{0.1}{\delta_0}$$
+<li>当 $\delta_0=10^{-6}$ 时，$n=\log_2 10^5\approx 17$。</li>
+<li>当 $\delta_0=10^{-12}$ 时，$n=\log_2 10^{11}\approx 37$。</li>
+<p>精度提高 $10^6$ 倍，预测时限只增加约 20 步。原因是时限与精度呈<strong>对数</strong>关系，这正是长期预测极其困难的根源。</p>
+<p><strong>自测</strong>：若希望可靠预测 100 步，$\delta_0$ 应约为多少？（答案：$0.1\times 2^{-100}\approx 8\times10^{-32}$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

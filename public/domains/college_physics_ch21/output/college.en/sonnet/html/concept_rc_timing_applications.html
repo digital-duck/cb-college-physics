@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rc Timing Applications | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="rc-timing-applications">RC Timing Applications</h2>
+<p>A resistor–capacitor (RC) circuit works as a timer because a capacitor cannot change its voltage instantly. The new idea in this section is the <strong>threshold delay</strong>: the time a charging capacitor takes to reach a chosen voltage $V_{th}$, at which point the circuit triggers an action.</p>
+<p>Recall that a capacitor charging from zero through a resistor toward a supply voltage $V_s$ follows</p>
+$$V(t) = V_s\left(1 - e^{-t/RC}\right)$$
+<p>where the time constant $RC$ is measured in seconds. Setting $V(t) = V_{th}$ (with $V_{th} < V_s$) and solving for time gives the threshold delay:</p>
+$$t = RC\ln\!\left(\frac{V_s}{V_s - V_{th}}\right)$$
+<p>If the capacitor is then reset, the cycle repeats. This principle can pace intermittent wipers, strobe flashes, and simple pacemaker circuits (modern pacemakers generally use digital timing).</p>
+<h3 id="worked-example-intermittent-wiper">Worked Example: Intermittent Wiper</h3>
+<p>A wiper circuit has $C = 100\ \mu\text{F}$ and $V_s = 12\ \text{V}$, and it triggers a wipe at $8.0\ \text{V}$. What resistance gives a 5.0 s delay? Assume the capacitor resets to zero almost instantly.</p>
+$$t = RC\ln\!\left(\frac{12}{12-8}\right) = RC\ln 3$$
+$$R = \frac{5.0}{(100\times10^{-6})(\ln 3)} = 4.6\times10^{4}\ \Omega = 46\ \text{k}\Omega$$
+<p>Because $t \propto R$, the driver's delay knob can simply be a variable resistor. Doubling $R$ doubles the pause.</p>
+<h3 id="problem-solving-application-a-changing-supply-voltage">Problem-Solving Application: A Changing Supply Voltage</h3>
+<p>While the engine runs, the car's supply rises from $12\ \text{V}$ to $14\ \text{V}$. If the trigger stays at $8.0\ \text{V}$, what happens to the 5.0 s delay?</p>
+<p><strong>Plan.</strong> $R$ and $C$ are unchanged, so only the logarithmic factor changes.</p>
+<p><strong>Solve.</strong></p>
+$$t_{new} = 5.0\ \text{s}\times\frac{\ln\!\left(14/6\right)}{\ln 3} = 3.9\ \text{s}$$
+<p><strong>Interpret.</strong> The wiper runs noticeably more often because the capacitor charges toward a higher voltage and reaches $8.0\ \text{V}$ sooner.</p>
+<p><strong>Redesign.</strong> Make the threshold a fixed fraction of the supply, $V_{th} = \tfrac23 V_s$, using a voltage divider. Then</p>
+$$t = RC\ln\!\left(\frac{V_s}{V_s - \tfrac23 V_s}\right) = RC\ln 3$$
+<p>The supply voltage cancels, so the delay stays at 5.0 s on either supply.</p>
+<p><strong>Try it:</strong> A pacemaker must fire 72 times per minute. Its $2.0\ \mu\text{F}$ capacitor charges from zero, triggers at $0.632V_s$, and resets almost instantly. Find $R$. <em>(Hint: this threshold is reached at $t=RC$. Answer: about $420\ \text{k}\Omega$.)</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

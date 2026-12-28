@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmology | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="cosmology">Cosmology</h2>
+<p><strong>宇宙学</strong>（cosmology）研究宇宙在最大尺度上的性质与演化。它的出发点是<strong>宇宙学原理</strong>：在足够大的尺度（约数亿光年以上）上，宇宙是均匀且各向同性的。因此，宇宙的膨胀可以用一个<strong>尺度因子</strong> $a(t)$ 描述：随膨胀运动的两星系，距离为 $d(t)=a(t)\,x$，其中 $x$ 是固定的共动坐标。对时间求导，立即得到<strong>哈勃–勒梅特定律</strong>：</p>
+$$v=H d,\qquad H\equiv\frac{\dot a}{a}$$
+<p>$a(t)$ 如何变化？考虑均匀球体（密度 $\rho$、半径 $r=ax$）表面的一个试验质点，由能量守恒 $\tfrac12\dot r^2-GM/r=\text{常数}$，代入 $M=\tfrac{4}{3}\pi r^3\rho$，可得<strong>弗里德曼方程</strong>：</p>
+$$\left(\frac{\dot a}{a}\right)^2=\frac{8\pi G}{3}\rho-\frac{kc^2}{a^2}$$
+<p>这只是牛顿力学的启发式推导，严格结果来自广义相对论，其中 $\rho$ 包括所有形式的能量，$k$ 表示空间曲率。</p>
+<h3 id="例题">例题</h3>
+<p>取现今哈勃常数 $H_0=70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}\approx 2.27\times10^{-18}\ \mathrm{s^{-1}}$。</p>
+<p><strong>(1)</strong> 距离 $100\ \mathrm{Mpc}$ 的星系，退行速度是多少？</p>
+$$v=H_0d=7000\ \mathrm{km/s}$$
+<p>其红移 $z\approx v/c\approx 0.023$（此近似仅适用于 $z\ll1$）。</p>
+<p><strong>(2)</strong> 使宇宙空间平直（$k=0$）的<strong>临界密度</strong>是多少？</p>
+$$\rho_c=\frac{3H_0^2}{8\pi G}\approx 9.2\times10^{-27}\ \mathrm{kg/m^3}$$
+<p>这大约相当于每立方米只有 5.5 个氢原子。</p>
+<h3 id="解题应用-宇宙年龄之谜">解题应用：宇宙年龄之谜</h3>
+<p><strong>问题</strong>：假设宇宙平直且只含物质，它现在多大年龄？</p>
+<p><strong>建模</strong>：物质总量守恒，故 $\rho\propto a^{-3}$。代入 $k=0$ 的弗里德曼方程：</p>
+$$\dot a^2\propto a^{-1}\;\Rightarrow\;a^{1/2}\,da\propto dt\;\Rightarrow\;a\propto t^{2/3}$$
+<p><strong>求解</strong>：于是 $H=\dot a/a=2/(3t)$，即</p>
+$$t_0=\frac{2}{3H_0}\approx 9.3\times10^9\ \text{年}$$
+<p><strong>检验</strong>：最古老的恒星年龄约为 $1.3\times10^{10}$ 年，比算出的宇宙还老，这显然矛盾。因此在所取的 $H_0$ 下，模型假设必须修改。现代的 $\Lambda$CDM 模型加入了约占总能量 70% 的<strong>暗能量</strong>，使宇宙后期加速膨胀，算得年龄约 $1.38\times10^{10}$ 年，矛盾随之消除。</p>
+<p><strong>解题要诀</strong>：先确定宇宙的组成，写出 $\rho(a)$；再解弗里德曼方程求 $a(t)$；最后用观测结果检验模型。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spect | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spect">Spect</h2>
+<p><strong>Single-photon emission computed tomography (SPECT)</strong> maps where a gamma-emitting radiopharmaceutical has accumulated in the body. One or more gamma cameras, usually rotating around the patient (some dedicated scanners use stationary rings), record <em>projections</em> from many angles. A lead or tungsten <strong>collimator</strong> admits mainly photons traveling in one direction, so each detector position corresponds to a known line $L(s,\theta)$, where $\theta$ is the view angle and $s$ is the position across the detector.</p>
+<p>If $f(\mathbf{x})$ is the activity concentration and $\mu$ is the body's attenuation coefficient, an idealized projection is</p>
+$$p(s,\theta)=k\int_{L(s,\theta)} f(\mathbf{x})\,\exp\!\left(-\int_{\mathbf{x}}^{\text{detector}} \mu\,d\ell'\right)d\ell$$
+<p>where $k$ is detector sensitivity. <strong>Reconstruction</strong> means recovering $f$ from these measurements. With $\mu=0$, $p$ is proportional to the <em>Radon transform</em> of $f$, which can be inverted by filtered backprojection. Clinical systems often use iterative algorithms such as OSEM, which can model attenuation, blur, and scatter.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A small source containing technetium-99m (140 keV photons) lies 8 cm deep in water-like tissue with $\mu = 0.15\ \text{cm}^{-1}$. Without attenuation, a detector would record 10,000 counts. It actually records</p>
+$$p_1 = 10{,}000\,e^{-(0.15)(8)} \approx 3012.$$
+<p>About 70% of the signal is lost, so uncorrected images underestimate activity in deep structures.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> The body is 20 cm thick along this line. The front camera records $p_1=3012$ counts and the opposite camera records $p_2=1653$. Treating the source depth $d$ and unattenuated count $N$ as unknown, find both.</p>
+<p><strong>Model.</strong></p>
+$$p_1=Ne^{-\mu d},\qquad p_2=Ne^{-\mu(L-d)}$$
+<p><strong>Depth.</strong> Dividing eliminates $N$:</p>
+$$\ln\frac{p_1}{p_2}=\mu(L-2d)\;\Rightarrow\; 0.600=0.15\,(20-2d)\;\Rightarrow\; d=8\ \text{cm}$$
+<p><strong>Source strength.</strong> Multiplying eliminates $d$:</p>
+$$\sqrt{p_1p_2}=Ne^{-\mu L/2}\;\Rightarrow\; N=2231\,e^{1.5}\approx 10{,}000$$
+<p>The <strong>geometric mean</strong> of opposing views is therefore independent of depth for a point source in uniform tissue. Real patients contain lung, bone, and soft tissue with different $\mu$ values, so hybrid SPECT/CT scanners measure an attenuation map for correction.</p>
+<p><strong>Check your understanding.</strong> Photon counting follows Poisson statistics, with relative noise $1/\sqrt{N}$. By what factor must the number of detected counts increase to halve the noise? Since $1/\sqrt{4N}=\tfrac12(1/\sqrt{N})$, you need four times the counts, requiring a longer scan or more administered activity (and radiation dose).</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

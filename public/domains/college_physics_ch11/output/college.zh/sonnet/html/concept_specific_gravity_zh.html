@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Specific Gravity | College Physics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="specific-gravity">Specific Gravity</h2>
+<p><strong>相对密度</strong>（specific gravity，旧称"比重"）是物体密度与 $4.00\,^\circ\text{C}$ 纯水密度之比：</p>
+$$
+SG=\frac{\rho}{\rho_{\text{水}}},\qquad \rho_{\text{水}}\approx 1000\ \text{kg/m}^3=1.000\ \text{g/cm}^3
+$$
+<p>分子与分母单位相同，因此 $SG$ <strong>没有量纲</strong>。选 $4\,^\circ\text{C}$ 作基准，是因为常压下水在此温度附近密度最大。以 $\text{g/cm}^3$ 为单位时，密度的数值就等于 $SG$。对均匀实心物体，$SG<1$ 时在水中上浮，$SG>1$ 时下沉。</p>
+<h3 id="例题">例题</h3>
+<p>一块金属质量为 $540\ \text{g}$，体积为 $200\ \text{cm}^3$。求它的相对密度。</p>
+$$
+\rho=\frac{m}{V}=\frac{540\ \text{g}}{200\ \text{cm}^3}=2.70\ \text{g/cm}^3,\qquad SG=\frac{2.70}{1.000}=2.70
+$$
+<p>该数值与铝相符，且 $SG>1$，故金属块在水中下沉。</p>
+<h3 id="解题应用一-不测体积-鉴别王冠">解题应用一：不测体积，鉴别王冠</h3>
+<p>形状不规则的物体难以直接测量体积，但可以利用阿基米德原理。设物体在空气中的重量为 $W$（忽略空气浮力），完全浸没在水中时的视重为 $W'$，则浮力为</p>
+$$
+F_b=W-W'=\rho_{\text{水}}Vg
+$$
+<p>又因 $W=\rho Vg$，两式相除得</p>
+$$
+SG=\frac{W}{W-W'}
+$$
+<p><strong>问题：</strong> 一顶王冠在空气中重 $7.84\ \text{N}$，浸没在水中时重 $7.30\ \text{N}$。它是纯金的吗（金的 $SG=19.3$）？</p>
+$$
+SG=\frac{7.84}{7.84-7.30}\approx 14.5
+$$
+<p>结果明显小于 $19.3$，所以它不是实心纯金：可能掺了较轻的金属，也可能内部有空腔。</p>
+<p>注意：若实验用水为 $20\,^\circ\text{C}$，上式结果应再乘以 $\rho_{\text{水}}(20\,^\circ\text{C})/\rho_{\text{水}}(4\,^\circ\text{C})\approx 0.998$。本题修正后仍约为 $14.5$，结论不变。</p>
+<h3 id="解题应用二-冰山露出多少">解题应用二：冰山露出多少？</h3>
+<p>漂浮物体受力平衡，重力等于浮力：</p>
+$$
+\rho_{\text{物}}Vg=\rho_{\text{液}}V_{\text{浸}}g\quad\Longrightarrow\quad \frac{V_{\text{浸}}}{V}=\frac{SG_{\text{物}}}{SG_{\text{液}}}
+$$
+<p>冰的 $SG\approx0.917$，海水的 $SG\approx1.025$，因此浸没比例为 $0.917/1.025\approx0.895$。也就是说，冰山只有约 $10.5\%$ 的体积露出海面。</p>
+<p><strong>解题提示：</strong> 先判断物体是"完全浸没"还是"自由漂浮"。前者的排液体积等于物体总体积，后者的浮力等于物体重量。另外，只有当液体是水时，浸没比例才直接等于物体的 $SG$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch11: Fluid Statics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

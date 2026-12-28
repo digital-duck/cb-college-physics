@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Newtons Second Law Momentum | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="newtons-second-law-momentum">Newtons Second Law Momentum</h2>
+<p><strong>Definition.</strong> The one new quantity here is <strong>momentum</strong>, the product of an object's mass and velocity: $\vec p = m\vec v$. It is a vector that points in the direction of the velocity. In momentum form, Newton's second law states that the net force on a fixed collection of matter equals the rate of change of its momentum:</p>
+$$\vec F_{\text{net}} = \frac{d\vec p}{dt}, \qquad \vec F_{\text{net,avg}} = \frac{\Delta \vec p}{\Delta t}$$
+<p>For a collection of matter, $\vec p$ is the total momentum of all its parts, and only <em>external</em> forces count toward $\vec F_{\text{net}}$. Internal forces occur in equal and opposite pairs (Newton's third law), so they cancel. For a single object of constant mass,</p>
+$$\frac{d\vec p}{dt} = m\frac{d\vec v}{dt} = m\vec a$$
+<p>so the familiar $\vec F_{\text{net}}=m\vec a$ follows. Rearranging the average form gives $\Delta\vec p = \vec F_{\text{net,avg}}\,\Delta t$: a change in momentum depends on both the force and how long it acts. If the net external force stays zero, the momentum does not change.</p>
+<p><strong>Worked example.</strong> A $0.15\ \text{kg}$ baseball arrives at $40\ \text{m/s}$ and leaves the bat at $50\ \text{m/s}$ in the opposite direction. Contact lasts $1.5\ \text{ms}$. Find the average net force.</p>
+<p>Take the outgoing direction as positive, so $v_i=-40\ \text{m/s}$ and $v_f=+50\ \text{m/s}$.</p>
+$$\Delta p = m(v_f-v_i) = 0.15\,[50-(-40)] = 13.5\ \text{kg·m/s}$$
+$$F_{\text{avg}}=\frac{\Delta p}{\Delta t}=\frac{13.5}{1.5\times10^{-3}} = 9.0\times10^{3}\ \text{N}$$
+<p>The ball's weight is only about $1.5\ \text{N}$, so the bat's force dominates during contact. Note the sign: subtracting speeds $(50-40)$ would give an answer nine times too small.</p>
+<p><strong>Problem-solving application.</strong> A hose sends $2.0\ \text{kg}$ of water per second horizontally at $15\ \text{m/s}$ into a wall, where the water loses all horizontal velocity. What force does the water exert on the wall?</p>
+<li><strong>Choose the matter to track:</strong> the water that strikes during time $\Delta t$, with mass $\Delta m = (2.0\ \text{kg/s})\,\Delta t$.</li>
+<li><strong>Find its momentum change</strong> (positive toward the wall): $\Delta p = \Delta m\,(0-15) = -30\,\Delta t$ in SI units.</li>
+<li><strong>Apply the law:</strong> the force on the water is $\Delta p/\Delta t=-30\ \text{N}$.</li>
+<li><strong>Use the third law:</strong> the water pushes the wall with $+30\ \text{N}$.</li>
+<p>If the water instead bounced straight back at $15\ \text{m/s}$, $\Delta v$ would double and the force would be $60\ \text{N}$.</p>
+<p>The same reasoning explains airbags. For a given $\Delta p$, lengthening the stopping time $\Delta t$ reduces the average force on a passenger.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

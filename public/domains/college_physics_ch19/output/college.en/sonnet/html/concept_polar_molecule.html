@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polar Molecule | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="polar-molecule">Polar Molecule</h2>
+<p><strong>Definition.</strong> A <strong>polar molecule</strong> has a permanent electric dipole moment because its centers of positive and negative charge do not coincide. This requires bonds between atoms of different electronegativity, arranged so that the bond dipoles do not cancel. For point charges $q_i$ at positions $\vec r_i$ in a neutral molecule,</p>
+$$\vec p=\sum_i q_i\vec r_i,\qquad p=|\vec p|$$
+<p>For two charges $\pm q$ separated by distance $d$, $p=qd$, with $\vec p$ pointing from negative to positive (the physics convention). Units are often debyes: $1\ \text{D}=3.336\times10^{-30}\ \text{C·m}$.</p>
+<p>An external field $\vec E$ exerts a torque $\vec\tau=\vec p\times\vec E$, and the potential energy is $U=-\vec p\cdot\vec E$. Dipoles therefore tend to align with the field, while thermal motion randomizes them. When $pE\ll k_BT$, the average moment along the field is</p>
+$$\langle p_E\rangle\approx\frac{p^2E}{3k_BT}$$
+<p>This <em>orientational</em> polarization adds to the electronic and atomic distortion found in all molecules, which is why polar substances tend to have higher dielectric constants, especially as fluids whose molecules can rotate.</p>
+<p><strong>Worked example.</strong> Water has two O–H bond dipoles of about $1.51\ \text{D}$ each, separated by $104.5^\circ$. Components perpendicular to the bisector cancel, and components along it add:</p>
+$$p=2(1.51\ \text{D})\cos\left(\frac{104.5^\circ}{2}\right)\approx1.85\ \text{D}$$
+<p>In linear $\text{CO}_2$, the angle between the bond dipoles is $180^\circ$, so $p\propto\cos 90^\circ=0$. It has polar bonds but is a nonpolar molecule.</p>
+<p><strong>Problem-solving application.</strong> <em>How strongly does a field of $E=1.0\times10^6\ \text{V/m}$ align water vapor at $400\ \text{K}$?</em></p>
+<li>Convert: $p=1.85\times3.336\times10^{-30}=6.17\times10^{-30}\ \text{C·m}$.</li>
+<li>Compare energies: $pE=6.17\times10^{-24}\ \text{J}$ and $k_BT=5.52\times10^{-21}\ \text{J}$.</li>
+<li>Check the approximation: $pE/k_BT\approx1.1\times10^{-3}\ll1$, so it applies.</li>
+<li>Find the average alignment:</li>
+$$\frac{\langle p_E\rangle}{p}=\frac{pE}{3k_BT}\approx3.7\times10^{-4}$$
+<p>The average is only about $0.04\%$ of full alignment. Thermal motion dominates, yet across an enormous number of molecules this slight bias produces a measurable polarization. Doubling $E$ doubles it, while doubling $T$ halves it at fixed field.</p>
+<p><strong>Try it:</strong> $\text{BF}_3$ is trigonal planar and $\text{NH}_3$ is trigonal pyramidal. Which is polar? Add the bond-dipole vectors: they cancel in $\text{BF}_3$, but leave a net component along the symmetry axis in $\text{NH}_3$, so ammonia is polar.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

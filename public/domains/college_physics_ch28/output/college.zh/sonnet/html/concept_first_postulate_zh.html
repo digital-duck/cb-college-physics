@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Postulate | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="first-postulate">First Postulate</h2>
+<p><strong>定义。</strong> 狭义相对论的<strong>第一公设</strong>（相对性原理）指出：物理定律在所有惯性系中都相同，并可表述为同样的最简形式。<strong>惯性系</strong>是指不受外力的物体保持静止或匀速直线运动的参考系。相对惯性系做匀速直线运动的参考系也是惯性系。因此，不存在特殊的“绝对静止系”，任何内部实验都无法测出实验室自身的匀速运动。</p>
+<p>注意，“定律相同”不等于“测量值相同”。不同观察者测得的速度、轨迹可以不同，但联系这些量的方程形式不变。</p>
+<p>以低速情形为例。设 $S'$ 系相对 $S$ 系以恒定速度 $v$ 沿 $x$ 轴运动，伽利略变换为 $x' = x - vt,\ t' = t$。求导得</p>
+$$u' = u - v,\qquad a' = a$$
+<p>在经典力学中质量与力也不变，所以由 $F = ma$ 可得 $F' = ma'$。高速情形须改用洛伦兹变换，同时修正力学定律，使其在该变换下保持形式不变（洛伦兹协变性）。</p>
+<p><strong>例题。</strong> 列车以 $30\ \text{m/s}$ 匀速直线行驶，车内一球从 $h = 1.25\ \text{m}$ 高处由静止释放。忽略空气阻力，取 $g = 9.8\ \text{m/s}^2$。</p>
+<li><strong>车厢系：</strong> 球竖直下落，$h = \frac{1}{2}gt^2$，故 $t = \sqrt{2h/g} \approx 0.505\ \text{s}$，水平位移为零。</li>
+<li><strong>地面系：</strong> 球做平抛运动，下落时间仍约为 $0.505\ \text{s}$，水平位移为 $30 \times 0.505 \approx 15.2\ \text{m}$。</li>
+<p>两系中轨迹不同（直线与抛物线），但都服从同一运动定律，只是初始条件不同。</p>
+<p><strong>解题应用。</strong> 在水平轨道上的封闭车厢里，悬挂的小球相对车厢静止，悬线偏离竖直方向 $5^\circ$。能否判断列车的运动状态？</p>
+<p>在地面惯性系中分析小球：</p>
+$$T\sin\theta = ma,\qquad T\cos\theta = mg$$
+<p>两式相除得</p>
+$$a = g\tan\theta = 9.8\tan 5^\circ \approx 0.86\ \text{m/s}^2$$
+<p>所以车厢<strong>不是</strong>惯性系，其水平加速度指向悬线偏角的反方向（小球向后偏，加速度向前）。但仅凭此结果无法得知车速，也无法区分“向前加速”与“向后行驶时减速”。</p>
+<p><strong>解题要诀：</strong> 先判断参考系是否为惯性系；若是，可直接选择使初始条件最简单的那个惯性系求解，再把结果变换到题目要求的参考系。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

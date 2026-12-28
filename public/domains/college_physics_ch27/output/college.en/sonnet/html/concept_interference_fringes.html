@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interference Fringes | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="interference-fringes">Interference Fringes</h2>
+<p><strong>Interference fringes</strong> are alternating bright and dark bands that appear where coherent light waves (waves with a constant phase relationship) overlap. The pattern is set by the path difference $\Delta r$ between the waves. For two sources emitting in phase in a uniform medium, with $\lambda$ the wavelength in that medium and $m = 0, \pm1, \pm2, \dots$:</p>
+$$\text{bright: } \Delta r = m\lambda \qquad \text{dark: } \Delta r = \left(m+\tfrac12\right)\lambda$$
+<p>In Young's double-slit experiment, slits separated by $d$ illuminate a screen at distance $L \gg d$. In the direction $\theta$, the path difference is $\Delta r \approx d\sin\theta$, giving a phase difference $\phi = 2\pi\,\Delta r/\lambda$. Adding two equal-amplitude fields, $E_0\cos\omega t + E_0\cos(\omega t+\phi)$, gives</p>
+$$2E_0\cos(\phi/2)\,\cos(\omega t+\phi/2).$$
+<p>Intensity is proportional to amplitude squared, so if each slit alone gives intensity $I_0$,</p>
+$$I = 4I_0\cos^2(\phi/2).$$
+<p>Interference therefore redistributes energy: intensity ranges from $0$ to $4I_0$ but averages $2I_0$.</p>
+<p>For small angles, $\sin\theta \approx \tan\theta = y/L$, so bright fringes lie at $y_m = m\lambda L/d$, with uniform spacing</p>
+$$\Delta y = \frac{\lambda L}{d}.$$
+<h3 id="worked-example">Worked Example</h3>
+<p>Light with $\lambda = 600\text{ nm}$ passes through slits with $d = 0.20\text{ mm}$ onto a screen $L = 1.5\text{ m}$ away. Then</p>
+$$\Delta y = \frac{(600\times10^{-9})(1.5)}{0.20\times10^{-3}} = 4.5\times10^{-3}\text{ m} = 4.5\text{ mm}.$$
+<p>The third dark fringe from the center ($m = 2$) is at $y = 2.5\,\Delta y \approx 11\text{ mm}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1.</strong> The source now also emits $450\text{ nm}$ light. Where, away from the center, do bright fringes of both colors first coincide?</p>
+<p>Both must satisfy the condition at the same $y$:</p>
+$$m_1(600) = m_2(450) \;\Rightarrow\; \frac{m_1}{m_2} = \frac34.$$
+<p>The smallest positive integers are $m_1 = 3$ and $m_2 = 4$, so $y = 3(4.5\text{ mm}) = 13.5\text{ mm}$.</p>
+<p><strong>Problem 2.</strong> The apparatus is immersed in water ($n = 1.33$) using only the $600\text{ nm}$ source (vacuum wavelength). What is the new spacing?</p>
+<p>The wavelength shortens to $\lambda/n$, so</p>
+$$\Delta y' = \frac{\Delta y}{n} = \frac{4.5}{1.33} \approx 3.4\text{ mm}.$$
+<p>The fringes crowd together.</p>
+<p><strong>Strategy:</strong> find the path difference, convert it to a phase difference (including any phase shifts from reflection), then apply the bright or dark condition. This same method handles thin films and interferometers.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

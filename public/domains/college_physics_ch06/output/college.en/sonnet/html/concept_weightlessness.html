@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weightlessness | College Physics Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="weightlessness">Weightlessness</h2>
+<p><strong>Weightlessness</strong> is the condition in which the support force on an object, such as the push of a scale, floor, or seat, is zero. It does <strong>not</strong> require gravity to vanish. It occurs when gravity alone accelerates both the object and its surroundings, which is the familiar case of free fall.</p>
+<p>Take downward as positive. For a person of mass $m$ in a cabin with downward acceleration $a$, Newton's second law gives</p>
+$$mg - N = ma \quad\Longrightarrow\quad N = m(g - a)$$
+<p>where $g$ is the local gravitational field strength and $N$ is the support (normal) force. When $a = g$, $N = 0$. This holds for any mass, so the person and everything nearby fall together without pressing on one another.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Is gravity negligible on the International Space Station, about 400 km up?</strong></p>
+<p>The distance from Earth's center is $r = 6.771 \times 10^6$ m, and $GM = 3.986 \times 10^{14}\ \text{m}^3/\text{s}^2$. Therefore</p>
+$$g = \frac{GM}{r^2} = \frac{3.986 \times 10^{14}}{(6.771 \times 10^6)^2} \approx 8.69\ \text{m/s}^2$$
+<p>This is about 89% of the surface value. In a circular orbit, the acceleration points toward Earth with magnitude $v^2/r$, so</p>
+$$mg - N = m\frac{v^2}{r}$$
+<p>Setting $N = 0$ gives $v = \sqrt{gr} \approx 7.67$ km/s. At this speed, Earth's surface curves away as fast as the station falls toward it. Astronauts float because they are falling, not because they have escaped gravity. Small effects such as air drag mean that their weightlessness is not quite perfect.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Strategy:</strong> draw the forces, write Newton's second law along the acceleration, then set $N = 0$.</p>
+<p><strong>Problem:</strong> How fast must a roller coaster travel over a hilltop of radius $R = 40$ m for riders to feel weightless?</p>
+<p>At the crest, the acceleration points downward with magnitude $v^2/R$:</p>
+$$mg - N = \frac{mv^2}{R}$$
+<p>With $N = 0$:</p>
+$$v = \sqrt{gR} = \sqrt{(9.81)(40)} \approx 19.8\ \text{m/s}$$
+<p>At lower speeds the seat still pushes upward. At higher speeds a restraint must pull riders down.</p>
+<p><strong>Try it:</strong> A training aircraft moving at 140 m/s, angled $45^\circ$ upward, begins following projectile motion and continues until it is angled $45^\circ$ downward. How long are passengers weightless?</p>
+<p><em>Check:</em> The vertical velocity changes from $+v\sin 45^\circ$ to $-v\sin 45^\circ$ at rate $g$, so $t = 2v\sin 45^\circ / g \approx 20$ s. Passengers are weightless even while still <em>rising</em>: what matters is acceleration, not the direction of motion.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch6: Uniform Circular Motion and Gravitation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

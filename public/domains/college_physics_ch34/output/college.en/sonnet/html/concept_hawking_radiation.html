@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hawking Radiation | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hawking-radiation">Hawking Radiation</h2>
+<p><strong>Hawking radiation</strong> is the thermal radiation that quantum theory predicts a black hole emits. A popular picture imagines particle-antiparticle pairs appearing near the event horizon: one partner falls in carrying negative energy (as measured from far away), while the other escapes. This picture is only a heuristic. Hawking's 1974 result comes from quantum field theory in curved spacetime, which shows that a distant observer sees a black hole formed by collapse emitting an almost blackbody spectrum at temperature</p>
+$$T_H = \frac{\hbar c^3}{8\pi G M k_B} \approx 6.17\times10^{-8}\,\text{K}\left(\frac{M_\odot}{M}\right)$$
+<p>Because $T_H \propto 1/M$, <strong>smaller black holes are hotter</strong>.</p>
+<p>To estimate the power, treat the horizon, of radius $r_s = 2GM/c^2$, as an ideal blackbody and apply the Stefan–Boltzmann law:</p>
+$$P = \sigma (4\pi r_s^2) T_H^4 = \frac{\hbar c^6}{15360\,\pi G^2 M^2}$$
+<p>The energy comes from the black hole's mass, so $P = -c^2\,dM/dt$. Separating variables and integrating from initial mass $M_0$ to zero gives the evaporation time:</p>
+$$t_{\text{evap}} = \frac{5120\,\pi G^2 M_0^3}{\hbar c^4} \approx (8.4\times10^{-17}\ \text{s kg}^{-3})\,M_0^3$$
+<p>This estimate counts only photon-like emission and ignores absorption and how spacetime curvature filters the spectrum.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>For a black hole of one solar mass ($1.99\times10^{30}$ kg):</p>
+<li>$T_H \approx 6.2\times10^{-8}$ K</li>
+<li>$t_{\text{evap}} \approx 6.6\times10^{74}\ \text{s} \approx 2\times10^{67}$ years</li>
+<p>It is far colder than the $2.7$ K cosmic microwave background, so today it absorbs more energy than it emits and <strong>grows</strong>.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> What initial mass would let a black hole formed just after the Big Bang finish evaporating today?</p>
+<p><strong>Strategy:</strong> Set $t_{\text{evap}}$ equal to the age of the universe, $1.38\times10^{10}$ years $\approx 4.35\times10^{17}$ s, and solve for $M_0$.</p>
+$$M_0 = \left(\frac{4.35\times10^{17}}{8.4\times10^{-17}}\right)^{1/3} \approx 1.7\times10^{11}\ \text{kg}$$
+<p><strong>Check the assumptions:</strong> At this mass, $T_H \approx 7\times10^{11}$ K, hot enough to emit many particle species besides photons. Extra channels drain mass faster, so a black hole must start heavier to survive until now. Detailed calculations give about $5\times10^{11}$ kg.</p>
+<p><strong>Takeaway:</strong> Since $t_{\text{evap}} \propto M^3$, doubling the mass makes the lifetime eight times longer. Mass loss accelerates as the black hole shrinks, ending in a burst of high-energy radiation. Hawking radiation has not yet been observed from any astrophysical black hole.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

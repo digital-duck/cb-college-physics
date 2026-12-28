@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Power In Fluid Flow | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="power-in-fluid-flow">Power In Fluid Flow</h2>
+<p><strong>流体流动功率</strong>是流体通过某一截面时传输能量的速率。伯努利方程中的每一项</p>
+$$p+\tfrac{1}{2}\rho v^2+\rho g h$$
+<p>单位都是 $\text{Pa}=\text{J/m}^3$，即单位体积的能量（压强项严格来说是流动功）。体积流量 $Q=Av$ 的单位是 $\text{m}^3/\text{s}$，两者相乘即得功率（瓦特）：</p>
+$$P=\left(p+\tfrac{1}{2}\rho v^2+\rho g h\right)Q$$
+<p>三部分依次为压强功率 $pQ$、动能功率 $\tfrac12\rho v^2Q$ 和重力势能功率 $\rho ghQ$。以压强项为例：时间 $\Delta t$ 内，上游流体推动体积 $\Delta V$ 通过截面，做功 $p\,\Delta V$，故功率为 $p\,\Delta V/\Delta t=pQ$。</p>
+<p>对定常、不可压缩、无黏性且截面上流速均匀的流动，若途中没有泵或涡轮机，各截面的总功率相同。若有泵，则泵传给流体的功率等于出口（2）与入口（1）的总功率之差：</p>
+$$P_{\text{泵}}=\left[(p_2-p_1)+\tfrac12\rho(v_2^2-v_1^2)+\rho g(h_2-h_1)\right]Q$$
+<h3 id="例题">例题</h3>
+<p>水泵以 $Q=0.020\ \text{m}^3/\text{s}$ 输水。入口和出口的截面积分别为 $0.010\ \text{m}^2$ 和 $0.0050\ \text{m}^2$，出口比入口高 $10\ \text{m}$，压强高 $1.50\times10^5\ \text{Pa}$。忽略损耗，求水泵的输出功率。</p>
+<p><strong>解：</strong> 流速 $v_1=Q/A_1=2.0\ \text{m/s}$，$v_2=4.0\ \text{m/s}$。</p>
+<li>压强项：$(1.50\times10^5)(0.020)=3000\ \text{W}$</li>
+<li>动能项：$\tfrac12(1000)(4.0^2-2.0^2)(0.020)=120\ \text{W}$</li>
+<li>重力项：$(1000)(9.8)(10)(0.020)=1960\ \text{W}$</li>
+<p>总功率 $P_{\text{泵}}=5080\ \text{W}\approx5.1\ \text{kW}$。若水泵效率 $\eta=0.75$，则输入功率为 $P_{\text{泵}}/\eta\approx6.8\ \text{kW}$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 水库水面比水轮机出口高 $50\ \text{m}$，$Q=3.0\ \text{m}^3/\text{s}$，出口流速 $4.0\ \text{m/s}$，效率 $\eta=0.90$。忽略管道损耗，求发电功率。</p>
+<p><strong>思路：</strong> 取水面为截面 1，出口为截面 2。两处均通大气，压强项抵消；水库很大，$v_1\approx0$。涡轮机从流体中<strong>提取</strong>能量，因此应计算“入口减出口”：</p>
+$$P_{\text{电}}=\eta\left(\rho g\,\Delta h-\tfrac12\rho v_2^2\right)Q$$
+$$P_{\text{电}}=0.90\,(490000-8000)(3.0)\approx1.3\ \text{MW}$$
+<p><strong>解题要点：</strong> 先选定两个截面，再判断哪些项抵消，最后确定效率的用法：泵是输出除以 $\eta$ 得输入，涡轮机是可提取功率乘以 $\eta$ 得输出。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

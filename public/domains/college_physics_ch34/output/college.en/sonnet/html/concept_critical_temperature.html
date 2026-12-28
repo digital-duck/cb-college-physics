@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Critical Temperature | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="critical-temperature">Critical Temperature</h2>
+<p><strong>Definition.</strong> The <strong>critical temperature</strong>, $T_c$, is the temperature at and below which a material becomes superconducting, meaning its DC electrical resistivity is zero. Above $T_c$ the material is in its normal state. The transition is a thermodynamic phase change, not a gradual fade in resistance. Typical zero-field values are 4.2 K for mercury, 9.3 K for niobium, and about 92 K for $\text{YBa}_2\text{Cu}_3\text{O}_7$, which can therefore be cooled with liquid nitrogen (77 K).</p>
+<p>In conventional superconductors, electrons form <em>Cooper pairs</em> through interactions with lattice vibrations. BCS theory, in the weak-coupling limit, links $T_c$ to the energy $2\Delta(0)$ needed to break a pair at absolute zero:</p>
+$$2\Delta(0) \approx 3.53\,k_B T_c$$
+<p>Lattice involvement also produces the <strong>isotope effect</strong>, $T_c \propto M^{-\alpha}$, where $M$ is the isotopic mass and ideally $\alpha = 0.5$.</p>
+<p>A magnetic field lowers the transition temperature. For many superconductors, the critical field that destroys superconductivity is approximately</p>
+$$H_c(T) \approx H_c(0)\left[1 - \left(\frac{T}{T_c}\right)^2\right], \qquad T \le T_c$$
+<p><strong>Worked example.</strong> Lead has $T_c = 7.19$ K and $\mu_0 H_c(0) = 0.0803$ T. At what temperature does it lose superconductivity in a 0.0500 T field?</p>
+<p>Set the applied field equal to the critical field and solve for $T$:</p>
+$$T = T_c\sqrt{1 - \frac{H}{H_c(0)}} = 7.19\sqrt{1 - \frac{0.0500}{0.0803}} \approx 4.42 \text{ K}$$
+<p>Lead must be at or below about 4.42 K, well under its zero-field $T_c$.</p>
+<p><strong>Problem-solving application.</strong> A sample of mercury with average atomic mass 199.5 u has $T_c = 4.185$ K. Predict $T_c$ for a sample with mass 203.4 u, and decide whether it superconducts at 4.16 K in zero field.</p>
+<li>Apply the isotope relation as a ratio, so the unknown constant cancels:</li>
+$$T_{c,2} = T_{c,1}\left(\frac{M_1}{M_2}\right)^{0.5}$$
+<li>Substitute:</li>
+$$T_{c,2} = 4.185\left(\frac{199.5}{203.4}\right)^{0.5} \approx 4.145 \text{ K}$$
+<li>Compare: $4.16 \text{ K} > 4.145 \text{ K}$, so the heavier sample is <strong>not</strong> superconducting, although the lighter one is.</li>
+<p><strong>Strategy.</strong> First identify what is changing $T_c$ or the operating conditions: field, isotope mass, or neither. Use kelvin throughout, and use ratios to eliminate unknown constants. Finally, check the limits: $H = 0$ should return $T = T_c$, and a heavier isotope should lower $T_c$. Note that these models have limits: many materials, including high-temperature cuprates, do not follow the simple BCS predictions.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

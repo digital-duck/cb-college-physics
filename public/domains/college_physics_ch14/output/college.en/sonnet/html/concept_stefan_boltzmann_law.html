@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stefan Boltzmann Law | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="stefan-boltzmann-law">Stefan Boltzmann Law</h2>
+<p><strong>Definition.</strong> Every object with a temperature above absolute zero emits electromagnetic radiation. The <strong>Stefan–Boltzmann law</strong> gives the rate (power, in watts) at which a surface emits it:</p>
+$$P_{\text{emit}} = \frac{Q}{t} = \sigma e A T^4$$
+<p>Here $\sigma = 5.67\times10^{-8}\ \mathrm{W\,m^{-2}\,K^{-4}}$ is the Stefan–Boltzmann constant, $e$ is the emissivity ($0 \le e \le 1$, with $e = 1$ for an ideal blackbody), $A$ is the surface area, and $T$ is the temperature in <strong>kelvin</strong>.</p>
+<p><strong>Where $T^4$ comes from.</strong> Planck's law gives the power per unit area per unit frequency emitted by a blackbody. Integrating over all frequencies, with the substitution $x = h\nu/k_BT$, gives</p>
+$$\frac{P}{A} = \int_0^\infty \frac{2\pi h\nu^3}{c^2}\,\frac{d\nu}{e^{h\nu/k_BT}-1} = \frac{2\pi k_B^4 T^4}{h^3c^2}\int_0^\infty \frac{x^3\,dx}{e^x-1}.$$
+<p>The last integral equals $\pi^4/15$, so $\sigma = \dfrac{2\pi^5k_B^4}{15h^3c^2}$. (In this derivation only, $e^{x}$ denotes the exponential, not emissivity.)</p>
+<p><strong>Net transfer.</strong> An object also absorbs radiation from its surroundings at temperature $T_s$. For surroundings that enclose the object,</p>
+$$P_{\text{net}} = \sigma e A\,(T^4 - T_s^4).$$
+<p><strong>Worked example.</strong> A person has skin area $1.5\ \mathrm{m^2}$, emissivity $0.97$, and skin temperature $33^\circ\mathrm{C} = 306\ \mathrm{K}$, in a room at $20^\circ\mathrm{C} = 293\ \mathrm{K}$. Then</p>
+$$P_{\text{net}} = (5.67\times10^{-8})(0.97)(1.5)(306^4 - 293^4) \approx 115\ \mathrm{W}.$$
+<p>This is comparable to the body's resting metabolic output, which shows why clothing matters.</p>
+<p><strong>Problem-solving application.</strong> A tungsten filament ($e = 0.35$) must radiate $60\ \mathrm{W}$ at $2700\ \mathrm{K}$. What area is needed? Neglect absorption from the room, since $T_s^4 \ll T^4$.</p>
+$$A = \frac{P}{\sigma e T^4} = \frac{60}{(5.67\times10^{-8})(0.35)(2700)^4} \approx 5.7\times10^{-5}\ \mathrm{m^2}$$
+<p>That is about $57\ \mathrm{mm^2}$.</p>
+<p>Now suppose the temperature rises by 10% with $e$ and $A$ fixed. Ratios avoid recomputing constants:</p>
+$$\frac{P_2}{P_1} = \left(\frac{T_2}{T_1}\right)^4 = (1.10)^4 \approx 1.46$$
+<p>A 10% temperature increase yields 46% more power.</p>
+<p><strong>Strategy checklist:</strong></p>
+<li>Convert all temperatures to kelvin.</li>
+<li>Decide whether the question asks for emitted or net power.</li>
+<li>Raise each temperature to the fourth power <em>before</em> subtracting: $T^4 - T_s^4 \ne (T - T_s)^4$.</li>
+<li>Use the full radiating area (a sphere has $A = 4\pi r^2$).</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

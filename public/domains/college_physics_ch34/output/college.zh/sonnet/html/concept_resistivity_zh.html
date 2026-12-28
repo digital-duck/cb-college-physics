@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resistivity | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="resistivity">Resistivity</h2>
+<h3 id="定义">定义</h3>
+<p><strong>电阻率</strong> $\rho$ 描述材料本身对电流的阻碍程度，定义为材料内部某点的电场强度 $E$ 与电流密度 $J=I/A$ 之比：</p>
+$$\rho = \frac{E}{J}$$
+<p>其单位为 $\Omega\cdot\text{m}$。对于长度为 $L$、横截面积为 $A$ 的均匀导体，若电流均匀分布，则电压 $V=EL$，电流 $I=JA$，因此</p>
+$$R=\frac{V}{I}=\frac{EL}{JA}=\rho\frac{L}{A}$$
+<p>要区分两个概念：<strong>电阻</strong> $R$ 属于某个具体物体，取决于材料和几何形状；<strong>电阻率</strong> $\rho$ 属于材料，与形状和大小无关。不过 $\rho$ 会随温度变化，在一定温度范围内，金属近似满足 $\rho=\rho_0[1+\alpha(T-T_0)]$，其中 $\alpha$ 为电阻温度系数。</p>
+<h3 id="例题">例题</h3>
+<p>一根铜导线长 $50\ \text{m}$，直径 $1.0\ \text{mm}$，铜在 $20^\circ\text{C}$ 时 $\rho=1.68\times10^{-8}\ \Omega\cdot\text{m}$。求其电阻。</p>
+<p>横截面积（注意用半径，并换算为米）：</p>
+$$A=\pi(0.50\times10^{-3})^2=7.85\times10^{-7}\ \text{m}^2$$
+$$R=\frac{(1.68\times10^{-8})(50)}{7.85\times10^{-7}}\approx 1.07\ \Omega$$
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：拉伸导线。</strong> 将一根电阻为 $R$ 的导线均匀拉长到原来的 $n$ 倍，新电阻是多少？</p>
+<p>关键在于体积 $AL$ 不变，所以长度变为 $nL$ 时，面积变为 $A/n$：</p>
+$$R'=\rho\frac{nL}{A/n}=n^2R$$
+<p>例如拉长到 2 倍，电阻变为 4 倍，而 $\rho$ 保持不变（假设温度和材料结构不变）。</p>
+<p><strong>问题二：导线选型。</strong> 某电器距电源 $25\ \text{m}$，工作电流 $10\ \text{A}$，要求导线上的总电压降不超过 $6.0\ \text{V}$。铜导线直径至少为多少？</p>
+<p>电流需经去线和回线，故 $L=50\ \text{m}$。允许的最大电阻为 $R=V/I=0.60\ \Omega$，于是</p>
+$$A\ge\frac{\rho L}{R}=\frac{(1.68\times10^{-8})(50)}{0.60}=1.40\times10^{-6}\ \text{m}^2$$
+<p>由 $A=\pi d^2/4$ 得</p>
+$$d\ge\sqrt{\frac{4A}{\pi}}\approx 1.34\ \text{mm}$$
+<p>实际应选不小于此值的标准线径，并另行核对安全载流量。</p>
+<p><strong>解题要点：</strong> 先确认电流实际经过的长度与截面积，再检查单位；若导体形状改变，要找出守恒量（通常是体积）。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

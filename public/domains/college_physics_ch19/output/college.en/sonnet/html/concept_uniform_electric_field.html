@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uniform Electric Field | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="uniform-electric-field">Uniform Electric Field</h2>
+<p><strong>Definition.</strong> A uniform electric field has the same magnitude and direction at every point in a region:</p>
+$$\vec{E}(\vec{r}) = \vec{E}_0$$
+<p>Its field lines are parallel and equally spaced. Two large, parallel conducting plates with equal and opposite surface charge densities $\pm\sigma$ produce such a field between them, provided the gap is small compared with the plate size. Gauss's law shows that each charged sheet contributes $\sigma/2\varepsilon_0$. These contributions add between the plates and cancel outside, giving</p>
+$$E = \frac{\sigma}{\varepsilon_0}$$
+<p>in vacuum. Near the edges the field "fringes" and is no longer uniform.</p>
+<p><strong>Potential difference.</strong> By definition, $\Delta V = -\int \vec{E}\cdot d\vec{l}$. Because $\vec{E}$ is constant, it comes out of the integral:</p>
+$$\Delta V = -\vec{E}\cdot\Delta\vec{r}$$
+<p>For plates separated by distance $d$, the magnitude is $|\Delta V| = Ed$. Potential decreases in the direction of $\vec{E}$, and equipotentials are planes perpendicular to it.</p>
+<p><strong>Motion of a charge.</strong> A charge $q$ of mass $m$ feels a constant force $q\vec{E}$, so, neglecting gravity and other forces,</p>
+$$\vec{a} = \frac{q\vec{E}}{m}$$
+<p>Constant acceleration means the kinematics of projectile motion applies.</p>
+<p><strong>Worked example.</strong> Plates $2.0\ \text{cm}$ apart are held at $200\ \text{V}$. An electron starts from rest at the negative plate. Find its final speed.</p>
+<p>The field is $E = \Delta V/d = 1.0\times10^4\ \text{V/m}$. Energy conservation gives $\tfrac12 mv^2 = e\,\Delta V$, so</p>
+$$v = \sqrt{\frac{2(1.60\times10^{-19})(200)}{9.11\times10^{-31}}} \approx 8.4\times10^6\ \text{m/s}$$
+<p><strong>Problem-solving application: deflection.</strong> Suppose that electron now enters the same field moving parallel to the plates at $v_0 = 2.0\times10^7\ \text{m/s}$. The plates are $L = 4.0\ \text{cm}$ long. How far is it deflected?</p>
+<li><strong>Separate the axes.</strong> Velocity along the plates is constant, so $t = L/v_0 = 2.0\times10^{-9}\ \text{s}$.</li>
+<li><strong>Find the transverse acceleration.</strong> $a = eE/m \approx 1.76\times10^{15}\ \text{m/s}^2$.</li>
+<li><strong>Apply kinematics.</strong> $y = \tfrac12 at^2 \approx 3.5\times10^{-3}\ \text{m} = 3.5\ \text{mm}$.</li>
+<li><strong>Check the geometry.</strong> An electron entering midway has $10\ \text{mm}$ of clearance, so it exits without striking a plate.</li>
+<p>The deflection is toward the positive plate, opposite to $\vec{E}$, and the path is parabolic. Combining steps 1–3 gives $y = qEL^2/(2mv_0^2)$ in magnitude (with $q = e$), so doubling the entry speed cuts the deflection to one quarter.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

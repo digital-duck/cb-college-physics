@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thermal Conductivity | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="thermal-conductivity">Thermal Conductivity</h2>
+<p><strong>热导率</strong>（thermal conductivity）$k$ 是描述材料导热能力的物理量。对一块两面温度恒定的均匀平板，稳态导热速率为</p>
+$$\frac{Q}{t}=\frac{kA(T_2-T_1)}{d}$$
+<p>其中 $Q/t$ 是单位时间传递的热量（单位 W），$A$ 是垂直于热流方向的面积，$d$ 是厚度，$T_2>T_1$ 是两侧表面温度，热量从高温侧流向低温侧。由此可知 $k$ 的单位是 $\text{W/(m·K)}$。</p>
+<p>$k$ 越大，导热越快：铜约为 $400$，玻璃约为 $0.8$，静止空气约为 $0.026$。它是材料本身的性质（一般随温度略有变化），与样品的面积和厚度无关。</p>
+<p>更一般的形式是傅里叶定律（一维）：$\dfrac{Q}{t}=-kA\dfrac{dT}{dx}$，负号表示热量沿温度降低的方向流动。</p>
+<h3 id="例题">例题</h3>
+<p>一扇玻璃窗面积 $1.5\ \text{m}^2$，厚 $4.0\ \text{mm}$，内外<strong>表面</strong>温差为 $15\ \text{K}$。求导热速率。</p>
+$$\frac{Q}{t}=\frac{(0.80)(1.5)(15)}{4.0\times10^{-3}}=4.5\times10^{3}\ \text{W}$$
+<p>注意厚度必须换算成米。</p>
+<h3 id="解题应用-多层结构">解题应用：多层结构</h3>
+<p>改用双层玻璃：两片 $4.0\ \text{mm}$ 玻璃夹 $10\ \text{mm}$ 静止空气，最外两个表面的温差仍为 $15\ \text{K}$。</p>
+<p><strong>思路</strong>：稳态下热量不在任何一层积累，所以各层的 $Q/t$ 相同。每层满足 $\Delta T_i=\dfrac{Q}{t}\cdot\dfrac{d_i}{k_iA}$，各层温差相加得</p>
+$$\frac{Q}{t}=\frac{A\,\Delta T_{\text{总}}}{\sum d_i/k_i}$$
+<p>$d_i/k_i$ 称为单位面积热阻，串联时直接相加，类似串联电阻。</p>
+<p><strong>计算</strong>：</p>
+$$\sum\frac{d_i}{k_i}=2\times\frac{0.004}{0.80}+\frac{0.010}{0.026}\approx0.395\ \text{m}^2\text{·K/W}$$
+$$\frac{Q}{t}=\frac{(1.5)(15)}{0.395}\approx57\ \text{W}$$
+<p><strong>解读</strong>：导热速率降到单层玻璃的约 $1/80$，空气层贡献了总热阻的约 $97\%$。实际窗户中，空气的对流和表面间的辐射也传热，因此真实的节能效果没有这么显著。</p>
+<p><strong>解题要点</strong>：先确认系统处于稳态，再判断各层是串联（热流相同）还是并联（温差相同，热流相加），最后检查单位以及所给温度是否为表面温度。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

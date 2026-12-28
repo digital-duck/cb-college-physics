@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wave Energy Amplitude | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="wave-energy-amplitude">Wave Energy Amplitude</h2>
+<p><strong>定义（波的能量与振幅）</strong>：对线性波，在频率和介质不变时，能量密度与强度都正比于振幅的平方。原因是介质中每个质元都在做简谐振动，能量为 $\tfrac12 m\omega^2A^2$。例如，弦上正弦波的平均功率为</p>
+$$\bar P=\tfrac12\mu\omega^2A^2v$$
+<p>其中 $\mu$ 为线密度，$v$ 为波速。</p>
+<p>对真空中的平面简谐电磁波，瞬时能量密度为 $u=\tfrac12\varepsilon_0E^2+\dfrac{B^2}{2\mu_0}$。由于 $E=cB$ 且 $c^2=1/(\mu_0\varepsilon_0)$，电场与磁场的能量相等，故 $u=\varepsilon_0E^2$。代入 $E=E_0\cos(kx-\omega t)$，利用 $\cos^2$ 的周期平均值为 $\tfrac12$，得到强度（单位面积的平均功率）：</p>
+$$I=c\,\bar u=\tfrac12c\varepsilon_0E_0^2=\frac{cB_0^2}{2\mu_0}$$
+<p>因此，振幅加倍，强度变为原来的 <strong>4 倍</strong>。</p>
+<h3 id="例题">例题</h3>
+<p>阳光强度约为 $I=1000\ \mathrm{W/m^2}$。将其近似为单一频率的平面波，求场振幅。</p>
+$$E_0=\sqrt{\frac{2I}{c\varepsilon_0}}=\sqrt{\frac{2(1000)}{(3.00\times10^8)(8.85\times10^{-12})}}\approx 868\ \mathrm{V/m}$$
+$$B_0=\frac{E_0}{c}\approx 2.89\times10^{-6}\ \mathrm{T}$$
+<p>$B_0$ 数值很小，并不代表磁场携带的能量少；两种场的能量密度相等。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一：距离如何影响振幅？</strong> 功率 $P=100\ \mathrm{W}$ 的各向同性点源，忽略吸收。求 $r=2.0\ \mathrm{m}$ 处的 $E_0$。</p>
+<p>能量守恒要求功率分布在球面上：</p>
+$$I=\frac{P}{4\pi r^2}=\frac{100}{4\pi(2.0)^2}\approx1.99\ \mathrm{W/m^2}$$
+<p>于是 $E_0=\sqrt{2I/(c\varepsilon_0)}\approx 38.7\ \mathrm{V/m}$。注意 $I\propto 1/r^2$，而 $E_0\propto 1/r$：距离增至 $4.0\ \mathrm{m}$ 时，强度降为四分之一，振幅只减半。</p>
+<p><strong>问题二：两列波叠加。</strong> 两列同频率、同偏振、同向传播的相干波，振幅均为 $E_0$，相位差为 $\phi$，单列强度为 $I_1$。应<strong>先叠加场，再平方</strong>：</p>
+$$E_{\text{合}}=2E_0\left|\cos\frac{\phi}{2}\right|,\qquad I=4I_1\cos^2\frac{\phi}{2}$$
+<p>同相时 $I=4I_1$，反相时 $I=0$。这并不违反能量守恒：在实际的干涉装置中，能量在空间上重新分布，暗处减少的能量出现在亮处。</p>
+<p><strong>解题要点</strong>：先判断已知量是峰值还是均方根值。由于 $E_{\text{rms}}=E_0/\sqrt2$，所以 $I=c\varepsilon_0E_{\text{rms}}^2$，此时不再乘 $\tfrac12$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

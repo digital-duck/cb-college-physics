@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Short Circuit | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="short-circuit">Short Circuit</h2>
+<p><strong>Definition.</strong> A <em>short circuit</em> is an unintended path of very low resistance between the two terminals of a voltage source. The current bypasses all or part of the intended load.</p>
+<p>A real source can be modeled as an ideal emf $\mathcal{E}$ in series with an internal resistance $r$. If the external path has resistance $R$, then</p>
+$$I = \frac{\mathcal{E}}{r + R}, \qquad P_{\text{total}} = \mathcal{E}I = I^2 r + I^2 R.$$
+<p>As $R \to 0$, the current approaches its maximum, $I_{sc} = \mathcal{E}/r$, and the power $\mathcal{E}^2/r$ is dissipated almost entirely inside the source (and in the wiring, whose small resistance is not truly zero). An ideal source ($r = 0$) would give unbounded current, which signals that the ideal model has broken down.</p>
+<p><strong>Worked example.</strong> A car battery has $\mathcal{E} = 12\ \text{V}$ and $r = 0.02\ \Omega$. A headlight with $R = 2.98\ \Omega$ draws</p>
+$$I = \frac{12}{3.00} = 4.0\ \text{A}.$$
+<p>If a metal wrench bridges the terminals ($R \approx 0$),</p>
+$$I_{sc} = \frac{12}{0.02} = 600\ \text{A}, \qquad P = \frac{12^2}{0.02} = 7200\ \text{W}.$$
+<p>The current is 150 times larger. Since internal heating scales as $I^2 r$, it rises by a factor of $150^2 = 22{,}500$. The wrench can glow, and the battery can be badly damaged.</p>
+<p><strong>Problem-solving application.</strong> A $9.0\ \text{V}$ source with $r = 0.50\ \Omega$ powers two resistors in series, $R_1 = 4.0\ \Omega$ and $R_2 = 4.5\ \Omega$. A stray wire connects across $R_2$. What happens, and will a $1.5\ \text{A}$ fuse in series blow? (Neglect the fuse's resistance.)</p>
+<li><strong>Identify the short.</strong> The wire is in parallel with $R_2$, so $R_{eq} = \dfrac{R_2 \cdot 0}{R_2 + 0} = 0$. No current flows through $R_2$.</li>
+<li><strong>Before the fault:</strong> $I = 9.0/(0.50 + 4.0 + 4.5) = 1.0\ \text{A}$.</li>
+<li><strong>After the fault:</strong> $I = 9.0/(0.50 + 4.0) = 2.0\ \text{A}$.</li>
+<li><strong>Conclude.</strong> Since $2.0\ \text{A} > 1.5\ \text{A}$, the fuse blows and opens the circuit.</li>
+<p>This is a <em>partial</em> short: $R_1$ still limits the current, but the power in $R_1$ quadruples from $4.0\ \text{W}$ to $16\ \text{W}$. When analyzing any circuit, look for two points joined by an ideal wire. They are at the same potential, so any resistor connected directly between them carries no current and can be removed from the calculation.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

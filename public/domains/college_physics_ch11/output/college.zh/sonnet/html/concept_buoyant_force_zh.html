@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buoyant Force | College Physics Ch11</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="buoyant-force">Buoyant Force</h2>
+<p><strong>浮力</strong>是流体对浸入其中的物体所施加的净向上力。其根源是流体压强随深度增加：物体下部受到的向上压力大于上部受到的向下压力。</p>
+<h3 id="定理与推导-阿基米德原理">定理与推导（阿基米德原理）</h3>
+<p>对密度均匀的静止流体，有 $p = p_0 + \rho g d$（$d$ 为深度）。考虑一个竖直放置、完全浸没的柱体，底面积为 $A$，高为 $h$。侧面的水平压力相互抵消，因此</p>
+$$F_b = (p_{\text{下}} - p_{\text{上}})A = \rho g h A = \rho g V$$
+<p>对任意形状的物体，取 $z$ 轴向上，则 $\nabla p = -\rho g\,\hat{z}$。由散度定理：</p>
+$$\vec F_b = -\oint_S p\,\hat n\,dS = -\int_V \nabla p\,dV = \rho g V_{\text{排}}\,\hat z$$
+<p>即<strong>浮力等于物体排开流体的重量</strong>。注意 $\rho$ 是流体的密度，而不是物体的密度。推导要求压强能作用于整个浸没表面；若物体底部与容器底紧密贴合、没有液体渗入，就不能直接套用此式。</p>
+<h3 id="例题">例题</h3>
+<p>体积为 $2.0\times10^{-3}\ \text{m}^3$、密度为 $2700\ \text{kg/m}^3$ 的铝块用细绳悬挂，完全浸没于水中。取 $g=9.8\ \text{m/s}^2$，求绳的拉力。</p>
+<li>浮力：$F_b = 1000\times 9.8\times 2.0\times10^{-3} = 19.6\ \text{N}$</li>
+<li>重力：$W = 2700\times 9.8\times 2.0\times10^{-3} = 52.9\ \text{N}$</li>
+<li>由平衡条件 $T + F_b = W$，得 $T = 33.3\ \text{N}$</li>
+<h3 id="解题应用-两层液体">解题应用：两层液体</h3>
+<p><strong>问题：</strong> 油（$800\ \text{kg/m}^3$）浮在水（$1000\ \text{kg/m}^3$）上。一个密度为 $920\ \text{kg/m}^3$ 的均匀长方体静止在油水界面处，上下表面水平，且完全浸没。它有多大比例位于水中？</p>
+<p><strong>思路：</strong> 总浮力等于排开的油和水的重量之和。设水中部分占比为 $x$，由浮力等于重力：</p>
+$$1000\,xVg + 800\,(1-x)Vg = 920\,Vg$$
+<p>解得 $x = 0.60$，即 <strong>60%</strong> 的体积在水中。</p>
+<p><strong>检验：</strong> 物体密度介于两种液体之间，且更接近水，所以一半以上在水中是合理的。</p>
+<p><strong>解题步骤小结：</strong> ① 画受力图；② 确定各流体中的排开体积；③ 写出 $F_b=\sum\rho_i g V_i$；④ 用平衡条件或牛顿第二定律求解。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch11: Fluid Statics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

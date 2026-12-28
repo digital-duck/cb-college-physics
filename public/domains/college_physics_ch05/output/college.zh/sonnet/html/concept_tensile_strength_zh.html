@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tensile Strength | College Physics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="tensile-strength-抗拉强度">Tensile Strength（抗拉强度）</h2>
+<p><strong>定义</strong></p>
+<p>对杆或线沿轴向施加拉力 $F$，设其原始横截面积为 $A_0$，则<strong>工程应力</strong>与<strong>工程应变</strong>为</p>
+$$\sigma=\frac{F}{A_0},\qquad \varepsilon=\frac{\Delta L}{L_0}$$
+<p>应力的单位是帕斯卡（$1\ \text{Pa}=1\ \text{N/m}^2$），常用 MPa。<strong>抗拉强度</strong> $\sigma_u$ 是拉伸试验的应力–应变曲线上工程应力的最大值，因此试样能承受的最大拉力为 $F_{\max}=\sigma_u A_0$。</p>
+<p>注意区分另一个指标：<strong>屈服强度</strong> $\sigma_y$ 是材料开始产生明显永久变形时的应力。对低碳钢等韧性材料，$\sigma_y<\sigma_u$：应力超过 $\sigma_y$ 后，构件即使没有断裂，卸载后也无法恢复原状。达到 $\sigma_u$ 后，试样开始局部变细（颈缩），最终断裂。玻璃等脆性材料几乎没有塑性变形，会直接断裂。</p>
+<p><strong>例题</strong></p>
+<p>一根直径 $4.0\ \text{mm}$ 的钢丝，$\sigma_u=400\ \text{MPa}$。它最多能承受多大拉力？</p>
+$$A_0=\frac{\pi d^2}{4}=\frac{\pi(4.0\times10^{-3})^2}{4}\approx1.26\times10^{-5}\ \text{m}^2$$
+$$F_{\max}=\sigma_uA_0\approx(400\times10^6)(1.26\times10^{-5})\approx5.0\times10^3\ \text{N}$$
+<p>约可静止悬挂 $510\ \text{kg}$ 的重物。直径加倍时，面积和最大拉力都变为原来的 4 倍。</p>
+<p><strong>解题应用：吊杆设计</strong></p>
+<p>用钢杆以 $2.0\ \text{m/s}^2$ 的加速度向上吊起 $1200\ \text{kg}$ 的货物。已知 $\sigma_u=400\ \text{MPa}$，$\sigma_y=250\ \text{MPa}$，要求相对抗拉强度的安全系数 $n=5$。忽略杆的自重，求最小直径。</p>
+<li><strong>求拉力</strong>（牛顿第二定律，不能只算重力）：</li>
+$$T=m(g+a)=1200\times(9.8+2.0)\approx1.42\times10^4\ \text{N}$$
+<li><strong>求许用应力</strong>：</li>
+$$\sigma_{\text{许}}=\frac{\sigma_u}{n}=80\ \text{MPa}$$
+<li><strong>求尺寸</strong>：由 $T/A_0\le\sigma_{\text{许}}$ 得</li>
+$$d\ge\sqrt{\frac{4T}{\pi\sigma_{\text{许}}}}\approx15.01\ \text{mm}$$
+<li><strong>选型与校核</strong>：$15\ \text{mm}$ 略小于要求，应向上选取标准尺寸 $16\ \text{mm}$。此时 $\sigma\approx70\ \text{MPa}$，远低于 $\sigma_y$，不会发生永久变形。</li>
+<p><strong>解题要点：</strong> 先求真实受力，再判断限制条件是“不断裂”（用 $\sigma_u$）还是“不永久变形”（用 $\sigma_y$），最后将尺寸向安全的一侧取整。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch5: Further Applications of Newton's Laws: Friction, Drag, and Elasticity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Energy In Shm | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="energy-in-shm">Energy In Shm</h2>
+<p><strong>Definition.</strong> In undamped simple harmonic motion (SHM), a mass $m$ on an ideal spring of constant $k$ has total mechanical energy</p>
+$$E = \tfrac12 mv^2 + \tfrac12 kx^2 = \text{constant},$$
+<p>where $x$ is measured from equilibrium and $v = \dot{x}$. This conservation law is the one tool needed for everything below.</p>
+<p><strong>Why it is conserved.</strong> Differentiate with respect to time:</p>
+$$\frac{dE}{dt} = mv\dot{v} + kx\dot{x} = v(ma + kx).$$
+<p>Newton's second law with Hooke's law gives $ma = -kx$, so $dE/dt = 0$.</p>
+<p>At the turning points $x = \pm A$ (amplitude $A$), $v = 0$ and the energy is entirely potential. At equilibrium $x = 0$, it is entirely kinetic, so the speed is greatest there. Therefore</p>
+$$E = \tfrac12 mv^2 + \tfrac12 kx^2 = \tfrac12 kA^2 = \tfrac12 mv_{\max}^2.$$
+<p>Rearranging this same equation gives $v_{\max} = A\sqrt{k/m}$ and, at any position,</p>
+$$v = \pm\sqrt{\frac{k}{m}\left(A^2 - x^2\right)}.$$
+<p>This relates speed to position without needing time.</p>
+<p><strong>Worked example.</strong> A $0.50\ \text{kg}$ block on a spring with $k = 200\ \text{N/m}$ is pulled $0.10\ \text{m}$ from equilibrium and released from rest. Find its speed at $x = 0.060\ \text{m}$.</p>
+<p>Released from rest means $A = 0.10\ \text{m}$. Then</p>
+$$|v| = \sqrt{\frac{200}{0.50}\left[(0.10)^2 - (0.060)^2\right]} = 1.6\ \text{m/s}.$$
+<p>Check: $E = 1.0\ \text{J}$, split into $U = 0.36\ \text{J}$ and $K = 0.64\ \text{J}$.</p>
+<p><strong>Problem-solving application.</strong> A $0.20\ \text{kg}$ glider on a spring with $k = 80\ \text{N/m}$ passes $x = 0.030\ \text{m}$ moving at $0.80\ \text{m/s}$. Find (a) the amplitude and (b) where kinetic and potential energies are equal.</p>
+<p><em>Strategy:</em> one known state $(x, v)$ fixes $E$, and $E$ then determines the amplitude and the energy split.</p>
+<p>(a) The energy is</p>
+$$E = \tfrac12(0.20)(0.80)^2 + \tfrac12(80)(0.030)^2 = 0.064 + 0.036 = 0.100\ \text{J}.$$
+<p>Setting $\tfrac12 kA^2 = E$ gives $A = \sqrt{2(0.100)/80} = 0.050\ \text{m}$.</p>
+<p>(b) Equal energies means $U = E/2$:</p>
+$$\tfrac12 kx^2 = \tfrac12\left(\tfrac12 kA^2\right) \;\Rightarrow\; x = \pm\frac{A}{\sqrt2} \approx \pm 0.035\ \text{m}.$$
+<p>Note that this is <em>not</em> at $A/2$. Because $U \propto x^2$, at half the amplitude only one quarter of the energy is potential and three quarters is kinetic.</p>
+<p><strong>Common pitfall.</strong> Do not use constant-acceleration formulas such as $v^2 = v_0^2 + 2a\,\Delta x$ here. The acceleration $a = -kx/m$ changes with position, whereas energy conservation handles this automatically.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

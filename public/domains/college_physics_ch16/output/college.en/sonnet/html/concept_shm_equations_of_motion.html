@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shm Equations Of Motion | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="shm-equations-of-motion">Shm Equations Of Motion</h2>
+<p>Recall that in <strong>simple harmonic motion (SHM)</strong> the restoring force is proportional to displacement, $F=-kx$. Newton's second law then gives</p>
+$$a=\frac{d^2x}{dt^2}=-\frac{k}{m}x.$$
+<p>The one new idea here is <strong>angular frequency</strong>, $\omega$: the rate, in radians per second, at which the angle inside a sinusoid advances. One full cycle is $2\pi$ radians and takes one period $T$, so $\omega=2\pi/T$. For an object released from rest at $x=X$ (the amplitude) when $t=0$,</p>
+$$x(t)=X\cos\omega t,\qquad v(t)=-X\omega\sin\omega t.$$
+<p><strong>Why this works.</strong> Differentiating $x$ once gives the velocity above, and differentiating again gives $a=-X\omega^2\cos\omega t=-\omega^2x$. This matches Newton's law exactly when $\omega^2=k/m$. Therefore</p>
+$$T=2\pi\sqrt{\frac{m}{k}},\qquad v_{\max}=\omega X,\qquad a_{\max}=\omega^2X.$$
+<p>The period does not depend on amplitude.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $0.50\text{ kg}$ block on a $200\text{ N/m}$ spring is pulled $0.040\text{ m}$ from equilibrium and released. Find its state at $t=0.050\text{ s}$.</p>
+<p>First, $\omega=\sqrt{200/0.50}=20\text{ rad/s}$, so $\omega t=1.0$ <strong>radian</strong> (set your calculator to radian mode).</p>
+<li>$x=(0.040)\cos(1.0)=0.022\text{ m}$</li>
+<li>$v=-(20)(0.040)\sin(1.0)=-0.67\text{ m/s}$</li>
+<li>$a=-(20)^2(0.0216)=-8.6\text{ m/s}^2$</li>
+<p>The block is still on the positive side, moving toward equilibrium and speeding up.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>An oscillator released from rest at $x=+X$ has $v_{\max}=1.2\text{ m/s}$ and $a_{\max}=18\text{ m/s}^2$. When does it first reach $x=-X/2$, and how fast is it moving then?</p>
+<p><strong>Strategy:</strong> use the maxima to find $\omega$ and $X$, then solve the position equation for time.</p>
+<li>Dividing the maxima gives $\omega=a_{\max}/v_{\max}=15\text{ rad/s}$.</li>
+<li>The amplitude is $X=v_{\max}/\omega=0.080\text{ m}$.</li>
+<li>Setting $X\cos\omega t=-X/2$ gives a first solution of $\omega t=2\pi/3$, so $t=0.14\text{ s}$.</li>
+<li>The velocity is $v=-(1.2)\sin(2\pi/3)=-1.04\text{ m/s}$, so the speed is about $1.0\text{ m/s}$.</li>
+<p><strong>Check:</strong> eliminating time using $\sin^2\theta+\cos^2\theta=1$ gives $|v|=\omega\sqrt{X^2-x^2}$. Substituting $x=-0.040\text{ m}$ also gives $1.04\text{ m/s}$.</p>
+<p><strong>Your turn:</strong> find the <em>second</em> time the oscillator reaches $x=-X/2$, and explain why the velocity has changed sign. (Answer: $t=4\pi/(3\omega)=0.28\text{ s}$; it is now returning from $x=-X$, so $v=+1.04\text{ m/s}$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

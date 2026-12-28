@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classical Velocity Addition | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="经典速度叠加">经典速度叠加</h2>
+<p><strong>定义。</strong> 设参考系 $S'$ 相对参考系 $S$ 以恒定速度 $\vec v$ 运动，某物体相对 $S'$ 的速度为 $\vec u'$，则它相对 $S$ 的速度为</p>
+$$\vec u=\vec v+\vec u'$$
+<p><strong>推导。</strong> 令两参考系的原点在 $t=0$ 时重合。经典力学假设时间是绝对的（$t'=t$），于是位置满足伽利略变换：</p>
+$$\vec r=\vec r\,'+\vec v t$$
+<p>两边对 $t$ 求导，即得 $\vec u=\vec u'+\vec v$。注意这是<strong>矢量</strong>加法：只有各速度共线时，才能简化为带正负号的代数加法。</p>
+<p><strong>适用范围。</strong> 该公式是低速近似。一维情形下，狭义相对论给出</p>
+$$u_{\text{rel}}=\frac{v+u'}{1+vu'/c^2}$$
+<p>因此经典结果的相对误差为 $(u-u_{\text{rel}})/u_{\text{rel}}=vu'/c^2$。当 $|vu'|\ll c^2$ 时，误差可以忽略；所有速度都远小于光速 $c$ 时，自然满足这一条件。</p>
+<h3 id="例题">例题</h3>
+<p>列车以 $30\ \text{m/s}$ 向东行驶，乘客相对车厢以 $1.5\ \text{m/s}$ 行走。求乘客相对地面的速度。</p>
+<p>取向东为正方向：</p>
+<li>向东走：$u=30+1.5=31.5\ \text{m/s}$</li>
+<li>向西走：$u=30+(-1.5)=28.5\ \text{m/s}$，方向仍然向东</li>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 飞机相对空气的速率为 $200\ \text{km/h}$，风以 $50\ \text{km/h}$ 向东吹。飞行员要飞往正北方 $300\ \text{km}$ 处，机头应朝什么方向？需要飞多久？</p>
+<p><strong>第一步：明确参考系。</strong> 地面为 $S$，空气为 $S'$；$v=50$（向东），$|\vec u'|=200$，而 $\vec u$ 必须指向正北。</p>
+<p><strong>第二步：分解矢量。</strong> 设机头方向为北偏西 $\theta$。取东、北为正方向：</p>
+$$u_x=50-200\sin\theta=0,\qquad u_y=200\cos\theta$$
+<p><strong>第三步：求解。</strong> 由 $\sin\theta=0.25$ 得 $\theta\approx14.5^\circ$，所以地速为</p>
+$$u_y=\sqrt{200^2-50^2}\approx193.6\ \text{km/h}$$
+<p>飞行时间为 $t=300/193.6\approx1.55\ \text{h}$。</p>
+<p><strong>第四步：检验。</strong> 飞机需要分出一部分速度抵消侧风，因此地速应小于 $200\ \text{km/h}$，结果合理。</p>
+<p><strong>对比思考：</strong> 若飞船以 $0.6c$ 飞行，并沿前进方向以相对飞船 $0.6c$ 的速度发射探测器，经典公式会给出 $1.2c$，这是错误的。相对论结果为 $1.2c/1.36\approx0.88c$。解题时应先判断速度量级，再选择公式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

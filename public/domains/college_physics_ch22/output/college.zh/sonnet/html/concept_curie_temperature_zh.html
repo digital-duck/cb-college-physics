@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curie Temperature | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="curie-temperature">Curie Temperature</h2>
+<p><strong>居里温度</strong> $T_C$（居里点）是铁磁材料发生相变的临界温度。当 $T<T_C$ 时，相邻原子磁矩间的<strong>交换相互作用</strong>使它们自发平行排列，形成磁畴。当 $T>T_C$ 时，热运动破坏了这种长程有序，自发磁化强度降为零，材料变为<strong>顺磁体</strong>：外磁场仍能使它微弱磁化，但撤去磁场后磁性随即消失。</p>
+<p><strong>居里–外斯定律</strong>可由平均场理论导出。顺磁体服从居里定律 $M=\dfrac{C}{T}H_{\text{eff}}$。外斯假设每个磁矩感受到的有效场为 $H_{\text{eff}}=H+\lambda M$，其中 $\lambda M$ 代表周围磁矩的集体作用。代入并解出 $M$，得磁化率</p>
+$$\chi=\frac{M}{H}=\frac{C}{T-T_C},\qquad T_C=\lambda C\quad (T>T_C)$$
+<p>$T\to T_C^+$ 时 $\chi$ 发散，预示自发磁化即将出现。该定律在远高于 $T_C$ 时较准确，临界点附近则有偏差。</p>
+<h3 id="例题">例题</h3>
+<p>某铁磁样品在 $800\ \text{K}$ 时 $\chi=0.020$，在 $970\ \text{K}$ 时 $\chi=0.010$。求 $T_C$ 和 $C$。</p>
+<p><strong>解：</strong> 由定律可知 $1/\chi=(T-T_C)/C$ 与 $T$ 呈线性关系。两点的 $1/\chi$ 分别为 $50$ 和 $100$，因此</p>
+$$\frac1C=\frac{100-50}{970-800}\ \text{K}^{-1}\;\Rightarrow\; C=3.4\ \text{K}$$
+$$T_C=800-50\times 3.4=630\ \text{K}$$
+<p>实验上常作 $1/\chi$–$T$ 图，将直线外推至横轴来估计 $T_C$。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 铁的 $T_C=1043\ \text{K}$。维持铁磁有序的相互作用能否来自普通的磁偶极作用？</p>
+<p><strong>分析：</strong> 在居里点，热能与使磁矩对齐的能量大致相当。把每个原子磁矩近似取为玻尔磁子 $\mu_B$，则 $k_BT_C\sim\mu_B B_{\text{mf}}$，于是</p>
+$$B_{\text{mf}}\sim\frac{(1.38\times10^{-23})(1043)}{9.27\times10^{-24}}\ \text{T}\approx 1.6\times10^{3}\ \text{T}$$
+<p>相邻原子的磁偶极场仅约 $1\ \text{T}$ 量级，相差约一千倍。因此铁磁性必定源于量子力学的交换作用，其本质是库仑作用与泡利不相容原理的结合。</p>
+<p><strong>思考：</strong> 镍的 $T_C\approx 627\ \text{K}$。若把镍片和铁片吸在磁铁上，一起从室温加热到 $700\ \text{K}$，哪一片会脱落？（镍片，因为此时它已转为顺磁体，而铁仍是铁磁体。这里假设磁铁本身不受加热影响。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

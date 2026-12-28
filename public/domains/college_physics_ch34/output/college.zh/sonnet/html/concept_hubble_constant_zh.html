@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hubble Constant | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hubble-constant">Hubble Constant</h2>
+<p><strong>定义。</strong> 哈勃常数 $H_0$ 是哈勃–勒梅特定律中的比例系数：</p>
+$$v = H_0 d$$
+<p>其中 $v$ 是星系的退行速度（km/s），$d$ 是星系到我们的距离（Mpc，百万秒差距）。在速度–距离图上，$H_0$ 就是过原点拟合直线的<strong>斜率</strong>，单位为 $\text{km·s}^{-1}\text{·Mpc}^{-1}$。下标 0 表示“现在”的值，因为膨胀率随时间变化。</p>
+<p><strong>为什么是线性关系？</strong> 若宇宙均匀膨胀，任意两个星系的距离可写成 $d(t)=a(t)\,\chi$，其中 $a(t)$ 是尺度因子，$\chi$ 是不随时间变化的共动距离。对时间求导：</p>
+$$v=\dot d=\dot a\,\chi=\frac{\dot a}{a}\,d \quad\Rightarrow\quad H_0=\left.\frac{\dot a}{a}\right|_{t=t_0}$$
+<p>因此每个观察者都会看到同样的线性规律，我们并不处在膨胀的“中心”。</p>
+<h3 id="例题-由数据求-h_0">例题：由数据求 $H_0$</h3>
+<p>| $d$ (Mpc) | 50 | 100 | 200 | |---|---|---|---| | $v$ (km/s) | 3600 | 6900 | 14100 |</p>
+<p>对过原点的直线 $v=H_0d$ 做最小二乘拟合，即令 $\sum (v_i-H_0d_i)^2$ 最小。对 $H_0$ 求导并令其为零，得</p>
+$$H_0=\frac{\sum d_iv_i}{\sum d_i^2}=\frac{3{,}690{,}000}{52{,}500}\approx 70.3\ \text{km·s}^{-1}\text{·Mpc}^{-1}$$
+<h3 id="解题应用-从光谱到距离与年龄">解题应用：从光谱到距离与年龄</h3>
+<p><strong>问题：</strong> 某星系的 H$\alpha$ 谱线静止波长为 656.3 nm，观测值为 670.1 nm。求它的距离，并估算宇宙年龄。</p>
+<p><strong>第一步，求红移：</strong></p>
+$$z=\frac{670.1-656.3}{656.3}\approx 0.0210$$
+<p><strong>第二步，求速度。</strong> 因 $z\ll 1$，可用近似 $v\approx cz\approx 6.31\times10^3$ km/s。</p>
+<p><strong>第三步，求距离：</strong></p>
+$$d=\frac{v}{H_0}\approx\frac{6310}{70.3}\approx 89.8\ \text{Mpc}$$
+<p><strong>第四步，估算年龄。</strong> 假设膨胀速率恒定，两星系分离至今所用时间为 $t_H=d/v=1/H_0$。利用 $1\ \text{Mpc}=3.086\times10^{19}$ km：</p>
+$$t_H=\frac{3.086\times10^{19}}{70.3}\ \text{s}\approx 4.39\times10^{17}\ \text{s}\approx 139\ \text{亿年}$$
+<p>注意，$t_H$ 只是特征时间尺度。真实年龄取决于膨胀历史中的减速与加速阶段。</p>
+<p><strong>思考误差：</strong> 不同方法给出的 $H_0$ 并不一致：宇宙微波背景推算值约为 67，而造父变星与超新星测量值约为 73，这一分歧称为“哈勃张力”。若改用这两个值，上述星系的距离分别约为 94 Mpc 和 86 Mpc。可见 $d\propto 1/H_0$，$H_0$ 的相对误差会直接传递到距离上。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

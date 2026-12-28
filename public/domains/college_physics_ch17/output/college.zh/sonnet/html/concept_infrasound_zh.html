@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infrasound | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="infrasound">Infrasound</h2>
+<p><strong>次声波</strong>（infrasound）是频率 $f<20\ \text{Hz}$ 的声波，低于人耳的通常听觉范围（强度足够大时，人仍可能感觉到振动或压迫感）。它和可听声一样，是介质中的纵向压强波，满足</p>
+$$v=f\lambda$$
+<p>取 $20^\circ\text{C}$ 空气中的声速 $v\approx 343\ \text{m/s}$，可知次声波的波长 $\lambda>17\ \text{m}$。这带来两个重要性质：</p>
+<li><strong>衰减小</strong>：空气对声波的经典吸收和弛豫吸收都随频率降低而减弱。经典吸收系数满足 $\alpha\propto f^2$，因此仅就这一项而言，$5\ \text{Hz}$ 声波的系数只有 $1000\ \text{Hz}$ 声波的 $1/200^2=1/40000$。</li>
+<li><strong>绕射强</strong>：波长远大于一般障碍物时，声波容易绕过它们继续传播。</li>
+<p>火山喷发、地震、强风暴和大型爆炸都会产生次声波，大象也利用包含次声成分的低频叫声进行远距离交流。</p>
+<h3 id="例题">例题</h3>
+<p>某次火山喷发发出 $f=5.0\ \text{Hz}$ 的次声波。求其波长，并估算它传到 $1000\ \text{km}$ 外所需的时间。</p>
+<p><strong>解：</strong></p>
+$$\lambda=\frac{v}{f}=\frac{343}{5.0}\approx 69\ \text{m}$$
+$$t=\frac{d}{v}=\frac{1.0\times10^{6}}{343}\approx 2.9\times10^{3}\ \text{s}\approx 49\ \text{min}$$
+<p>这里假设声速恒定且沿直线传播。实际大气中的温度和风会使声波折射，传播时间因此可能明显不同。</p>
+<h3 id="解题应用-确定声源方向">解题应用：确定声源方向</h3>
+<p>监测站常用传感器阵列定位次声源。设两个传感器相距 $d=100\ \text{m}$，声源很远，到达的波可视为平面波。若同一脉冲到达两处的时间差为 $\Delta t=0.20\ \text{s}$，求传播方向与传感器连线的夹角 $\theta$。</p>
+<p><strong>思路：</strong> 波到达第二个传感器时多走的路程，是间距在传播方向上的投影 $d\cos\theta$，所以</p>
+$$v\,\Delta t=d\cos\theta$$
+$$\cos\theta=\frac{343\times0.20}{100}=0.686,\qquad \theta\approx 47^\circ$$
+<p><strong>检验与推广：</strong> 必须有 $|v\Delta t/d|\le 1$，否则说明数据或模型有误。另外，在水平面内，仅凭两个传感器无法区分连线两侧的对称方向（$+47^\circ$ 与 $-47^\circ$）。加入第三个不共线的传感器即可消除这一歧义；若两个相距很远的阵列分别测出方向，两条方位线的交点就给出声源的大致位置。</p>
+<p><strong>练习：</strong> 若测得 $\Delta t=0$，波沿什么方向传播？（答：垂直于两传感器的连线，即 $\theta=90^\circ$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

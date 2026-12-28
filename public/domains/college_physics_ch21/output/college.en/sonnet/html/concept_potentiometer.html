@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Potentiometer | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="potentiometer">Potentiometer</h2>
+<p>A <strong>potentiometer</strong> measures an unknown EMF by balancing it against an adjustable potential difference until no current flows through a galvanometer. A driver battery sends a steady current $I$ through a uniform resistance wire $AB$. The unknown cell, in series with the galvanometer, is connected between end $A$ and a sliding contact $C$, with like polarities facing (both positive terminals toward $A$).</p>
+<p>If the wire has resistance per unit length $\rho_\ell$ and $AC = \ell$, the voltage tapped off is $I\rho_\ell \ell$. Let $i$ be the current through the unknown cell and $r$ its internal resistance. Kirchhoff's loop rule gives</p>
+$$\mathcal{E}_x - i(r + R_G) = V_{AC}$$
+<p>where $R_G$ is the galvanometer resistance. At <strong>balance</strong>, $i = 0$, so $\mathcal{E}_x = I\rho_\ell \ell_x$. No voltage is lost across $r$, so you measure the true EMF. Balancing a standard cell $\mathcal{E}_s$ with the same driver current and dividing eliminates $I$ and $\rho_\ell$:</p>
+$$\frac{\mathcal{E}_x}{\mathcal{E}_s} = \frac{R_x}{R_s} = \frac{\ell_x}{\ell_s}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A standard cell of EMF $1.0186\ \text{V}$ balances at $\ell_s = 50.93\ \text{cm}$. An unknown cell balances at $\ell_x = 74.20\ \text{cm}$. Then</p>
+$$\mathcal{E}_x = (1.0186\ \text{V})\left(\frac{74.20}{50.93}\right) = 1.484\ \text{V}$$
+<h3 id="problem-solving-application-internal-resistance">Problem-Solving Application: Internal Resistance</h3>
+<p><strong>Problem.</strong> A cell balances at $\ell_1 = 76.0\ \text{cm}$ on open circuit. When an $R = 10.0\ \Omega$ resistor is connected across it, the balance point moves to $\ell_2 = 72.2\ \text{cm}$. Find $r$.</p>
+<p><strong>Strategy.</strong> The first reading gives $\mathcal{E}$. The second gives the terminal voltage $V$, because the cell now drives current through $R$ (though still none through the galvanometer).</p>
+<p><strong>Solution.</strong> The load current is $V/R$, so $\mathcal{E} = V + (V/R)r$. Therefore</p>
+$$r = R\left(\frac{\mathcal{E}}{V} - 1\right) = R\left(\frac{\ell_1}{\ell_2} - 1\right) = 10.0\left(\frac{76.0}{72.2} - 1\right) = 0.526\ \Omega$$
+<p><strong>Troubleshooting check.</strong> If the galvanometer deflects the same way at both ends of the wire, no balance point exists between them. Check that the polarities are correct and that the voltage across the whole wire, $V_{AB}$, exceeds $\mathcal{E}_x$. For example, a wire with $V_{AB} = 1.20\ \text{V}$ cannot measure a $1.48\ \text{V}$ cell.</p>
+<p><strong>Design insight.</strong> For a given $\mathcal{E}_x$, reducing $V_{AB}$ (while keeping it above $\mathcal{E}_x$) moves the balance point farther along the wire. A fixed reading error, such as $\pm 1\ \text{mm}$, then becomes a smaller fraction of $\ell_x$, improving precision.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

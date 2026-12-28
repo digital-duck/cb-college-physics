@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Absolute Zero | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="absolute-zero">Absolute Zero</h2>
+<p><strong>Absolute zero</strong> is the lower limit of thermodynamic temperature, $0\ \text{K} = -273.15\ ^\circ\text{C}$. A system in equilibrium at this temperature is in its lowest-energy quantum state (its <em>ground state</em>). This does not mean all motion stops. A quantum oscillator of angular frequency $\omega$ keeps a <strong>zero-point energy</strong> $E_0 = \tfrac{1}{2}\hbar\omega$.</p>
+<p>The <strong>third law of thermodynamics</strong> describes entropy near this limit. Since $S = k_B \ln \Omega$, where $\Omega$ counts the accessible microstates, a perfect crystal with a single ground state ($\Omega = 1$) has</p>
+$$\lim_{T \to 0} S = 0.$$
+<p>A consequence is the <strong>unattainability principle</strong>: no finite sequence of operations can cool a system to exactly $0\ \text{K}$.</p>
+<h3 id="worked-example-locating-absolute-zero">Worked Example: Locating Absolute Zero</h3>
+<p>A fixed volume of dilute gas has pressure $101.3\ \text{kPa}$ at $0\ ^\circ\text{C}$ and $138.4\ \text{kPa}$ at $100\ ^\circ\text{C}$. At what temperature would its pressure extrapolate to zero?</p>
+<p>For an ideal gas at constant volume, $P$ is linear in temperature. The slope is</p>
+$$m = \frac{138.4 - 101.3}{100 - 0} = 0.371\ \text{kPa}/^\circ\text{C}.$$
+<p>Setting $P = 101.3 + 0.371\,t = 0$ gives</p>
+$$t = -\frac{101.3}{0.371} \approx -273\ ^\circ\text{C}.$$
+<p>Real gases liquefy before reaching this point, so the value comes from <strong>extrapolation</strong>, not direct measurement.</p>
+<h3 id="problem-solving-application-the-cost-of-getting-colder">Problem-Solving Application: The Cost of Getting Colder</h3>
+<p><strong>Problem.</strong> An ideal (Carnot) refrigerator removes $Q_c = 1.00\ \text{J}$ of heat and releases waste heat into a room at $T_h = 300\ \text{K}$. Find the minimum work required when the cold object is at $4\ \text{K}$ and at $0.001\ \text{K}$.</p>
+<p><strong>Strategy.</strong> For a reversible refrigerator, $Q_h/Q_c = T_h/T_c$. Combining this with energy conservation, $W = Q_h - Q_c$, gives</p>
+$$W = Q_c\left(\frac{T_h}{T_c} - 1\right).$$
+<p>Temperatures must be in kelvin because the formula depends on their ratio.</p>
+<p><strong>Solution.</strong></p>
+<li>At $4\ \text{K}$: $W = (1.00)(75 - 1) = 74\ \text{J}$</li>
+<li>At $0.001\ \text{K}$: $W = (1.00)(300{,}000 - 1) \approx 3.0 \times 10^5\ \text{J}$</li>
+<p><strong>Interpretation.</strong> As $T_c \to 0^+$, $W \to \infty$. Each joule becomes increasingly expensive to remove, even with a perfect machine. This illustrates why absolute zero is difficult to approach. The full unattainability result rests on the third law, since heat capacities and available entropy changes also vanish as $T \to 0$.</p>
+<p><strong>Check yourself:</strong> How much work is needed at $2\ \text{K}$? You should get $149\ \text{J}$, slightly more than double the value at $4\ \text{K}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

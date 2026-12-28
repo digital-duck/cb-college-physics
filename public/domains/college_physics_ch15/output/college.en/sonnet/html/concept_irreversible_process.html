@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Irreversible Process | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="irreversible-process">Irreversible Process</h2>
+<p>An <strong>irreversible process</strong> is one that cannot be undone so that <em>both</em> the system and its surroundings return exactly to their original states. Friction, turbulence, heat flow across a finite temperature difference, and unrestrained expansion are common causes. You can often restore the system, but only by leaving a permanent change elsewhere.</p>
+<p>The test is <strong>entropy</strong>, $S$. For any process, the second law of thermodynamics states</p>
+$$\Delta S_{\text{univ}} = \Delta S_{\text{sys}} + \Delta S_{\text{surr}} \ge 0,$$
+<p>with equality for a reversible process (an idealized limit) and strict inequality for an irreversible one. Because $S$ is a state function, $\Delta S_{\text{sys}}$ depends only on the endpoints. The change in the surroundings, however, depends on the path.</p>
+<h3 id="worked-example-free-expansion">Worked Example: Free Expansion</h3>
+<p>One mole of ideal gas in an insulated container bursts through a membrane into a vacuum, doubling its volume. Initially $T = 300\ \text{K}$.</p>
+<p>No heat is exchanged $(Q=0)$ and no work is done $(W=0)$, so $\Delta U = 0$ and $T$ stays constant. Although $Q=0$, the entropy change is <em>not</em> zero, because $\Delta S = \int dQ/T$ applies only along reversible paths. We therefore compute it along a reversible isothermal expansion with the same endpoints:</p>
+$$\Delta S_{\text{sys}} = nR\ln\frac{V_f}{V_i} = (1)(8.314)\ln 2 = 5.76\ \text{J/K}.$$
+<p>The surroundings are untouched, so $\Delta S_{\text{univ}} = 5.76\ \text{J/K} > 0$. The process is irreversible: the gas will not spontaneously return to one half.</p>
+<p>To push it back isothermally, you must supply at least $T\Delta S = 1.73\ \text{kJ}$ of work, which leaves the surroundings as heat.</p>
+<h3 id="problem-solving-application-finding-lost-work">Problem-Solving Application: Finding Lost Work</h3>
+<p><strong>Problem:</strong> $1000\ \text{J}$ of heat leaks through a metal rod from a $500\ \text{K}$ reservoir to a $300\ \text{K}$ reservoir. How much potential work is wasted?</p>
+<p><strong>1. Find the total entropy change.</strong></p>
+$$\Delta S_{\text{univ}} = -\frac{1000}{500} + \frac{1000}{300} = 1.33\ \text{J/K}$$
+<p><strong>2. Apply the lost-work relation</strong>, where $T_0$ is the temperature of the coldest available environment:</p>
+$$W_{\text{lost}} = T_0\,\Delta S_{\text{univ}} = (300)(1.33) = 400\ \text{J}$$
+<p><strong>3. Check the result.</strong> A reversible (Carnot) engine between these reservoirs would produce</p>
+$$W = Q\left(1-\frac{300}{500}\right) = 400\ \text{J}.$$
+<p>The answers agree. The leak conserves energy but destroys the opportunity to extract $400\ \text{J}$ of work.</p>
+<p><strong>Strategy:</strong> For any irreversibility problem, identify the initial and final states, compute entropy changes along convenient reversible paths, add the surroundings, and check the sign. A negative total means the proposed process is impossible.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

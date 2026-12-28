@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ferromagnetism | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ferromagnetism">Ferromagnetism</h2>
+<p><strong>铁磁性</strong>是指某些材料（如铁、钴、镍，以及约 $20\,^\circ\text{C}$ 以下的钆）内部的原子磁矩能自发平行排列，因而对外磁场有极强响应，并在撤去外场后仍可保留磁化。其根源是量子力学中的<strong>交换相互作用</strong>，可用海森伯模型描述：</p>
+$$H=-J\sum_{\langle i,j\rangle}\mathbf{S}_i\cdot\mathbf{S}_j,\qquad J>0$$
+<p>$J>0$ 意味着相邻自旋平行时能量更低。材料内部分成许多<strong>磁畴</strong>：畴内磁矩一致，各畴方向不同时总磁化相互抵消。外磁场使畴壁移动、磁矩转向；撤场后的不可逆性造成<strong>磁滞</strong>，留下剩磁。</p>
+<p>温度高于<strong>居里温度</strong> $T_C$ 时，热运动破坏长程有序，材料转为顺磁性。在平均场近似下，$T>T_C$ 时的磁化率满足居里–外斯定律：</p>
+$$\chi=\frac{C}{T-T_C}$$
+<p>其中 $C$ 为居里常数。</p>
+<h3 id="例题">例题</h3>
+<p>铁的原子量为 $55.85\ \text{g/mol}$，密度为 $7.87\ \text{g/cm}^3$，每个原子的平均磁矩约为 $2.2\,\mu_B$（$\mu_B=9.27\times10^{-24}\ \text{A·m}^2$）。求饱和磁化强度 $M_s$。</p>
+<p><strong>解：</strong> 先求原子数密度：</p>
+$$n=\frac{\rho N_A}{M_{\text{mol}}}=\frac{7870\times 6.02\times10^{23}}{0.05585}\approx 8.48\times10^{28}\ \text{m}^{-3}$$
+<p>全部磁矩平行时：</p>
+$$M_s=n(2.2\mu_B)\approx 1.73\times10^{6}\ \text{A/m}$$
+<p>对应 $\mu_0M_s\approx 2.17\ \text{T}$。这说明铁芯能提供远强于一般载流线圈自身的磁场。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 某铁磁样品 $T_C=630\ \text{K}$。在 $700\ \text{K}$ 时测得 $\chi=0.050$。求 $770\ \text{K}$ 时的 $\chi$。</p>
+<p><strong>思路：</strong> 两个温度都高于 $T_C$，可用居里–外斯定律。注意分母是 $T-T_C$，而不是 $T$。</p>
+$$C=\chi(T-T_C)=0.050\times70=3.5\ \text{K}$$
+$$\chi(770\ \text{K})=\frac{3.5}{140}=0.025$$
+<p>离居里点的距离加倍，磁化率减半。</p>
+<p><strong>检验与局限：</strong> 当 $T\to T_C^+$ 时，公式给出 $\chi\to\infty$，预示自发磁化即将出现。但在非常靠近 $T_C$ 处，涨落显著，实际行为为 $\chi\propto(T-T_C)^{-\gamma}$，三维海森伯体系的 $\gamma\approx1.39$，而非平均场的 $1$。</p>
+<pre class="mermaid">flowchart LR
+    A["未磁化：磁畴取向杂乱"] -->|施加外磁场| B["畴壁移动，磁矩转向"]
+    B -->|增强外场| C["磁饱和"]
+    C -->|撤去外场| D["保留剩磁"]
+    D -->|加热至居里温度以上| E["顺磁状态"]
+    E -->|无外场冷却| A</pre>
+<p><em>铁磁材料的磁化、剩磁与热退磁过程。</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

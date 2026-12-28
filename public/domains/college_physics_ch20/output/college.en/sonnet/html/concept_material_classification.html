@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Material Classification | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="material-classification">Material Classification</h2>
+<p><strong>Resistivity</strong> $\rho$ (units $\Omega\cdot\text{m}$) measures how strongly a material opposes current, independent of the sample's shape. It links the electric field to the current density and determines a uniform sample's resistance:</p>
+$$\vec{E}=\rho\vec{J}, \qquad R=\rho\frac{L}{A}$$
+<p>For a single type of charge carrier,</p>
+$$\rho = \frac{1}{nq\mu}$$
+<p>where $n$ is the number of free carriers per $\text{m}^3$, $q$ is the magnitude of each carrier's charge, and the mobility $\mu$ is the drift speed per unit field.</p>
+<p>| Class | Typical $\rho$ at room temperature ($\Omega\cdot$m) | Charges | Examples | |---|---|---|---| | Conductor | $10^{-8}$ to $10^{-6}$ | Many free | Copper, aluminum | | Semiconductor | $10^{-5}$ to $10^{6}$ | Relatively few free | Silicon, germanium | | Insulator | above $10^{8}$ | Almost all bound | Glass, rubber |</p>
+<p>These boundaries are approximate. Temperature behavior offers another clue: a metal's resistivity rises on heating because carriers scatter more often, while a pure semiconductor's falls because many more carriers are freed.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Compare wires with $L = 2.0$ m and $A = 1.0\times10^{-6}\ \text{m}^2$.</p>
+<li><strong>Copper</strong> ($\rho = 1.7\times10^{-8}$): $R = 0.034\ \Omega$</li>
+<li><strong>Pure silicon</strong> ($\rho \approx 2.3\times10^{3}$): $R \approx 4.6\times10^{9}\ \Omega$</li>
+<li><strong>Glass</strong> ($\rho \approx 10^{12}$): $R \approx 2\times10^{18}\ \Omega$</li>
+<p>The geometry is identical, yet the resistances span about 20 orders of magnitude.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A rod of length 5.0 cm and diameter 2.0 mm carries 1.5 mA when 6.0 V is applied. Classify it and estimate $n$, assuming electrons dominate with $\mu = 0.14\ \text{m}^2/(\text{V}\cdot\text{s})$.</p>
+<p><strong>1. Find the resistance.</strong></p>
+$$R = \frac{V}{I} = \frac{6.0}{1.5\times10^{-3}} = 4.0\times10^{3}\ \Omega$$
+<p><strong>2. Remove the effect of geometry.</strong> Here $A = \pi(1.0\times10^{-3})^2 = 3.14\times10^{-6}\ \text{m}^2$, so</p>
+$$\rho = \frac{RA}{L} = \frac{(4.0\times10^{3})(3.14\times10^{-6})}{0.050} = 0.25\ \Omega\cdot\text{m}$$
+<p><strong>3. Classify.</strong> This value falls in the semiconductor range.</p>
+<p><strong>4. Estimate the carrier density.</strong></p>
+$$n = \frac{1}{\rho e \mu} = \frac{1}{(0.25)(1.6\times10^{-19})(0.14)} \approx 1.8\times10^{20}\ \text{m}^{-3}$$
+<p><strong>Interpret:</strong> Copper has $n \approx 8.5\times10^{28}\ \text{m}^{-3}$, hundreds of millions of times more. If the rod is silicon, its $n$ far exceeds the pure-silicon value of about $10^{16}\ \text{m}^{-3}$, indicating it has been <strong>doped</strong> with impurities that supply extra carriers.</p>
+<p><strong>Strategy:</strong> Classify using $\rho$, never $R$ alone. A long, thin metal wire can have more resistance than a short, thick semiconductor block.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

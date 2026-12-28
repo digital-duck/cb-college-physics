@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Color Constancy | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="color-constancy">Color Constancy</h2>
+<p><strong>定义</strong>：颜色恒常性（color constancy）是指光照改变时，眼脑系统对物体颜色的感知仍大致保持不变的能力。例如，白纸在偏黄的灯光下和偏蓝的天光下，看起来都是白色。</p>
+<p>难点在于，感受器接收到的信号混合了光照与物体本身的性质：</p>
+$$\rho_k=\int E(\lambda)\,R(\lambda)\,S_k(\lambda)\,d\lambda,\qquad k\in\{L,M,S\}$$
+<p>其中 $E$ 是光源光谱，$R$ 是表面反射率，$S_k$ 是第 $k$ 类视锥细胞的敏感度。仅凭 $\rho_k$ 无法唯一分离 $E$ 与 $R$，因此视觉系统（或算法）必须借助额外假设。</p>
+<p><strong>冯·克里斯（von Kries）模型</strong>假设各通道独立缩放：$\rho_k' = \rho_k/\rho_k^{w}$，其中 $\rho_k^{w}$ 是同一光源下理想白色表面（$R=1$）的响应。</p>
+<p><strong>命题</strong>：若传感器为理想窄带，即 $S_k(\lambda)=\delta(\lambda-\lambda_k)$，则该模型能精确消除光照影响。</p>
+<p><strong>证明</strong>：此时 $\rho_k=E(\lambda_k)R(\lambda_k)$，$\rho_k^{w}=E(\lambda_k)$，故 $\rho_k'=R(\lambda_k)$，与光源无关。$\blacksquare$</p>
+<p>真实视锥的敏感曲线较宽且相互重叠，所以该模型只是近似。</p>
+<h3 id="例题">例题</h3>
+<p>暖色灯下，白卡的线性 RGB 值为 $(250,200,125)$，某物体为 $(100,80,20)$。它在标准白光（白卡为 $(255,255,255)$）下应是什么值？</p>
+<p>逐通道相除得 $(0.4,\,0.4,\,0.16)$，再乘以 $255$，得 $(102,102,40.8)$。物体呈暗黄色。</p>
+<h3 id="解题应用-自动白平衡">解题应用：自动白平衡</h3>
+<p>没有白卡时，常用<strong>灰色世界假设</strong>：场景的平均反射颜色是中性灰。</p>
+<p>设图像三通道均值为 $(150,120,90)$，总平均为 $120$，则各通道增益为</p>
+$$g=\left(\tfrac{120}{150},\tfrac{120}{120},\tfrac{120}{90}\right)=\left(0.8,\;1,\;\tfrac43\right)$$
+<p>像素 $(180,120,60)$ 校正后为 $(144,120,80)$。算法对 $N$ 个像素只需遍历两次，时间复杂度为 $O(N)$。</p>
+<p><strong>检验假设</strong>：如果画面几乎全是绿草地，灰色世界法会把草地的绿色误当作偏绿的光照，从而过度削弱绿色。</p>
+<p><strong>练习</strong>：改用“白块假设”（各通道最大值对应白色）。若最大值为 $(240,200,160)$，并统一缩放到 $240$，上述像素 $(180,120,60)$ 会变成多少？</p>
+<p><strong>解</strong>：增益为 $(1,1.2,1.5)$，结果为 $(180,144,90)$。两种方法答案不同，说明颜色校正的结果取决于所用假设。若画面中有过曝点或彩色光源，白块法同样可能失效。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

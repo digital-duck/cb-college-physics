@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Em Wave Production | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="em-wave-production">Em Wave Production</h2>
+<p><strong>Electromagnetic (EM) wave production</strong> is the emission of energy by <strong>accelerating</strong> electric charges. A charge at rest has only a static electric field, and a charge moving at constant velocity carries its electric and magnetic fields along with it. Neither radiates. When a charge accelerates, the change in its field travels outward at speed $c$, and the changing electric and magnetic fields sustain each other.</p>
+<p>For a non-relativistic point charge ($v \ll c$) in vacuum, the radiated power is given by the <strong>Larmor formula</strong>:</p>
+$$P = \frac{q^2 a^2}{6\pi\varepsilon_0 c^3}$$
+<p>Here $q$ is the charge, $a$ is its acceleration, and $\varepsilon_0$ is the vacuum permittivity. For sinusoidal motion $x(t) = x_0\cos\omega t$, the acceleration is $a = -\omega^2 x_0 \cos\omega t$. Since $\cos^2\omega t$ averages to $\tfrac12$, the average power is</p>
+$$\langle P\rangle = \frac{q^2 x_0^2 \omega^4}{12\pi\varepsilon_0 c^3}$$
+<p>The emitted wave has the <strong>same frequency</strong> as the oscillation, $f = \omega/2\pi$, and wavelength $\lambda = c/f$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>An electron oscillates with amplitude $x_0 = 1.0\times10^{-10}\ \text{m}$ at $f = 5.0\times10^{14}\ \text{Hz}$. Find the wavelength and average radiated power.</p>
+<p><strong>Wavelength:</strong></p>
+$$\lambda = \frac{3.00\times10^8}{5.0\times10^{14}} = 6.0\times10^{-7}\ \text{m} = 600\ \text{nm}$$
+<p>This is visible (orange) light.</p>
+<p><strong>Power:</strong> Here $\omega = 2\pi f = 3.14\times10^{15}\ \text{rad/s}$. Substituting $q = 1.60\times10^{-19}\ \text{C}$ in magnitude gives</p>
+$$\langle P\rangle \approx 2.8\times10^{-12}\ \text{W}$$
+<p>The maximum speed is $\omega x_0 \approx 3.1\times10^5\ \text{m/s}$, about $0.1\%$ of $c$, so the non-relativistic formula is valid.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> An antenna much shorter than the wavelength is retuned from $100$ to $150\ \text{MHz}$. How must the charge oscillation amplitude change to radiate the same average power?</p>
+<p><strong>Strategy:</strong> Use proportional reasoning, so the constants cancel. From the average power formula, $\langle P\rangle \propto x_0^2\omega^4$. Holding power fixed requires $x_0\omega^2$ to stay constant:</p>
+$$\frac{x_{0,2}}{x_{0,1}} = \left(\frac{f_1}{f_2}\right)^2 = \left(\frac{100}{150}\right)^2 = \frac49 \approx 0.44$$
+<p>The amplitude needs to be only $44\%$ of its original value. The wavelength also shrinks from $3.0\ \text{m}$ to $2.0\ \text{m}$.</p>
+<p><strong>Check yourself:</strong> At fixed frequency, what happens to the power if the amplitude triples? Since $\langle P\rangle \propto x_0^2$, it increases ninefold. At fixed amplitude, what if the frequency doubles? Since $\langle P\rangle \propto \omega^4$, the power increases sixteenfold.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

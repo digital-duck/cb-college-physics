@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electromagnet | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electromagnet">Electromagnet</h2>
+<p><strong>电磁铁</strong>（electromagnet）是让电流通过线圈而产生磁性的装置，线圈内常插入软铁等铁磁性铁芯以增强磁场。断电后磁场基本消失（仅余少量剩磁），因此磁性可以开关和调节。</p>
+<p>对长直螺线管应用安培环路定理 $\oint \mathbf{B}\cdot d\mathbf{l}=\mu_0 I_{\text{enc}}$：取一个长为 $L$、一边在管内、对边在管外的矩形回路，忽略管外磁场，则 $BL=\mu_0 (nL) I$。因此管内磁场为</p>
+$$B=\mu_0 nI,\qquad n=\frac{N}{l}$$
+<p>其中 $N$ 为匝数，$l$ 为线圈长度。加入铁芯后，铁芯被磁化，在简化模型中可写为 $B\approx\mu_0\mu_{\text{eff}}nI$。有效相对磁导率 $\mu_{\text{eff}}$ 取决于材料和几何形状。铁芯会<strong>磁饱和</strong>（软铁约在 $1.5$–$2$ T），此后增大电流，$B$ 增长很慢。</p>
+<h3 id="例题">例题</h3>
+<p>线圈有 $500$ 匝，长 $0.10\ \text{m}$，电流 $2.0\ \text{A}$，$\mu_{\text{eff}}=100$。求磁场。</p>
+<p>匝密度 $n=5000\ \text{m}^{-1}$。无铁芯时：</p>
+$$B_0=(4\pi\times10^{-7})(5000)(2.0)\approx 1.26\times10^{-2}\ \text{T}$$
+<p>有铁芯时：$B=100B_0\approx 1.26\ \text{T}$，尚未达到饱和区。</p>
+<h3 id="解题应用-设计起重电磁铁">解题应用：设计起重电磁铁</h3>
+<p>磁极与铁块紧密接触时，吸力近似为</p>
+$$F=\frac{B^2A}{2\mu_0}$$
+<p><strong>问题：</strong> 用上述线圈和铁芯制成电磁铁，磁极总接触面积 $A=8.0\ \text{cm}^2$。要吊起 $50\ \text{kg}$ 的铁块，至少需要多大电流？</p>
+<p><strong>第一步：求所需吸力。</strong> $F=mg=50\times9.8=490\ \text{N}$</p>
+<p><strong>第二步：反解磁场。</strong></p>
+$$B=\sqrt{\frac{2\mu_0F}{A}}\approx1.24\ \text{T}$$
+<p><strong>第三步：求电流。</strong></p>
+$$I=\frac{B}{\mu_0\mu_{\text{eff}}n}\approx1.97\ \text{A}$$
+<p><strong>第四步：检验可行性。</strong> $B$ 低于饱和值，模型可用。但 $2.0\ \text{A}$ 几乎没有安全余量，气隙、锈层或晃动都可能使铁块脱落。</p>
+<p>若要求 $2$ 倍安全系数（$F=980\ \text{N}$），由 $F\propto B^2\propto I^2$ 知，电流应增至 $\sqrt2$ 倍，约 $2.8\ \text{A}$。此时 $B\approx1.75\ \text{T}$，已进入饱和区，线性公式会低估所需电流。更好的办法是将接触面积加倍：保持约 $2.0\ \text{A}$ 即可获得两倍吸力，前提是铁芯截面同步加大且 $\mu_{\text{eff}}$ 基本不变。还要注意线圈发热功率 $P=I^2R$：电阻不变时，电流加倍会使发热变为四倍。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

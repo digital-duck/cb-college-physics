@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuclear Reaction Energy | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nuclear-reaction-energy">Nuclear Reaction Energy</h2>
+<p>The <strong>Q-value</strong> of a nuclear reaction or decay is the energy released when the initial particles turn into the final particles:</p>
+$$Q = (\Delta m)c^2 = \left(\sum m_{\text{initial}} - \sum m_{\text{final}}\right)c^2$$
+<p>This follows from two ideas you already know: rest energy, $mc^2$, and conservation of total energy. With $K$ for kinetic energy,</p>
+$$\sum m_i c^2 + \sum K_i = \sum m_f c^2 + \sum K_f$$
+<p>Rearranging gives $Q = \sum K_f - \sum K_i$ (if light is emitted, its energy counts among the final energies).</p>
+<li>If $Q > 0$, rest energy is released. Spontaneous decay requires this.</li>
+<li>If $Q < 0$, energy must be supplied, for example as the kinetic energy of an incoming particle.</li>
+<p>For calculations, use the conversion $1\ \text{u}\cdot c^2 = 931.494\ \text{MeV}$. Tables usually list <em>atomic</em> masses, which include electrons. In alpha decay, the electron masses cancel, so atomic masses can be used directly.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Find $Q$ for the alpha decay $^{238}\text{U} \rightarrow {}^{234}\text{Th} + {}^{4}\text{He}$, using these atomic masses: U-238, $238.050788$ u; Th-234, $234.043601$ u; He-4, $4.002603$ u.</p>
+$$\Delta m = 238.050788 - (234.043601 + 4.002603) = 0.004584\ \text{u}$$
+$$Q = (0.004584)(931.494\ \text{MeV}) \approx 4.27\ \text{MeV}$$
+<p>Since $Q>0$, the decay can occur spontaneously.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A radium-226 nucleus at rest decays to radon-222 by emitting an alpha particle. The atomic masses are $226.025410$ u, $222.017578$ u, and $4.002603$ u. No light is emitted. What is the alpha particle's kinetic energy?</p>
+<p><strong>Step 1: Find $Q$.</strong></p>
+$$Q = (226.025410 - 222.017578 - 4.002603)(931.494) \approx 4.871\ \text{MeV}$$
+<p><strong>Step 2: Apply momentum conservation, as in any recoil problem.</strong> The initial momentum is zero, so the products move apart with momenta of equal magnitude $p$. At these nonrelativistic speeds, $K = p^2/2m$, so</p>
+$$\frac{K_\alpha}{K_{\text{Rn}}} = \frac{m_{\text{Rn}}}{m_\alpha}$$
+<p><strong>Step 3: Combine with $Q = K_\alpha + K_{\text{Rn}}$.</strong></p>
+$$K_\alpha = Q\,\frac{m_{\text{Rn}}}{m_{\text{Rn}} + m_\alpha} = 4.871\left(\frac{222.02}{226.02}\right) \approx 4.785\ \text{MeV}$$
+<p><strong>Check:</strong> The radon nucleus takes the remaining $0.086$ MeV. The alpha particle receives about 98% of the energy, but not all of it. Setting $K_\alpha = Q$ is a common error that violates momentum conservation.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

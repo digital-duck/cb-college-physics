@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Efficiency | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="efficiency">Efficiency</h2>
+<p><strong>效率</strong>（efficiency）是装置或过程的<strong>有用输出</strong>与<strong>总能量输入</strong>之比：</p>
+$$\eta=\frac{W_{\text{有用}}}{E_{\text{输入}}}=\frac{P_{\text{有用}}}{P_{\text{输入}}}$$
+<p>第二个等号要求两个功率取自同一时间段。$\eta$ 无量纲，常写成百分数。</p>
+<p>由能量守恒，</p>
+$$E_{\text{输入}}=W_{\text{有用}}+E_{\text{损耗}}$$
+<p>因此 $\eta\le 1$。实际装置总有摩擦、电阻发热等损耗，所以 $\eta<1$。能量并没有消失，只是转化成了难以利用的形式，主要是内能。</p>
+<p>对于在高温热源 $T_H$ 与低温热源 $T_C$ 之间工作的热机，热力学第二定律给出更严格的上限（卡诺效率，温度用开尔文）：</p>
+$$\eta\le 1-\frac{T_C}{T_H}$$
+<p>即使没有任何摩擦，热机效率也达不到 100%。</p>
+<h3 id="例题">例题</h3>
+<p>电动机消耗 $8000\ \text{J}$ 电能，将 $50\ \text{kg}$ 的货物匀速提升 $12\ \text{m}$。求效率和损耗的能量（$g=9.8\ \text{m/s}^2$）。</p>
+<p><strong>解：</strong> 有用功等于货物增加的重力势能：</p>
+$$W_{\text{有用}}=mgh=50\times 9.8\times 12=5880\ \text{J}$$
+$$\eta=\frac{5880}{8000}=73.5\%$$
+<p>损耗能量为 $8000-5880=2120\ \text{J}$。</p>
+<h3 id="解题应用-多级系统">解题应用：多级系统</h3>
+<p>若各级串联，前一级的输出就是后一级的输入，则总效率为各级效率之积：</p>
+$$\eta_{\text{总}}=\eta_1\eta_2\cdots\eta_n$$
+<p><strong>问题：</strong> 某抽水系统中，电动机、水泵、管道的效率分别为 $0.90$、$0.75$、$0.85$。要在 $5$ 分钟内把 $2000\ \text{kg}$ 水提升 $15\ \text{m}$，需要多大的平均输入功率？应优先改进哪一级？</p>
+<p><strong>第一步，求总效率：</strong></p>
+$$\eta_{\text{总}}=0.90\times0.75\times0.85\approx0.574$$
+<p><strong>第二步，从输出反推输入：</strong></p>
+$$E_{\text{输入}}=\frac{2000\times9.8\times15}{0.574}\approx 5.12\times10^5\ \text{J}$$
+$$P_{\text{输入}}=\frac{E_{\text{输入}}}{300\ \text{s}}\approx 1.71\ \text{kW}$$
+<p><strong>第三步，比较改进方案：</strong></p>
+<li>水泵效率提高到 $0.85$：输入能量降至约 $4.52\times10^5\ \text{J}$，节省约 $6.0\times10^4\ \text{J}$。</li>
+<li>电动机效率提高到 $0.95$：输入能量降至约 $4.85\times10^5\ \text{J}$，仅节省约 $2.7\times10^4\ \text{J}$。</li>
+<p>应优先改进水泵。它的效率最低，提升空间最大；实际决策时还需比较两种方案的成本。</p>
+<p><strong>解题要点：</strong> 先明确什么算“有用”输出；由输出求输入时要<strong>除以</strong> $\eta$；串联系统的效率要相乘，不能相加或取平均。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

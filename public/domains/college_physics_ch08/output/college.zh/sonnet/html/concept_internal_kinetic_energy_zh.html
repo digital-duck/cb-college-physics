@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Internal Kinetic Energy | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="internal-kinetic-energy">Internal Kinetic Energy</h2>
+<p><strong>定义</strong>　系统的<strong>内动能</strong>是系统内所有物体动能之和：</p>
+$$K_{\text{int}}=\sum_i \tfrac12 m_i v_i^2$$
+<p>动能是标量，各项恒为非负，不会像动量那样因方向相反而抵消。注意：有些教材中的“内动能”专指<strong>相对质心</strong>的动能，解题前应先确认定义。</p>
+<p>比较碰撞前后的 $K_{\text{int}}$，即可对碰撞分类（假设碰撞中外力冲量可忽略，因而动量守恒）：</p>
+<li><strong>弹性碰撞</strong>：$K_f=K_i$</li>
+<li><strong>非弹性碰撞</strong>：$K_f<K_i$</li>
+<li><strong>完全非弹性碰撞</strong>：碰后两物体速度相同，$K_{\text{int}}$ 的损失达到最大</li>
+<li><strong>超弹性（爆炸性）碰撞</strong>：$K_f>K_i$，有其他形式的能量释放出来</li>
+<p><strong>例题</strong>　$m_1=2\ \text{kg}$ 的小车以 $6\ \text{m/s}$ 向右撞击静止的 $m_2=4\ \text{kg}$ 小车。碰后 $v_1=0$，$v_2=3\ \text{m/s}$。这是哪类碰撞？</p>
+<p>先检验动量：$p_i=2(6)=12$，$p_f=4(3)=12\ \text{kg·m/s}$，守恒。</p>
+<p>再比较内动能：$K_i=\tfrac12(2)(6^2)=36\ \text{J}$，$K_f=\tfrac12(4)(3^2)=18\ \text{J}$。</p>
+<p>因 $K_f<K_i$ 且两车速度不同，属于一般非弹性碰撞。有 $18\ \text{J}$ 转化为热、声、形变能等。</p>
+<p><strong>解题应用：最多能损失多少？</strong></p>
+<p>令 $M=\sum m_i$，质心速度 $V=\sum m_i v_i/M$，并记 $v_i=V+u_i$，其中 $\sum m_iu_i=0$。展开平方后交叉项消失：</p>
+$$K_{\text{int}}=\tfrac12 MV^2+\sum_i\tfrac12 m_iu_i^2$$
+<p>动量守恒使 $V$ 不变，所以第一项<strong>无法损失</strong>；只有相对质心的第二项可以转化。当所有 $u_i=0$（粘在一起）时，损失最大。对两物体系统：</p>
+$$\Delta K_{\max}=\tfrac12\,\frac{m_1m_2}{m_1+m_2}\,(v_1-v_2)^2$$
+<p>代入上例数据：$\Delta K_{\max}=\tfrac12\cdot\tfrac{8}{6}\cdot 6^2=24\ \text{J}$。因此，只要没有额外能量释放，末态内动能必须满足 $12\ \text{J}\le K_f\le 36\ \text{J}$。</p>
+<p><strong>练习</strong>　若有人声称上述碰撞后 $v_1=-4\ \text{m/s}$、$v_2=5\ \text{m/s}$，是否可能？</p>
+<p>动量 $2(-4)+4(5)=12$，守恒；但 $K_f=16+50=66\ \text{J}>36\ \text{J}$。所以除非碰撞中释放了至少 $30\ \text{J}$ 的储能（如压缩弹簧弹开），否则不可能。</p>
+<p><strong>解题步骤</strong>：先用动量守恒检验或求解速度，再比较 $K_{\text{int}}$ 判断类型。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

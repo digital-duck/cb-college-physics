@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instantaneous Acceleration | College Physics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="instantaneous-acceleration-瞬时加速度">Instantaneous Acceleration（瞬时加速度）</h2>
+<p><strong>瞬时加速度</strong>是物体在某一特定时刻的加速度，定义为平均加速度在时间间隔趋于零时的极限：</p>
+$$
+a(t)=\lim_{\Delta t\to 0}\frac{v(t+\Delta t)-v(t)}{\Delta t}=\frac{dv}{dt}=\frac{d^2x}{dt^2}
+$$
+<p>也就是说，它是速度对时间的导数，也是位置对时间的二阶导数（前提是该极限存在）。在 $v$–$t$ 图上，$a(t)$ 等于该时刻<strong>切线的斜率</strong>，而平均加速度是割线的斜率。加速度是矢量，在一维运动中用正负号表示方向。注意：$v=0$ 时 $a$ 不一定为零；$a$ 与 $v$ 同号时物体加速，异号时减速。</p>
+<h3 id="例题">例题</h3>
+<p>一质点沿直线运动，位置为 $x(t)=t^3-6t^2+9t$（$x$ 单位为 m，$t$ 单位为 s）。求 $t=1\ \text{s}$ 时的瞬时加速度。</p>
+<p><strong>从极限理解：</strong> 先求速度 $v(t)=3t^2-12t+9$。从 $t=1$ 到 $t=1+\Delta t$ 的平均加速度为</p>
+$$
+\bar a=\frac{v(1+\Delta t)-v(1)}{\Delta t}=\frac{-6\Delta t+3(\Delta t)^2}{\Delta t}=-6+3\Delta t
+$$
+<p>令 $\Delta t\to0$，得 $a(1)=-6\ \text{m/s}^2$。</p>
+<p><strong>用求导法则验证：</strong> $a(t)=6t-12$，故 $a(1)=-6\ \text{m/s}^2$。此时 $v(1)=0$，质点瞬间静止，但加速度不为零，所以它正要反向运动。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 对同一质点，在哪些时间段内它在加速（速率增大）？速度何时最小？</p>
+<p><strong>思路：</strong> 速率是否增大，取决于 $v$ 与 $a$ 的符号是否相同，不能只看 $a$ 的正负。</p>
+<li>分解速度：$v=3(t-1)(t-3)$，零点为 $t=1,\,3$。</li>
+<li>加速度 $a=6(t-2)$，零点为 $t=2$。</li>
+<li>在 $t\ge0$ 上列表判断：</li>
+<p>| 时间区间 (s) | $v$ | $a$ | 运动状态 | |---|---|---|---| | $0\le t<1$ | $+$ | $-$ | 减速 | | $1<t<2$ | $-$ | $-$ | 加速 | | $2<t<3$ | $-$ | $+$ | 减速 | | $t>3$ | $+$ | $+$ | 加速 |</p>
+<p>因此质点在 $(1,2)$ 和 $(3,\infty)$ 内加速。</p>
+<p>速度最小值出现在 $a=dv/dt=0$ 处，即 $t=2\ \text{s}$。由于 $a$ 在此由负变正，这确实是极小值：$v(2)=-3\ \text{m/s}$。注意此时<strong>速度</strong>最小，但速率 $|v|=3\ \text{m/s}$ 在 $(1,3)$ 内反而是最大的。</p>
+<p><strong>解题要诀：</strong> 已知 $x(t)$ 或 $v(t)$ 时，用求导得到 $a(t)$；反过来，已知 $a(t)$ 时，用积分 $v(t)=v_0+\int_0^t a(\tau)\,d\tau$ 求速度，且必须代入初始条件。只有当 $a$ 恒定时，才能使用 $v=v_0+at$ 等匀变速公式。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch2: Kinematics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dielectric Strength | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dielectric-strength-介电强度">Dielectric Strength（介电强度）</h2>
+<p><strong>定义</strong>：介电强度 $E_{\max}$ 是绝缘材料在不发生击穿的前提下能承受的最大电场强度，单位为 V/m。一旦 $E>E_{\max}$，材料中的束缚电荷会被剥离，绝缘体随即导电。对间距为 $d$ 的平行板电容器（匀强电场，忽略边缘效应），击穿电压为</p>
+$$V_{\max}=E_{\max}\,d$$
+<p>注意区分：介电强度描述材料<strong>能承受多强的电场</strong>，相对介电常数 $\kappa$ 描述材料<strong>将内部电场削弱多少</strong>。实测介电强度还与厚度、温度、杂质和加压时间有关，因此手册数值只是典型值，工程设计须留安全裕量。</p>
+<h3 id="例题">例题</h3>
+<p>某薄膜电容器：$\kappa=2.2$，$E_{\max}=6.0\times10^8\ \text{V/m}$，膜厚 $d=5.0\ \mu\text{m}$，极板面积 $A=1.0\ \text{m}^2$。求最大电压与最大储能。</p>
+$$V_{\max}=(6.0\times10^8)(5.0\times10^{-6})=3.0\ \text{kV}$$
+$$C=\frac{\kappa\varepsilon_0A}{d}\approx3.9\ \mu\text{F},\qquad U_{\max}=\tfrac12CV_{\max}^2\approx18\ \text{J}$$
+<p>由此可得单位体积的最大储能 $u_{\max}=\tfrac12\kappa\varepsilon_0E_{\max}^2$。它与 $E_{\max}$ 的<strong>平方</strong>成正比，所以提高介电强度对储能尤其有效。</p>
+<h3 id="解题应用-插入绝缘板反而击穿">解题应用：插入绝缘板反而击穿？</h3>
+<p>两极板相距 $10\ \text{mm}$，电压恒为 $25\ \text{kV}$。空气的 $E_{\max}\approx3\ \text{MV/m}$。起初 $E=2.5\ \text{MV/m}$，不会击穿。现平行插入 $8\ \text{mm}$ 厚的玻璃板（$\kappa=5$，$E_{\max}\approx10\ \text{MV/m}$），是否仍然安全？</p>
+<p><strong>思路</strong>：两层介质串联，界面上没有自由电荷时，电位移连续，即 $E_{\text{气}}=\kappa E_{\text{玻}}$。又有</p>
+$$V=E_{\text{气}}d_{\text{气}}+E_{\text{玻}}d_{\text{玻}}$$
+<p>解得</p>
+$$E_{\text{气}}=\frac{V}{d_{\text{气}}+d_{\text{玻}}/\kappa}=\frac{25\ \text{kV}}{(2+1.6)\ \text{mm}}\approx6.9\ \text{MV/m}$$
+<p>这远超空气的介电强度，<strong>空气层会击穿</strong>。此后空气层导电，电压几乎全部加在玻璃上：$E_{\text{玻}}=25\ \text{kV}/8\ \text{mm}\approx3.1\ \text{MV/m}<10\ \text{MV/m}$，玻璃不会击穿，两极板之间不会贯通导电。</p>
+<p><strong>解题要点</strong>：多层绝缘问题应逐层计算电场，并分别与各层的 $E_{\max}$ 比较。串联时，$\kappa$ 小的层承受更强的电场，往往最先击穿。这正是高压绝缘材料中要消除气泡的原因。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

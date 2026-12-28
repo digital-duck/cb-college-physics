@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Interference Fringes | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="interference-fringes">Interference Fringes</h2>
+<p><strong>定义。</strong> 两束相干光（频率相同、相位差恒定）叠加时，空间中会出现稳定的明暗相间条纹，称为<strong>干涉条纹</strong>。条纹的明暗由两束光到达同一点的光程差 $\delta$ 决定（假设两光源同相）：</p>
+$$
+\delta = m\lambda \ \text{（明纹）},\qquad \delta=\left(m+\tfrac12\right)\lambda \ \text{（暗纹）},\qquad m=0,\pm1,\pm2,\dots
+$$
+<p><strong>双缝公式推导。</strong> 设缝间距为 $d$，缝到屏的距离为 $L$，屏上某点到中央的距离为 $x$。当 $L\gg d$ 且 $x\ll L$ 时：</p>
+$$
+\delta \approx d\sin\theta \approx \frac{dx}{L}
+$$
+<p>代入明纹条件得 $x_m = m\lambda L/d$，因此相邻明纹的间距为</p>
+$$
+\Delta x=\frac{\lambda L}{d}
+$$
+<p>若每束光单独照射时屏上光强为 $I_0$，则叠加后的相位差为 $\phi=2\pi\delta/\lambda$，光强为</p>
+$$
+I = 4I_0\cos^2\frac{\phi}{2}
+$$
+<p>可见干涉并未创造或消灭能量，只是将能量重新分配：明处为 $4I_0$，暗处为零，平均仍为 $2I_0$。</p>
+<p><strong>例题。</strong> 已知 $\lambda=600\ \text{nm}$，$d=0.25\ \text{mm}$，$L=1.5\ \text{m}$。求条纹间距，以及中央明纹一侧第二条暗纹的位置。</p>
+$$
+\Delta x=\frac{(6.00\times10^{-7})(1.5)}{2.5\times10^{-4}}=3.6\ \text{mm}
+$$
+<p>第一条暗纹对应 $m=0$，所以第二条暗纹对应 $m=1$：</p>
+$$
+x=\left(1+\tfrac12\right)\Delta x=5.4\ \text{mm}
+$$
+<p><strong>解题应用：测量薄片厚度。</strong> 在上述装置的一条缝前放置折射率 $n=1.50$ 的透明薄片，发现中央明纹移到了原来第 5 级明纹处。求薄片厚度 $t$。</p>
+<p><strong>思路：</strong> 薄片使该路光程增加 $(n-1)t$（减去的 1 是被替换掉的那段空气）。新的中央明纹位于总光程差为零处，即几何光程差恰好抵消这一附加量：</p>
+$$
+(n-1)t = 5\lambda
+$$
+$$
+t=\frac{5(600\ \text{nm})}{0.50}=6.0\ \mu\text{m}
+$$
+<p>条纹整体向<strong>被遮挡的缝一侧</strong>平移，因为该路光程变长，必须缩短它的几何路程来补偿。条纹间距则保持不变。</p>
+<p><strong>自测。</strong> 若移去薄片，将整个装置浸入水中（$n_w=1.33$），条纹如何变化？提示：介质中波长变为 $\lambda/n_w$，故间距缩小为 $3.6/1.33\approx2.7\ \text{mm}$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

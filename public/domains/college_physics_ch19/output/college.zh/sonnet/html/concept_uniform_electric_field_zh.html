@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Uniform Electric Field | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="uniform-electric-field">Uniform Electric Field</h2>
+<p><strong>匀强电场</strong>是指区域内各点场强 $\vec E$ 的大小和方向都相同的电场。其电场线是一组等间距的平行直线。</p>
+<p><strong>定理（平行板电场）</strong>：两块带等量异号电荷的大导体板，面电荷密度为 $\pm\sigma$，板间距远小于板的尺寸。忽略边缘效应时，板间电场为</p>
+$$E=\frac{\sigma}{\varepsilon_0}=\frac{V}{d}$$
+<p>其中 $V$ 为两板电势差，$d$ 为板间距。</p>
+<p><strong>证明</strong>：由高斯定律和对称性，单块无限大带电平面两侧的场强均为 $\sigma/(2\varepsilon_0)$，与距离无关。两板的场在板间同向叠加，在板外相互抵消，故板间 $E=\sigma/\varepsilon_0$。再由电势差定义，沿电场线从正极板积分到负极板：</p>
+$$V=\int_0^d E\,dx=Ed \qquad \blacksquare$$
+<p>电荷 $q$ 在其中受恒力 $\vec F=q\vec E$。若只受此力，则加速度 $\vec a=q\vec E/m$ 恒定，可直接使用匀变速运动公式。</p>
+<h3 id="例题">例题</h3>
+<p>两板相距 $d=2.0\ \text{cm}$，电压 $V=100\ \text{V}$。求板间电子的加速度大小。</p>
+<p><strong>解</strong>：</p>
+$$E=\frac{V}{d}=\frac{100}{0.020}=5.0\times10^{3}\ \text{V/m}$$
+$$a=\frac{eE}{m_e}=\frac{(1.60\times10^{-19})(5.0\times10^{3})}{9.11\times10^{-31}}\approx 8.8\times10^{14}\ \text{m/s}^2$$
+<p>重力加速度与之相比完全可以忽略。</p>
+<h3 id="解题应用-带电粒子的偏转">解题应用：带电粒子的偏转</h3>
+<p>上述电子以 $v_0=2.0\times10^{7}\ \text{m/s}$ 从两板正中央平行于极板射入，板长 $L=5.0\ \text{cm}$。它能否飞出极板？</p>
+<p><strong>思路</strong>：将运动分解。沿板方向匀速，垂直于板方向匀加速（偏向正极板），与平抛运动类似。</p>
+<li>飞行时间：$t=L/v_0=2.5\times10^{-9}\ \text{s}$</li>
+<li>偏移量：$y=\tfrac12 at^2\approx 2.7\ \text{mm}$</li>
+<li>判断：$y<d/2=10\ \text{mm}$，所以电子能飞出。</li>
+<li>出射偏角：$\tan\theta=\dfrac{at}{v_0}\approx 0.11$，即 $\theta\approx 6.3^\circ$</li>
+<p><strong>进一步思考</strong>：电压多大时电子恰好打在极板边缘？因为 $y=\dfrac{eVL^2}{2m_e d\,v_0^2}\propto V$，所以</p>
+$$V_{\max}=100\times\frac{10}{2.74}\ \text{V}\approx 3.6\times10^{2}\ \text{V}$$
+<p><strong>解题要点</strong>：先求 $E$，再求 $a$，最后分方向列运动方程。求临界条件时，先找出目标量与可调参数的比例关系，往往能大大简化计算。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

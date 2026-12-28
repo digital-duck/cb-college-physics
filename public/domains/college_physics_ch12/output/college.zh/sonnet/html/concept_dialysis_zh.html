@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dialysis | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dialysis">Dialysis</h2>
+<p><strong>透析（dialysis）</strong>是指水以外的溶质分子穿过半透膜，从高浓度一侧向低浓度一侧的净扩散（水的跨膜净移动称为渗透）。能否通过取决于膜孔与分子的相对大小：盐离子、尿素等小分子可以通过，蛋白质等大分子则被截留。</p>
+<p>扩散速率可用菲克定律描述。设溶质的物质的量为 $n$，膜面积为 $A$，渗透系数为 $P$，则</p>
+$$\frac{dn}{dt}=-PA\,(c_{\text{内}}-c_{\text{外}})$$
+<p>浓度差越大，透析越快。达到平衡时两侧浓度相等，分子仍在双向穿膜，但净通量为零。</p>
+<h3 id="例题">例题</h3>
+<p>透析袋内装有 10 mL 蛋白质溶液，含 1.0 mol/L NaCl，放入 990 mL 纯水中。忽略体积变化和蛋白质电荷的影响，求平衡时袋内的盐浓度。</p>
+<p>盐的总量不变，最终均匀分布在 1000 mL 中：</p>
+$$c_1=c_0\frac{V_s}{V_s+V_b}=1.0\times\frac{10}{1000}=0.010\ \text{mol/L}$$
+<p>其中 $V_s$ 为样品体积，$V_b$ 为外液体积。蛋白质留在袋内，绝大部分盐被除去。若每次平衡后更换等量纯水，重复 $n$ 次，则</p>
+$$c_n=c_0\left(\frac{V_s}{V_s+V_b}\right)^n$$
+<p>因此换液两次（共透析三次）后，$c_3=1.0\times10^{-6}$ mol/L。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 5 mL 样品含 500 mmol/L NaCl，要求降到 1 mmol/L 以下。现有 2 L 纯水，应一次用完，还是分两次使用？</p>
+<p><strong>一次使用：</strong></p>
+$$c=500\times\frac{5}{2005}\approx1.25\ \text{mmol/L}$$
+<p>未达标。</p>
+<p><strong>分两次，每次 1 L：</strong></p>
+$$c=500\times\left(\frac{5}{1005}\right)^2\approx0.012\ \text{mmol/L}$$
+<p>达标，且最终浓度约为前者的 1/100。<strong>结论：总液量相同时，分次换液比一次透析更有效。</strong></p>
+<p><strong>还要考虑时间。</strong> 若外液体积远大于样品，且 $P$、$A$、$V_s$ 恒定，由菲克定律可得</p>
+$$c(t)-c_{\text{外}}=\left[c(0)-c_{\text{外}}\right]e^{-kt},\qquad k=\frac{PA}{V_s}$$
+<p>假如浓度差减半需 40 分钟，那么降到初始值的 1% 需要 $40\times\log_2 100\approx266$ 分钟。所以换液过早会浪费外液的容纳能力。实践中可通过搅拌外液、增大膜面积来加快透析。血液透析利用同一原理，让透析液持续流动以维持浓度差，从而清除血液中的尿素等代谢废物。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

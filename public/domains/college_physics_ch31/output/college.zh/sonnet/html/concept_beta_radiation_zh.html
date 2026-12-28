@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beta Radiation | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="beta-radiation-β-辐射">Beta Radiation（β 辐射）</h2>
+<h3 id="定义">定义</h3>
+<p>β 辐射是原子核在 β 衰变中发射出的高速电子（$\beta^-$）或正电子（$\beta^+$）。它们并非原本就存在于核内，而是在弱相互作用使核子相互转化时产生的：</p>
+$$\beta^-:\; n \to p + e^- + \bar{\nu}_e \qquad {}^{A}_{Z}X \to {}^{A}_{Z+1}Y + e^- + \bar{\nu}_e$$
+$$\beta^+:\; p \to n + e^+ + \nu_e \qquad {}^{A}_{Z}X \to {}^{A}_{Z-1}Y + e^+ + \nu_e$$
+<p>质量数 $A$ 与电荷数都守恒。衰变能 $Q$ 由电子、中微子和反冲核分享，因此 β 粒子的动能是从 0 到最大值 $E_{\max}\approx Q$ 的<strong>连续谱</strong>。（正是这一现象促使泡利提出了中微子。）用原子质量 $M$ 计算时：</p>
+$$Q_{\beta^-}=(M_X-M_Y)c^2,\qquad Q_{\beta^+}=(M_X-M_Y-2m_e)c^2$$
+<p>β 粒子的电离能力和穿透能力都介于 α 与 γ 之间，通常几毫米厚的铝板即可挡住。正电子最终会与电子湮灭，产生两个 0.511 MeV 的 γ 光子。</p>
+<h3 id="例题">例题</h3>
+<p>碳-14 发生 $\beta^-$ 衰变。已知 $M({}^{14}\text{C})=14.003242\,\text{u}$，$M({}^{14}\text{N})=14.003074\,\text{u}$，$1\,\text{u}\,c^2=931.5\,\text{MeV}$。</p>
+<p>衰变方程：${}^{14}_{6}\text{C}\to{}^{14}_{7}\text{N}+e^-+\bar{\nu}_e$</p>
+$$Q=(14.003242-14.003074)\times931.5\approx0.156\,\text{MeV}$$
+<p>所以电子的最大动能约为 156 keV。</p>
+<h3 id="解题应用-放射性测年">解题应用：放射性测年</h3>
+<p><strong>问题：</strong>某古木样品的 ${}^{14}$C 比活度是现代活木的 $30\%$。已知半衰期 $T_{1/2}=5730$ 年，求样品年龄。</p>
+<p><strong>思路：</strong>衰变速率与现存核数成正比，即 $dN/dt=-\lambda N$，解得</p>
+$$A(t)=A_0e^{-\lambda t},\qquad \lambda=\frac{\ln 2}{T_{1/2}}$$
+<p><strong>求解：</strong></p>
+$$t=\frac{T_{1/2}}{\ln 2}\ln\frac{A_0}{A}=\frac{5730}{0.693}\ln\frac{1}{0.30}\approx 9.95\times10^3\ \text{年}$$
+<p><strong>检验：</strong>30% 介于 50%（1 个半衰期）与 25%（2 个半衰期）之间，年龄应在 5730 至 11460 年之间，结果合理。</p>
+<p><strong>练习：</strong>${}^{22}_{11}\text{Na}$ 发生 $\beta^+$ 衰变。写出衰变方程；若原子质量差 $M_X-M_Y$ 对应 2.842 MeV，求 $Q$。（答案：子核为 ${}^{22}_{10}\text{Ne}$，$Q=2.842-1.022=1.820$ MeV。该能量由基态跃迁计算得出；实际衰变多数先到达 Ne 的激发态。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

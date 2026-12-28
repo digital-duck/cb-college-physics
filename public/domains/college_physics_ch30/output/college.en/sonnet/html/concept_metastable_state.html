@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metastable State | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="metastable-state">Metastable State</h2>
+<p>A <strong>metastable state</strong> is an excited energy level that lives far longer than typical excited states, because <strong>selection rules</strong> inhibit its fastest route down. The dominant route is usually <em>electric dipole</em> (E1) radiation, which for a one-electron atom requires</p>
+$$\Delta \ell = \pm 1, \qquad \Delta j = 0, \pm 1, \qquad \text{parity must change.}$$
+<p>If no lower level satisfies these rules, the atom must decay by a much weaker process, such as magnetic dipole, electric quadrupole, or two-photon emission. "Forbidden" therefore means <em>strongly suppressed</em>, not impossible.</p>
+<p>If level $i$ can decay to several lower levels $f$ at rates $A_{if}$ (Einstein $A$ coefficients, in s$^{-1}$), the rates add:</p>
+$$\frac{dN_i}{dt} = -N_i\sum_f A_{if} \;\;\Rightarrow\;\; N_i(t) = N_i(0)\,e^{-t/\tau_i}, \qquad \tau_i = \frac{1}{\sum_f A_{if}}$$
+<p>This holds for spontaneous decay alone, with no collisions or external fields.</p>
+<h3 id="worked-example-hydrogen-2s-versus-2p">Worked example: hydrogen $2s$ versus $2p$</h3>
+<p>Both states lie about 10.2 eV above the $1s$ ground state.</p>
+<li>$2p \to 1s$ has $\Delta\ell = -1$ and is E1-allowed, with $A = 6.27\times10^{8}\ \text{s}^{-1}$, so $\tau_{2p} = 1.60$ ns.</li>
+<li>$2s \to 1s$ has $\Delta\ell = 0$ and is E1-forbidden. It decays mainly by emitting two photons, with $A = 8.23\ \text{s}^{-1}$, so $\tau_{2s} = 0.122$ s.</li>
+<p>The $2s$ state lives about $7.6\times10^{7}$ times longer. After $1\ \mu\text{s}$, the surviving fraction of $2p$ atoms is $e^{-625}$, essentially zero, while for $2s$ it is $e^{-8.2\times10^{-6}} \approx 0.999992$.</p>
+<h3 id="problem-solving-application-quenching">Problem-solving application: quenching</h3>
+<p><strong>Problem.</strong> A weak electric field mixes a little $2p$ character into the $2s$ state:</p>
+$$|\psi\rangle \approx |2s\rangle + c\,|2p\rangle, \qquad |c| \ll 1$$
+<p>What admixture $|c|^2$ shortens the lifetime to $1\ \mu\text{s}$?</p>
+<p><strong>Strategy.</strong> The mixed state inherits a fraction $|c|^2$ of the $2p$ decay rate:</p>
+$$A_{\text{eff}} \approx A_{2s} + |c|^2 A_{2p}$$
+<p><strong>Solution.</strong> We need $A_{\text{eff}} = 1/\tau = 10^{6}\ \text{s}^{-1}$. Since $A_{2s}$ is negligible,</p>
+$$|c|^2 \approx \frac{10^{6}}{6.27\times10^{8}} = 1.6\times10^{-3}$$
+<p><strong>Interpretation.</strong> Just 0.16% admixture cuts the lifetime by a factor of about 100,000. Metastability is fragile: fields and collisions can open faster decay channels. This is why long-lived states are observed best in isolated, low-pressure environments. When solving such problems, list <em>every</em> available decay channel, then add their rates, never their lifetimes.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Thrust | College Physics Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="thrust">Thrust</h2>
+<p><strong>推力</strong>（thrust）是物体向后喷出质量时，被喷出物质施加给它的向前反作用力。其根源是牛顿第三定律与动量守恒，火箭无需“推着”空气，在真空中同样能加速。</p>
+<p>设火箭在某时刻质量为 $m$、速度为 $v$。经过时间 $dt$，它以相对自身的速度 $v_e$ 向后喷出质量 $dm>0$。忽略外力，系统动量守恒：</p>
+$$mv=(m-dm)(v+dv)+dm\,(v-v_e)$$
+<p>展开并略去二阶小量 $dm\,dv$，得 $m\,dv=v_e\,dm$。两边除以 $dt$，即得推力：</p>
+$$F=m\frac{dv}{dt}=v_e\,\dot m$$
+<p>其中 $\dot m=dm/dt$ 是质量喷出率。可见增大推力有两条途径：每秒喷出更多质量，或喷得更快。若喷口出口压强 $p_e$ 不等于环境压强 $p_a$，还须加上压力项 $(p_e-p_a)A_e$，$A_e$ 为喷口面积。</p>
+<h3 id="例题">例题</h3>
+<p>一枚火箭初始质量 $m_0=5.0\times10^4\ \text{kg}$，$\dot m=250\ \text{kg/s}$，$v_e=3000\ \text{m/s}$。设 $p_e=p_a$，求竖直起飞时的加速度（$g=9.8\ \text{m/s}^2$）。</p>
+<p>推力为 $F=3000\times250=7.5\times10^5\ \text{N}$。由牛顿第二定律：</p>
+$$a=\frac{F-m_0g}{m_0}=\frac{7.5\times10^5}{5.0\times10^4}-9.8=5.2\ \text{m/s}^2$$
+<p>注意：只有当 $F>mg$ 时，火箭才能从发射台升起。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 上述发动机持续工作 $100\ \text{s}$，忽略空气阻力，并设 $g$ 不变，求关机时的加速度和速度。</p>
+<p><strong>分析：</strong> 质量在减小，不能直接套用匀加速公式。关机时质量为</p>
+$$m_f=m_0-\dot m t=2.5\times10^4\ \text{kg}$$
+<p><strong>加速度：</strong></p>
+$$a_f=\frac{F}{m_f}-g=30-9.8=20.2\ \text{m/s}^2$$
+<p>推力不变，加速度却增至起飞时的近四倍。</p>
+<p><strong>速度：</strong> 对 $dv=v_e\,dm/m-g\,dt$ 积分（此处 $dm$ 仍表示喷出的质量），得到含重力修正的齐奥尔科夫斯基火箭方程：</p>
+$$v_f=v_e\ln\frac{m_0}{m_f}-gt=3000\ln2-980\approx1.10\times10^3\ \text{m/s}$$
+<p><strong>解题要点：</strong> 先判断质量是否变化，再画受力图。对喷气式发动机，还要考虑吸入空气的动量：若忽略燃油质量和压力项，$F\approx\dot m_{\text{air}}(v_e-v_0)$，其中 $v_0$ 是来流相对飞机的速度，这里的 $v_e$ 是排气相对飞机的速度。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch4: Dynamics: Force and Newton's Laws of Motion (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

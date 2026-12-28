@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Myelin Sheath | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="myelin-sheath">Myelin Sheath</h2>
+<p><strong>髓鞘</strong>（myelin sheath）是包裹在某些轴突外的多层脂质膜，在周围神经系统中由施万细胞形成，在中枢神经系统中由少突胶质细胞形成。相邻髓鞘段之间裸露的缺口称为<strong>郎飞结</strong>。动作电位在结处再生，在结间以被动电流传导，看上去像从一个结“跳”到下一个结，称为<strong>跳跃式传导</strong>。</p>
+<p>把轴突看作一条漏电的电缆，稳态电压随距离 $x$ 衰减：</p>
+$$V(x)=V_0e^{-x/\lambda},\qquad \lambda=\sqrt{\frac{r_m}{r_i}}=\sqrt{\frac{R_m d}{4\rho_i}}$$
+<p>其中 $r_m$、$r_i$ 是单位长度的膜电阻和轴向电阻参数，$R_m$ 是单位面积膜电阻，$d$ 是轴突直径，$\rho_i$ 是轴浆电阻率。</p>
+<p>髓鞘相当于把许多层膜串联起来：若总层数为 $n$，则近似有 $R_m\to nR_m$，$C_m\to C_m/n$。由此带来三个效果：</p>
+<li><strong>更快</strong>：$\lambda$ 增大为 $\sqrt{n}$ 倍，而膜时间常数 $\tau=R_mC_m$ 基本不变。</li>
+<li><strong>更省能</strong>：电容减小，结间充电所需的离子更少，离子泵消耗的 ATP 也随之减少。</li>
+<li><strong>少串扰</strong>：漏到轴突外的电流减少，对邻近纤维的干扰减弱。</li>
+<h3 id="例题">例题</h3>
+<p>设 $d=2\ \mu\text{m}$，$\rho_i=1\ \Omega\cdot\text{m}$，$R_m=1\ \Omega\cdot\text{m}^2$，$n=100$。求有无髓鞘时的 $\lambda$（忽略髓鞘厚度对几何形状的影响）。</p>
+<p><strong>解：</strong> 无髓鞘时，</p>
+$$\lambda_0=\sqrt{\frac{1\times 2\times10^{-6}}{4\times 1}}\ \text{m}\approx 0.71\ \text{mm}$$
+<p>有髓鞘时，$\lambda_m=\sqrt{100}\,\lambda_0\approx 7.1\ \text{mm}$。</p>
+<h3 id="解题应用-脱髓鞘为何阻断信号">解题应用：脱髓鞘为何阻断信号？</h3>
+<p>某结处电压变化 $V_0=100\ \text{mV}$，下一个结距离 $L=1.5\ \text{mm}$，至少需要 $15\ \text{mV}$ 才能触发动作电位。</p>
+<p><strong>步骤一（髓鞘完好）：</strong></p>
+$$V=100e^{-1.5/7.1}\approx 81\ \text{mV}>15\ \text{mV}$$
+<p>信号可以传到下一个结，且有充足余量。</p>
+<p><strong>步骤二（髓鞘丧失）：</strong></p>
+$$V=100e^{-1.5/0.71}\approx 12\ \text{mV}<15\ \text{mV}$$
+<p>传导中断。这就是多发性硬化等脱髓鞘疾病造成神经功能障碍的重要机制。</p>
+<p><strong>步骤三（反求临界距离）：</strong> 令 $V_0e^{-L/\lambda}=15$，得</p>
+$$L_{\max}=\lambda\ln\frac{100}{15}\approx 1.9\lambda$$
+<p>完好时约为 $13\ \text{mm}$，脱髓鞘后仅约 $1.3\ \text{mm}$。</p>
+<p>注意：此模型假设稳态、无限长均匀电缆，并忽略郎飞结的电学负载，因此会高估实际的传导余量。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

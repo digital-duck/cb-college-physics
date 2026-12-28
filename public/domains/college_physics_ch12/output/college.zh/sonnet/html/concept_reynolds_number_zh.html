@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reynolds Number | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="reynolds-number">Reynolds Number</h2>
+<p><strong>雷诺数</strong>（Reynolds number）是一个无量纲量，用来预测流体在管道中的流动形态。对于半径为 $r$ 的圆管：</p>
+$$N_R=\frac{2\rho v r}{\eta}$$
+<p>其中 $\rho$ 为流体密度，$v$ 为平均流速，$\eta$ 为黏度，$2r$ 即管道直径。分子反映惯性作用，它倾向于放大扰动；分母反映黏性作用，它倾向于抑制扰动。代入国际单位可以验证各单位完全约去：</p>
+$$\frac{(\mathrm{kg/m^3})(\mathrm{m/s})(\mathrm{m})}{\mathrm{kg/(m\cdot s)}}=1$$
+<p>经验判据如下：</p>
+<li>$N_R<2000$（约）：<strong>层流</strong>，流体分层平稳流动</li>
+<li>$N_R>3000$（约）：<strong>湍流</strong>，出现涡旋和剧烈混合</li>
+<li>介于两者之间：<strong>过渡区</strong>，流动不稳定，对扰动和管壁粗糙度敏感</li>
+<p>这些临界值来自实验，并非严格定律，且只适用于上述圆管情形。</p>
+<h3 id="例题">例题</h3>
+<p>主动脉半径 $r=1.0\ \mathrm{cm}$，血液平均流速 $v=0.30\ \mathrm{m/s}$，$\rho=1060\ \mathrm{kg/m^3}$，$\eta=4.0\times10^{-3}\ \mathrm{Pa\cdot s}$。判断流动形态。</p>
+$$N_R=\frac{2(1060)(0.30)(0.010)}{4.0\times10^{-3}}\approx 1.6\times10^{3}$$
+<p>$N_R<2000$，因此是层流。注意必须先把厘米换算为米。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一（反求临界值）：</strong> 水（$\rho=1000\ \mathrm{kg/m^3}$，$\eta=1.0\times10^{-3}\ \mathrm{Pa\cdot s}$）流过半径 $1.0\ \mathrm{cm}$ 的管道。要保持层流，最大流量约为多少？</p>
+<p>令 $N_R=2000$，解出流速：</p>
+$$v_{\max}=\frac{N_R\,\eta}{2\rho r}=\frac{2000(1.0\times10^{-3})}{2(1000)(0.010)}=0.10\ \mathrm{m/s}$$
+$$Q_{\max}=\pi r^2v_{\max}\approx 3.1\times10^{-5}\ \mathrm{m^3/s}$$
+<p>即约 $1.9\ \mathrm{L/min}$。可见日常水管中的水流很容易进入湍流。</p>
+<p><strong>问题二（比例推理）：</strong> 若例题中的血管某处因狭窄使半径减半，而流量不变，会发生什么？</p>
+<p>直觉上可能认为"$r$ 变小，$N_R$ 也变小"，但流速同时改变了。由连续性方程 $Q=\pi r^2v$ 得 $v=Q/(\pi r^2)$，代入定义式：</p>
+$$N_R=\frac{2\rho Q}{\pi\eta r}\propto\frac{1}{r}$$
+<p>所以半径减半使 $N_R$ 加倍，约为 $3.2\times10^3$，流动转为湍流。湍流会产生可用听诊器听到的杂音，这是发现血管狭窄的一条线索。</p>
+<p><strong>解题要点：</strong> 先确认哪些量保持不变（流速还是流量），再做比例分析；最后对照临界值下结论，落在过渡区时不要强行判定为层流或湍流。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

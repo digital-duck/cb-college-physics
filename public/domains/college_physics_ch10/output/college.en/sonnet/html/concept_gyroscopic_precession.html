@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gyroscopic Precession | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="gyroscopic-precession">Gyroscopic Precession</h2>
+<p><strong>Gyroscopic precession</strong> is the slow rotation of a spinning body's axis caused by a torque perpendicular to its angular momentum $\vec{L}$. It follows from the rotational form of Newton's second law:</p>
+$$\vec{\tau}=\frac{d\vec{L}}{dt}$$
+<p>If $\vec{\tau}\perp\vec{L}$, then</p>
+$$\frac{d}{dt}(L^2)=2\vec{L}\cdot\vec{\tau}=0,$$
+<p>so $\vec{L}$ changes direction but not magnitude.</p>
+<p><strong>Precession rate.</strong> Consider a rotor of mass $m$ spinning with angular speed $\omega$, supported a distance $r$ from its center of mass, with its axis at angle $\theta$ from the vertical. Gravity exerts a torque $\tau = mgr\sin\theta$. In time $dt$, the tip of $\vec{L}$ moves along a horizontal circle of radius $L\sin\theta$ through an angle $d\phi$, so $dL = L\sin\theta\,d\phi = \tau\,dt$. The precession rate $\Omega = d\phi/dt$ is therefore</p>
+$$\Omega=\frac{mgr}{I\omega}$$
+<p>where $I$ is the moment of inertia about the spin axis and $L=I\omega$. The angle $\theta$ cancels. This result assumes fast spin ($\omega \gg \Omega$) and steady precession.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A bicycle wheel ($m = 2.0$ kg, $I = 0.12\ \text{kg·m}^2$) spins at $30$ rad/s on a horizontal axle supported $0.15$ m from its center. Then</p>
+$$\Omega=\frac{(2.0)(9.8)(0.15)}{(0.12)(30)}\approx 0.82\ \text{rad/s}$$
+<p>One revolution takes $T = 2\pi/\Omega \approx 7.7$ s.</p>
+<p><strong>Direction:</strong> Let $\vec{L}$ point along $+x$, outward from the support. Gravity acts along $-z$, so $\vec{\tau}=\vec{r}\times\vec{F}$ points along $+y$. The axle swings toward $+y$, which is counterclockwise seen from above. Reversing the spin reverses the precession.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A toy gyroscope's rotor is a uniform disk of radius $R = 4.0$ cm, located $r = 5.0$ cm from the pivot. It precesses once every $4.0$ s. How fast is it spinning? Neglect the mass of the frame and axle.</p>
+<p><strong>Strategy:</strong> Spin is hard to measure by eye, but precession is easy to time. Substitute $I=\tfrac12 mR^2$ and solve for $\omega$:</p>
+$$\omega=\frac{mgr}{I\,\Omega}=\frac{2gr}{R^2\,\Omega}$$
+<p>The mass cancels. With $\Omega = 2\pi/4.0 = 1.57$ rad/s:</p>
+$$\omega=\frac{2(9.8)(0.050)}{(0.040)^2(1.57)}\approx 3.9\times10^2\ \text{rad/s}$$
+<p>This is about $3700$ rpm.</p>
+<p><strong>Check:</strong> $\Omega/\omega \approx 0.004$, so the fast-spin approximation is justified. As friction slows the rotor, $\omega$ decreases and $\Omega$ <em>increases</em>. A visibly quickening precession signals that the gyroscope is running down.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phon | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="phon">Phon</h2>
+<p><strong>Definition.</strong> The <strong>phon</strong> is the unit of <em>loudness level</em>. A sound has a loudness level of $L_N$ phons if listeners judge it equally loud as a 1000 Hz pure tone whose sound pressure level (SPL) is $L_N$ decibels. SPL is defined by</p>
+$$L_p = 20\log_{10}\!\left(\frac{p_{\text{rms}}}{p_0}\right)\ \text{dB}, \qquad p_0 = 20\ \mu\text{Pa}.$$
+<p>At 1000 Hz, phons and decibels are therefore numerically equal. At other frequencies they generally differ, because the ear is not equally sensitive to all pitches.</p>
+<p>An <strong>equal-loudness contour</strong> plots the SPL needed at each frequency to produce the same loudness level. The standard contours (ISO 226) come from listening experiments, not from a physical law. They show that we are relatively insensitive to low frequencies and most sensitive around 3–4 kHz.</p>
+<p>Approximate values used below:</p>
+<p>| Loudness level | 100 Hz | 1000 Hz | 4000 Hz | |---|---|---|---| | 40 phon | 64 dB | 40 dB | 37 dB | | 60 phon | 79 dB | 60 dB | 57 dB |</p>
+<p><strong>Worked example.</strong> Which sounds louder: a 100 Hz tone at 64 dB or a 1000 Hz tone at 50 dB?</p>
+<p>The 100 Hz tone lies on the 40-phon contour. The 1000 Hz tone is at 50 phons by definition. The <strong>1000 Hz tone is louder</strong>, despite being 14 dB lower in SPL.</p>
+<p>How much louder? Phons rank loudness but do not measure its ratios. For that we use the <strong>sone</strong> scale, which for $L_N \ge 40$ is approximately</p>
+$$S = 2^{(L_N - 40)/10}.$$
+<p>The tones are 1 sone and 2 sones, so the second sounds about twice as loud.</p>
+<p><strong>Problem-solving application.</strong></p>
+<p><em>Problem 1.</em> Estimate the loudness level of a 100 Hz tone at 71.5 dB.</p>
+<p>It falls between the 40- and 60-phon contours. Linear interpolation gives</p>
+$$L_N \approx 40 + 20\left(\frac{71.5 - 64}{79 - 64}\right) = 50\ \text{phons}.$$
+<p><em>Problem 2.</em> An alarm designer wants 60 phons. How much more intensity does a 100 Hz tone need than a 4000 Hz tone?</p>
+<p>The required levels are 79 dB and 57 dB, a difference of 22 dB. Since $\Delta L = 10\log_{10}(I_1/I_2)$,</p>
+$$\frac{I_{100}}{I_{4000}} = 10^{22/10} \approx 158.$$
+<p>The higher-pitched alarm is far more efficient.</p>
+<p><em>Problem 3.</em> Two independent noise sources at the same frequency, 1000 Hz (narrowband), each measure 60 phons. Is the total 120 phons?</p>
+<p>No. Their intensities add, not their phon values:</p>
+$$L_{\text{total}} = 60 + 10\log_{10}2 \approx 63\ \text{dB}.$$
+<p>Treating the combined narrowband sound like a 1000 Hz tone, this is about <strong>63 phons</strong>. Doubling perceived loudness would require about 70 phons, or roughly ten such sources.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

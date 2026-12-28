@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>X Rays | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="x-rays">X Rays</h2>
+<p><strong>X rays</strong> are electromagnetic radiation with wavelengths below about $10\ \text{nm}$, so each photon carries a large energy:</p>
+$$E = h\nu = \frac{hc}{\lambda}, \qquad hc \approx 1240\ \text{eV·nm}$$
+<p>An X-ray tube accelerates electrons through a voltage $V$ into a metal target, producing X rays in two ways:</p>
+<li><strong>Bremsstrahlung</strong> ("braking radiation"): electrons decelerate near nuclei and emit a <em>continuous</em> spectrum. A photon can receive at most the electron's entire kinetic energy, $eV$, so there is a sharp minimum wavelength (the <strong>Duane–Hunt limit</strong>):</li>
+$$\lambda_{\min} = \frac{hc}{eV}$$
+<li><strong>Characteristic radiation:</strong> an incoming electron ejects an inner-shell electron, and an outer electron drops into the vacancy, emitting a <em>sharp line</em>. For the $K_\alpha$ line ($n=2 \to 1$), <strong>Moseley's law</strong> approximates the energy for atomic number $Z$:</li>
+$$E_{K_\alpha} \approx (13.6\ \text{eV})(Z-1)^2\left(1 - \frac{1}{2^2}\right)$$
+<p>The factor $Z-1$ reflects screening of the nucleus by the other $K$-shell electron.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A tube with a molybdenum target ($Z=42$) operates at $35\ \text{kV}$. Find $\lambda_{\min}$ and the $K_\alpha$ wavelength.</p>
+<p><strong>Cutoff:</strong></p>
+$$\lambda_{\min} = \frac{1240\ \text{eV·nm}}{35{,}000\ \text{eV}} = 0.0354\ \text{nm}$$
+<p><strong>Characteristic line:</strong></p>
+$$E_{K_\alpha} \approx 13.6(41)^2(0.75) = 17.1\ \text{keV}, \qquad \lambda = \frac{1240}{17{,}100} = 0.072\ \text{nm}$$
+<p>The line appears because $35\ \text{keV}$ exceeds molybdenum's $K$-shell binding energy (about $20\ \text{keV}$).</p>
+<h3 id="problem-solving-application-image-contrast">Problem-Solving Application: Image Contrast</h3>
+<p>A narrow beam passing through material of thickness $x$ is attenuated according to</p>
+$$I = I_0 e^{-\mu x}$$
+<p>where $\mu$ is the linear attenuation coefficient.</p>
+<p><strong>Problem:</strong> At about $60\ \text{keV}$, take $\mu = 0.21\ \text{cm}^{-1}$ for soft tissue and $0.60\ \text{cm}^{-1}$ for bone. Compare a path through $10\ \text{cm}$ of soft tissue with one through $8\ \text{cm}$ of tissue plus $2\ \text{cm}$ of bone.</p>
+<p><strong>Solution:</strong> For layers in series, the exponents add.</p>
+$$\frac{I_{\text{tissue}}}{I_0} = e^{-(0.21)(10)} = 0.122$$
+$$\frac{I_{\text{bone path}}}{I_0} = e^{-[(0.21)(8) + (0.60)(2)]} = e^{-2.88} = 0.056$$
+<p>The bone path transmits less than half as much radiation, so it leaves a distinct "shadow" on the detector.</p>
+<p><strong>Extend the idea:</strong> Cancer therapy uses much higher energies (typically MeV) to deliver dose to deep tumors. X rays are <em>ionizing</em> and can damage DNA, so treatment beams are aimed from several directions, concentrating dose in the tumor while spreading it through healthy tissue.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

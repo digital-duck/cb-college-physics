@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dielectric Strength | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="dielectric-strength">Dielectric Strength</h2>
+<p><strong>Dielectric strength</strong>, $E_{\max}$, is the largest electric field magnitude an insulator can withstand before it <em>breaks down</em> and conducts. Beyond this limit, the field frees charges that can trigger an avalanche of further ionization, producing a spark or a permanent puncture. Its SI unit is V/m, often quoted in MV/m.</p>
+<p>For a uniform field, such as between large parallel plates separated by distance $d$, the breakdown voltage is</p>
+$$V_{\max} = E_{\max}\,d$$
+<p>Dielectric strength is a property of the material, while breakdown voltage also depends on geometry. Typical values are about 3 MV/m for dry air and 60 MV/m for Teflon. Real values vary with thickness, temperature, humidity, impurities, and how long the voltage is applied.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A parallel-plate capacitor has plate area $A = 0.50\ \text{m}^2$ and a Teflon layer ($\kappa = 2.1$) of thickness $d = 0.10\ \text{mm}$. Find its maximum voltage and stored energy.</p>
+$$V_{\max} = (6.0\times10^{7}\ \text{V/m})(1.0\times10^{-4}\ \text{m}) = 6.0\ \text{kV}$$
+$$C = \frac{\kappa\varepsilon_0 A}{d} = \frac{(2.1)(8.85\times10^{-12})(0.50)}{1.0\times10^{-4}} = 93\ \text{nF}$$
+$$U_{\max} = \tfrac12 C V_{\max}^2 = \tfrac12 (93\times10^{-9})(6000)^2 \approx 1.7\ \text{J}$$
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> You need to store 10 J in a Teflon capacitor, operating at no more than half the breakdown field for safety. What volume of dielectric is required?</p>
+<p><strong>Strategy:</strong> Energy per unit volume depends only on the material and the field:</p>
+$$u = \frac{U}{Ad} = \tfrac12\kappa\varepsilon_0E^2$$
+<p>With $E = 30\ \text{MV/m}$:</p>
+$$u = \tfrac12(2.1)(8.85\times10^{-12})(3.0\times10^{7})^2 = 8.4\times10^{3}\ \text{J/m}^3$$
+$$\text{Volume} = \frac{U}{u} = \frac{10}{8.4\times10^{3}} = 1.2\times10^{-3}\ \text{m}^3 \approx 1.2\ \text{L}$$
+<p><strong>Design insight:</strong> Because $u \propto \kappa E^2$, a good energy-storage material needs both a high dielectric constant and high strength. Halving the operating field for safety cuts the energy density to one quarter. Making the layer thinner raises $C$ and lowers $V_{\max}$, but for a fixed volume and field, the stored energy is unchanged.</p>
+<p><strong>Check yourself:</strong> An isolated metal sphere of radius $R$ has surface field $E = V/R$. In dry air, a sphere with $R = 0.10\ \text{m}$ can therefore reach about $(3\times10^6)(0.10) = 300\ \text{kV}$. This is why high-voltage equipment uses large, rounded surfaces and avoids sharp points.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

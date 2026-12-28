@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pressure Cooker | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pressure-cooker">Pressure Cooker</h2>
+<p>A <strong>pressure cooker</strong> is a sealed vessel that traps steam, raising the internal pressure above atmospheric and therefore raising the boiling point of water. Water boils when its saturation vapor pressure equals the surrounding pressure, so a higher pressure requires a higher temperature.</p>
+<p>The relationship follows from the <strong>Clausius–Clapeyron equation</strong>. If vapor behaves as an ideal gas, liquid volume is negligible, and the molar latent heat $L$ is constant, then</p>
+$$\frac{dP}{dT}=\frac{LP}{RT^2}\quad\Longrightarrow\quad \ln\frac{P_2}{P_1}=-\frac{L}{R}\left(\frac{1}{T_2}-\frac{1}{T_1}\right)$$
+<p>where $P$ is absolute pressure, $T$ is in kelvin, and $R = 8.314\ \text{J/(mol·K)}$.</p>
+<pre class="mermaid">flowchart LR
+    A[Heat added] --> B[Water evaporates]
+    B --> C[Trapped steam raises pressure]
+    C --> D[Boiling point rises]
+    D --> E[Food cooks faster]
+    C --> F[Valve lifts at set pressure and vents steam]</pre>
+<p><em>How sealing the vessel leads to faster cooking, with the valve limiting the pressure.</em></p>
+<h3 id="worked-example">Worked example</h3>
+<p>A cooker operates at a gauge pressure (pressure above atmospheric) of $100\ \text{kPa}$ at sea level. Find the boiling temperature, using $L = 40.7\ \text{kJ/mol}$.</p>
+<p>The absolute pressure is $P_2 = 101.3 + 100 = 201.3\ \text{kPa}$. With $P_1 = 101.3\ \text{kPa}$ and $T_1 = 373.15\ \text{K}$:</p>
+$$\frac{1}{T_2}=\frac{1}{373.15}-\frac{8.314}{40700}\ln\frac{201.3}{101.3}=0.002540\ \text{K}^{-1}$$
+<p>So $T_2 \approx 393.8\ \text{K} \approx 121^\circ\text{C}$.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> On a mountain where $P_{\text{atm}} = 70\ \text{kPa}$, what temperature does the same cooker reach? What gauge pressure would a recipe requiring $110^\circ\text{C}$ need there?</p>
+<p><strong>Boiling temperature:</strong> The cooker still adds $100\ \text{kPa}$, giving $170\ \text{kPa}$ absolute. The same equation yields about $115^\circ\text{C}$.</p>
+<p><strong>Required pressure:</strong> Now solve for pressure, with $T_2 = 383.15\ \text{K}$:</p>
+$$P_2=101.3\exp\left[-\frac{40700}{8.314}\left(\frac{1}{383.15}-\frac{1}{373.15}\right)\right]\approx 143\ \text{kPa}$$
+<p>This is the absolute pressure, so the required gauge pressure is</p>
+$$P_{\text{gauge}}=143-70=73\ \text{kPa}$$
+<p><strong>Check your reasoning:</strong> The cooker runs cooler on the mountain than at sea level, but far hotter than an open pot there, which would boil near $90^\circ\text{C}$. Since $73\ \text{kPa}$ is below the cooker's $100\ \text{kPa}$, reaching $110^\circ\text{C}$ is feasible.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

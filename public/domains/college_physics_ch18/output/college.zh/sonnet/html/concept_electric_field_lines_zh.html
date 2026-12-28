@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electric Field Lines | College Physics Ch18</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electric-field-lines-电场线">Electric Field Lines（电场线）</h2>
+<p><strong>定义</strong> 电场线是描述静电场的一族有向曲线，满足：</p>
+<li><strong>方向</strong>：曲线上任一点的切线方向即该点电场 $\vec{E}$ 的方向，即 $d\vec{r}\times\vec{E}=0$ 且 $d\vec{r}\cdot\vec{E}>0$。</li>
+<li><strong>疏密</strong>：穿过垂直于场的单位面积的线数正比于场强，即 $E\propto dN/dA_\perp$。</li>
+<li><strong>起止</strong>：起于正电荷（或无穷远），止于负电荷（或无穷远）；电荷发出或接收的线数正比于 $|q|$。</li>
+<p>由于 $\vec{E}\neq 0$ 处场的方向唯一，<strong>电场线不会相交</strong>。</p>
+<p><strong>为何疏密能表示场强</strong> 点电荷发出 $N$ 条均匀分布的线，半径 $r$ 处的线密度为 $N/(4\pi r^2)$，与 $E=\dfrac{kq}{r^2}$ 同样服从平方反比律。其理论基础是高斯定律 $\oint\vec{E}\cdot d\vec{A}=Q_{\text{内}}/\varepsilon_0$：无电荷区域内通量守恒，所以线不会凭空产生或消失。</p>
+<pre class="mermaid">flowchart LR
+    P(("正电荷 +2q")) -->|"约一半电场线"| N(("负电荷 −q"))
+    P -->|"其余电场线"| I["无穷远"]</pre>
+<p><em>图示：$+2q$ 与 $-q$ 系统中电场线的去向（拓扑示意，不表示曲线的实际形状）。</em></p>
+<p><strong>例题</strong> 两点电荷 $+2q$、$-q$ 相距 $d$。若 $+2q$ 画出 16 条线，问：(a) $-q$ 接收几条？(b) 场强为零的点在哪里？</p>
+<p><strong>解</strong> (a) 线数正比于电荷量，故 $-q$ 接收 8 条，其余 8 条伸向无穷远。</p>
+<p>(b) 零点须在两电荷连线的延长线上，且靠近电荷量较小的 $-q$ 一侧。设它到 $-q$ 的距离为 $x$：</p>
+$$\frac{k(2q)}{(d+x)^2}=\frac{kq}{x^2}\;\Rightarrow\; d+x=\sqrt{2}\,x\;\Rightarrow\; x=(\sqrt{2}+1)d\approx 2.41d$$
+<p><strong>解题应用</strong> 求电场线方程时，利用切线条件 $\dfrac{dy}{dx}=\dfrac{E_y}{E_x}$。例如某区域内 $\vec{E}=C(x,\,-y)$（$C>0$），则</p>
+$$\frac{dy}{dx}=-\frac{y}{x}\;\Rightarrow\;\frac{dy}{y}=-\frac{dx}{x}\;\Rightarrow\; xy=\text{常数}$$
+<p>电场线是一族双曲线。在点 $(1,2)$ 处，电场线为 $xy=2$，场方向沿 $(1,-2)$。</p>
+<p><strong>常见误区</strong> 电场线一般<strong>不是</strong>带电粒子的运动轨迹。场线给出的是加速度方向（负电荷则相反），而非速度方向；只有当场线为直线，且粒子从静止释放或初速度沿该线时，轨迹才与场线重合。</p>
+<p><strong>自测</strong> 若某图中 $A$ 处线间距明显小于 $B$ 处，在 $A$、$B$ 两点分别释放质子，哪个初始加速度更大？（答：$A$ 处，因 $a=eE/m$。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch18: Electric Charge and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>High Temperature Superconductor | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="high-temperature-superconductor">High Temperature Superconductor</h2>
+<p><strong>高温超导体</strong>在本节指临界温度 $T_c$ 高于液氮沸点（常压下约 $77\ \text{K}$）的陶瓷超导体。（文献中有时也采用更宽的标准，如 $T_c>30\ \text{K}$。）当温度低于 $T_c$，且磁场和电流不超过临界值时，材料表现出两个特征：直流电阻为零；在弱磁场下把磁通排出体外（迈斯纳效应）。</p>
+<p>典型例子是铜氧化物 $\mathrm{YBa_2Cu_3O_{7-\delta}}$（YBCO，$T_c\approx 92\ \text{K}$）。它属于第II类超导体：在较强磁场中，磁通以量子化涡旋的形式进入材料，每个涡旋携带 $\Phi_0=h/2e$。分母中的 $2e$ 说明载流子是配对电子。不过，铜氧化物中电子为何配对，至今尚无公认的完整理论。</p>
+<h3 id="例题-液氮能省多少">例题：液氮能省多少？</h3>
+<p>某低温容器漏热功率为 $P=10\ \text{W}$。液氮和液氦的单位体积汽化潜热分别约为 $L_N=161\ \text{kJ/L}$ 和 $L_{He}=2.6\ \text{kJ/L}$。求每天蒸发的体积。</p>
+<p>一天的漏热量为</p>
+$$Q=Pt=10\times 86400=864\ \text{kJ}$$
+<p>由 $V=Q/L$ 得</p>
+$$V_N=\frac{864}{161}\approx 5.4\ \text{L},\qquad V_{He}\approx\frac{864}{2.6}\approx 332\ \text{L}$$
+<p>液氦的消耗量约为液氮的60倍。这里假设漏热相同且只利用潜热；实际上，4 K 系统的绝热要求更苛刻。</p>
+<h3 id="解题应用-超导电缆设计">解题应用：超导电缆设计</h3>
+<p><strong>问题：</strong> 某 YBCO 带材的临界电流近似服从经验模型（仅适用于本题）</p>
+$$I_c(T)=I_0\left(1-\frac{T}{T_c}\right)^{3/2}$$
+<p>其中 $I_0=1000\ \text{A}$，$T_c=92\ \text{K}$。电缆需承载 $200\ \text{A}$ 直流电，在 $77\ \text{K}$ 下至少要并联几条带材？</p>
+<p><strong>第一步：</strong> 计算单条带材的临界电流。</p>
+$$I_c(77)=1000\left(1-\frac{77}{92}\right)^{3/2}\approx 66\ \text{A}$$
+<p><strong>第二步：</strong> $200/66\approx 3.04$，条数必须向上取整，故至少需要 <strong>4条</strong>。</p>
+<p><strong>第三步：</strong> 检查裕度。4条共约 $263\ \text{A}$，工作电流占临界电流的 $76\%$（假设电流均分，并忽略自场影响）。</p>
+<p><strong>延伸思考：</strong> 若将液氮减压过冷到 $65\ \text{K}$，则 $I_c\approx 159\ \text{A}$，只需2条带材。可见 $T_c>77\ \text{K}$ 并不意味着 $77\ \text{K}$ 就是最佳工作点。工程设计必须同时权衡温度、电流、磁场与制冷成本。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

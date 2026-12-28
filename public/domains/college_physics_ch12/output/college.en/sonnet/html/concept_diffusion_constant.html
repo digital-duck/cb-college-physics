@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Diffusion Constant | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="diffusion-constant">Diffusion Constant</h2>
+<p><strong>Definition.</strong> The <strong>diffusion constant</strong> (or diffusion coefficient) $D$ measures how rapidly a particular species spreads through a particular medium by random thermal motion. Its SI units are $\text{m}^2/\text{s}$. It appears in <strong>Fick's first law</strong>, which gives the particle flux $J$ (particles per unit area per unit time):</p>
+$$J = -D\,\frac{\partial c}{\partial x}$$
+<p>where $c$ is concentration. The minus sign means net flow runs from high to low concentration. For a random walk starting at a point, the mean squared displacement grows linearly with time:</p>
+$$\langle x^2 \rangle = 2Dt \quad \text{(1D)}, \qquad \langle r^2 \rangle = 6Dt \quad \text{(3D)}$$
+<p><strong>What sets $D$.</strong> For a roughly spherical particle of radius $r$ in a liquid of viscosity $\eta$ at absolute temperature $T$, the <strong>Stokes–Einstein relation</strong> is</p>
+$$D = \frac{k_B T}{6\pi \eta r}$$
+<p>where $k_B = 1.38\times10^{-23}\ \text{J/K}$. Heavier molecules are usually larger: at fixed density, $r \propto M^{1/3}$, so $D \propto M^{-1/3}$. Raising $T$ increases $D$, both directly and because it typically lowers $\eta$. In a dilute gas the law differs: at fixed pressure, $D$ scales roughly as $T^{3/2}$, and heavier molecules move more slowly.</p>
+<p><strong>Worked example.</strong> Estimate $D$ for a protein with $r = 2.0\ \text{nm}$ in water at $298\ \text{K}$ ($\eta = 8.9\times10^{-4}\ \text{Pa·s}$).</p>
+$$D = \frac{(1.38\times10^{-23})(298)}{6\pi(8.9\times10^{-4})(2.0\times10^{-9})} \approx 1.2\times10^{-10}\ \text{m}^2/\text{s}$$
+<p><strong>Problem-solving application.</strong> How long does this protein typically take to diffuse across a $10\ \mu\text{m}$ cell, and along a $10\ \text{cm}$ axon?</p>
+<p>Using the one-dimensional result, $t \approx x^2/(2D)$:</p>
+<li><strong>Cell:</strong> $t \approx \dfrac{(10^{-5})^2}{2(1.2\times10^{-10})} \approx 0.42\ \text{s}$</li>
+<li><strong>Axon:</strong> $t \approx \dfrac{(10^{-1})^2}{2(1.2\times10^{-10})} \approx 4.2\times10^{7}\ \text{s} \approx 1.3\ \text{years}$</li>
+<p>The distance grew by $10^4$, but the time grew by $10^8$, because $t \propto x^2$. This explains why diffusion serves well within small cells, while long neurons need motor proteins to actively transport cargo.</p>
+<p><strong>Try it.</strong> If a molecule has $8$ times the mass of this protein, with the same density and shape, what is its $D$? Since $r$ doubles ($8^{1/3} = 2$), $D$ halves to about $6\times10^{-11}\ \text{m}^2/\text{s}$, and every diffusion time doubles.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

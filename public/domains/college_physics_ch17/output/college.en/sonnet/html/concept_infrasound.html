@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infrasound | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="infrasound">Infrasound</h2>
+<p><strong>Infrasound</strong> is sound with frequency $f < 20\ \text{Hz}$, below the nominal range of human hearing. (Intense infrasound can still be felt or otherwise perceived.) It is ordinary sound in every other way, so the familiar wave relation applies:</p>
+$$v = f\lambda$$
+<p>Here $v \approx 343\ \text{m/s}$ is the speed of sound in air at $20^\circ\text{C}$ and $\lambda$ is the wavelength. Low frequency means long wavelength, so these waves pass around obstacles such as buildings with little disturbance. They also lose far less energy to the air than audible sound does, although they still weaken as they spread out. This is why volcanic eruptions, severe storms, and large explosions can be detected hundreds or thousands of kilometers away.</p>
+<h3 id="worked-example">Worked example</h3>
+<p><strong>Find the wavelength of a $0.50\ \text{Hz}$ signal in air, and compare its classical absorption with that of a $500\ \text{Hz}$ tone.</strong></p>
+$$\lambda = \frac{v}{f} = \frac{343}{0.50} = 686\ \text{m}$$
+<p>A typical building is tiny compared with this wavelength. Classical absorption per meter is proportional to $f^2$ (real air departs from this exact scaling):</p>
+$$\left(\frac{500}{0.50}\right)^2 = 10^6$$
+<p>The audible tone's classical absorption is therefore a million times stronger.</p>
+<h3 id="problem-solving-application-locating-a-source">Problem-solving application: locating a source</h3>
+<p><strong>Two sensors lie $d = 80\ \text{m}$ apart on an east–west line. A distant, steady $2.0\ \text{Hz}$ signal reaches the east sensor $\Delta t = 0.12\ \text{s}$ before the west sensor. Where is the source?</strong></p>
+<p><strong>1. Model.</strong> Wavefronts from a distant source are nearly straight. If $\theta$ is the angle between the source direction and due east, the extra path to the west sensor is $d\cos\theta$, so</p>
+$$v\,\Delta t = d\cos\theta$$
+<p><strong>2. Solve.</strong></p>
+$$\cos\theta = \frac{(343)(0.12)}{80} = 0.5145 \quad\Rightarrow\quad \theta \approx 59^\circ$$
+<p><strong>3. Check that the delay is unambiguous.</strong> A steady wave repeats every $1/f = 0.50\ \text{s}$, so you could mistake one crest for another. The largest possible delay is $d/v \approx 0.23\ \text{s}$, less than half a repeat ($0.25\ \text{s}$). Matching the nearest crests therefore gives the correct delay.</p>
+<p><strong>4. Interpret.</strong> The source could be $59^\circ$ north <em>or</em> south of east, since both produce the same delay. A third sensor placed off the east–west line resolves this. To find the source's <em>position</em>, find its direction from two widely separated sensor groups and locate where those directions intersect.</p>
+<p><strong>Try it:</strong> What delay would you measure for a source due east? Due north? (Answers: about $0.23\ \text{s}$ and $0$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

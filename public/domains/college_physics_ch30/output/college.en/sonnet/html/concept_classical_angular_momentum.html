@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classical Angular Momentum | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="classical-angular-momentum">Classical Angular Momentum</h2>
+<p><strong>Definition.</strong> For a point particle of mass $m$ at position $\mathbf{r}$ (measured from a chosen origin) with velocity $\mathbf{v}$, the angular momentum about that origin is</p>
+$$\mathbf{L} = \mathbf{r}\times\mathbf{p} = m\,\mathbf{r}\times\mathbf{v}, \qquad |\mathbf{L}| = mvr\sin\theta,$$
+<p>where $\theta$ is the angle between $\mathbf{r}$ and $\mathbf{v}$. The direction of $\mathbf{L}$ follows the right-hand rule. The familiar $L = mvr$ holds when $\mathbf{v}\perp\mathbf{r}$, as in a circular orbit or at the closest and farthest points of an ellipse.</p>
+<p><strong>Conservation law.</strong> Differentiating, and using Newton's second law $\mathbf{F} = d\mathbf{p}/dt$ (constant $m$):</p>
+$$\frac{d\mathbf{L}}{dt} = \mathbf{v}\times m\mathbf{v} + \mathbf{r}\times\mathbf{F} = \boldsymbol{\tau}.$$
+<p>The first term vanishes because a vector crossed with itself is zero. Therefore $\mathbf{L}$ is constant whenever the net torque $\boldsymbol{\tau}$ is zero. A <strong>central force</strong> such as gravity points along $\mathbf{r}$, so it exerts no torque about the center, even though it continually changes $\mathbf{p}$. Two consequences follow: the orbit stays in a fixed plane, and the line to the body sweeps equal areas in equal times (Kepler's second law), since $dA/dt = L/2m$.</p>
+<p><strong>Worked example.</strong> A comet is $0.60$ AU from the Sun at perihelion, moving at $52$ km/s. Its aphelion distance is $6.0$ AU. How fast is it moving there?</p>
+<p>At both points $\mathbf{v}\perp\mathbf{r}$, so conservation gives $mv_pr_p = mv_ar_a$:</p>
+$$v_a = v_p\frac{r_p}{r_a} = 52\times\frac{0.60}{6.0} = 5.2\ \text{km/s}.$$
+<p>The mass cancels, and because only a ratio of distances appears, no unit conversion is needed.</p>
+<p><strong>Problem-solving application.</strong> A $0.20$ kg puck circles on a frictionless table at radius $0.50$ m and speed $3.0$ m/s. Its string passes through a central hole and is slowly pulled until the radius is $0.25$ m. Find the new speed and the work done.</p>
+<li><strong>Check torque.</strong> Tension points toward the hole, so $L$ is conserved.</li>
+<li><strong>Apply conservation.</strong> $L = (0.20)(3.0)(0.50) = 0.30\ \text{kg·m}^2/\text{s}$, so $v_2 = L/(mr_2) = 6.0$ m/s.</li>
+<li><strong>Use energy.</strong> $W = \Delta K = \tfrac12(0.20)(6.0^2 - 3.0^2) = 2.7$ J.</li>
+<p>Kinetic energy is <em>not</em> conserved: while the puck spirals inward, its velocity has a component along the tension, so the string does positive work.</p>
+<p><strong>Strategy.</strong> Choose the origin so the unwanted force has zero torque, confirm the angle between $\mathbf{r}$ and $\mathbf{v}$, then equate $L$ at two instants. Add an energy equation if two quantities are unknown.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

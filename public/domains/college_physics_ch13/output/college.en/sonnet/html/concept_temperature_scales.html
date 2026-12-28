@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Scales | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="temperature-scales">Temperature Scales</h2>
+<p><strong>Definition.</strong> A temperature scale assigns numbers to thermal states using reproducible reference points and a rule for spacing the values between them. The <strong>Celsius</strong> scale was historically defined by water's freezing point ($0\,^\circ\text{C}$) and boiling point ($100\,^\circ\text{C}$) at 1 atm. On the <strong>Fahrenheit</strong> scale these points are $32\,^\circ\text{F}$ and $212\,^\circ\text{F}$. The <strong>Kelvin</strong> scale is <em>absolute</em>: $0\,\text{K}$ is the lower limit of thermodynamic temperature. Since 2019, the kelvin has been defined by fixing the Boltzmann constant at $k_B = 1.380649\times10^{-23}\,\text{J/K}$, and Celsius is defined as an offset from it:</p>
+$$T_{\text{K}} = T_{\text{C}} + 273.15, \qquad T_{\text{F}} = \tfrac{9}{5}T_{\text{C}} + 32$$
+<p>The factor $\tfrac95$ arises because the freezing-to-boiling interval spans 180 Fahrenheit degrees but only 100 Celsius degrees. Temperature <em>differences</em> therefore ignore the offsets:</p>
+$$\Delta T_{\text{K}} = \Delta T_{\text{C}} = \tfrac{5}{9}\,\Delta T_{\text{F}}$$
+<p><strong>Worked example.</strong> Convert $98.6\,^\circ\text{F}$ to Celsius and Kelvin.</p>
+<p>Solve the Fahrenheit equation for $T_{\text{C}}$:</p>
+$$T_{\text{C}} = \tfrac59(98.6 - 32) = \tfrac59(66.6) = 37.0\,^\circ\text{C}$$
+<p>Then $T_{\text{K}} = 37.0 + 273.15 = 310.15\,\text{K}$, or about $310.2\,\text{K}$.</p>
+<p><strong>Problem-solving application.</strong> <em>A rigid container of ideal gas is heated from $20\,^\circ\text{C}$ to $40\,^\circ\text{C}$. By what factor does its pressure increase?</em></p>
+<p>It is tempting to answer "2," but Celsius zero is not zero temperature. At constant volume and amount of gas, $P = (nR/V)\,T$, where $T$ must be absolute. Therefore</p>
+$$\frac{P_2}{P_1} = \frac{T_2}{T_1} = \frac{313.15}{293.15} \approx 1.068$$
+<p>The pressure rises by only about 6.8%.</p>
+<p><strong>A second technique: finding where scales agree.</strong> To find the temperature with the same reading in Celsius and Fahrenheit, set $T_{\text{F}} = T_{\text{C}} = x$:</p>
+$$x = \tfrac95 x + 32 \;\Rightarrow\; -\tfrac45 x = 32 \;\Rightarrow\; x = -40$$
+<p>So $-40\,^\circ\text{C} = -40\,^\circ\text{F}$.</p>
+<p><strong>Strategy.</strong> Before calculating, decide what kind of quantity you have:</p>
+<li>For a <strong>reading</strong>, apply both the scale factor and the offset.</li>
+<li>For a <strong>change</strong>, apply only the scale factor.</li>
+<li>For <strong>ratios or physical laws</strong> involving $T$ (gas laws, thermal radiation), convert to Kelvin first.</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

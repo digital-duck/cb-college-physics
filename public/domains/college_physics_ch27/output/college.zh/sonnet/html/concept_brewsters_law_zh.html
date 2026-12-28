@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brewsters Law | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="brewsters-law">Brewsters Law</h2>
+<p><strong>定义.</strong> 光从折射率为 $n_1$ 的介质射向折射率为 $n_2$ 的介质时,存在一个入射角 $\theta_B$,使反射光成为完全线偏振光:</p>
+$$\tan\theta_B=\frac{n_2}{n_1}$$
+<p>此时反射光的电场垂直于入射面(s 偏振),透射光则只是部分偏振。该定律适用于非磁性、无吸收的各向同性介质。</p>
+<p><strong>定理.</strong> 当 $n_1\neq n_2$ 时,平行于入射面的分量(p 偏振)反射为零,当且仅当 $\theta_1=\theta_B$。</p>
+<p><strong>证明.</strong> 由菲涅耳公式,</p>
+$$r_p=\frac{\tan(\theta_1-\theta_2)}{\tan(\theta_1+\theta_2)}$$
+<p>因为 $n_1\neq n_2$,斜入射时 $\theta_1\neq\theta_2$,分子不为零。故 $r_p=0$ 要求分母发散,即 $\theta_1+\theta_2=90^\circ$(反射光与折射光垂直)。代入斯涅尔定律:</p>
+$$n_1\sin\theta_1=n_2\sin(90^\circ-\theta_1)=n_2\cos\theta_1$$
+<p>即得 $\tan\theta_1=n_2/n_1$。正入射时 $r_p\neq 0$,不属于解。$\qquad\blacksquare$</p>
+<p><strong>例题.</strong> 自然光从空气($n_1=1.00$)射向玻璃($n_2=1.50$)。求 $\theta_B$ 及反射光占入射光强的比例。</p>
+<p><strong>解.</strong> $\theta_B=\arctan 1.50\approx 56.3^\circ$,折射角 $\theta_2\approx 33.7^\circ$。s 分量的振幅反射系数为</p>
+$$r_s=-\frac{\sin(\theta_1-\theta_2)}{\sin(\theta_1+\theta_2)}=-\sin 22.6^\circ\approx -0.385$$
+<p>故 $R_s=r_s^2\approx 14.8\%$。自然光中 s 分量占一半,所以反射光只占入射光强的约 $7.4\%$。可见“完全偏振”并不意味着“反射很强”。</p>
+<p><strong>解题应用.</strong> 要用偏光太阳镜最大限度消除湖面($n=1.33$)眩光,太阳高度角应为多少时效果最好?镜片透振轴应如何放置?</p>
+<li><strong>确定角度:</strong> $\theta_B=\arctan 1.33\approx 53.1^\circ$。</li>
+<li><strong>换算参考系:</strong> 入射角从法线量起,高度角从水面量起,因此高度角为 $90^\circ-53.1^\circ=36.9^\circ$。</li>
+<li><strong>判断偏振方向:</strong> 水面的入射面是竖直平面,反射光垂直于该平面,即沿水平方向偏振。</li>
+<li><strong>结论:</strong> 透振轴应沿竖直方向。此时理想偏振片可完全阻挡该角度的水面反射光。</li>
+<p><strong>自测.</strong> 光从玻璃射向空气时,$\theta_B'$ 是多少?(答:$\arctan(1/1.50)\approx 33.7^\circ$,恰等于上面例题的折射角。因此,光以 $\theta_B$ 射入平行玻璃板时,在下表面也满足布儒斯特条件。)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phon | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="phon">Phon</h2>
+<p><strong>定义。</strong> 方（phon）是<strong>响度级</strong> $L_N$ 的单位。某个声音的响度级为 $N$ phon，是指听者判断它与一个声压级为 $N$ dB SPL 的 1000 Hz 纯音<strong>一样响</strong>。声压级定义为</p>
+$$L_p = 20\log_{10}\frac{p}{p_0}\ \text{dB},\qquad p_0 = 20\ \mu\text{Pa}$$
+<p>因此在 1000 Hz 处，phon 数恒等于 dB 数。其他频率上二者一般不等，因为人耳的灵敏度随频率变化。把听起来同样响的（频率, 声压级）点连起来，就得到<strong>等响曲线</strong>（国际标准 ISO 226）。</p>
+<p>phon 只表示“与谁一样响”，并不表示“响几倍”。后者用<strong>宋</strong>（sone）度量。当 $L_N \ge 40$ phon 时，有经验关系</p>
+$$S = 2^{(L_N-40)/10}\ \text{sone}$$
+<p>即响度级每增加 10 phon，主观响度约加倍。</p>
+<p><strong>例题。</strong> 由等响曲线读得，100 Hz 纯音约需 64 dB SPL 才能与 40 dB SPL 的 1000 Hz 纯音等响。问：100 Hz、64 dB 的音与 1000 Hz、50 dB 的音，哪个更响？相差多少？</p>
+<p><strong>解：</strong> 前者为 40 phon，后者为 50 phon。</p>
+$$S_1 = 2^{0}=1\ \text{sone},\qquad S_2 = 2^{1}=2\ \text{sone}$$
+<p>虽然 100 Hz 音的声压级高出 14 dB，1000 Hz 音听起来却约为它的两倍响。可见不能直接用 dB 比较不同频率声音的响度。</p>
+<p><strong>解题应用。</strong> 两个纯音各为 60 phon，同时播放，总响度级是多少？</p>
+<p><strong>情形一：频率相距很远</strong>（处于不同的听觉临界频带）。此时各音的响度（sone）近似可加，phon 则<strong>不能</strong>直接相加。</p>
+<li>换算：每个音 $S = 2^{2} = 4$ sone。</li>
+<li>相加：$S_{\text{总}} \approx 8$ sone。</li>
+<li>反解：$L_N = 40 + 10\log_2 8 = 70$ phon。</li>
+<p><strong>情形二：两个声源均为 1000 Hz 且互不相干。</strong> 此时应先叠加声强：</p>
+$$L_p = 60 + 10\log_{10}2 \approx 63\ \text{dB}$$
+<p>即约 63 phon。</p>
+<p><strong>方法总结：</strong> 先用等响曲线把（频率, dB）转换为 phon；若要比较倍数，再转换为 sone；叠加声音时，先判断频率是否接近，以决定是叠加声强还是叠加响度。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

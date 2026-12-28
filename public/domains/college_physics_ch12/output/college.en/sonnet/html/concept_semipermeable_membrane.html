@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Semipermeable Membrane | College Physics Ch12</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="semipermeable-membrane">Semipermeable Membrane</h2>
+<p>A <strong>semipermeable membrane</strong> is a thin barrier that lets some molecules pass while blocking others, based on properties such as size, charge, or solubility. In the ideal model used in physics and chemistry, the solvent (usually water) crosses freely and the solute does not cross at all.</p>
+<p>This selectivity produces <strong>osmosis</strong>, the net movement of solvent toward the side with the higher solute particle concentration. The pressure that must be applied to that side to stop the flow is the <strong>osmotic pressure</strong> $\Pi$. For dilute solutions, the van 't Hoff law gives</p>
+$$\Pi = iMRT$$
+<p>where $i$ is the number of particles each formula unit yields, $M$ is molarity, $R = 0.08314\ \text{L·bar·mol}^{-1}\text{·K}^{-1}$, and $T$ is absolute temperature. The law follows from equating the solvent's chemical potential on both sides and assuming the solution is dilute. Only the concentration of particles matters, not their identity.</p>
+<pre class="mermaid">flowchart LR
+    A["Pure water"] -->|"net water flow"| M["Semipermeable membrane"]
+    M --> B["Salt solution"]
+    B -.->|"solute blocked"| M</pre>
+<p><em>Water crosses toward the solution, while the solute is held back.</em></p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A membrane separates pure water from $0.10\ \text{M NaCl}$ at $298\ \text{K}$. Find $\Pi$.</p>
+<p>NaCl dissociates into $\text{Na}^+$ and $\text{Cl}^-$, so ideally $i = 2$:</p>
+$$\Pi = (2)(0.10)(0.08314)(298) \approx 5.0\ \text{bar}$$
+<p>This is nearly five times atmospheric pressure, from a fairly dilute solution.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> Seawater behaves roughly like $0.60\ \text{M NaCl}$. What minimum pressure is needed to extract fresh water from it by <strong>reverse osmosis</strong> at $298\ \text{K}$?</p>
+<p><strong>Strategy:</strong> Water flows into seawater spontaneously. To reverse the flow, the applied pressure difference $\Delta P$ must exceed the osmotic pressure difference $\Delta \Pi$.</p>
+<p><strong>Solution:</strong> Treating the fresh water as pure,</p>
+$$\Delta P > \Delta\Pi = (2)(0.60)(0.08314)(298) \approx 30\ \text{bar}$$
+<p><strong>Interpret:</strong> Real desalination plants typically operate at about $55$–$70$ bar. As water is removed, the remaining brine becomes more concentrated, raising $\Pi$. Extra pressure is also needed to drive water through at a useful rate.</p>
+<p><strong>Try it:</strong> If half the water is recovered and all salt stays behind, what is the minimum pressure at the outlet? The concentration doubles to $1.2\ \text{M}$, so under the ideal law, $\Delta P$ must exceed about $59$ bar.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch12: Fluid Dynamics and Its Biological and Medical Applications (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

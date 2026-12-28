@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Wimps | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="wimps">Wimps</h2>
+<p><strong>定义。</strong> 弱相互作用大质量粒子（Weakly Interacting Massive Particle, WIMP）是一类假想的暗物质候选粒子：电中性、稳定（或寿命远超宇宙年龄），除引力外只通过弱力或强度相近的相互作用与普通物质耦合，质量通常设想在数 GeV 到数 TeV 之间。注意，WIMP <strong>不一定是轻子</strong>。例如超对称理论中的中性微子（neutralino）就不是轻子。</p>
+<p><strong>热冻结。</strong> 早期宇宙高温时，WIMP（记作 $\chi$）不断成对产生和湮灭。数密度 $n$ 满足玻尔兹曼方程：</p>
+$$\frac{dn}{dt}+3Hn=-\langle\sigma v\rangle\left(n^2-n_{\rm eq}^2\right)$$
+<p>其中 $H$ 为哈勃膨胀率，$\langle\sigma v\rangle$ 为热平均湮灭截面乘速度。当 $n\langle\sigma v\rangle\approx H$ 时，湮灭跟不上膨胀，粒子数“冻结”。其剩余丰度近似为</p>
+$$\Omega_\chi h^2\approx\frac{3\times10^{-27}\ {\rm cm^3/s}}{\langle\sigma v\rangle}$$
+<p>湮灭越强，残留越少。</p>
+<p><strong>例题。</strong> 设 $m_\chi=100$ GeV，耦合常数 $\alpha\approx0.01$，估算丰度。</p>
+<p>量纲估计给出 $\langle\sigma v\rangle\approx\alpha^2/m_\chi^2=10^{-8}\ {\rm GeV^{-2}}$。利用 $1\ {\rm GeV^{-2}}\approx1.17\times10^{-17}\ {\rm cm^3/s}$，得 $\langle\sigma v\rangle\approx1.2\times10^{-25}\ {\rm cm^3/s}$，故 $\Omega_\chi h^2\approx0.026$。观测值约为 $0.12$。如此粗略的估计便落在同一数量级附近，这就是所谓的“WIMP 奇迹”。</p>
+<p><strong>解题应用：直接探测。</strong> WIMP 与静止原子核弹性对心碰撞时，由动量和能量守恒可得最大反冲能量：</p>
+$$E_{\max}=\frac{2\mu^2v^2}{m_N},\qquad \mu=\frac{m_\chi m_N}{m_\chi+m_N}$$
+<p>取 $v=220$ km/s（$v/c\approx7.3\times10^{-4}$），氙核 $m_Nc^2\approx122$ GeV。</p>
+<li>若 $m_\chi=100$ GeV：$\mu\approx55$ GeV，$E_{\max}\approx27$ keV。</li>
+<li>若 $m_\chi=5$ GeV：$\mu\approx4.8$ GeV，$E_{\max}\approx0.20$ keV。</li>
+<p><strong>分析：</strong> 假设探测器阈值为 1 keV，前者可能被记录，后者在该速度下则无法被看到。改进思路是选用更轻的靶核或降低阈值。例如硅核（$m_Nc^2\approx26$ GeV）可将后者的 $E_{\max}$ 提高到约 $0.73$ keV；此时再把阈值降到该值以下即可探测。</p>
+<p><strong>练习：</strong> 证明当 $m_N=m_\chi$ 时，对心碰撞将 WIMP 的动能全部传给原子核。</p>
+<p>需要强调，WIMP 至今仍未得到确认性探测。实验的零结果不断压低允许的相互作用截面，但尚未排除所有 WIMP 模型。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

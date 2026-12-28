@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Saturation Vapor Density | College Physics Ch13</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="saturation-vapor-density">Saturation Vapor Density</h2>
+<p><strong>Definition.</strong> The <strong>saturation vapor density</strong> $\rho_s(T)$ is the mass of water vapor per unit volume when vapor is in equilibrium with a flat surface of pure liquid water at temperature $T$. At this point, evaporation and condensation occur at equal rates. It is often described as the most vapor air can "hold," but the air does not act as a sponge: the limit is set by water itself and depends almost entirely on temperature.</p>
+<p>Treat the vapor as an ideal gas with equilibrium pressure $p_s$, molar mass $M = 18.02\ \text{g/mol}$, and $R = 8.314\ \text{J/(mol·K)}$:</p>
+$$\rho_s(T) = \frac{p_s(T)\,M}{RT}$$
+<p>Because $p_s$ rises roughly exponentially with $T$, so does $\rho_s$.</p>
+<p>| $T$ (°C) | 0 | 10 | 20 | 30 | |---|---|---|---|---| | $\rho_s$ (g/m³) | 4.85 | 9.40 | 17.3 | 30.4 |</p>
+<p><strong>Worked example.</strong> At $20^\circ$C, $p_s = 2.339$ kPa. Find $\rho_s$.</p>
+<p>Use SI units, with $T = 293.15$ K:</p>
+$$\rho_s = \frac{(2339)(0.01802)}{(8.314)(293.15)} = 0.0173\ \text{kg/m}^3 = 17.3\ \text{g/m}^3$$
+<p>This matches the table.</p>
+<p><strong>Problem-solving application.</strong> A sealed $50\ \text{m}^3$ room is at $30^\circ$C, and its vapor density $\rho_v$ is half the saturation value. It is cooled to $10^\circ$C. Does water condense, and if so, how much?</p>
+<li><strong>Find the initial vapor density:</strong> $\rho_v = 0.50 \times 30.4 = 15.2\ \text{g/m}^3$.</li>
+<li><strong>Compare with the new limit:</strong> $15.2 > 9.40$, so the room cannot keep all of this water as vapor. The excess condenses.</li>
+<li><strong>Compute the condensed mass:</strong> Since the room is sealed with rigid walls, the volume stays constant:</li>
+$$m = (15.2 - 9.40)(50) = 290\ \text{g}$$
+<p>The final vapor density equals $\rho_s$ at $10^\circ$C.</p>
+<p><strong>When does condensation begin?</strong> It starts at the temperature $T_c$ where $\rho_s(T_c) = \rho_v = 15.2\ \text{g/m}^3$. Linear interpolation between $10^\circ$C and $20^\circ$C gives</p>
+$$T_c \approx 10 + 10\left(\frac{15.2 - 9.40}{17.3 - 9.40}\right) \approx 17^\circ\text{C}$$
+<p>The true value is slightly higher, about $18^\circ$C, because the curve bends upward and so lies below the straight line used to interpolate. For precise work, use finer table spacing.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch13: Temperature, Kinetic Theory, and the Gas Laws (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

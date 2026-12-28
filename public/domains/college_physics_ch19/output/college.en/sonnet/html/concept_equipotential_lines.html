@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Equipotential Lines | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="equipotential-lines">Equipotential Lines</h2>
+<p>An <strong>equipotential line</strong> (in three dimensions, an <strong>equipotential surface</strong>) is a set of points that all have the same electric potential $V$.</p>
+<p>Recall that moving a charge $q_0$ from point $a$ to point $b$, with no change in kinetic energy, requires external work</p>
+$$W_{\text{ext}} = q_0\,(V_b - V_a).$$
+<p>If both points lie on the same equipotential, then $W_{\text{ext}} = 0$, whatever path you take between them.</p>
+<p><strong>Theorem.</strong> The electric field is perpendicular to an equipotential wherever $\vec{E} \neq 0$.</p>
+<p><strong>Proof.</strong> Over a small displacement $d\vec{\ell}$, potential changes by $dV = -\vec{E}\cdot d\vec{\ell}$. If $d\vec{\ell}$ lies along an equipotential, then $dV = 0$, so $\vec{E}\cdot d\vec{\ell} = 0$. Hence $\vec{E} \perp d\vec{\ell}$. $\blacksquare$</p>
+<p>The same relation shows that the field points toward decreasing potential. For equal voltage steps, closely spaced equipotentials indicate a strong field: $|\vec{E}| \approx |\Delta V / \Delta s|$, where $\Delta s$ is the perpendicular spacing.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Find the 90 V and 45 V equipotentials around a $+2.0$ nC point charge.</strong></p>
+<p>With $V = 0$ at infinity, $V = kq/r$, so $r = kq/V$. Constant $V$ means constant $r$, so the equipotentials are spheres (circles in a planar sketch):</p>
+$$r_{90} = \frac{(8.99\times10^9)(2.0\times10^{-9})}{90} \approx 0.20\text{ m}, \qquad r_{45} \approx 0.40\text{ m}.$$
+<p>Moving a $+1.0$ nC charge from the inner sphere to the outer one requires</p>
+$$W_{\text{ext}} = (1.0\times10^{-9})(45 - 90) = -4.5\times10^{-8}\text{ J}.$$
+<p>The negative sign means the field does positive work as it pushes the charge outward.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>In a region, $V(x,y) = 3x^2 + 12y^2$ (volts, with $x, y$ in meters). Analyze the equipotential through $(2, 1)$.</strong></p>
+<li><strong>Find the curve.</strong> $V(2,1) = 24$ V, so $3x^2 + 12y^2 = 24$, an ellipse.</li>
+<li><strong>Find the field.</strong> A small step changes the potential by $dV = 6x\,dx + 24y\,dy$. Matching this to $dV = -(E_x\,dx + E_y\,dy)$ gives $\vec{E} = (-6x,\,-24y) = (-12,\,-24)$ V/m.</li>
+<li><strong>Check perpendicularity.</strong> Along the ellipse, $dV = 0$, so $dy/dx = -x/(4y) = -\tfrac12$. A tangent vector is therefore $(2,-1)$, and $(-12)(2) + (-24)(-1) = 0$. ✓</li>
+<li><strong>Estimate spacing.</strong> $|\vec{E}| = \sqrt{12^2 + 24^2} \approx 26.8$ V/m, so the 23 V equipotential lies about $\Delta s \approx 1/26.8 \approx 0.037$ m away, in the direction of $\vec{E}$.</li>
+<p><strong>Strategy:</strong> set $V$ equal to a constant to find the shape, use $dV = -\vec{E}\cdot d\vec{\ell}$ to find the field, and use only the endpoint potentials to find work.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

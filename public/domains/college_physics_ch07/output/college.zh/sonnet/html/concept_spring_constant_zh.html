@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spring Constant | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="spring-constant">Spring Constant</h2>
+<p><strong>定义</strong></p>
+<p>前一章给出的胡克定律 $F = kx$ 中，比例常数 $k$ 称为<strong>弹簧常数</strong>（劲度系数），单位是 $\text{N/m}$。这里 $F$ 是施加在弹簧上的外力，$x$ 是相对<strong>自然长度</strong>的形变量。弹簧对外的回复力则为 $F_s=-kx$，负号表示方向与形变相反。</p>
+<p>$k$ 越大，弹簧越“硬”：产生相同形变需要更大的力。在 $F$–$x$ 图上，$k$ 就是直线的斜率：</p>
+$$k=\frac{\Delta F}{\Delta x}$$
+<p>$k$ 取决于弹簧的材料和几何结构（线径、圈径、圈数），在弹性限度内与受力大小无关。</p>
+<p><strong>例题</strong></p>
+<p>弹簧竖直悬挂。挂 $0.50\ \text{kg}$ 物体时长度为 $14.9\ \text{cm}$，挂 $1.50\ \text{kg}$ 时长度为 $24.7\ \text{cm}$（$g=9.8\ \text{m/s}^2$）。求 $k$ 和自然长度 $L_0$。</p>
+<p>自然长度未知，所以用<strong>变化量</strong>计算：</p>
+$$k=\frac{\Delta m\, g}{\Delta L}=\frac{1.00\times 9.8}{0.247-0.149}=100\ \text{N/m}$$
+<p>第一次悬挂的伸长量为 $x_1 = \dfrac{0.50\times 9.8}{100}=0.049\ \text{m}$，因此 $L_0 = 14.9-4.9=10.0\ \text{cm}$。</p>
+<p>注意：若直接用 $4.9\ \text{N}/0.149\ \text{m}$，就把总长度误当成了形变量。</p>
+<p><strong>解题应用：弹簧的组合</strong></p>
+<p>将两根轻弹簧 $k_1$、$k_2$ 组合，求等效常数。关键是判断什么量相同。</p>
+<li><strong>串联</strong>：两弹簧受力相同，形变相加。由 $x=\dfrac{F}{k_1}+\dfrac{F}{k_2}$ 得 $\dfrac{1}{k_{\text{串}}}=\dfrac{1}{k_1}+\dfrac{1}{k_2}$。</li>
+<li><strong>并联</strong>（两端刚性连接，保持平行移动）：形变相同，力相加。由 $F=k_1x+k_2x$ 得 $k_{\text{并}}=k_1+k_2$。</li>
+<pre class="mermaid">flowchart TD
+    A["两根弹簧如何连接？"] --> B["串联：力相同，形变相加"]
+    A --> C["并联：形变相同，力相加"]
+    B --> D["等效常数变小（更软）"]
+    C --> E["等效常数变大（更硬）"]</pre>
+<p><em>图：根据“什么量相同”判断弹簧组合的等效常数。</em></p>
+<p><strong>练习</strong>：将上述 $100\ \text{N/m}$ 的弹簧剪成等长的两半，再并联使用，等效常数是多少？</p>
+<p><strong>分析</strong>：原弹簧可视为两个半段串联，设每段为 $k_h$，则 $\dfrac{1}{100}=\dfrac{2}{k_h}$，得 $k_h=200\ \text{N/m}$。两段并联后 $k=400\ \text{N/m}$，是原来的 4 倍。可见 $k$ 描述的是<strong>特定弹簧</strong>，而不只是材料本身。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

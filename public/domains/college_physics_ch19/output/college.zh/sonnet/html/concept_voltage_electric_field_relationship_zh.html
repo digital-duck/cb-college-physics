@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltage Electric Field Relationship | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="电压与电场的关系">电压与电场的关系</h2>
+<h3 id="定义">定义</h3>
+<p>电场描述单位正电荷受到的力，电势描述单位正电荷具有的电势能。两点间的电势差等于电场线积分的负值：</p>
+$$V_B - V_A = -\int_A^B \vec{E}\cdot d\vec{l}$$
+<p>沿 $x$ 方向取微小位移，有 $dV = -E_x\,dx$，因此</p>
+$$E_x = -\frac{dV}{dx},\qquad \text{三维情形：}\ \vec{E} = -\nabla V$$
+<p>即<strong>电场等于电势随距离变化率的负值</strong>，方向指向电势降低最快的方向。</p>
+<p>在匀强电场中，$E$ 可提到积分号外，两点间电压的大小为</p>
+$$V = Ed$$
+<p>其中 $d$ 是两点间距离<strong>沿电场方向的分量</strong>。垂直于电场移动时，电势不变。$E$ 的单位 $\text{V/m}$ 与 $\text{N/C}$ 等价。</p>
+<h3 id="例题">例题</h3>
+<p>两平行金属板相距 $2.0\ \text{cm}$，电压为 $100\ \text{V}$。求板间场强，以及电子从负极板由静止运动到正极板时的速率。</p>
+<p><strong>解：</strong> 场强为</p>
+$$E = \frac{V}{d} = \frac{100}{0.020} = 5.0\times10^{3}\ \text{V/m}$$
+<p>由能量守恒 $eV = \tfrac12 mv^2$，得</p>
+$$v = \sqrt{\frac{2eV}{m}} = \sqrt{\frac{2(1.6\times10^{-19})(100)}{9.11\times10^{-31}}} \approx 5.9\times10^{6}\ \text{m/s}$$
+<p>注意电场由正极板指向负极板，而电子带负电，受力与电场方向相反，所以向正极板加速。</p>
+<h3 id="解题应用-非匀强电场">解题应用：非匀强电场</h3>
+<p>已知 $V(x) = 3x^2 - 12x + 5$（SI 单位）。一个质子在 $x = 1\ \text{m}$ 处由静止释放，它将如何运动？</p>
+<p><strong>第一步：求导得电场。</strong></p>
+$$E_x = -\frac{dV}{dx} = 12 - 6x$$
+<p><strong>第二步：分析受力。</strong> 在 $x=1$ 处，$E_x = 6\ \text{V/m}$，质子受力 $F = eE_x \approx 9.6\times10^{-19}\ \text{N}$，指向 $+x$。在 $x=2$ 处，$E_x=0$，是平衡位置；越过该点后，力指向 $-x$。</p>
+<p><strong>第三步：用能量守恒找折返点。</strong> 质子速度为零时，电势回到初值：$V(x) = V(1) = -4\ \text{V}$。解得 $x = 1$ 或 $x = 3$。</p>
+<p>因此质子在 $1\ \text{m}$ 与 $3\ \text{m}$ 之间往复运动，在 $x=2\ \text{m}$ 处速率最大。由于回复力 $F = -6e(x-2)$，这是一个简谐运动。</p>
+<p><strong>易错提醒：</strong> $E=0$ 不代表 $V=0$（本题 $x=2$ 处 $V=-7\ \text{V}$）。决定场强的是电势的<strong>变化率</strong>，而不是电势本身的数值。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

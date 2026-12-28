@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Definition Of Ampere | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="definition-of-ampere">Definition Of Ampere</h2>
+<p><strong>Definition.</strong> Under the classical SI definition (1948–2019), one ampere is the constant current that, flowing in each of two infinitely long, straight, parallel wires of negligible cross-section, placed 1 m apart in vacuum, produces a force of exactly $2\times10^{-7}$ N per meter of length between them.</p>
+<p>The definition follows from two laws. A long wire carrying current $I_1$ creates a magnetic field at distance $d$ of</p>
+$$B_1=\frac{\mu_0 I_1}{2\pi d}$$
+<p>A parallel wire carrying $I_2$ through this field feels a force $F=I_2LB_1$ on a length $L$, so</p>
+$$\frac{F}{L}=\frac{\mu_0 I_1 I_2}{2\pi d}$$
+<p>Parallel currents <strong>attract</strong>, and antiparallel currents <strong>repel</strong>. Setting $I_1=I_2=1$ A, $d=1$ m, and $F/L=2\times10^{-7}$ N/m fixes $\mu_0=4\pi\times10^{-7}\ \text{T·m/A}$ exactly.</p>
+<p><strong>Modern definition.</strong> Since 2019, the ampere has been defined by fixing the elementary charge at $e=1.602176634\times10^{-19}$ C, where $1\text{ A}=1\text{ C/s}$. This is about $6.24\times10^{18}$ elementary charges per second. Consequently, $\mu_0$ is now measured experimentally, although $4\pi\times10^{-7}$ remains accurate enough for ordinary calculations.</p>
+<p><strong>Worked example.</strong> Two wires 5.0 cm apart carry 12 A and 8.0 A in opposite directions. Find the force on a 2.0 m segment.</p>
+$$\frac{F}{L}=(2\times10^{-7})\frac{(12)(8.0)}{0.050}=3.84\times10^{-4}\ \text{N/m}$$
+<p>Therefore $F=(3.84\times10^{-4})(2.0)=7.7\times10^{-4}$ N, and the wires repel.</p>
+<p><strong>Problem-solving application: a levitating wire.</strong> A long wire of mass per length $\lambda=1.0$ g/m lies parallel to and above a fixed wire. What equal, opposite currents will hold it 1.0 cm above the lower wire?</p>
+<p><em>Strategy:</em> The upward magnetic force must balance gravity on each meter of wire:</p>
+$$\frac{\mu_0 I^2}{2\pi d}=\lambda g$$
+<p>Solve for $I$, converting all quantities to SI units:</p>
+$$I=\sqrt{\frac{\lambda g d}{2\times10^{-7}}}=\sqrt{\frac{(1.0\times10^{-3})(9.81)(0.010)}{2\times10^{-7}}}\approx 22\ \text{A}$$
+<p><em>Check stability:</em> If the upper wire sags, $d$ decreases and the repulsion grows, pushing it back up. If it rises, the repulsion weakens and gravity pulls it down. The equilibrium is therefore stable against vertical displacements.</p>
+<p><em>Try next:</em> If the separation must double to 2.0 cm, by what factor must each current increase? Since $I\propto\sqrt{d}$, the answer is $\sqrt{2}$, not 2.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

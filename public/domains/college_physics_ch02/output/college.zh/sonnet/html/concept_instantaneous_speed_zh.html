@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Instantaneous Speed | College Physics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="instantaneous-speed-瞬时速率">Instantaneous Speed（瞬时速率）</h2>
+<p><strong>定义</strong></p>
+<p>瞬时速率是物体在某一时刻瞬时速度的大小。设位置矢量为 $\vec r(t)$，则</p>
+$$v(t)=|\vec v(t)|=\left|\lim_{\Delta t\to 0}\frac{\Delta \vec r}{\Delta t}\right|=\left|\frac{d\vec r}{dt}\right|$$
+<p>它是<strong>标量</strong>，没有方向，且 $v\ge 0$。</p>
+<p>为什么需要极限？平均速率 $=\dfrac{\text{路程}}{\Delta t}$ 只描述一段时间内的整体快慢。当 $\Delta t\to 0$ 时，路程与位移大小之比趋于 1（对光滑运动），于是平均速率的极限恰好等于瞬时速度的大小。</p>
+<li>直线运动：$v=|dx/dt|$</li>
+<li>平面运动：$v=\sqrt{v_x^2+v_y^2}$</li>
+<p>注意：“先对全程求平均速度，再取大小”一般<strong>不等于</strong>某时刻的瞬时速率。</p>
+<pre class="mermaid">flowchart LR
+    A["位置函数 r(t)"] -->|求导| B["瞬时速度 v（矢量）"]
+    B -->|取大小| C["瞬时速率 v（标量，≥0）"]</pre>
+<p><em>从位置到瞬时速率：先求导，再取模。</em></p>
+<p><strong>例题</strong></p>
+<p>质点沿直线运动，$x(t)=t^3-6t^2+9t$（$x$ 单位为 m，$t$ 单位为 s）。求 $t=2\,\text{s}$ 时的瞬时速率。</p>
+<p><strong>解：</strong> 求导得</p>
+$$v_x(t)=3t^2-12t+9=3(t-1)(t-3)$$
+<p>代入得 $v_x(2)=-3\ \text{m/s}$，因此瞬时速率为 $|v_x(2)|=3\ \text{m/s}$。负号只表示质点正沿 $-x$ 方向运动。</p>
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 小球以初速度水平抛出，$x=15t$，$y=20-5t^2$（SI 单位）。求落地瞬间的速率。</p>
+<p><strong>思路：</strong> 先确定时刻，再分别求导，最后合成。</p>
+<li>落地条件：$y=0\Rightarrow t=2\,\text{s}$。</li>
+<li>速度分量：$v_x=15$，$v_y=-10t=-20$（m/s）。</li>
+<li>合成：$v=\sqrt{15^2+(-20)^2}=25\ \text{m/s}$。</li>
+<p><strong>检验：</strong> 由机械能守恒，$v^2=v_0^2+2gh=225+400=625$（取 $g=10\ \text{m/s}^2$），结果一致。</p>
+<p><strong>常见错误：</strong></p>
+<li>直接把分量相加（$15+20=35$）。垂直分量必须按勾股定理合成。</li>
+<li>认为速率为零就意味着加速度为零。例如竖直上抛到最高点时 $v=0$，但加速度仍为 $g$。</li>
+<p><strong>自测：</strong> 在上面的直线运动例题中，何时瞬时速率为零？（答案：$t=1\,\text{s}$ 和 $t=3\,\text{s}$，质点在这两个时刻改变运动方向。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch2: Kinematics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

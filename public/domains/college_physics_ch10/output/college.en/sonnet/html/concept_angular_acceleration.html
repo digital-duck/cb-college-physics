@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angular Acceleration | College Physics Ch10</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="angular-acceleration">Angular Acceleration</h2>
+<p><strong>Definition.</strong> Angular acceleration $\alpha$ is the rate at which angular velocity $\omega$ changes with time. The average and instantaneous forms are</p>
+$$\alpha_{\text{avg}} = \frac{\Delta\omega}{\Delta t}, \qquad \alpha = \lim_{\Delta t \to 0}\frac{\Delta\omega}{\Delta t} = \frac{d\omega}{dt} = \frac{d^2\theta}{dt^2}$$
+<p>Its unit is rad/s². For fixed-axis rotation, choose a positive direction (usually counterclockwise). Then $\alpha > 0$ means $\omega$ is increasing and $\alpha < 0$ means $\omega$ is decreasing. This is not the same as "speeding up" and "slowing down": an object speeds up when $\alpha$ and $\omega$ have the <em>same</em> sign, and slows down when their signs differ.</p>
+<p>When $\alpha$ is constant, integrating $d\omega/dt = \alpha$ twice gives</p>
+$$\omega = \omega_0 + \alpha t, \qquad \theta = \theta_0 + \omega_0 t + \tfrac{1}{2}\alpha t^2$$
+<p>Eliminating $t$ yields</p>
+$$\omega^2 = \omega_0^2 + 2\alpha\,\Delta\theta$$
+<p>A point at radius $r$ on a rigid body has tangential acceleration $a_t = r\alpha$ and centripetal acceleration $a_c = r\omega^2$.</p>
+<p><strong>Worked example.</strong> A fan spinning at $30$ rad/s is switched off and stops uniformly in $12$ s. Find $\alpha$ and the number of revolutions it makes while stopping.</p>
+$$\alpha = \frac{0 - 30}{12} = -2.5 \text{ rad/s}^2$$
+$$\Delta\theta = (30)(12) + \tfrac{1}{2}(-2.5)(12)^2 = 180 \text{ rad}$$
+<p>Dividing by $2\pi$ gives about $28.6$ revolutions.</p>
+<p><strong>Problem-solving application.</strong> A wheel of radius $0.40$ m starts from rest with constant $\alpha = 3.0$ rad/s². When does a point on the rim have a total acceleration of $6.0$ m/s²?</p>
+<p><em>Plan:</em> The tangential and centripetal components are perpendicular, so combine them with the Pythagorean theorem.</p>
+<li>Tangential component: $a_t = r\alpha = (0.40)(3.0) = 1.2$ m/s², which is constant.</li>
+<li>Required centripetal component: $a_c = \sqrt{6.0^2 - 1.2^2} \approx 5.88$ m/s².</li>
+<li>Angular velocity: $\omega = \sqrt{a_c/r} = \sqrt{5.88/0.40} \approx 3.83$ rad/s.</li>
+<li>Time: $t = \omega/\alpha = 3.83/3.0 \approx 1.28$ s.</li>
+<p><em>Check:</em> Although $\alpha$ is constant, the total acceleration grows with time because $a_c = r\alpha^2 t^2$. Constant angular acceleration therefore does <strong>not</strong> mean constant linear acceleration.</p>
+<p><strong>Try it.</strong> A disk rotating at $\omega_0 = -8$ rad/s has $\alpha = +2$ rad/s². Describe its motion over $6$ s. (It slows, stops at $t = 4$ s, then speeds up counterclockwise, reaching $+4$ rad/s.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch10: Rotational Motion and Angular Momentum (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

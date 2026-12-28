@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Phosphorescence | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="phosphorescence">Phosphorescence</h2>
+<p><strong>Phosphorescence</strong> is light emission that persists well after excitation stops, because the emitting state is <strong>metastable</strong>: its transition to a lower state is strongly suppressed by quantum selection rules.</p>
+<p>In a typical organic molecule, absorbing a photon lifts it from the singlet ground state $S_0$ to an excited singlet state such as $S_1$. <strong>Fluorescence</strong> is the rapid, spin-allowed return $S_1 \to S_0$, usually within nanoseconds. Alternatively, the molecule may undergo <strong>intersystem crossing</strong> to a triplet state $T_1$, in which the total spin has changed. The return $T_1 \to S_0$ is "spin-forbidden". Spin-orbit coupling makes it weakly possible, so lifetimes range from microseconds to many seconds. Since $T_1$ lies below $S_1$, phosphorescence has a longer wavelength than fluorescence. (Many glow-in-the-dark solids work differently: trapped charges are slowly released by heat.)</p>
+<p>Excited molecules leave $T_1$ by emitting light (rate constant $k_r$) or by nonradiative processes (rate constant $k_{nr}$). If each molecule acts independently with constant rates,</p>
+$$\frac{dN}{dt} = -(k_r + k_{nr})N \quad\Rightarrow\quad N(t) = N_0 e^{-t/\tau}, \qquad \tau = \frac{1}{k_r + k_{nr}}$$
+<p>The emission intensity $I = k_r N$ therefore decays with the same lifetime $\tau$.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A sample's phosphorescence falls to 25% of its initial intensity in 1.20 s. When will it reach 1%?</p>
+<p>From $0.25 = e^{-1.20/\tau}$:</p>
+$$\tau = \frac{1.20\ \text{s}}{\ln 4} = 0.866\ \text{s}$$
+<p>Then, from $0.01 = e^{-t/\tau}$:</p>
+$$t = \tau \ln 100 = (0.866)(4.605) = 3.99\ \text{s}$$
+<p>Note that exponential decay has no sharp endpoint. The visible duration depends on initial brightness and detector sensitivity.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p>A dye has $\tau = 4.0$ s when frozen at 77 K but only $\tau = 2.0$ ms in solution at room temperature. What fraction of triplet molecules emit light at room temperature?</p>
+<p><strong>Strategy:</strong> Assume $k_{nr} \approx 0$ at 77 K and that $k_r$ does not change with temperature.</p>
+<li>From the cold measurement, $k_r = 1/4.0 = 0.25\ \text{s}^{-1}$.</li>
+<li>At room temperature, $k_r + k_{nr} = 1/0.0020 = 500\ \text{s}^{-1}$.</li>
+<li>The emitting fraction is</li>
+$$\Phi_T = \frac{k_r}{k_r + k_{nr}} = \frac{0.25}{500} = 5.0 \times 10^{-4}$$
+<p>Only 0.05% of triplets emit. Molecular motion and collisions, especially with dissolved $\text{O}_2$, drain the energy first. This explains why observing phosphorescence often requires rigid, cold, or oxygen-free samples. It also explains why phosphorescent probes can measure oxygen concentration: more oxygen means a shorter lifetime.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

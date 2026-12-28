@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classical Physics | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="classical-physics-经典物理学">Classical Physics（经典物理学）</h2>
+<h3 id="定义">定义</h3>
+<p><strong>经典物理学</strong>是从文艺复兴到19世纪末建立的理论体系，主要包括牛顿力学、牛顿引力、热力学与统计力学、麦克斯韦电磁理论和光学。它能精确描述同时满足以下条件的系统：</p>
+<li><strong>宏观</strong>：作用量远大于普朗克常数 $\hbar$，量子效应可忽略；</li>
+<li><strong>低速</strong>：$v \ll c$；</li>
+<li><strong>弱引力场</strong>：$|\Phi|/c^2 = GM/(rc^2) \ll 1$。</li>
+<p>其核心特征是<strong>决定论</strong>。由牛顿第二定律</p>
+$$m\frac{d^2\mathbf{r}}{dt^2} = \mathbf{F}(\mathbf{r},\dot{\mathbf{r}},t)$$
+<p>只要给定初始位置和速度，且 $\mathbf{F}$ 足够光滑（满足利普希茨条件），常微分方程的存在唯一性定理就保证运动在一段时间内被唯一确定。</p>
+<p>经典物理是更一般理论的<strong>极限情形</strong>。例如相对论动能在 $\beta = v/c \ll 1$ 时展开为</p>
+$$K = (\gamma-1)mc^2 = \tfrac12 mv^2\left(1+\tfrac34\beta^2+\cdots\right)$$
+<p>首项正是经典动能，第二项给出相对误差的估计。</p>
+<pre class="mermaid">flowchart TD
+    A["待研究的系统"] --> B{"作用量远大于 ħ？"}
+    B -- 否 --> Q["量子理论"]
+    B -- 是 --> C{"速度远小于 c？"}
+    C -- 否 --> R["相对论"]
+    C -- 是 --> D{"引力场很弱？"}
+    D -- 否 --> G["广义相对论"]
+    D -- 是 --> E["经典物理学"]</pre>
+<p><em>判断经典物理是否适用的简化流程。</em></p>
+<h3 id="例题">例题</h3>
+<p><strong>问题</strong>：卫星在距地心 $r = 7.0\times10^6\,\text{m}$ 的圆轨道上运行，可否用经典力学？（$GM = 3.99\times10^{14}\,\text{m}^3/\text{s}^2$）</p>
+<p><strong>解</strong>：引力提供向心力，$\dfrac{GMm}{r^2}=\dfrac{mv^2}{r}$，故</p>
+$$v=\sqrt{GM/r}\approx 7.5\times10^3\,\text{m/s}$$
+<p>检验条件：$\beta^2 \approx 6.3\times10^{-10}$，$GM/(rc^2)\approx 6.3\times10^{-10}$，卫星显然是宏观物体。因此经典力学是极好的近似。</p>
+<h3 id="解题应用">解题应用</h3>
+<p>上述卫星携带原子钟，经典物理的“绝对时间”假设还够用吗？</p>
+<p><strong>思路</strong>：判断近似是否可用，要比较<strong>修正量</strong>与<strong>所需精度</strong>。</p>
+<p>相对于地面钟（地球半径 $R = 6.37\times10^6\,\text{m}$，忽略自转），卫星钟的频率偏移约为</p>
+$$\frac{\Delta f}{f}\approx \frac{GM}{c^2}\left(\frac1R-\frac1r\right)-\frac{v^2}{2c^2}\approx 6.3\times10^{-11}-3.2\times10^{-10}=-2.5\times10^{-10}$$
+<p>一天（$86400\,\text{s}$）累积约 $-22\,\mu\text{s}$，即卫星钟走得较慢。若用于卫星导航，光在这段时间内传播约 $6.6\,\text{km}$，必须做相对论修正；若只是预报几小时内的大致轨道，经典力学已经足够。</p>
+<p><strong>解题策略</strong>：先估算 $\beta^2$、$GM/(rc^2)$ 以及作用量与 $\hbar$ 之比，再问一句：这个量级的误差，在本问题中能否容忍？</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

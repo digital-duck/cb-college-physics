@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>First Postulate | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="first-postulate">First Postulate</h2>
+<p><strong>Definition.</strong> The <em>first postulate of special relativity</em>, also called the <em>principle of relativity</em>, states that the laws of physics have the same form in all inertial reference frames. An <strong>inertial frame</strong> is one in which a free object (zero net force) moves with constant velocity. Any frame moving at constant velocity relative to an inertial frame is also inertial.</p>
+<p>The consequence is that no experiment done entirely inside a closed, non-accelerating laboratory can reveal its "absolute" velocity. Only relative velocities are physically meaningful. Note that the <em>laws</em> are the same, but measured <em>values</em> (velocity, momentum, kinetic energy) may differ between frames.</p>
+<p>Galileo and Newton applied this idea to mechanics. Einstein extended it to all of physics, including electromagnetism and light.</p>
+<p>Mathematically, a law is <strong>invariant</strong> if it keeps its form after coordinates are transformed. For speeds much less than $c$, the Galilean transformation is an excellent approximation:</p>
+$$x' = x - vt,\qquad t' = t$$
+<p>Differentiating twice with constant $v$ gives</p>
+$$u' = u - v,\qquad a' = a$$
+<p>Since mass and force are also unchanged in Newtonian mechanics, $F = ma$ becomes $F' = ma'$. At high speeds, the Lorentz transformation must replace the Galilean one.</p>
+<p><strong>Worked example.</strong> A train moves east at $v = 30\ \text{m/s}$. A passenger rolls a $2.0\ \text{kg}$ ball eastward, and a $4.0\ \text{N}$ eastward force acts on it. Its initial velocity relative to the train is $u' = 5.0\ \text{m/s}$. Find its velocity after $3.0\ \text{s}$ in both frames.</p>
+<p><em>Train frame:</em> $a' = F/m = 2.0\ \text{m/s}^2$, so $u'_f = 5.0 + (2.0)(3.0) = 11\ \text{m/s}$.</p>
+<p><em>Ground frame:</em> $u_i = 5.0 + 30 = 35\ \text{m/s}$ and $a = 2.0\ \text{m/s}^2$, so $u_f = 41\ \text{m/s}$.</p>
+<p>The velocities differ by exactly $30\ \text{m/s}$, but both observers use the same law.</p>
+<p><strong>Problem-solving application.</strong> Two carts collide and stick together on that train. Cart A ($1.0\ \text{kg}$) moves at $6.0\ \text{m/s}$ relative to the train, and cart B ($2.0\ \text{kg}$) is at rest. Choose the easiest frame, solve there, then transform.</p>
+<p>In the train frame, momentum conservation gives</p>
+$$(1.0)(6.0) = (3.0)V' \implies V' = 2.0\ \text{m/s}$$
+<p>So in the ground frame, $V = V' + v = 32\ \text{m/s}$.</p>
+<p>Check directly from the ground: $(1.0)(36) + (2.0)(30) = 96\ \text{kg·m/s} = (3.0)(32)$. ✓</p>
+<p><strong>Strategy:</strong> (1) confirm the frames are inertial, (2) pick the frame where the problem is simplest, (3) apply the physical law using only that frame's values, and (4) transform the result. Never mix velocities from different frames in one equation. If the train were braking, step (1) would fail, and you would need to work from the ground or introduce fictitious forces.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

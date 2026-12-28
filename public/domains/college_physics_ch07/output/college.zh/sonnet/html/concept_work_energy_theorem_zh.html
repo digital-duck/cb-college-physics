@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Work Energy Theorem | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="work-energy-theorem">Work Energy Theorem</h2>
+<p><strong>定义。</strong> <strong>动能定理</strong>（功–动能定理）指出：合外力对质点所做的总功等于质点动能的变化量：</p>
+$$W_{\text{net}}=\Delta K=\tfrac12 mv_f^2-\tfrac12 mv_i^2$$
+<p><strong>推导。</strong> 由牛顿第二定律 $\vec F_{\text{net}}=m\,d\vec v/dt$ 和 $d\vec r=\vec v\,dt$ 得</p>
+$$W_{\text{net}}=\int \vec F_{\text{net}}\cdot d\vec r=\int m\frac{d\vec v}{dt}\cdot\vec v\,dt=\int_{t_i}^{t_f}\frac{d}{dt}\left(\tfrac12 mv^2\right)dt=\Delta K$$
+<p>推导没有要求力是恒力，也没有要求路径是直线。定理适用于质点或只做平动的刚体；对可形变的系统，还须计入内力做的功。</p>
+<p><strong>例题。</strong> 质量 $2.0\ \text{kg}$ 的木块从静止出发，受 $10\ \text{N}$ 水平推力，在动摩擦因数 $\mu=0.20$ 的水平面上移动 $5.0\ \text{m}$。求末速度（取 $g=9.8\ \text{m/s}^2$）。</p>
+<p>摩擦力为 $f=\mu mg=3.92\ \text{N}$。支持力和重力与位移垂直，不做功，因此</p>
+$$W_{\text{net}}=(10-3.92)(5.0)=30.4\ \text{J}$$
+<p>由 $30.4=\tfrac12(2.0)v_f^2-0$，得 $v_f\approx 5.5\ \text{m/s}$。</p>
+<p><strong>解题应用。</strong> 木块从静止沿倾角 $30^\circ$、长 $L=4.0\ \text{m}$ 的斜面下滑，然后进入水平面。两段的 $\mu$ 均为 $0.20$，忽略转折处的能量损失。木块在水平面上能滑多远？</p>
+<p><strong>思路：</strong> 不必分别求两段的加速度。初、末状态都静止，所以全程 $\Delta K=0$：</p>
+$$\underbrace{mgL\sin30^\circ}_{\text{重力做功}}-\underbrace{\mu mg\cos30^\circ\,L}_{\text{斜面摩擦}}-\underbrace{\mu mg\,s}_{\text{水平面摩擦}}=0$$
+<p>解得</p>
+$$s=\frac{L(\sin30^\circ-\mu\cos30^\circ)}{\mu}\approx 6.5\ \text{m}$$
+<p>质量 $m$ 被约去，说明结果与木块轻重无关。</p>
+<p><strong>解题步骤：</strong></p>
+<li>选定研究对象和初、末状态。</li>
+<li>画受力图，逐一写出各力做的功，注意正负号。</li>
+<li>令总功等于 $K_f-K_i$ 并求解。</li>
+<p>当题目涉及力、位移和速率，而不问时间时，应优先考虑动能定理。</p>
+<p><strong>自测：</strong> 汽车车速加倍，若制动力不变，刹车距离变为几倍？由 $Fd=\tfrac12 mv^2$ 知 $d\propto v^2$，所以是 <strong>4 倍</strong>。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

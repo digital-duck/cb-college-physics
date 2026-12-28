@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quantized Orbits | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="quantized-orbits">Quantized Orbits</h2>
+<p><strong>Definition.</strong> In the Bohr model of the atom, the one new idea is <strong>quantization</strong>: an electron may occupy only those circular orbits whose angular momentum is a whole-number multiple of $\hbar = h/2\pi$:</p>
+$$m_e v r = n\hbar, \qquad n = 1, 2, 3, \dots$$
+<p>Each allowed orbit has a definite energy, and an electron in it does not radiate. Everything else below follows by combining this rule with physics you already use: Coulomb's law, circular motion, energy conservation, and photon energy, $E = hf$. A jump between orbits therefore emits or absorbs a photon with</p>
+$$hf = |E_i - E_f|$$
+<p><strong>Where the energies come from.</strong> For a nucleus of charge $+Ze$, the Coulomb force supplies the centripetal force:</p>
+$$\frac{kZe^2}{r^2} = \frac{m_e v^2}{r}$$
+<p>Solving this together with the quantization condition gives</p>
+$$r_n = \frac{n^2\hbar^2}{m_e kZe^2} = \frac{n^2}{Z}a_0, \qquad a_0 \approx 0.0529\ \text{nm}$$
+<p>The total energy, kinetic plus potential, is</p>
+$$E_n = \frac{1}{2}m_ev^2 - \frac{kZe^2}{r_n} = -\frac{kZe^2}{2r_n} = -(13.6\ \text{eV})\frac{Z^2}{n^2}$$
+<p>The negative sign means the electron is bound. The model is accurate for one-electron systems (H, He⁺, Li²⁺) but fails for many-electron atoms.</p>
+<p><strong>Worked example.</strong> Find the wavelength emitted when hydrogen drops from $n=3$ to $n=2$.</p>
+$$\Delta E = 13.6\left(\frac{1}{2^2} - \frac{1}{3^2}\right) = 1.89\ \text{eV}$$
+<p>Using $hc \approx 1240\ \text{eV·nm}$:</p>
+$$\lambda = \frac{hc}{\Delta E} = \frac{1240}{1.89} \approx 656\ \text{nm}$$
+<p>This is the red line in hydrogen's visible spectrum.</p>
+<p><strong>Problem-solving application.</strong> A hydrogen line at $486\ \text{nm}$ comes from a transition ending at $n=2$. Which level did it start from?</p>
+<li><strong>Find the photon energy:</strong> $E_\gamma = 1240/486 = 2.55\ \text{eV}$.</li>
+<li><strong>Conserve energy:</strong> $E_i = E_2 + E_\gamma = -3.40 + 2.55 = -0.85\ \text{eV}$.</li>
+<li><strong>Solve for the level:</strong> $n_i^2 = 13.6/0.85 = 16$, so $n_i = 4$.</li>
+<p><strong>Check your reasoning.</strong> Can ground-state hydrogen absorb an $11.0\ \text{eV}$ photon? Reaching $n=2$ takes $10.2\ \text{eV}$ and reaching $n=3$ takes $12.1\ \text{eV}$. No level matches, so the photon is not absorbed. A photon of at least $13.6\ \text{eV}$, however, can remove the electron entirely, with the excess becoming the freed electron's kinetic energy.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

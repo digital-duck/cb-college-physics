@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radio Waves | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="radio-waves">Radio Waves</h2>
+<p><strong>Radio waves</strong> are electromagnetic waves at the low-frequency, long-wavelength end of the spectrum, spanning from a few hertz to about $1\ \text{GHz}$ in this classification. (Many references extend the radio range to $300\ \text{GHz}$, counting microwaves as a subset.)</p>
+<p>They are produced by <strong>accelerating charges</strong>. An alternating current drives electrons back and forth in an antenna, creating oscillating electric and magnetic fields that propagate outward at the frequency of the current. A receiving antenna reverses the process: the passing electric field drives a small alternating current.</p>
+<p>In vacuum (and very nearly in air), frequency $f$ and wavelength $\lambda$ satisfy</p>
+$$c = f\lambda, \qquad c \approx 3.00\times10^8\ \text{m/s}$$
+<p>To carry information, a transmitter <em>modulates</em> a carrier wave, varying its amplitude (AM) or its frequency (FM).</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>Problem:</strong> How long should a half-wave dipole antenna be to receive an FM station at $100\ \text{MHz}$?</p>
+<p><strong>Solution:</strong> First find the wavelength:</p>
+$$\lambda = \frac{c}{f} = \frac{3.00\times10^8}{1.00\times10^8} = 3.00\ \text{m}$$
+<p>A half-wave dipole resonates when its total length is about half a wavelength:</p>
+$$L_{\text{antenna}} \approx \frac{\lambda}{2} = 1.50\ \text{m}$$
+<p>Each of its two arms is therefore about $0.75\ \text{m}$ long.</p>
+<h3 id="problem-solving-application-tuning-a-receiver">Problem-Solving Application: Tuning a Receiver</h3>
+<p>An antenna picks up many stations at once. A radio selects one using an inductor–capacitor (LC) circuit, which responds most strongly at its resonant frequency</p>
+$$f_0 = \frac{1}{2\pi\sqrt{LC}}$$
+<p><strong>Problem:</strong> An AM tuner has $L = 250\ \mu\text{H}$. What range of capacitance lets it cover $540$ to $1600\ \text{kHz}$?</p>
+<p><strong>Strategy:</strong> Solve the resonance equation for the unknown:</p>
+$$C = \frac{1}{4\pi^2 f_0^2 L}$$
+<p><strong>Solve:</strong></p>
+<li>At $540\ \text{kHz}$: $C \approx 347\ \text{pF}$</li>
+<li>At $1600\ \text{kHz}$: $C \approx 39.6\ \text{pF}$</li>
+<p>The capacitor must be adjustable from about $40$ to $350\ \text{pF}$.</p>
+<p><strong>Check the scaling:</strong> Since $C \propto 1/f_0^2$, the capacitance ratio should equal $(1600/540)^2 \approx 8.8$, and $347/39.6 \approx 8.8$. ✓</p>
+<p><strong>Your turn:</strong> At $1000\ \text{kHz}$, what is the wavelength, and why don't pocket AM radios use half-wave dipoles? (You should find $\lambda = 300\ \text{m}$, requiring a $150\ \text{m}$ antenna. Compact receivers instead use a coil wound on a ferrite rod, which responds to the wave's magnetic field.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

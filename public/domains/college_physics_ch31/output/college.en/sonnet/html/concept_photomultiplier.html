@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Photomultiplier | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="photomultiplier">Photomultiplier</h2>
+<p>A <strong>photomultiplier tube</strong> (PMT) is a vacuum device that turns a faint flash of light into a measurable electrical pulse. It works in three stages:</p>
+<li><strong>Photocathode.</strong> An incoming photon of frequency $f$ can eject an electron if $hf > \phi$, the material's work function, with $K_{\max} = hf - \phi$. The fraction of photons that yield a <em>photoelectron</em> is the <strong>quantum efficiency</strong> $\eta$.</li>
+<li><strong>Dynode chain.</strong> A voltage divider holds successive electrodes (dynodes) at increasingly positive potentials. Each accelerated electron strikes a dynode and releases, on average, $\delta$ electrons. This is <strong>secondary emission</strong>, in which an energetic electron, rather than a photon, frees other electrons.</li>
+<li><strong>Anode.</strong> The final electron cloud is collected as a pulse of charge.</li>
+<p>For $n$ identical stages with full electron collection, the <strong>gain</strong> and anode charge are</p>
+$$G = \delta^{n}, \qquad Q = N_{pe}\,G\,e$$
+<p>where $N_{pe}$ is the number of photoelectrons. Because $N_{pe}$ is proportional to the light received, $Q$ measures the energy deposited in a scintillator.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A 662 keV gamma ray stops in a NaI(Tl) scintillator that emits 38 photons per keV. Suppose 80% of the photons reach the photocathode, $\eta = 0.25$, $n = 10$, and $\delta = 4$.</p>
+<p><strong>Photoelectrons:</strong></p>
+$$N_{pe} = (662)(38)(0.80)(0.25) \approx 5.0\times10^{3}$$
+<p><strong>Gain:</strong></p>
+$$G = 4^{10} \approx 1.05\times10^{6}$$
+<p><strong>Charge:</strong></p>
+$$Q = (5.0\times10^{3})(1.05\times10^{6})(1.60\times10^{-19}\ \text{C}) \approx 0.84\ \text{nC}$$
+<p>The light decays with time constant $\tau = 230$ ns, so the peak current is $I_0 = Q/\tau \approx 3.7$ mA. Across a $50\ \Omega$ resistor this gives about $0.18$ V, easily seen on an oscilloscope.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>How stable must the power supply be?</strong> Secondary yield depends on the voltage per stage, roughly $\delta \propto V^{\alpha}$, so $G \propto V^{n\alpha}$. For $\alpha = 0.7$ and $n = 10$, $G \propto V^{7}$, and therefore</p>
+$$\frac{\Delta G}{G} \approx 7\,\frac{\Delta V}{V}$$
+<p>A 1% voltage drift shifts the measured energy by about 7%. Conversely, doubling the gain requires raising the voltage by only $2^{1/7} - 1 \approx 10\%$.</p>
+<p><strong>What limits energy resolution?</strong> Photoelectron emission and multiplication are random. For Poisson statistics at each step,</p>
+$$\frac{\sigma_Q}{Q} \approx \sqrt{\frac{1 + 1/(\delta - 1)}{N_{pe}}}$$
+<p>Here this gives $1.6\%$, or a full width at half maximum of $2.355\,\sigma_Q/Q \approx 3.8\%$. Real NaI(Tl) detectors achieve about 6–7%, mainly because the scintillator itself adds variation. Increasing $G$ does not improve this statistical limit. Collecting more photoelectrons does.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

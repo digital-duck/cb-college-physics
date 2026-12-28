@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infrared Radiation | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="infrared-radiation">Infrared Radiation</h2>
+<p><strong>Infrared (IR) radiation</strong> is electromagnetic radiation with frequencies just below visible red light, spanning wavelengths from about $700\ \text{nm}$ to $1\ \text{mm}$. It travels at $c = \lambda f$, and each photon carries energy $E = hf = hc/\lambda$. These energies are comparable to molecular vibrational transitions, so molecules absorb and emit IR when a vibration changes their electric dipole moment.</p>
+<p>Any object above absolute zero emits <strong>thermal radiation</strong> because its charged particles are in constant agitation. For an ideal emitter (a <em>blackbody</em>), Planck's law gives the spectrum, and two results follow from it:</p>
+<li><strong>Wien's displacement law:</strong> $\lambda_{\max} = b/T$, where $b = 2.898\times10^{-3}\ \text{m·K}$.</li>
+<li><strong>Stefan–Boltzmann law:</strong> a surface of area $A$ and emissivity $\varepsilon$ radiates power $P = \varepsilon\sigma A T^4$, where $\sigma = 5.67\times10^{-8}\ \text{W m}^{-2}\text{K}^{-4}$.</li>
+<p>Temperatures must be in kelvins. We feel IR as radiant heat when our skin absorbs it, but IR is not itself "heat": it is energy carried by electromagnetic waves, and it can cross a vacuum.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Where does human skin ($T \approx 306\ \text{K}$) emit most strongly?</p>
+$$\lambda_{\max} = \frac{2.898\times10^{-3}}{306} \approx 9.47\times10^{-6}\ \text{m} = 9.47\ \mu\text{m}$$
+<p>This is well into the infrared, which explains why thermal cameras typically detect the $8$–$14\ \mu\text{m}$ band and can image people in complete darkness.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A person has skin area $1.7\ \text{m}^2$, emissivity $0.98$, and skin temperature $306\ \text{K}$, in a room whose walls are at $293\ \text{K}$. Find the net radiative heat loss.</p>
+<p><strong>Strategy:</strong> The body emits IR but also absorbs it from the walls. For a small object in a large enclosure,</p>
+$$P_{\text{net}} = \varepsilon\sigma A\,(T_s^4 - T_w^4).$$
+<p><strong>Solution:</strong></p>
+$$P_{\text{net}} = (0.98)(5.67\times10^{-8})(1.7)\,(306^4 - 293^4) \approx 130\ \text{W}$$
+<p><strong>Interpretation:</strong> This exceeds a typical resting metabolic output of about $100\ \text{W}$, so an unclothed person would tend to cool. Clothing lowers the outer surface temperature and therefore the loss.</p>
+<p><strong>Check your reasoning:</strong> Using Celsius ($33^4 - 20^4$) gives a badly wrong answer, because $T^4$ laws require an absolute temperature scale. Note also that the net loss depends on $T_s^4 - T_w^4$, <em>not</em> on $(T_s - T_w)^4$. Cold walls can therefore make you feel chilly even when the air is warm.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Transverse Em Wave | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="transverse-em-wave">Transverse Em Wave</h2>
+<p><strong>Definition.</strong> An electromagnetic (EM) wave in vacuum is <strong>transverse</strong>: the electric field $\vec E$ and magnetic field $\vec B$ are each perpendicular to the propagation direction $\hat k$, and to each other.</p>
+<p>This follows from Maxwell's equations. Take a plane wave, whose fields depend only on $x$ and $t$. With no charge present, Gauss's law $\nabla\cdot\vec E = 0$ reduces to $\partial E_x/\partial x = 0$, so $E_x$ cannot vary along the direction of travel and carries no wave. The law $\nabla\cdot\vec B = 0$ does the same for $B_x$. Faraday's law then links the remaining components. For a sinusoidal wave moving in $+x$:</p>
+$$\vec E = E_0\cos(kx-\omega t)\,\hat y,\qquad \vec B = B_0\cos(kx-\omega t)\,\hat z$$
+<p>with</p>
+$$E_0 = cB_0,\qquad c=\frac{\omega}{k}=\frac{1}{\sqrt{\mu_0\varepsilon_0}}$$
+<p>The fields are in phase, and $\vec E\times\vec B$ points along $\hat k$. Equivalently, $\vec B = \frac{1}{c}\,\hat k\times\vec E$.</p>
+<p><strong>Worked example.</strong> A wave travels in the $-z$ direction. At one point and instant, $\vec E = (300\ \text{V/m})\,\hat x$. Find $\vec B$.</p>
+<li>Here $\hat k = -\hat z$.</li>
+<li>Magnitude: $B = E/c = 300/(3.00\times10^8) = 1.00\times10^{-6}\ \text{T}$.</li>
+<li>Direction: $\hat k\times\hat E = (-\hat z)\times\hat x = -\hat y$.</li>
+<p>So $\vec B = -(1.00\ \mu\text{T})\,\hat y$. Check: $\hat E\times\hat B = \hat x\times(-\hat y) = -\hat z$, as required.</p>
+<p><strong>Problem-solving application.</strong> Transversality makes <strong>polarization</strong> possible: $\vec E$ can point in different directions within the plane perpendicular to $\hat k$. An ideal polarizer transmits only the component along its axis, $E_0\cos\theta$. Since intensity $I\propto E_0^2$, this gives Malus's law:</p>
+$$I = I_0\cos^2\theta$$
+<p><em>Problem:</em> Vertically polarized light of intensity $I_0$ must be rotated to horizontal. Compare using one polarizer with using two.</p>
+<li>One horizontal polarizer: $I = I_0\cos^2 90^\circ = 0$.</li>
+<li>A $45^\circ$ polarizer, then a horizontal one: $I = I_0\cos^2 45^\circ\cos^2 45^\circ = I_0/4$.</li>
+<p>The intermediate polarizer <em>increases</em> the output because it projects the field onto a new axis, which has a horizontal component. A purely longitudinal wave, such as sound in air, has no sideways direction to select and cannot be polarized this way.</p>
+<p><strong>Strategy.</strong> Identify $\hat k$, confirm $\vec E\perp\hat k$, then obtain $\vec B$ from $\hat k\times\vec E/c$.</p>
+<pre class="mermaid">flowchart LR
+    E["Electric field E (y-axis)"] -->|"cross product with B"| K["Propagation k (x-axis)"]
+    B["Magnetic field B (z-axis)"] --> K</pre>
+<p><em>For a wave moving along x, E along y and B along z are mutually perpendicular, and E × B gives the propagation direction.</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

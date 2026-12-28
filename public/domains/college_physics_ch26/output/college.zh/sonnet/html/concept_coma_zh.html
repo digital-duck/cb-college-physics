@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coma | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coma">Coma</h2>
+<p><strong>定义。</strong> 彗差（coma）是一种<strong>离轴像差</strong>：轴外物点发出的光经过光瞳的不同环带后，以不同的横向放大率成像，无法会聚于一点，而是形成尖端明亮、尾部扩散的彗星形（或梨形）光斑。它使像点变得不对称地模糊，与只改变像点位置的"畸变"（distortion）不是一回事。</p>
+<p><strong>数学结构。</strong> 设光瞳归一化极坐标为 $(\rho,\theta)$，$h$ 为归一化像高。三级彗差的波像差为</p>
+$$W=W_{131}\,h\,\rho^3\cos\theta$$
+<p>横向光线像差正比于 $W$ 的梯度。对上式求导（$y=\rho\cos\theta$ 沿像高方向），得</p>
+$$\varepsilon_x=C\rho^2\sin 2\theta,\qquad \varepsilon_y=C\rho^2(2+\cos 2\theta),\qquad C\propto W_{131}h$$
+<p>因此，光瞳上半径为 $\rho$ 的圆环在像面上形成一个圆心位于 $(0,2C\rho^2)$、半径为 $C\rho^2$ 的圆。所有这些圆的公切线夹角为 $2\arcsin\frac12=60^\circ$，这正是彗星形状的来源。当 $\rho=1$ 时，子午彗差（光斑全长 $3C$）是弧矢彗差（$C$）的 3 倍。</p>
+<p><strong>例题。</strong> 抛物面反射镜的子午彗差角宽度为 $\beta=\dfrac{3\theta}{16N^2}$，其中 $\theta$ 为离轴角，$N=f/D$ 为焦比。设 $D=200\ \text{mm}$，$N=5$，$\theta=0.25^\circ=4.36\times10^{-3}\ \text{rad}$，则</p>
+$$\beta=\frac{3(4.36\times10^{-3})}{16\times 25}=3.27\times10^{-5}\ \text{rad}\approx 6.7''$$
+<p>焦距 $f=1000\ \text{mm}$，所以光斑长度为 $f\beta\approx 33\ \mu\text{m}$。</p>
+<p><strong>解题应用：无彗差视场有多大？</strong> 要求彗差长度不超过艾里斑半径（取 $\lambda=550\ \text{nm}$）：</p>
+$$\frac{3\theta}{16N^2}\le\frac{1.22\lambda}{D}=3.36\times10^{-6}\ \text{rad}$$
+<p>当 $N=5$ 时，解得 $\theta\le 4.5\times10^{-4}\ \text{rad}\approx 1.5'$。若口径不变、改用 $N=8$，则 $\theta\le 3.9'$，可用视场半径扩大为 $(8/5)^2=2.56$ 倍。这说明"快"焦比系统对彗差敏感得多。</p>
+<p><strong>校正思路。</strong> 无球差系统若还满足<strong>阿贝正弦条件</strong></p>
+$$\frac{n\sin u}{n'\sin u'}=\text{常数}$$
+<p>（$u,u'$ 为物方、像方光线与光轴的夹角），则近轴附近的彗差也被消除，称为<strong>齐明系统</strong>（aplanatic）。实际中可采用里奇–克雷蒂安（Ritchey–Chrétien）双曲面望远镜或彗差校正镜。解题时应先判断主要限制是彗差（$\propto\theta$）还是像散（$\propto\theta^2$）：视场很小但离轴时，通常彗差先起主导作用。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanical Equivalent Of Heat | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mechanical-equivalent-of-heat">Mechanical Equivalent Of Heat</h2>
+<p><strong>Definition.</strong> The <em>mechanical equivalent of heat</em> is the fixed conversion factor between mechanical energy and the calorie-based units historically used for heat:</p>
+$$W = JQ,\qquad J = 4186\ \text{J/kcal}$$
+<p>Here $W$ is the mechanical work that produces the same change in a system's state as adding heat $Q$. Joule showed that stirring water with falling weights warms it just as a flame can. Heat and work are two ways of transferring energy, not substances stored in an object. In SI units both are measured in joules, so $J$ is needed only to convert from calories or kilocalories.</p>
+<p>Recall that warming a mass $m$ with specific heat $c$ by $\Delta T$, with no phase change, requires energy $mc\,\Delta T$. So if mechanical energy goes entirely into this warming,</p>
+$$W = mc\,\Delta T,$$
+<p>with all quantities expressed in consistent units.</p>
+<p><strong>Worked example.</strong> A $10.0\ \text{kg}$ weight falls $2.00\ \text{m}$ at nearly constant speed, turning a paddle in $0.500\ \text{kg}$ of water. The process repeats 20 times. Find the temperature rise, using $c = 1.00\ \text{kcal/(kg·°C)}$ and $g = 9.80\ \text{m/s}^2$. Assume all the work warms the water.</p>
+<p>The total work done by the falling weight over $N = 20$ drops is</p>
+$$W = NMgh = (20)(10.0)(9.80)(2.00) = 3920\ \text{J}.$$
+<p>Converting, $Q_{\text{eq}} = 3920/4186 = 0.936\ \text{kcal}$. Therefore</p>
+$$\Delta T = \frac{Q_{\text{eq}}}{mc} = \frac{0.936}{(0.500)(1.00)} = 1.87\ \text{°C}.$$
+<p>A large amount of mechanical effort produces only a modest temperature change, which is why Joule needed sensitive thermometers.</p>
+<p><strong>Problem-solving application.</strong> A $1200\ \text{kg}$ car brakes from $30.0\ \text{m/s}$ to rest. Its four steel rotors have a total mass of $24.0\ \text{kg}$, with $c = 450\ \text{J/(kg·°C)}$. If $90\%$ of the kinetic energy goes into the rotors, how much do they warm?</p>
+<p><em>Strategy:</em> identify the energy source, apply the fraction transferred, then set it equal to the energy needed to warm the rotors.</p>
+$$K = \tfrac12 Mv^2 = \tfrac12(1200)(30.0)^2 = 5.40\times10^5\ \text{J}$$
+$$0.90K = mc\,\Delta T \;\Rightarrow\; \Delta T = \frac{4.86\times10^5}{(24.0)(450)} = 45.0\ \text{°C}$$
+<p>The energy transferred is equivalent to $4.86\times10^5/4186 \approx 116\ \text{kcal}$.</p>
+<p>Notice that $\Delta T \propto v^2$: braking from twice the speed gives four times the temperature rise, $180\ \text{°C}$, under the same assumptions. This explains why long or high-speed braking can overheat brakes.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simultaneity | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="simultaneity">Simultaneity</h2>
+<p><strong>定义</strong>：在某一惯性系中，若两个事件的时间坐标相同（$\Delta t=0$），则称它们在该系中<strong>同时</strong>。这里的"时间"由静止于该系、且已彼此校准的时钟在事件发生处读出，而不是观察者"看到"光信号的时刻。狭义相对论指出，同时性不是绝对的，它依赖于参考系。</p>
+<p><strong>定理（同时的相对性）</strong>：设 $S'$ 系相对 $S$ 系以速度 $v$ 沿 $x$ 轴运动。若两事件在 $S$ 中同时，但 $\Delta x\neq 0$，则当 $v\neq 0$ 时，它们在 $S'$ 中不同时。</p>
+<p><strong>证明</strong>：由洛伦兹变换 $t'=\gamma\left(t-\dfrac{vx}{c^2}\right)$，其中 $\gamma=1/\sqrt{1-v^2/c^2}$。对两事件作差：</p>
+$$\Delta t'=\gamma\left(\Delta t-\frac{v\,\Delta x}{c^2}\right)$$
+<p>代入 $\Delta t=0$，得 $\Delta t'=-\gamma v\Delta x/c^2\neq 0$。$\qquad\blacksquare$</p>
+<h3 id="例题">例题</h3>
+<p>地面系中，两道闪电同时击中相距 $600\ \text{m}$ 的 A、B 两点（B 在 $+x$ 方向）。飞船以 $v=0.6c$ 沿 $+x$ 方向飞行。飞船系中哪道闪电先发生？</p>
+<p><strong>解</strong>：取 $\Delta x=x_B-x_A=600\ \text{m}$，$\gamma=1.25$，$c=3.00\times10^8\ \text{m/s}$：</p>
+$$\Delta t'=t'_B-t'_A=-\frac{1.25\times0.6\times600}{3.00\times10^8}\ \text{s}=-1.5\ \mu\text{s}$$
+<p>负号表示 <strong>B 先发生</strong>，比 A 早 $1.5\ \mu\text{s}$。</p>
+<h3 id="解题应用-能否找到-同时系">解题应用：能否找到"同时系"？</h3>
+<p>在 $S$ 系中，事件 2 比事件 1 晚 $1.0\ \mu\text{s}$，且 $\Delta x=x_2-x_1=900\ \text{m}$。求使两事件同时的参考系。</p>
+<p><strong>第一步</strong>：令 $\Delta t'=0$，解得</p>
+$$v=\frac{c^2\Delta t}{\Delta x}$$
+<p><strong>第二步</strong>：代入数值，$c\Delta t=300\ \text{m}$，故 $v=c/3$。</p>
+<p><strong>第三步</strong>：检验可行性。$|v|<c$，因此这样的参考系存在。</p>
+<p><strong>第四步</strong>：利用时空间隔不变性求该系中的空间距离：</p>
+$$|\Delta x'|=\sqrt{\Delta x^2-(c\Delta t)^2}=\sqrt{900^2-300^2}\ \text{m}\approx 849\ \text{m}$$
+<p><strong>推广</strong>：只有当 $|\Delta x|>c|\Delta t|$（<strong>类空间隔</strong>）时，才存在使两事件同时的惯性系。若 $|\Delta x|\le c|\Delta t|$（类时或类光间隔，两个不同事件），所需速度满足 $|v|\ge c$，无法实现。此时两事件的先后顺序在所有惯性系中一致，因此同时的相对性不会颠倒因果。</p>
+<p><strong>解题提示</strong>：先明确定义两个事件，写出它们在已知系中的 $\Delta x$ 和 $\Delta t$，再做变换；相减顺序必须始终一致。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

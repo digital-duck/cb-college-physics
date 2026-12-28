@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Voltage Drop | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="voltage-drop">Voltage Drop</h2>
+<p><strong>Definition.</strong> A <em>voltage drop</em> is the decrease in electric potential as current passes through a resistor in the direction of the current. For an ohmic resistor,</p>
+$$\Delta V = V_{\text{in}} - V_{\text{out}} = IR,$$
+<p>where $I$ is in amperes, $R$ in ohms, and $\Delta V$ in volts. Since a volt is a joule per coulomb, $IR$ is the energy each coulomb delivers to the resistor, and the rate of energy delivery is $P = I\,\Delta V = I^2R$.</p>
+<p>Energy conservation gives <strong>Kirchhoff's loop rule</strong>: around any closed loop, $\sum \Delta V_{\text{rises}} = \sum \Delta V_{\text{drops}}$. For series resistors carrying the same current from a source $V_s$,</p>
+$$V_s = I(R_1 + R_2 + \cdots + R_n) \quad\Longrightarrow\quad \Delta V_k = V_s\,\frac{R_k}{\sum_i R_i}.$$
+<p>This <strong>voltage divider rule</strong> says each resistor takes a share of the source voltage proportional to its resistance.</p>
+<p><strong>Worked example.</strong> A $12\ \text{V}$ ideal battery drives $R_1 = 2\ \Omega$ and $R_2 = 4\ \Omega$ in series. Find each drop.</p>
+<li>Current: $I = \dfrac{12}{2+4} = 2\ \text{A}$.</li>
+<li>Drops: $\Delta V_1 = (2)(2) = 4\ \text{V}$ and $\Delta V_2 = (2)(4) = 8\ \text{V}$.</li>
+<li>Check: $4 + 8 = 12\ \text{V}$, as the loop rule requires.</li>
+<p><strong>Problem-solving application.</strong> A $12.0\ \text{V}$ supply powers a motor $15\ \text{m}$ away that draws a constant $5.0\ \text{A}$. The motor needs at least $11.4\ \text{V}$. What is the largest allowable wire resistance per meter?</p>
+<p><em>Set up.</em> Current travels out and back, so the wire length is $30\ \text{m}$, not $15\ \text{m}$. Let $r$ be the resistance per meter.</p>
+<p><em>Constrain.</em> The wires may drop at most $12.0 - 11.4 = 0.6\ \text{V}$:</p>
+$$I(30r) \le 0.6 \quad\Longrightarrow\quad r \le \frac{0.6}{(5.0)(30)} = 0.0040\ \Omega/\text{m}.$$
+<p><em>Interpret.</em> A thicker wire has lower resistance, since $R = \rho L/A$. For copper ($\rho \approx 1.7\times10^{-8}\ \Omega\cdot\text{m}$), the cross-sectional area must satisfy $A \ge \rho/r \approx 4.3\ \text{mm}^2$. The wires then dissipate at most $P = (5.0)(0.6) = 3.0\ \text{W}$.</p>
+<p><strong>Strategy.</strong> Identify the current through the element, apply $\Delta V = IR$, then check with the loop rule. A common error is to substitute the source voltage for the drop across one resistor; use only the voltage across <em>that</em> resistor. Also remember that $I = 0$ means no drop, so an open circuit's full source voltage appears across the gap.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

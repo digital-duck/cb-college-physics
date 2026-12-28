@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Null Measurement | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="null-measurement">Null Measurement</h2>
+<p>A <strong>null measurement</strong> adjusts a circuit until a sensitive detector, usually a galvanometer, reads zero. The unknown is then calculated from known reference values. Because no current flows through the detector branch at balance, the detector does not load that branch, and its resistance and scale calibration do not enter the result. Accuracy depends instead on the reference components and on how small an imbalance the detector can sense.</p>
+<h3 id="worked-example-the-wheatstone-bridge">Worked example: the Wheatstone bridge</h3>
+<p>A battery drives two parallel branches. The left branch has $R_1$ (top) in series with $R_2$ (bottom). The right branch has an adjustable $R_3$ (top) in series with the unknown $R_x$ (bottom). A galvanometer connects the two midpoints.</p>
+<p>At balance, $I_G = 0$. Therefore one current $I_L$ flows through both $R_1$ and $R_2$, and one current $I_R$ flows through both $R_3$ and $R_x$. The midpoints are also at equal potential, so</p>
+$$I_L R_1 = I_R R_3, \qquad I_L R_2 = I_R R_x$$
+<p>Dividing the second equation by the first eliminates both currents:</p>
+$$R_x = R_3\frac{R_2}{R_1}$$
+<p>If $R_1 = 100\ \Omega$, $R_2 = 1000\ \Omega$, and balance occurs at $R_3 = 47.3\ \Omega$, then $R_x = 473\ \Omega$. The battery voltage never appears in the result.</p>
+<h3 id="problem-solving-application-measuring-an-emf">Problem-solving application: measuring an emf</h3>
+<p>A cell has emf $\mathcal{E} = 1.50\ \text{V}$ and internal resistance $r = 2.0\ \text{k}\Omega$. A voltmeter of resistance $R_V = 100\ \text{k}\Omega$ draws current and reads only</p>
+$$V = \mathcal{E}\frac{R_V}{R_V + r} = 1.47\ \text{V}$$
+<p>a 2% error.</p>
+<p>A <strong>potentiometer</strong> avoids this error. A driver battery maintains a steady current in a uniform wire, so the potential drop along a length $L$ is proportional to $L$. The test cell, in series with a galvanometer, is connected to oppose this drop, and a sliding contact is moved until $I_G = 0$. Then there is no drop $I_G r$, and $\mathcal{E} = kL$, where $k$ is the potential drop per unit length.</p>
+<p><strong>Problem:</strong> A standard cell of emf $1.018\ \text{V}$ balances at $L_s = 0.509\ \text{m}$. An unknown cell balances at $L_x = 0.750\ \text{m}$. Find its emf.</p>
+<p><strong>Solution:</strong> The same $k$ applies to both measurements, so</p>
+$$\mathcal{E}_x = \mathcal{E}_s\frac{L_x}{L_s} = (1.018\ \text{V})\frac{0.750}{0.509} = 1.50\ \text{V}$$
+<p><strong>Strategy for null problems:</strong> first set the detector current to zero, then write equal-potential conditions, and finally take ratios to cancel unknown currents or constants.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

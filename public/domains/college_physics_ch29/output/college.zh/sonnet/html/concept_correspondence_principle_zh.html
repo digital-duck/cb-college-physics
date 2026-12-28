@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Correspondence Principle | College Physics Ch29</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="correspondence-principle">Correspondence Principle</h2>
+<p><strong>定义</strong> <strong>对应原理</strong>（correspondence principle，玻尔提出）指出：当量子数很大、能级间隔相对于能量本身可忽略时，量子力学的预言应当趋近经典物理的结果。形式上常说"$h\to 0$"，但 $h$ 是常数，实际含义是体系的作用量 $S$ 远大于 $\hbar$，即 $S/\hbar \gg 1$。</p>
+<p>以氢原子为例，$E_n=-\dfrac{R}{n^2}$（$R=13.6\ \text{eV}$）。相邻能级差满足</p>
+$$\Delta E = R\left[\frac{1}{n^2}-\frac{1}{(n+1)^2}\right]\approx \frac{2R}{n^3},\qquad \frac{\Delta E}{|E_n|}\approx\frac{2}{n}\xrightarrow{n\to\infty}0$$
+<p><strong>定理（氢原子圆轨道的频率对应）</strong> 当 $n\to\infty$ 时，$n\to n-1$ 跃迁的辐射频率趋于电子的经典轨道频率。</p>
+<p><strong>证明</strong> 量子频率为</p>
+$$f_q=\frac{R}{h}\left[\frac{1}{(n-1)^2}-\frac{1}{n^2}\right]=\frac{R}{h}\cdot\frac{2n-1}{n^2(n-1)^2}$$
+<p>玻尔模型中，由库仑力提供向心力并取 $L=n\hbar$，可得经典轨道频率 $f_c=\dfrac{2R}{hn^3}$。于是</p>
+$$\frac{f_q}{f_c}=\frac{n(2n-1)}{2(n-1)^2}\to 1 \qquad \blacksquare$$
+<p><strong>例题</strong> 比较 $n=2$ 与 $n=100$ 时的偏差。</p>
+<li>$n=2$：$f_q/f_c=\dfrac{2\times3}{2\times1}=3$，经典预言完全失效。</li>
+<li>$n=100$：$f_q/f_c=\dfrac{100\times199}{2\times 99^2}\approx 1.015$，偏差仅约 $1.5\%$。</li>
+<p><strong>解题应用</strong> 问题：质量 $m=0.10\ \text{kg}$、劲度系数 $k=10\ \text{N/m}$ 的弹簧振子，振幅 $A=0.10\ \text{m}$。能否观测到能量量子化？</p>
+<li>角频率：$\omega=\sqrt{k/m}=10\ \text{rad/s}$。</li>
+<li>经典能量：$E=\tfrac12 kA^2=0.050\ \text{J}$。</li>
+<li>由 $E=(n+\tfrac12)\hbar\omega$ 得</li>
+$$n\approx\frac{E}{\hbar\omega}=\frac{0.050}{(1.055\times10^{-34})(10)}\approx 4.7\times10^{31}$$
+<li>相对能级间隔：$\Delta E/E\approx 1/n\approx 2\times10^{-32}$。</li>
+<p><strong>结论</strong>：任何现实仪器都无法分辨如此细的台阶，用经典力学处理完全合理。</p>
+<p><strong>通用判断法</strong>：先估算 $n\sim E/\hbar\omega$ 或 $S/\hbar$。若远大于 1，经典近似通常可用；若接近 1，必须使用量子力学。注意例外：超导、超流等宏观量子现象中，大量粒子处于同一相干态，不能仅凭尺寸大就断定其行为是经典的。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch29: Quantum Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

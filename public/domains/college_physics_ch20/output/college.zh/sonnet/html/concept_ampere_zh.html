@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ampere | College Physics Ch20</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ampere">Ampere</h2>
+<h3 id="定义">定义</h3>
+<p><strong>安培</strong>（ampere，符号 A）是电流的国际单位制（SI）基本单位。电流是电荷通过某一截面的速率：</p>
+$$I=\frac{dq}{dt},\qquad 1\ \mathrm{A}=1\ \mathrm{C/s}$$
+<p>若电流恒定，则 $Q=It$；若电流随时间变化，则需积分：</p>
+$$Q=\int_{t_1}^{t_2} i(t)\,dt$$
+<p>自2019年起，SI通过将元电荷精确规定为 $e=1.602176634\times10^{-19}\ \mathrm{C}$ 来定义安培。因此，$1\ \mathrm{A}$ 相当于每秒通过约 $6.24\times10^{18}$ 个元电荷。</p>
+<h3 id="例题">例题</h3>
+<p><strong>问题：</strong> 导线中有 $2.0\ \mathrm{A}$ 的恒定电流，5分钟内有多少个电子通过某一截面？</p>
+<p><strong>解：</strong> 先把时间换算为秒：$t=300\ \mathrm{s}$。通过的电荷量大小为</p>
+$$Q=It=(2.0)(300)=600\ \mathrm{C}$$
+<p>电子数为</p>
+$$N=\frac{Q}{e}=\frac{600}{1.602\times10^{-19}}\approx3.7\times10^{21}$$
+<p>注意：习惯上规定的电流方向与电子的实际运动方向相反。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>情境一：变化的电流。</strong> 设 $i(t)=4.0-t$（$i$ 的单位为 A，$t$ 的单位为 s），求 $0$ 到 $6\ \mathrm{s}$ 内的净电荷量，以及先后通过截面的电荷量总和。</p>
+<p>净电荷量保留正负号：</p>
+$$Q_{\text{净}}=\int_0^6(4-t)\,dt=6\ \mathrm{C}$$
+<p>电流在 $t=4\ \mathrm{s}$ 时反向，所以求总和时必须分段取绝对值：</p>
+$$Q_{\text{总}}=\int_0^4(4-t)\,dt+\int_4^6(t-4)\,dt=8+2=10\ \mathrm{C}$$
+<p><strong>情境二：电子走得有多快？</strong> 电流与载流子运动的关系为 $I=nAev_d$，其中 $n$ 是自由电子数密度，$A$ 是横截面积，$v_d$ 是漂移速率。对于 $n=8.5\times10^{28}\ \mathrm{m^{-3}}$、$A=1.0\times10^{-6}\ \mathrm{m^2}$ 的铜导线，当 $I=2.0\ \mathrm{A}$ 时：</p>
+$$v_d=\frac{I}{nAe}\approx1.5\times10^{-4}\ \mathrm{m/s}$$
+<p>电子平均每秒只前进约 $0.15\ \mathrm{mm}$。电灯却几乎立即点亮，是因为电场沿电路以接近光速的量级建立，各处电子几乎同时开始漂移，而不必等某个电子从开关走到灯泡。</p>
+<p><strong>解题要点：</strong> 先判断电流是否恒定，再选择 $Q=It$ 或积分；统一单位；并分清“净电荷量”与“电荷量总和”。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch20: Electric Current, Resistance, and Ohm's Law (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

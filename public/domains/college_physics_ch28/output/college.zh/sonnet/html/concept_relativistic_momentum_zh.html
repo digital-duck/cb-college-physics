@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Relativistic Momentum | College Physics Ch28</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="相对论动量">相对论动量</h2>
+<p><strong>定义。</strong> 经典动量 $\vec p=m\vec u$ 在高速下有一个缺陷:若一个碰撞过程在某惯性系中满足 $\sum m\vec u$ 守恒,经洛伦兹速度变换到另一惯性系后,它一般不再守恒。能在所有惯性系中保持守恒的是相对论动量:</p>
+$$\vec p=\gamma m\vec u,\qquad \gamma=\frac{1}{\sqrt{1-u^2/c^2}}$$
+<p>其中 $m$ 是静质量(不随速度变化),$\vec u$ 是物体相对观测者的速度,$c$ 是光速。</p>
+<p><strong>为什么是 $\gamma$?</strong> 动量可写成 $\vec p = m\,d\vec x/d\tau$,其中固有时 $\tau$ 是随物体运动的钟所记录的时间,满足 $dt=\gamma\,d\tau$。由于 $m$ 与 $d\tau$ 在所有惯性系中取值相同,$\vec p$ 便像坐标一样按洛伦兹变换变化,守恒律因此在各系中同时成立。</p>
+<p><strong>两个极限。</strong> 当 $u\ll c$ 时,$\gamma\approx 1+\frac{u^2}{2c^2}\approx 1$,回到 $p=mu$。当 $u\to c$ 时,$\gamma\to\infty$,故 $p\to\infty$。由 $F=dp/dt$ 可知,有限的力在有限时间内只能给出有限的动量,所以有质量的物体永远达不到光速。</p>
+<p><strong>例题。</strong> 电子($m=9.11\times10^{-31}\ \text{kg}$)以 $u=0.800c$ 运动,求动量。</p>
+<p>$\gamma = 1/\sqrt{1-0.64}=1/0.600=1.667$</p>
+<p>$p=\gamma mu=(1.667)(9.11\times10^{-31})(2.40\times10^{8})\approx 3.64\times10^{-22}\ \text{kg·m/s}$</p>
+<p>经典公式只给出 $2.19\times10^{-22}\ \text{kg·m/s}$,低估了 40%。</p>
+<p><strong>解题应用:由动量反求速度。</strong> 粒子实验中通常先测得动量。设某质子的 $p=3.00\,m c$,求 $u$。</p>
+<p>由 $\gamma u = 3.00c$,两边平方:</p>
+$$\frac{u^2}{1-u^2/c^2}=9c^2\;\Rightarrow\; u=\frac{3c}{\sqrt{10}}\approx 0.949c$$
+<p>一般结果为</p>
+$$u=\frac{p/m}{\sqrt{1+(p/mc)^2}}$$
+<p>无论 $p$ 多大,都有 $u<c$。</p>
+<p><strong>再进一步。</strong> 若把该质子的动量加倍到 $6.00\,mc$,则 $u=6c/\sqrt{37}\approx 0.986c$。动量增加 100%,速率只增加约 4%。因此在高能加速器中,继续输入能量主要是增大动量,而速率几乎不变。</p>
+<p><strong>解题要点:</strong> 先比较 $u$ 与 $c$。当 $u=0.1c$ 时,经典公式的误差约为 0.5%;速度更高或要求更高精度时,应使用 $\gamma mu$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch28: Special Relativity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

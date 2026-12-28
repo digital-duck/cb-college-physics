@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Electromagnet | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="electromagnet">Electromagnet</h2>
+<p>An <strong>electromagnet</strong> is a coil of wire, often wound around a ferromagnetic core, that becomes magnetic when current flows through it. Each turn produces a magnetic field, and the fields of many turns add inside the coil. For a long, tightly wound coil (a solenoid), Ampère's law gives the interior field</p>
+$$B = \mu_0 n I, \qquad n = \frac{N}{L}$$
+<p>where $\mu_0 \approx 4\pi \times 10^{-7}\ \text{T·m/A}$, $N$ is the number of turns, $L$ is the coil length, and $I$ is the current.</p>
+<p>A core such as soft iron becomes magnetized and strengthens the field:</p>
+$$B \approx \mu_0 \mu_{\text{eff}} n I$$
+<p>The effective relative permeability $\mu_{\text{eff}}$ depends on both the material and the geometry. This linear model fails near <strong>saturation</strong> (roughly $1.6$–$2$ T for iron), where extra current adds little field. Soft iron loses most, but not all, of its magnetism when the current stops.</p>
+<p>Where the magnet touches an iron plate over a pole area $A$, the holding force is approximately</p>
+$$F = \frac{B^2 A}{2\mu_0}$$
+<h3 id="worked-example">Worked example</h3>
+<p>A coil has $N = 500$, $L = 0.10$ m, $I = 2.0$ A, $\mu_{\text{eff}} = 100$, and pole area $A = 4.0 \times 10^{-4}\ \text{m}^2$. Find the field and holding force.</p>
+<li>Turn density: $n = 500/0.10 = 5000\ \text{m}^{-1}$</li>
+<li>Field: $B = (4\pi\times10^{-7})(100)(5000)(2.0) \approx 1.26$ T</li>
+<li>Force: $F = \dfrac{(1.26)^2(4.0\times10^{-4})}{2(4\pi\times10^{-7})} \approx 250$ N</li>
+<p>This could support a mass of about $F/g \approx 26$ kg under ideal contact.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Design task:</strong> Hold a $20$ kg iron load with a safety factor of 2, using the same magnet. The coil resistance is $4.0\ \Omega$.</p>
+<p>Work backward from the force:</p>
+$$F = 2mg = 2(20)(9.8) = 392\ \text{N}$$
+$$B = \sqrt{\frac{2\mu_0 F}{A}} \approx 1.57\ \text{T}, \qquad I = \frac{B}{\mu_0\mu_{\text{eff}}n} \approx 2.5\ \text{A}$$
+<p>The coil dissipates $P = I^2R \approx 25$ W as heat.</p>
+<p><strong>Check the assumptions:</strong> $1.57$ T is close to saturation, so the real magnet may need much more current than predicted. A better design doubles the pole area. The required field falls by a factor of $\sqrt{2}$ to $1.11$ T, and the current to about $1.8$ A, assuming $\mu_{\text{eff}}$ is unchanged. A wider core needs more wire per turn, raising resistance to about $4\sqrt{2} \approx 5.7\ \Omega$, but power still drops to about $18$ W.</p>
+<p>Even a thin air gap between magnet and load sharply reduces $B$, so test any real design under its actual contact conditions.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

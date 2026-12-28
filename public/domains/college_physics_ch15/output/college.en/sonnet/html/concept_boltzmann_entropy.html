@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Boltzmann Entropy | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="boltzmann-entropy">Boltzmann Entropy</h2>
+<p><strong>Definition.</strong> A <em>macrostate</em> is described by bulk quantities such as energy, volume, and particle number. A <em>microstate</em> is one complete microscopic configuration consistent with those quantities. If a macrostate of an isolated system can be realized by $W$ microstates, its entropy is</p>
+$$S = k_B \ln W, \qquad k_B = 1.380649\times10^{-23}\ \text{J/K}.$$
+<p>The formula assumes all accessible microstates are equally probable (the fundamental postulate of statistical mechanics).</p>
+<p><strong>Why a logarithm?</strong> For two independent systems, every microstate of A can pair with every microstate of B, so $W = W_A W_B$. The logarithm turns this product into a sum:</p>
+$$S = k_B\ln(W_AW_B) = S_A + S_B.$$
+<p>Entropy is therefore additive, as thermodynamics requires.</p>
+<p><strong>Worked example.</strong> Consider 100 distinguishable two-state spins, where the macrostate is the number $n$ pointing up. Then $W = \binom{100}{n}$.</p>
+<li>For $n=0$: $W=1$, so $S=0$.</li>
+<li>For $n=50$: $W\approx 1.01\times10^{29}$, so $S = k_B(66.78) \approx 9.22\times10^{-22}$ J/K.</li>
+<p>The evenly split macrostate has the most microstates and hence the highest entropy. A system whose spins flip randomly is overwhelmingly likely to drift toward it. This is the statistical content of the Second Law.</p>
+<p><strong>Problem-solving application.</strong> One mole of ideal gas, isolated in a container, expands freely from volume $V$ to $2V$. Find $\Delta S$.</p>
+<li><strong>Count how $W$ scales.</strong> Each molecule now has twice as many available positions. Its speeds are unchanged, because no heat or work is exchanged and the temperature of an ideal gas stays constant.</li>
+<li><strong>Combine the molecules.</strong> With $N$ independent molecules, $W_f/W_i = 2^N$.</li>
+<li><strong>Apply Boltzmann's formula.</strong></li>
+$$\Delta S = k_B\ln\frac{W_f}{W_i} = Nk_B\ln 2.$$
+<li><strong>Evaluate.</strong> Since $N_Ak_B = R$,</li>
+$$\Delta S = R\ln 2 \approx 5.76\ \text{J/K}.$$
+<p>Notice that you never needed $W$ itself, only the <em>ratio</em>. This is the key strategy for most entropy problems. The probability of all molecules spontaneously returning to the original half is $2^{-N}$, which is so small for a mole of gas that the reversal is never observed.</p>
+<p><strong>Try it.</strong> Repeat the calculation for 2 mol expanding from $V$ to $3V$. You should find $\Delta S = 2R\ln 3 \approx 18.3$ J/K.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

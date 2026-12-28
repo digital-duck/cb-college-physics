@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unstable Equilibrium | College Physics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unstable-equilibrium">Unstable Equilibrium</h2>
+<p>An object is in <strong>equilibrium</strong> when the net force (and net torque) on it is zero. The equilibrium is <strong>unstable</strong> if a small displacement produces a force or torque in the <em>same</em> direction as the displacement, driving the system farther away.</p>
+<p>For one-dimensional motion with a conservative force, $F(x) = -U'(x)$, so equilibrium occurs where $U'(x_0)=0$. Writing $x = x_0+\delta$ and expanding the force for small $\delta$ gives</p>
+$$F(x_0+\delta) \approx -U''(x_0)\,\delta .$$
+<p>If $U''(x_0)<0$, then $F$ has the same sign as $\delta$, so the equilibrium is unstable. This corresponds to a local <strong>maximum</strong> of potential energy, like a ball on a hilltop. (If $U''(x_0)=0$, this test is inconclusive and higher-order terms must be examined.)</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $1.5\ \text{kg}$ particle has $U(x)=x^3-3x$ (joules, with $x$ in meters). Find the unstable point. If the particle is released from rest $0.010\ \text{m}$ to the right of it, how long until it is $0.10\ \text{m}$ away?</p>
+<p><strong>Locate equilibria:</strong> $U'(x)=3x^2-3=0$ gives $x=\pm 1$.</p>
+<p><strong>Classify:</strong> $U''(x)=6x$, so $U''(-1)=-6<0$. Thus $x=-1$ is unstable ($x=+1$ is stable).</p>
+<p><strong>Solve the motion:</strong> Near $x=-1$, $F\approx 6\delta$, so</p>
+$$1.5\,\ddot\delta = 6\delta \quad\Rightarrow\quad \ddot\delta = 4\delta .$$
+<p>With $\delta(0)=0.010$ and $\dot\delta(0)=0$, the solution is $\delta(t)=0.010\cosh(2t)$. Setting $\delta=0.10$ gives $\cosh(2t)=10$, so $t\approx 1.5\ \text{s}$.</p>
+<p>The displacement grows roughly exponentially rather than oscillating. The linear approximation is still reasonable at $0.10\ \text{m}$, where the neglected force term $-3\delta^2$ is only 5% of $6\delta$.</p>
+<h3 id="problem-solving-application-will-the-crate-tip">Problem-Solving Application: Will the Crate Tip?</h3>
+<p>A uniform $40\ \text{kg}$ crate, $0.60\ \text{m}$ wide and $1.20\ \text{m}$ tall, is tilted about one bottom edge. Its unstable equilibrium occurs when the center of mass is directly above that edge:</p>
+$$\tan\theta_c=\frac{0.60}{1.20}\quad\Rightarrow\quad\theta_c\approx 26.6^\circ .$$
+<p>Released from rest below this angle, the crate falls back; beyond it, the crate topples.</p>
+<p>The minimum work needed to tip it equals the rise in potential energy. The center of mass starts $0.60\ \text{m}$ high and peaks at half the diagonal, $\tfrac12\sqrt{0.60^2+1.20^2}\approx 0.671\ \text{m}$:</p>
+$$W_{\min}=mg\,\Delta h=(40)(9.81)(0.671-0.60)\approx 28\ \text{J}.$$
+<p><strong>Strategy:</strong> find where potential energy peaks. The peak's position tells you the point of no return, and its height tells you the energy required to get there.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch9: Statics and Torque (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

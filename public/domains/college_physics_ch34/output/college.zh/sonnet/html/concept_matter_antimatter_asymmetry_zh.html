@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Matter Antimatter Asymmetry | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="matter-antimatter-asymmetry">Matter Antimatter Asymmetry</h2>
+<p><strong>定义。</strong> 正反物质不对称（又称重子不对称）是指可观测宇宙几乎完全由物质构成，反物质极少。它用重子–光子比来量化：</p>
+$$\eta=\frac{n_B-n_{\bar B}}{n_\gamma}\approx 6.1\times10^{-10}$$
+<p>其中 $n_B$、$n_{\bar B}$、$n_\gamma$ 分别是重子、反重子和光子的数密度。一般认为，早期宇宙中每约十亿对正反粒子只多出约一个正粒子。其余成对湮灭，剩下的这点“零头”构成了今天的星系与生命。</p>
+<p>1967 年，萨哈罗夫指出，从对称的初态产生这种不对称，通常需要同时满足三个条件：</p>
+<li><strong>重子数 $B$ 不守恒</strong>：否则净重子数始终为零。</li>
+<li><strong>C 与 CP 对称性破坏</strong>：否则产生重子与产生反重子的速率相同。</li>
+<li><strong>偏离热平衡</strong>：在平衡态下，CPT 定理保证粒子与反粒子质量相等，逆反应会抹平净重子数。</li>
+<p>需要注意，具体机制至今<strong>尚未确定</strong>。标准模型中虽有 CP 破坏，但强度远不足以解释观测到的 $\eta$。</p>
+<p><strong>例题。</strong> 今天宇宙微波背景光子的数密度 $n_\gamma\approx 411\ \mathrm{cm^{-3}}$。求平均重子数密度。</p>
+<p>由于现在 $n_{\bar B}\approx 0$：</p>
+$$n_B\approx\eta\, n_\gamma=6.1\times10^{-10}\times411\approx2.5\times10^{-7}\ \mathrm{cm^{-3}}$$
+<p>即每立方米约 $0.25$ 个重子，相当于平均每 $4\ \mathrm{m^3}$ 空间才有一个质子或中子。</p>
+<p><strong>解题应用。</strong> 假设某重粒子 $X$ 及其反粒子 $\bar X$ 数量相等，衰变方式如下：</p>
+<p>| 衰变 | 分支比 | 重子数变化 | |---|---|---| | $X\to qq$ | $r$ | $+2/3$ | | $X\to \bar q\bar\ell$ | $1-r$ | $-1/3$ | | $\bar X\to \bar q\bar q$ | $\bar r$ | $-2/3$ | | $\bar X\to q\ell$ | $1-\bar r$ | $+1/3$ |</p>
+<p>求每对 $X\bar X$ 衰变产生的净重子数 $\varepsilon$。</p>
+<p><strong>解：</strong> 对各衰变道按分支比加权求和：</p>
+$$\varepsilon=\tfrac23 r-\tfrac13(1-r)-\tfrac23\bar r+\tfrac13(1-\bar r)=r-\bar r$$
+<p><strong>分析：</strong> 若 CP 守恒，则 $r=\bar r$，$\varepsilon=0$。CPT 要求 $X$ 与 $\bar X$ 的总寿命相同，但允许单个衰变道的分支比不同。</p>
+<p><strong>数量级估算：</strong> 设 $\eta\sim\kappa\varepsilon/g_<em>$，其中 $g_</em>\approx100$ 是有效自由度，$\kappa\le1$ 是扣除逆反应抹除后的存活效率。取 $\kappa=0.1$，则</p>
+$$\varepsilon\sim\frac{\eta\, g_*}{\kappa}\approx 6\times10^{-7}$$
+<p>可见，只需极微小的衰变偏差，就可能留下足以构成整个可见宇宙的物质。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

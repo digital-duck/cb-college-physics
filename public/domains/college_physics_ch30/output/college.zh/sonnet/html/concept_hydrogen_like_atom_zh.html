@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hydrogen Like Atom | College Physics Ch30</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hydrogen-like-atom">Hydrogen Like Atom</h2>
+<p><strong>定义</strong>：类氢原子（hydrogen-like atom）是指核电荷数为 $Z$、核外只有<strong>一个</strong>电子的体系，例如 $\mathrm{H}$、$\mathrm{He^+}$、$\mathrm{Li^{2+}}$。由于没有电子间排斥，其定态薛定谔方程可以精确求解：</p>
+$$\left(-\frac{\hbar^2}{2\mu}\nabla^2-\frac{Ze^2}{4\pi\varepsilon_0 r}\right)\psi=E\psi,\qquad \mu=\frac{m_eM}{m_e+M}$$
+<p>其中 $M$ 为原子核质量，$\mu$ 为约化质量。</p>
+<p><strong>能级定理</strong>：束缚态能量为</p>
+$$E_n=-\frac{\mu e^4}{32\pi^2\varepsilon_0^2\hbar^2}\frac{Z^2}{n^2}\approx -13.6\,\mathrm{eV}\,\frac{Z^2}{n^2},\qquad n=1,2,3,\dots$$
+<p><strong>标度论证</strong>：氢原子的能量正比于 $(e^2)^2$。类氢原子的方程只是把 $e^2$ 换成 $Ze^2$，所以能量放大 $Z^2$ 倍。同理，特征长度反比于 $e^2$，故轨道尺度缩小为 $1/Z$：玻尔模型给出 $r_n=n^2a_0/Z$，其中 $a_0\approx 0.0529\,\mathrm{nm}$。</p>
+<p>该结果忽略了相对论效应与自旋-轨道耦合。当 $Z\alpha$ 不再远小于 1 时（$\alpha\approx 1/137$ 为精细结构常数），修正会变得显著。</p>
+<h3 id="例题">例题</h3>
+<p><strong>求 $\mathrm{He^+}$ 从 $n=4$ 跃迁到 $n=2$ 时发射光子的波长。</strong></p>
+<p>$Z=2$，因此</p>
+$$\Delta E=13.6\times 4\left(\frac{1}{2^2}-\frac{1}{4^2}\right)=10.2\,\mathrm{eV}$$
+$$\lambda=\frac{hc}{\Delta E}=\frac{1240\,\mathrm{eV\cdot nm}}{10.2\,\mathrm{eV}}\approx 122\,\mathrm{nm}$$
+<p>这几乎等于氢的 $n=2\to1$ 谱线。原因是 $Z$ 与两个量子数同时加倍时，$Z^2/n^2$ 保持不变。两条线的微小差别（约 $121.52$ 与 $121.57\,\mathrm{nm}$）来自约化质量不同。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题</strong>：某单电子离子的基态电离能为 $122.4\,\mathrm{eV}$。它是什么离子？基态轨道半径是多少？它的哪个能级与氢的基态能量相同？</p>
+<p><strong>思路</strong>：</p>
+<li><strong>反求 $Z$</strong>：电离能等于 $-E_1=13.6Z^2$，故 $Z^2=122.4/13.6=9$，$Z=3$，即 $\mathrm{Li^{2+}}$。</li>
+<li><strong>求半径</strong>：$r_1=a_0/3\approx 0.0176\,\mathrm{nm}$。</li>
+<li><strong>匹配能级</strong>：令 $Z^2/n^2=1$，得 $n=Z=3$。</li>
+<p><strong>方法总结</strong>：先确认体系只有一个电子，再用 $E\propto Z^2/n^2$、$r\propto n^2/Z$ 做比例换算。中性氦有两个电子，<strong>不能</strong>直接套用这些公式。</p>
+<p><strong>自测</strong>：$\mathrm{Be^{3+}}$ 的基态电离能是多少？（答案：$13.6\times16=217.6\,\mathrm{eV}$）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch30: Atomic Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

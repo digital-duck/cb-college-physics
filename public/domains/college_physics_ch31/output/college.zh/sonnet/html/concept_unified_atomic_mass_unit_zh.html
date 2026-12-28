@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unified Atomic Mass Unit | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="unified-atomic-mass-unit">Unified Atomic Mass Unit</h2>
+<p><strong>定义</strong>　统一原子质量单位（记作 $\mathrm{u}$）定义为：一个静止、处于基态的自由中性 $^{12}\mathrm{C}$ 原子质量的 $1/12$。因此 $^{12}\mathrm{C}$ 原子的质量恰好为 $12\,\mathrm{u}$，且</p>
+$$1\,\mathrm{u}\approx 1.660539\times10^{-27}\,\mathrm{kg}\approx 931.494\,\mathrm{MeV}/c^2$$
+<p>第二个等号来自质能关系 $E=mc^2$。于是核反应释放的能量可直接由质量差求得：</p>
+$$Q=\left(\sum m_{\text{反应物}}-\sum m_{\text{生成物}}\right)c^2=\Delta m[\mathrm{u}]\times 931.494\,\mathrm{MeV}$$
+<p>$Q>0$ 表示放能，$Q<0$ 表示吸能。</p>
+<p><strong>例题：氦-4的结合能</strong>　已知原子质量 $m(^1\mathrm{H})=1.007825\,\mathrm{u}$，$m_n=1.008665\,\mathrm{u}$，$m(^4\mathrm{He})=4.002603\,\mathrm{u}$。</p>
+<p>质量亏损为</p>
+$$\Delta m=2(1.007825)+2(1.008665)-4.002603=0.030377\,\mathrm{u}$$
+<p>结合能为 $E_B=0.030377\times931.494\approx28.30\,\mathrm{MeV}$，即每个核子约 $7.07\,\mathrm{MeV}$。</p>
+<p>注意这里用 $^1\mathrm{H}$ 原子质量而非质子质量，使等式两边各含两个电子，电子质量相互抵消（电子结合能可忽略）。</p>
+<p><strong>解题应用：氘氚聚变</strong>　考虑反应 $^2\mathrm{H}+{}^3\mathrm{H}\to{}^4\mathrm{He}+n$，其中 $m(^2\mathrm{H})=2.014102\,\mathrm{u}$，$m(^3\mathrm{H})=3.016049\,\mathrm{u}$。求 $1\,\mathrm{g}$ 等摩尔比氘氚燃料完全反应释放的能量。</p>
+<p><strong>第一步：求单次反应的 $Q$ 值。</strong></p>
+$$\Delta m=5.030151-5.011268=0.018883\,\mathrm{u},\quad Q\approx17.59\,\mathrm{MeV}$$
+<p><strong>第二步：求反应次数。</strong> 每次反应消耗 $5.030151\,\mathrm{u}$ 的燃料：</p>
+$$N=\frac{1\times10^{-3}\,\mathrm{kg}}{5.030151\times1.660539\times10^{-27}\,\mathrm{kg}}\approx1.197\times10^{23}$$
+<p><strong>第三步：换算总能量。</strong> 利用 $1\,\mathrm{MeV}=1.602\times10^{-13}\,\mathrm{J}$：</p>
+$$E=NQ\approx3.37\times10^{11}\,\mathrm{J}$$
+<p><strong>延伸思考</strong>　若反应物初动能可忽略，由动量守恒知两个产物动量大小相等。在非相对论近似下 $K=p^2/2m$，动能与质量成反比，故中子分得</p>
+$$K_n\approx Q\cdot\frac{m_{\mathrm{He}}}{m_{\mathrm{He}}+m_n}\approx14.1\,\mathrm{MeV}$$
+<p><strong>易错提醒</strong>　$Q$ 值是相近大数之差，计算中途不要过早舍入；通常应至少保留到小数点后六位（以 $\mathrm{u}$ 为单位）。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

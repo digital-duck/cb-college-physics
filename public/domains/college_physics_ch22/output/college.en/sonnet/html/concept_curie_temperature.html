@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Curie Temperature | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="curie-temperature">Curie Temperature</h2>
+<p>The <strong>Curie temperature</strong> $T_C$ is the temperature above which a ferromagnet loses its spontaneous magnetization. Below $T_C$, exchange interactions keep neighboring atomic moments aligned. Above it, thermal agitation wins and the material becomes <strong>paramagnetic</strong>: an external field can still magnetize it weakly, but the magnetization vanishes when the field is removed. Examples include iron ($1043\ \text{K}$), cobalt ($1388\ \text{K}$), and nickel ($627\ \text{K}$).</p>
+<p><strong>Why the transition is sharp.</strong> In <em>mean-field theory</em>, each spin $s_i=\pm1$ responds to the average of its $z$ neighbors. With interaction energy $-J s_i s_j$ per neighboring pair and no external field, the average alignment $m$ satisfies</p>
+$$m=\tanh\!\left(\frac{T_C}{T}\,m\right),\qquad T_C=\frac{zJ}{k_B}.$$
+<p>The right side has slope $T_C/T$ at $m=0$ and flattens as $m$ grows. If $T\ge T_C$, the only solution is $m=0$. If $T<T_C$, nonzero solutions $\pm m$ appear, representing spontaneous magnetization.</p>
+<p>Above $T_C$, the magnetic susceptibility $\chi$ approximately obeys the <strong>Curie–Weiss law</strong>, with material constant $C$:</p>
+$$\chi=\frac{C}{T-T_C}$$
+<h3 id="worked-example">Worked Example</h3>
+<p>A sample has $\chi=0.0500$ at $700\ \text{K}$ and $\chi=0.0125$ at $920\ \text{K}$. Find $T_C$.</p>
+<p>Since $C=\chi(T-T_C)$ is constant,</p>
+$$0.0500(700-T_C)=0.0125(920-T_C).$$
+<p>Dividing by $0.0125$ gives $2800-4T_C=920-T_C$, so $T_C\approx 627\ \text{K}$, consistent with nickel. Then $C=0.0500(700-627)\approx 3.7\ \text{K}$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem.</strong> Using mean-field theory, estimate iron's coupling $J$ ($z=8$), and its relative magnetization at $0.80\,T_C$.</p>
+<p><strong>Coupling.</strong></p>
+$$J=\frac{k_BT_C}{z}=\frac{(1.38\times10^{-23})(1043)}{8}\approx1.8\times10^{-21}\ \text{J}\approx0.011\ \text{eV}$$
+<p><strong>Magnetization.</strong> Solve $m=\tanh(1.25m)$ by iteration, $m_{n+1}=\tanh(1.25m_n)$. Starting at $m_0=0.70$ gives $0.704, 0.706, 0.708,\dots$, converging to $m\approx0.71$.</p>
+<p>So at 80% of $T_C$, the model predicts that about 71% of the maximum magnetization remains. The drop steepens as $T\to T_C$, where $m\propto\sqrt{1-T/T_C}$.</p>
+<p><strong>Check the assumptions.</strong> Mean-field theory neglects correlated fluctuations, which matter greatly near $T_C$. Measured magnetization vanishes with an exponent near $0.37$ for iron, not $0.5$. Treat these results as estimates, not precise material properties.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Big Bang | College Physics Ch34</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="big-bang">Big Bang</h2>
+<p><strong>大爆炸</strong>（Big Bang）理论指出：可观测宇宙约在138亿年前处于极热、极密的状态，此后不断膨胀、冷却。它并非物质从某一中心点炸向周围的虚空，而是<strong>空间本身在膨胀</strong>，宇宙中没有特殊的中心。该理论描述的是这一状态之后的演化，并未解释物质与能量的终极起源。</p>
+<p>设星系间距离为 $d(t)=a(t)\chi$，其中 $a(t)$ 是尺度因子，$\chi$ 是不随膨胀改变的共动距离。对时间求导：</p>
+$$v=\dot a\,\chi=\frac{\dot a}{a}\,d=H(t)\,d$$
+<p>这就是<strong>哈勃–勒梅特定律</strong>，$H$ 的今日值记为 $H_0$。膨胀还会拉长光的波长，产生红移 $z$，并使背景辐射降温：</p>
+$$1+z=\frac{a_0}{a},\qquad T=T_0(1+z)$$
+<p>主要观测证据有三项：星系红移、宇宙微波背景辐射（CMB），以及氢、氦等轻元素的丰度。</p>
+<h3 id="例题-估算宇宙年龄">例题：估算宇宙年龄</h3>
+<p>取 $H_0=70\ \mathrm{km\,s^{-1}\,Mpc^{-1}}$，$1\ \mathrm{Mpc}=3.086\times10^{19}\ \mathrm{km}$。</p>
+<p>若某星系始终以当前速度退行，则它与我们分离至今所需的时间为</p>
+$$t\approx\frac{d}{v}=\frac{1}{H_0}=\frac{3.086\times10^{19}}{70}\ \mathrm{s}\approx4.41\times10^{17}\ \mathrm{s}\approx1.40\times10^{10}\ \text{年}$$
+<p>结果与距离 $d$ 无关，说明所有星系可追溯到同一时刻。注意，实际膨胀先减速、后加速，$1/H_0$ 只是量级估计；它与138亿年如此接近，部分原因是两种效应大致抵消。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题1：</strong> 某星系的红移 $z=0.023$，它有多远？</p>
+<p>当 $z\ll1$ 时，$v\approx cz$，故 $v\approx 3.00\times10^5\times0.023=6900\ \mathrm{km/s}$，于是</p>
+$$d=\frac{v}{H_0}=\frac{6900}{70}\approx 99\ \mathrm{Mpc}\approx3.2\ \text{亿光年}$$
+<p><strong>问题2：</strong> CMB今日温度 $T_0=2.725\ \mathrm{K}$。中性原子大量形成、宇宙变得透明时，温度约为 $3000\ \mathrm{K}$。那时星系际尺度是今天的几分之几？</p>
+$$1+z=\frac{3000}{2.725}\approx1101,\qquad \frac{a}{a_0}=\frac{1}{1+z}\approx\frac{1}{1100}$$
+<p>即当时的宇宙距离仅约为今天的 $1/1100$。</p>
+<p><strong>解题要点：</strong> 先判断已知量是红移、速度还是温度；仅在 $z\ll1$ 时使用 $v\approx cz$，而 $T=T_0(1+z)$ 对大红移的背景辐射同样适用。</p>
+<p><strong>练习：</strong> 若 $H_0$ 改为 $67\ \mathrm{km\,s^{-1}\,Mpc^{-1}}$，$1/H_0$ 和问题1中的距离会如何变化？（答案：两者都增大约4.5%，分别约为146亿年和103 Mpc。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch34: Frontiers of Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

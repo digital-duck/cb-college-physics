@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Weak Nuclear Force | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="weak-nuclear-force">Weak Nuclear Force</h2>
+<p><strong>定义</strong>：弱核力（弱相互作用）是四种基本相互作用之一，它能改变夸克的“味”，例如把下夸克变为上夸克，从而使中子转变为质子。它由 $W^+$、$W^-$ 和 $Z^0$ 玻色子传递。其中 $\beta$ 衰变由带电的 $W^\pm$ 传递。与束缚夸克和核子的强核力不同，弱力的典型作用是引起粒子转变。</p>
+<p>弱力的力程极短，原因是传递它的粒子质量很大。由不确定性原理 $\Delta E\,\Delta t\sim\hbar$，借出能量 $m_Wc^2$ 的虚粒子只能存在 $\Delta t\sim\hbar/(m_Wc^2)$，因此力程的数量级为</p>
+$$R\sim c\,\Delta t=\frac{\hbar c}{m_Wc^2}\approx\frac{197\ \text{MeV·fm}}{80{,}400\ \text{MeV}}\approx 2.5\times10^{-18}\ \text{m}$$
+<p>这约为质子半径的千分之三。</p>
+<p><strong>例题</strong>：自由中子发生 $\beta^-$ 衰变：</p>
+$$n\to p+e^-+\bar\nu_e$$
+<p>夸克层面为 $d\to u+W^-$，随后 $W^- \to e^-+\bar\nu_e$。检验守恒律：</p>
+<li>电荷：$0=(+1)+(-1)+0$</li>
+<li>重子数：$1=1+0+0$</li>
+<li>电子轻子数：$0=0+1+(-1)$</li>
+<p>释放能量（忽略极小的中微子质量）为</p>
+$$Q=(m_n-m_p-m_e)c^2=939.565-938.272-0.511=0.782\ \text{MeV}$$
+<p>$Q>0$，所以该衰变可以自发发生。</p>
+<p><strong>解题应用</strong>：考古样品中 ${}^{14}\text{C}$ 的比活度是活体生物的 $25\%$。已知半衰期 $T_{1/2}=5730$ 年，求样品年代，并写出衰变方程。</p>
+<p><em>思路</em>：${}^{14}\text{C}$ 中的一个中子经弱力转变为质子，因此原子序数加 1，质量数不变：</p>
+$${}^{14}_{6}\text{C}\to{}^{14}_{7}\text{N}+e^-+\bar\nu_e$$
+<p>放射性活度满足 $A(t)=A_0\left(\tfrac12\right)^{t/T_{1/2}}$。代入得</p>
+$$0.25=\left(\tfrac12\right)^{t/5730}\;\Rightarrow\;\frac{t}{5730}=2\;\Rightarrow\;t=11{,}460\ \text{年}$$
+<p>这里假设生物死亡时的 ${}^{14}\text{C}$ 比例与现今活体相同，且之后样品没有与外界交换碳。实际测年还需用树轮等数据校准。</p>
+<p><strong>易错提醒</strong>：“弱”并不表示它不重要。太阳中质子聚变的第一步 $p+p\to d+e^++\nu_e$ 必须依靠弱力，这一步非常缓慢，使太阳能够稳定燃烧数十亿年。此外，弱相互作用不遵守宇称守恒，也就是说，它能区分一个物理过程与其镜像。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

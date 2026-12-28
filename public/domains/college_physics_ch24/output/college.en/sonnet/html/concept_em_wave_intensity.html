@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Em Wave Intensity | College Physics Ch24</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="em-wave-intensity">Em Wave Intensity</h2>
+<p><strong>Definition.</strong> An electromagnetic (EM) wave transports energy. Its <strong>intensity</strong> $I$ is the time-averaged power crossing a unit area perpendicular to the direction of travel, measured in $\text{W/m}^2$. For a sinusoidal plane wave in vacuum with peak electric field $E_0$,</p>
+$$I = \frac{c\varepsilon_0}{2}E_0^2,$$
+<p>where $c = 3.00\times10^8\ \text{m/s}$ and $\varepsilon_0 = 8.85\times10^{-12}\ \text{F/m}$.</p>
+<p><strong>Where it comes from.</strong> Take $E = E_0\sin(kx-\omega t)$. The electric and magnetic fields store equal energy densities, so the total is $u = \varepsilon_0E^2$. In time $\Delta t$, the energy in a column of length $c\,\Delta t$ passes through area $A$, giving instantaneous intensity $S = uc = c\varepsilon_0E^2$. Since $\sin^2$ averages to $\tfrac12$ over a cycle, $I = \langle S\rangle = \tfrac12 c\varepsilon_0E_0^2$.</p>
+<p>Two consequences matter in problems:</p>
+<li>$I \propto E_0^2$: doubling the field quadruples the intensity.</li>
+<li>A point source radiating power $P$ equally in all directions spreads it over a sphere, so $I = P/(4\pi r^2)$.</li>
+<p><strong>Worked example.</strong> Sunlight just above Earth's atmosphere has $I \approx 1360\ \text{W/m}^2$. Treating it as a single sinusoidal wave, find the peak fields.</p>
+$$E_0=\sqrt{\frac{2I}{c\varepsilon_0}}=\sqrt{\frac{2(1360)}{(3.00\times10^8)(8.85\times10^{-12})}}\approx 1.01\times10^3\ \text{V/m}$$
+<p>The peak magnetic field is $B_0 = E_0/c \approx 3.4\times10^{-6}\ \text{T}$.</p>
+<p><strong>Problem-solving application.</strong> A $50\ \text{W}$ isotropic source emits radio waves. A receiver needs $E_0 \ge 0.020\ \text{V/m}$. What is its maximum distance?</p>
+<p><em>Strategy:</em> convert the field requirement into a minimum intensity, then apply the inverse-square law.</p>
+$$I_{\min}=\tfrac12(3.00\times10^8)(8.85\times10^{-12})(0.020)^2 \approx 5.31\times10^{-7}\ \text{W/m}^2$$
+$$r_{\max}=\sqrt{\frac{P}{4\pi I_{\min}}}=\sqrt{\frac{50}{4\pi(5.31\times10^{-7})}}\approx 2.7\times10^3\ \text{m}$$
+<p><em>Check the scaling:</em> because $I\propto 1/r^2$ and $I\propto E_0^2$, it follows that $E_0 \propto 1/r$. A receiver twice as sensitive (half the required field) therefore works twice as far away, about $5.5\ \text{km}$. Quadrupling the source power would achieve the same gain in range.</p>
+<p><strong>Common pitfall.</strong> $E_0$ is the <em>peak</em> value. If a problem gives $E_{\text{rms}} = E_0/\sqrt2$, use $I = c\varepsilon_0E_{\text{rms}}^2$, with no factor of $\tfrac12$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch24: Electromagnetic Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

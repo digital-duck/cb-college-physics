@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Scalar | College Physics Ch02</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="标量">标量</h2>
+<h3 id="定义">定义</h3>
+<p><strong>标量</strong>（scalar）是只用一个数值（连同单位）就能完整描述、且<strong>旋转坐标系时数值保持不变</strong>的量，例如质量、时间、温度、能量和路程。</p>
+<p>"只是一个数"还不够。例如平面上某个箭头在一组坐标轴下记为 $(3,4)$，坐标轴旋转后，两个分量都会改变，但箭头长度</p>
+$$\sqrt{3^2+4^2}=5$$
+<p>保持不变。因此长度是标量，而单独的分量 $3$ 虽然只是一个数，却不是标量。</p>
+<h3 id="例题">例题</h3>
+<p>某人先向东走 $3\ \text{m}$，再向北走 $4\ \text{m}$，接着向西走 $3\ \text{m}$，共用时 $5\ \text{s}$。求路程和平均速率。</p>
+<p>路程是标量，三段直接相加，与行走方向无关：</p>
+$$s=3+4+3=10\ \text{m}$$
+<p>平均速率为路程除以时间：$10/5=2.0\ \text{m/s}$。</p>
+<p>注意终点距起点只有 $4\ \text{m}$，但这不影响路程：走过的每一米都要计入。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题：</strong> 点电荷 $q_1=+2\ \text{nC}$、$q_2=-3\ \text{nC}$ 到点 $P$ 的距离分别为 $0.30\ \text{m}$ 和 $0.40\ \text{m}$。求 $P$ 点电势（取无穷远处为零，$k=8.99\times10^9\ \text{N·m}^2/\text{C}^2$）。</p>
+<p><strong>思路：</strong> 电势是标量，所以无需知道两个电荷位于 $P$ 的哪个方向，只需分别计算，再带符号做代数相加：</p>
+$$V=k\left(\frac{q_1}{r_1}+\frac{q_2}{r_2}\right)\approx 59.9-67.4=-7.5\ \text{V}$$
+<p>这里的负号表示电势低于零参考点，<strong>并不表示方向</strong>。</p>
+<p><strong>检验：</strong> 如果把两个电荷绕 $P$ 点任意转动，只要距离不变，计算式中的每一项都不变，所以电势仍为 $-7.5\ \text{V}$。</p>
+<p><strong>解题检查清单：</strong></p>
+<li>先判断所求量是否为标量：旋转坐标系后，它的值是否不变？</li>
+<li>标量按代数规则相加，但各项必须是同类物理量，单位一致。</li>
+<li>不要仅凭正负号判断方向。温度 $-5\ ^\circ\text{C}$ 和电势 $-7.5\ \text{V}$ 中的负号，都只表示数值相对于零点的高低。</li>
+<li>只提取题目需要的信息。求路程或电势时，应关注每段长度或每个电荷的距离，不要把方位角度代入求和。</li>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch2: Kinematics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

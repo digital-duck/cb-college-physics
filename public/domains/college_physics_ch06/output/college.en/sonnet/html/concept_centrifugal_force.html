@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Centrifugal Force | College Physics Ch06</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="centrifugal-force">Centrifugal Force</h2>
+<p><strong>Centrifugal force</strong> is a fictitious outward force that appears when motion is described from a rotating (non-inertial) reference frame. No object exerts it, so it has no Newton's third law partner. In an inertial frame it does not exist: an object tends to move in a straight line, and some real inward (centripetal) force is needed to bend its path into a circle.</p>
+<p>Consider a frame rotating with constant angular velocity $\omega$, and an object of mass $m$ at rest in that frame. Let $\mathbf{r}_\perp$ be the vector from the rotation axis straight out to the object. An inertial observer sees the object moving in a circle with acceleration $-\omega^2\mathbf{r}_\perp$, so Newton's second law gives</p>
+$$\mathbf{F}_{\text{real}} = -m\omega^2\mathbf{r}_\perp$$
+<p>The rotating observer sees no acceleration. To use Newton's laws, that observer must add a term that balances the real forces:</p>
+$$\mathbf{F}_{\text{real}} + \mathbf{F}_{\text{cf}} = 0, \qquad \mathbf{F}_{\text{cf}} = m\omega^2\mathbf{r}_\perp$$
+<p>Thus the centrifugal force points directly away from the axis and has magnitude $m\omega^2 r$, where $r$ is the perpendicular distance from the axis. Objects moving within the rotating frame require an additional correction, so the problems below apply force balance only to objects at rest in that frame.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A space station of radius $100\ \text{m}$ spins so that astronauts standing on the rim feel Earth-like "gravity." What rotation period is required?</p>
+<p>In the station's frame, the astronaut is at rest. The floor's inward normal force $N$ balances the outward centrifugal force: $N = m\omega^2 r$. To feel normal weight, set $N = mg$:</p>
+$$\omega = \sqrt{\frac{g}{r}} = \sqrt{\frac{9.81}{100}} = 0.313\ \text{rad/s}, \qquad T = \frac{2\pi}{\omega} \approx 20\ \text{s}$$
+<p>An inertial observer agrees on $N$ but explains it differently: the floor pushes the astronaut inward, supplying the centripetal acceleration $\omega^2 r$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>In a "rotor" amusement ride, riders stand against the wall of a spinning cylinder while the floor drops away. If $r = 2.5\ \text{m}$ and the coefficient of static friction is $\mu_s = 0.40$, what minimum spin keeps a rider from sliding?</p>
+<p><strong>Strategy:</strong> choose the rotating frame, where the rider is at rest, and balance forces.</p>
+<li><strong>Radial:</strong> $N = m\omega^2 r$</li>
+<li><strong>Vertical:</strong> friction $f = mg$</li>
+<li><strong>Constraint:</strong> $f \le \mu_s N$</li>
+<p>Combining these gives $mg \le \mu_s m\omega^2 r$, so</p>
+$$\omega_{\min} = \sqrt{\frac{g}{\mu_s r}} = \sqrt{\frac{9.81}{(0.40)(2.5)}} \approx 3.1\ \text{rad/s} \approx 30\ \text{rev/min}$$
+<p>Mass cancels, so light and heavy riders require the same minimum spin rate.</p>
+<p><strong>Check your reasoning:</strong> if a rider releases a ball, the rotating observer sees it initially accelerate outward (while also falling). The inertial observer sees it travel horizontally in a straight line, tangent to the circle, while falling under gravity. Never include centrifugal force in an inertial-frame free-body diagram.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch6: Uniform Circular Motion and Gravitation (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

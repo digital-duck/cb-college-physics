@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Breeding | College Physics Ch32</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="breeding">Breeding</h2>
+<p><strong>定义。</strong> 增殖（breeding）是指反应堆在消耗易裂变核素的同时，把可转换核素（如 $^{238}\mathrm{U}$）变成易裂变核素（如 $^{239}\mathrm{Pu}$），并且<strong>产出多于消耗</strong>。转换链为：</p>
+$$
+{}^{238}_{92}\mathrm{U}+n \to {}^{239}_{92}\mathrm{U}\xrightarrow{\beta^-,\ 23.5\ \text{分钟}} {}^{239}_{93}\mathrm{Np}\xrightarrow{\beta^-,\ 2.356\ \text{天}} {}^{239}_{94}\mathrm{Pu}
+$$
+<p>衡量指标是增殖比：</p>
+$$
+\mathrm{BR}=\frac{\text{易裂变核的生成率}}{\text{易裂变核的消耗率}}
+$$
+<p>只有 $\mathrm{BR}>1$ 才称为增殖，否则只能称为转换。</p>
+<p><strong>中子经济条件。</strong> 设易裂变核每吸收一个中子平均放出 $\eta$ 个中子。其中 1 个用于维持链式反应，$L$ 个因泄漏和寄生吸收而损失，其余被 $^{238}\mathrm{U}$ 俘获。忽略 $^{238}\mathrm{U}$ 自身裂变的贡献，有</p>
+$$
+\mathrm{BR}\approx\eta-1-L
+$$
+<p>因此增殖的必要条件是 $\eta>2$。</p>
+<p><strong>例题。</strong> 停堆时燃料中存有一批 $^{239}\mathrm{Np}$。多久后其中 99% 衰变为 $^{239}\mathrm{Pu}$？（$^{239}\mathrm{U}$ 衰变很快，可忽略。）</p>
+<p>由衰变定律 $N(t)=N_0\,2^{-t/T_{1/2}}$，令 $N/N_0=0.01$：</p>
+$$
+t=T_{1/2}\log_2 100=2.356\times 6.644\approx 15.7\ \text{天}
+$$
+<p>可见乏燃料需要冷却数周，钚的生成才基本完成。</p>
+<p><strong>解题应用：选堆型并估算倍增时间。</strong> 取 $L=0.2$。$^{239}\mathrm{Pu}$ 在热中子谱中 $\eta\approx 2.1$，在典型快中子谱中 $\eta\approx 2.45$（近似值）。</p>
+<li>热堆：$\mathrm{BR}\approx 2.1-1-0.2=0.9$，不能增殖。</li>
+<li>快堆：$\mathrm{BR}\approx 2.45-1-0.2=1.25$，可以增殖。</li>
+<p>设某快堆系统需要 $M_0=3000\ \text{kg}$ 易裂变材料，每年消耗 $D=1000\ \text{kg}$（含裂变与俘获）。每年净增量为</p>
+$$
+G=(\mathrm{BR}-1)D=250\ \text{kg}
+$$
+<p>若增殖出的钚暂不投入新堆，则积累出另一座同类反应堆的装料所需的<strong>倍增时间</strong>为</p>
+$$
+T_d=\frac{M_0}{G}=12\ \text{年}
+$$
+<p>实际值会更长，因为还要计入冷却、后处理和燃料制造中的滞留与损耗。注意 $T_d$ 与 $\mathrm{BR}-1$ 成反比：若 $\mathrm{BR}$ 降到 1.10，$T_d$ 将增至 30 年。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch32: Medical Applications of Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

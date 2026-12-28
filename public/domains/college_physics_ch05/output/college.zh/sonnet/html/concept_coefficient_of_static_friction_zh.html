@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Coefficient Of Static Friction | College Physics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="coefficient-of-static-friction">Coefficient Of Static Friction</h2>
+<p><strong>定义</strong></p>
+<p>静摩擦系数 $\mu_s$ 是由接触面<strong>材料对</strong>决定的无量纲常数，它给出静摩擦力相对于法向力 $N$ 的上限：</p>
+$$
+0 \le f_s \le f_{s,\max} = \mu_s N
+$$
+<p>关键在于这是一个<strong>不等式</strong>。物体静止时，$f_s$ 的大小和方向由平衡条件决定，需要多大就提供多大；只有在<strong>即将滑动</strong>的临界状态，才有 $f_s = \mu_s N$。$\mu_s$ 是实验测定的经验值，可查表获得，例如橡胶与干混凝土约为 $1.0$，木与木约为 $0.25$–$0.5$。它受表面状态（油、水、粗糙度）影响，通常大于动摩擦系数 $\mu_k$。</p>
+<p><strong>例题：用斜面测定 $\mu_s$</strong></p>
+<p>将木块放在木板上，缓慢抬高一端，当倾角达到 $\theta_c = 22^\circ$ 时木块即将下滑。求 $\mu_s$。</p>
+<p>临界状态下受力平衡：</p>
+<li>垂直斜面方向：$N = mg\cos\theta_c$</li>
+<li>沿斜面方向：$mg\sin\theta_c = f_{s,\max} = \mu_s N$</li>
+<p>两式相除得</p>
+$$
+\mu_s = \tan\theta_c = \tan 22^\circ \approx 0.40
+$$
+<p>质量 $m$ 与 $g$ 均被消去，因此这是一种简便的测量方法。</p>
+<p><strong>解题应用：斜向拉力下的起动</strong></p>
+<p>质量 $m = 20\ \text{kg}$ 的箱子置于水平地面，$\mu_s = 0.50$，拉力 $F$ 与水平方向成 $30^\circ$ 角斜向上。取 $g = 9.8\ \text{m/s}^2$，$F$ 至少多大才能拉动箱子？</p>
+<p><strong>第一步</strong>，求法向力。拉力的竖直分量分担了部分重力，故 $N \ne mg$：</p>
+$$
+N = mg - F\sin 30^\circ
+$$
+<p><strong>第二步</strong>，写出临界条件：</p>
+$$
+F\cos 30^\circ = \mu_s (mg - F\sin 30^\circ)
+$$
+<p><strong>第三步</strong>，求解：</p>
+$$
+F = \frac{\mu_s mg}{\cos 30^\circ + \mu_s \sin 30^\circ} = \frac{0.50 \times 196}{0.866 + 0.250} \approx 88\ \text{N}
+$$
+<p><strong>检验与推广</strong>：若改为水平拉动，需要 $\mu_s mg = 98\ \text{N}$，可见适当斜向上拉更省力。对一般拉角 $\theta$，使分母 $\cos\theta + \mu_s\sin\theta$ 最大即可使 $F$ 最小；求导得最优角满足 $\tan\theta = \mu_s$，此处约为 $26.6^\circ$。</p>
+<p><strong>常见错误</strong>：一见静摩擦就写 $f_s = \mu_s N$。例如对上述箱子只施加 $40\ \text{N}$ 的水平力时，摩擦力是 $40\ \text{N}$，而不是 $98\ \text{N}$。解题时应先判断物体是否处于临界状态。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch5: Further Applications of Newton's Laws: Friction, Drag, and Elasticity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tension | College Physics Ch04</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="tension">Tension</h2>
+<p><strong>Tension</strong> is the pulling force transmitted along a flexible connector such as a rope or cable. At any point, it acts parallel to the connector. A rope can pull but not push, so on an attached object, tension always points <em>away from the object, along the rope</em>. A negative solution for a tension means the assumed setup is impossible, usually because the rope would go slack.</p>
+<p>Tension obeys the laws of motion you already know. To find it, isolate an object, draw its free-body diagram, and apply Newton's second law:</p>
+$$\sum \vec F = m\vec a$$
+<p>Here, ropes and pulleys are light enough to ignore their mass, ropes do not stretch, and pulleys turn without friction. The tension is then the same throughout a rope, and objects it connects share the same magnitude of acceleration.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>Masses $m_1 = 3.0\text{ kg}$ and $m_2 = 5.0\text{ kg}$ hang from opposite ends of a rope over a pulley. Find the acceleration and tension.</p>
+<p>Take each mass's direction of motion as positive ($m_1$ up, $m_2$ down):</p>
+$$T - m_1 g = m_1 a \qquad\qquad m_2 g - T = m_2 a$$
+<p>Adding the equations eliminates $T$:</p>
+$$a = \frac{(m_2 - m_1)g}{m_1 + m_2} = \frac{(2.0)(9.8)}{8.0} = 2.45\text{ m/s}^2$$
+<p>Substituting back gives $T = m_1(g + a) = 36.75\text{ N} \approx 37\text{ N}$.</p>
+<p><strong>Check:</strong> $T$ lies between the two weights, $29\text{ N}$ and $49\text{ N}$, as it must for $m_1$ to rise while $m_2$ falls.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A $12\text{ kg}$ sign hangs at rest from two cables, angled $30^\circ$ (cable 1) and $60^\circ$ (cable 2) above the horizontal, on opposite sides. Each cable is rated for a maximum tension of $100\text{ N}$. Is this safe?</p>
+<p>The knot where the cables meet has zero acceleration, so both force components sum to zero:</p>
+$$x:\quad T_2\cos 60^\circ - T_1\cos 30^\circ = 0$$
+$$y:\quad T_1\sin 30^\circ + T_2\sin 60^\circ - mg = 0$$
+<p>The first equation gives $T_2 = \sqrt{3}\,T_1$. Substituting into the second gives $2T_1 = mg = 117.6\text{ N}$, so</p>
+$$T_1 \approx 59\text{ N}, \qquad T_2 \approx 102\text{ N}$$
+<p><strong>Cable 2 exceeds its rating</strong>, so the design is unsafe. Notice that the steeper cable carries more of the load. Also, the two tensions add to more than the sign's weight, because their horizontal components work against each other.</p>
+<p><strong>Strategy:</strong> isolate an object or knot, draw every force, choose convenient axes, write Newton's second law for each axis, and check that the result is physically reasonable.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch4: Dynamics: Force and Newton's Laws of Motion (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

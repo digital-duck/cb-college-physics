@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluid Viscosity | College Physics Ch05</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="fluid-viscosity">Fluid Viscosity</h2>
+<p><strong>定义。</strong> 黏度（viscosity，符号 $\eta$）衡量流体抵抗剪切流动的能力。设想两块平行板之间夹着液体：下板静止，上板平移，各层液体速度不同，层间便产生内摩擦。对<strong>牛顿流体</strong>（如水、甘油），剪切应力与速度梯度成正比：</p>
+$$\tau=\frac{F}{A}=\eta\,\frac{du}{dy}$$
+<p>$\eta$ 的 SI 单位是 $\text{Pa·s}$。它取决于流体种类和温度：升温时，液体黏度通常减小，气体黏度则增大。</p>
+<p>半径为 $r$ 的小球以速度 $v$ 在无限大的静止流体中缓慢运动时，所受阻力由<strong>斯托克斯定律</strong>给出：</p>
+$$F_d=6\pi\eta rv$$
+<p>它要求流动为层流，且雷诺数 $\mathrm{Re}=\rho_f v(2r)/\eta\ll 1$，其中 $\rho_f$ 为流体密度。</p>
+<p><strong>例题。</strong> 半径 $1.0\ \text{mm}$ 的钢球（$\rho_s=7800\ \text{kg/m}^3$）在甘油（$\rho_f=1260\ \text{kg/m}^3$，$\eta=1.41\ \text{Pa·s}$）中下落，求终端速度。</p>
+<p>匀速时，重力等于浮力与阻力之和：</p>
+$$\frac43\pi r^3\rho_s g=\frac43\pi r^3\rho_f g+6\pi\eta r v_t$$
+<p>解得</p>
+$$v_t=\frac{2r^2(\rho_s-\rho_f)g}{9\eta}\approx 1.0\times10^{-2}\ \text{m/s}$$
+<p>检验：$\mathrm{Re}\approx 0.018\ll1$，斯托克斯定律适用。</p>
+<p><strong>解题应用：落球法测黏度。</strong> 半径 $1.5\ \text{mm}$ 的玻璃球（$\rho_s=2500\ \text{kg/m}^3$）在某种油（$\rho_f=900\ \text{kg/m}^3$）中达到匀速后，$8.0\ \text{s}$ 内下落 $0.20\ \text{m}$。求 $\eta$。</p>
+<li>求速度：$v_t=0.20/8.0=0.025\ \text{m/s}$。</li>
+<li>反解终端速度公式：</li>
+$$\eta=\frac{2r^2(\rho_s-\rho_f)g}{9v_t}\approx0.31\ \text{Pa·s}$$
+<li>验证假设：$\mathrm{Re}\approx0.22$。它小于 1，但并非远小于 1，惯性修正约为百分之几。实验中还应考虑容器壁对小球的额外阻滞。若忽略壁面效应，测得的 $v_t$ 偏小，算出的 $\eta$ 会偏大。</li>
+<p><strong>举一反三。</strong> 若球的半径加倍，按斯托克斯公式，$v_t\propto r^2$ 将变为 4 倍，$\mathrm{Re}\propto v_t r$ 则变为 8 倍，约为 1.7。此时斯托克斯定律的误差已不可忽略，不能直接套用 4 倍的结论。解题时务必在算出结果后回头检验适用条件。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch5: Further Applications of Newton's Laws: Friction, Drag, and Elasticity (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Inelastic Collision | College Physics Ch08</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="inelastic-collision">Inelastic Collision</h2>
+<p>An <strong>inelastic collision</strong> is a collision in which the total momentum of an isolated system is conserved but its total kinetic energy is not. Some kinetic energy becomes heat, sound, or permanent deformation. For two bodies moving along a line,</p>
+$$m_1u_1 + m_2u_2 = m_1v_1 + m_2v_2, \qquad K_f < K_i,$$
+<p>where $u$ and $v$ are velocities before and after. Momentum survives because the internal forces are equal and opposite (Newton's third law), so their impulses cancel. No such cancellation is guaranteed for work, because the two contact points can move through different distances as the bodies deform.</p>
+<p>In a <strong>perfectly inelastic</strong> collision, the bodies stick together:</p>
+$$v = \frac{m_1u_1 + m_2u_2}{m_1+m_2}.$$
+<p><strong>Theorem.</strong> The kinetic energy lost in a perfectly inelastic collision is</p>
+$$\Delta K_{\text{lost}} = \tfrac12\,\mu\,(u_1-u_2)^2, \qquad \mu=\frac{m_1m_2}{m_1+m_2}.$$
+<p><strong>Proof.</strong> Total kinetic energy splits into center-of-mass and relative parts: $K = \tfrac12 (m_1+m_2)V_{cm}^2 + \tfrac12\mu\, v_{rel}^2$. Momentum conservation fixes $V_{cm}$. Sticking makes $v_{rel}=0$, so the entire relative term is lost. This is also the maximum possible loss. $\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A $1200\ \text{kg}$ car moving at $20\ \text{m/s}$ rear-ends an $800\ \text{kg}$ car at rest, and they lock together.</p>
+$$v = \frac{(1200)(20)}{2000} = 12\ \text{m/s}$$
+$$\Delta K_{\text{lost}} = \tfrac12(480)(20)^2 = 96{,}000\ \text{J}$$
+<p>Since $K_i = 240{,}000\ \text{J}$, the collision converts $40\%$ of the kinetic energy into other forms.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>A $0.010\ \text{kg}$ bullet embeds in a $1.99\ \text{kg}$ hanging block (a <em>ballistic pendulum</em>), which then rises $h = 0.20\ \text{m}$. How fast was the bullet?</p>
+<p>Split the event into two stages with different conservation laws.</p>
+<li><strong>Swing (after impact):</strong> mechanical energy is conserved, neglecting drag, so $V = \sqrt{2gh} = \sqrt{2(9.8)(0.20)} \approx 1.98\ \text{m/s}$.</li>
+<li><strong>Impact:</strong> momentum is conserved, so $mu = (m+M)V$ and $u = \dfrac{2.00}{0.010}(1.98) \approx 396\ \text{m/s}$.</li>
+<p>Setting $\tfrac12 mu^2 = (m+M)gh$ would be wrong: $99.5\%$ of the bullet's kinetic energy is lost during impact.</p>
+<p><strong>Strategy:</strong> use momentum across the collision, and use energy only during stages where dissipation is negligible.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch8: Linear Momentum and Collisions (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

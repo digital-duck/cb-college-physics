@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Capacitors In Series | College Physics Ch19</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="capacitors-in-series">Capacitors In Series</h2>
+<p><strong>定义</strong>：多个电容器首尾相连、构成单一通路（中间节点没有其他支路）时，称为<strong>串联</strong>。若各电容器初始不带电，接上电压 $V$ 后，每个电容器储存的电荷量大小都相同，均为 $Q$。原因是相邻两块极板与导线组成一个孤立导体，净电荷保持为零：一端感应出 $-Q$，另一端必然出现 $+Q$。</p>
+<p><strong>定理</strong>：$n$ 个串联电容器的等效电容满足</p>
+$$\frac{1}{C_{\text{总}}}=\sum_{i=1}^{n}\frac{1}{C_i}$$
+<p><strong>证明</strong>：总电压等于各电容器电压之和（基尔霍夫电压定律）。由 $V_i = Q/C_i$ 得</p>
+$$V=\sum_i V_i = Q\sum_i \frac{1}{C_i}$$
+<p>而等效电容定义为 $C_{\text{总}}=Q/V$，即 $V/Q=1/C_{\text{总}}$，代入即得结论。$\blacksquare$</p>
+<p><strong>推论</strong>：由于各项均为正，对任意 $k$ 都有 $1/C_{\text{总}} > 1/C_k$（$n\ge 2$），所以 $C_{\text{总}} < C_k$。总电容<strong>小于其中最小的电容</strong>。</p>
+<h3 id="例题">例题</h3>
+<p>$C_1=3\,\mu\text{F}$ 与 $C_2=6\,\mu\text{F}$ 串联，接在 $12\,\text{V}$ 电源上。求 $C_{\text{总}}$、电荷量和各自电压。</p>
+$$\frac{1}{C_{\text{总}}}=\frac13+\frac16=\frac12 \;\Rightarrow\; C_{\text{总}}=2\,\mu\text{F}$$
+$$Q=C_{\text{总}}V=2\,\mu\text{F}\times 12\,\text{V}=24\,\mu\text{C}$$
+$$V_1=\frac{Q}{C_1}=8\,\text{V},\qquad V_2=\frac{Q}{C_2}=4\,\text{V}$$
+<p>检验：$8+4=12\,\text{V}$。注意<strong>电容越小，分得的电压越大</strong>。</p>
+<h3 id="解题应用-耐压问题">解题应用：耐压问题</h3>
+<p><strong>问题</strong>：上述两个电容器的耐压值均为 $10\,\text{V}$。这个串联组合最多能承受多大的总电压？</p>
+<p><strong>思路</strong>：直接相加得 $20\,\text{V}$ 是错误的，因为电压并非平均分配。串联时应先找出公共电荷量的上限。</p>
+<li>各电容器允许的最大电荷量：$Q_1=3\times10=30\,\mu\text{C}$，$Q_2=6\times10=60\,\mu\text{C}$。</li>
+<li>两者电荷相同，故取较小值：$Q_{\max}=30\,\mu\text{C}$。</li>
+<li>总电压上限：$V_{\max}=Q_{\max}/C_{\text{总}}=30/2=15\,\text{V}$。</li>
+<p>此时 $V_1=10\,\text{V}$（达到极限），$V_2=5\,\text{V}$（仍有余量）。</p>
+<p><strong>解题要诀</strong>：遇到串联电容，按“求 $C_{\text{总}}$ → 求公共电荷 $Q$ → 用 $V_i=Q/C_i$ 分配电压”的顺序进行。两个电容器时可用简式 $C_{\text{总}}=\dfrac{C_1C_2}{C_1+C_2}$；$n$ 个相同电容 $C$ 串联时，$C_{\text{总}}=C/n$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch19: Electric Potential and Electric Field (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

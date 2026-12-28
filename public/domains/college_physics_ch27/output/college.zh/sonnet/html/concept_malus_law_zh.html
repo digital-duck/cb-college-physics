@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Malus Law | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="malus-law">Malus Law</h2>
+<p><strong>马吕斯定律（Malus's law）</strong>：强度为 $I_0$ 的线偏振光通过理想偏振片后，透射光强为</p>
+$$I = I_0\cos^2\theta$$
+<p>其中 $\theta$ 是入射光的偏振方向与偏振片透振轴之间的夹角。</p>
+<p><strong>推导</strong>：设入射光的电场振幅为 $E_0$。将电场分解为平行和垂直于透振轴的两个分量，偏振片只允许平行分量 $E_0\cos\theta$ 通过。由于光强与振幅的平方成正比（$I\propto E^2$），所以</p>
+$$\frac{I}{I_0}=\frac{(E_0\cos\theta)^2}{E_0^2}=\cos^2\theta \qquad \blacksquare$$
+<p>透射光的偏振方向会变为<strong>该偏振片的透振轴方向</strong>，因此处理多个偏振片时，每一步的角度都要相对于前一步的偏振方向来计算。</p>
+<p>另外，若入射光是<strong>自然光（非偏振光）</strong>，其偏振方向随机分布，而 $\cos^2\theta$ 的平均值为 $\tfrac12$，故通过第一个偏振片后 $I=I_0/2$。</p>
+<h3 id="例题">例题</h3>
+<p>线偏振光强度为 $80\ \mathrm{W/m^2}$。</p>
+<p><strong>(a)</strong> 当 $\theta=30^\circ$ 时，透射光强是多少？</p>
+$$I = 80\cos^2 30^\circ = 80\times\frac34 = 60\ \mathrm{W/m^2}$$
+<p><strong>(b)</strong> 要使透射光强降为 $20\ \mathrm{W/m^2}$，$\theta$ 应为多大？</p>
+<p>由 $\cos^2\theta = 20/80 = 1/4$，得 $\cos\theta=\pm\tfrac12$。在 $0^\circ$ 到 $90^\circ$ 范围内，$\theta=60^\circ$。</p>
+<h3 id="解题应用-三偏振片问题">解题应用：三偏振片问题</h3>
+<p>强度为 $I_0$ 的自然光依次通过偏振片 A 和 C，两者透振轴互相垂直。现于中间插入偏振片 B，其透振轴与 A 成 $\theta$ 角。求最终光强及其最大值。</p>
+<p><strong>分析</strong>：逐片计算。</p>
+<li>通过 A：$I_A = I_0/2$</li>
+<li>通过 B：$I_B = \dfrac{I_0}{2}\cos^2\theta$</li>
+<li>通过 C：B 与 C 的夹角为 $90^\circ-\theta$，因此</li>
+$$I_C = \frac{I_0}{2}\cos^2\theta\,\cos^2(90^\circ-\theta)=\frac{I_0}{2}\cos^2\theta\sin^2\theta=\frac{I_0}{8}\sin^2 2\theta$$
+<p>当 $\theta=45^\circ$ 时，光强达到最大值 $I_0/8$。</p>
+<p><strong>结论</strong>：没有 B 时，A、C 正交，透射光强为零；插入一个只会吸收光的元件后，反而有光透出。原因在于 B 改变了光的偏振方向，使其在 C 的透振轴上有了非零分量。</p>
+<p><strong>解题要点</strong>：先判断入射光是否偏振，再按光路顺序逐片应用定律，每通过一片就更新光强和偏振方向。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

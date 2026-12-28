@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Conservation Of Mechanical Energy | College Physics Ch07</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="conservation-of-mechanical-energy">Conservation Of Mechanical Energy</h2>
+<p><strong>定义</strong>：系统的机械能是动能与势能之和 $E=K+U$。若只有保守力做功（重力、弹簧弹力等），则 $E$ 保持不变：</p>
+$$K_1+U_1=K_2+U_2 \quad\Longleftrightarrow\quad \Delta K=-\Delta U$$
+<p>不做功的力可以存在，例如光滑轨道的支持力和摆线的拉力。</p>
+<p><strong>定理推导</strong>：由动能定理，合力做功 $W=\Delta K$。保守力做功与路径无关，因此可以定义势能，使得</p>
+$$W_c=\int_{\mathbf r_1}^{\mathbf r_2}\mathbf F_c\cdot d\mathbf r=-\Delta U$$
+<p>当只有保守力做功时，$W=W_c$，所以 $\Delta K=-\Delta U$，即 $\Delta(K+U)=0$。证毕。</p>
+<p><strong>例题</strong>：摆长 $L=1.0\,\text{m}$ 的单摆从偏离竖直方向 $60^\circ$ 处静止释放，求最低点的速率（忽略空气阻力，取 $g=9.8\,\text{m/s}^2$）。</p>
+<p>取最低点为重力势能零点，则初始高度 $h=L(1-\cos60^\circ)=0.50\,\text{m}$。由</p>
+$$mgh=\tfrac12 mv^2$$
+<p>得 $v=\sqrt{2gh}\approx 3.1\,\text{m/s}$。质量 $m$ 被约去，且无需分析沿途不断变化的加速度。</p>
+<p><strong>解题应用：竖直圆环轨道</strong></p>
+<p>小滑块从高度 $H$ 处静止滑下，进入半径为 $R$ 的光滑圆环。要使它通过最高点而不脱轨，$H$ 至少为多少？</p>
+<li><strong>找临界条件</strong>（牛顿第二定律）：在最高点有 $mg+N=mv^2/R$。轨道只能推、不能拉，故 $N\ge0$，即 $v^2\ge gR$。</li>
+<li><strong>列能量方程</strong>：以环底为零势能面，</li>
+$$mgH=mg(2R)+\tfrac12 mv^2$$
+<li><strong>联立求解</strong>：$H\ge 2R+\dfrac{R}{2}=\dfrac52R$。</li>
+<p>注意，仅让滑块“刚好升到”高度 $2R$ 是不够的，因为它在最高点仍须保持一定速率。</p>
+<p><strong>解题检查清单</strong>：先确定系统，再判断是否有非保守力做功；选定零势能面；写出初、末两个状态的能量。若摩擦力等非保守力做功，应改用</p>
+$$W_{nc}=\Delta K+\Delta U$$
+<p>例如，滑动摩擦力大小恒为 $f$、滑行路程为 $s$ 时，$W_{nc}=-fs$，机械能减少 $fs$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch7: Work, Energy, and Energy Resources (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

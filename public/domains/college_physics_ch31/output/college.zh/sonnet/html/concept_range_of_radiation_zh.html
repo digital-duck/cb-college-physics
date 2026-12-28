@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Range Of Radiation | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="range-of-radiation">Range Of Radiation</h2>
+<p><strong>定义。</strong> 带电粒子在物质中不断电离、激发原子而损失能量，直至几乎停下。它沿途走过的平均距离称为<strong>射程</strong> $R$。定义阻止本领 $S(E)=-\dfrac{dE}{dx}$，则初动能为 $E_0$ 的粒子射程为</p>
+$$R=\int_0^{E_0}\frac{dE}{S(E)}$$
+<p>对速度为 $v$ 的非相对论重带电粒子（如质子、α粒子），Bethe 公式给出</p>
+$$S\approx\frac{4\pi k^2z^2e^4n_e}{m_ev^2}\ln\frac{2m_ev^2}{I}$$
+<p>其中 $z$ 是粒子电荷数，$n_e$ 是材料的电子密度，$I$ 是平均激发能，$k$ 是库仑常数。粒子电荷越大、速度越慢、材料电子越密，能量损失就越快。</p>
+<p><strong>标度律推导。</strong> 把变化缓慢的对数项近似为常数，则 $S\propto z^2n_e/v^2$。由 $E=\tfrac12Mv^2$ 得 $dE=Mv\,dv$，因此</p>
+$$R\propto\frac{M}{z^2n_e}\int_0^{v_0}v^3\,dv\propto\frac{Mv_0^4}{z^2n_e}\propto\frac{E_0^2}{Mz^2n_e}$$
+<p>实际上对数项会使指数略低于 2。水中质子的常用经验式为 $R\approx0.0022\,E^{1.77}$（$R$ 以 cm 计，$E$ 以 MeV 计）。</p>
+<p>注意：电子径迹曲折，需另行处理；γ射线和中子束呈指数衰减，没有确定的射程。</p>
+<p><strong>例题。</strong> 已知 5 MeV 质子在水中的射程约为 0.36 mm，求 20 MeV α粒子的射程。</p>
+<p>α粒子质量约为质子的 4 倍，所以 20 MeV 的α粒子与 5 MeV 的质子速度相同。同一材料、同一速度下，$R\propto M/z^2$：</p>
+$$\frac{R_\alpha}{R_p}=\frac{4}{2^2}=1$$
+<p>故 $R_\alpha\approx0.36$ mm。</p>
+<p><strong>解题应用：质子治疗。</strong> 肿瘤位于体表下 15 cm，质子应具有多大能量？</p>
+<p>先把人体近似为水：</p>
+$$E=\left(\frac{15}{0.0022}\right)^{1/1.77}\approx147\ \text{MeV}$$
+<p>若路径中有 2 cm 是骨骼，其阻止本领约为水的 1.6 倍，则应换算成<strong>水等效深度</strong>：</p>
+$$d_{\text{水}}=13+1.6\times2=16.2\ \text{cm}$$
+<p>代回经验式得 $E\approx153$ MeV。如果忽略骨骼，质子会比目标浅约 1.2 cm 就停下，造成肿瘤剂量不足。</p>
+<p><strong>解题步骤小结：</strong> 先判断粒子类型，再比较速度、电荷和质量，最后按材料的阻止本领换算深度。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

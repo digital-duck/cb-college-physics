@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Back Emf | College Physics Ch23</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="back-emf">Back Emf</h2>
+<p><strong>定义</strong>：电动机线圈在磁场中转动时，穿过线圈的磁通量不断变化。由法拉第定律，线圈自身会感应出电动势；由楞次定律，它的方向与驱动电源相反，因此称为<strong>反电动势</strong>（back emf）。</p>
+<p>设线圈有 $N$ 匝、面积为 $A$，在匀强磁场 $B$ 中以角速度 $\omega$ 转动，磁通链为 $N\Phi = NBA\cos\omega t$，故</p>
+$$\mathcal{E}(t) = -\frac{d(N\Phi)}{dt} = NBA\omega\sin\omega t$$
+<p>实际直流电机用换向器和多组线圈使输出近似恒定，可写成</p>
+$$\mathcal{E}_b = k\omega$$
+<p>其中 $k$ 为电机常数。对电枢回路应用基尔霍夫电压定律（稳态，$R$ 为电枢电阻）：</p>
+$$V = IR + k\omega \quad\Rightarrow\quad I = \frac{V - k\omega}{R}$$
+<p>两边乘以 $I$ 得 $VI = I^2R + \mathcal{E}_b I$：输入功率等于发热功率加上转化的机械功率。</p>
+<pre class="mermaid">flowchart LR
+    A["转速上升"] --> B["反电动势增大"]
+    B --> C["电枢电流减小"]
+    C --> D["电磁转矩减小"]
+    D --> E["加速变慢，直至与负载转矩平衡"]</pre>
+<p><em>反电动势形成的负反馈使电机转速趋于稳定。</em></p>
+<p><strong>例题</strong>：直流电机接 $V = 12\ \text{V}$ 电源，$R = 2.0\ \Omega$，$k = 0.050\ \text{V·s/rad}$。求启动电流，以及 $\omega = 200\ \text{rad/s}$ 时的电流。</p>
+<li>启动时 $\omega = 0$，没有反电动势：$I_0 = 12/2.0 = 6.0\ \text{A}$。</li>
+<li>运转时 $\mathcal{E}_b = 0.050\times200 = 10\ \text{V}$，故 $I = (12-10)/2.0 = 1.0\ \text{A}$。</li>
+<p>启动电流是运转电流的 6 倍。</p>
+<p><strong>解题应用</strong>：上述电机带负载时，所需转矩为 $\tau = 0.10\ \text{N·m}$。求稳定转速和效率。</p>
+<p>思路：直流电机的转矩为 $\tau = kI$（与 $\mathcal{E}_b = k\omega$ 中的 $k$ 在 SI 单位下相同，这由能量守恒 $\mathcal{E}_b I = \tau\omega$ 保证）。</p>
+<li>$I = \tau/k = 0.10/0.050 = 2.0\ \text{A}$</li>
+<li>$\omega = (V - IR)/k = (12 - 4.0)/0.050 = 160\ \text{rad/s}$</li>
+<li>忽略摩擦等损耗，$\eta = \mathcal{E}_b I/(VI) = 8.0/12 \approx 67\%$</li>
+<p><strong>延伸思考</strong>：若转子被卡住，则 $\omega = 0$，电流保持 $6.0\ \text{A}$，发热功率 $I^2R = 72\ \text{W}$，是上述负载运转时（$8\ \text{W}$）的 9 倍。这就是电机堵转容易烧毁的原因。解题时记住顺序：由负载定电流，由回路方程定反电动势，再由 $\mathcal{E}_b = k\omega$ 定转速。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch23: Electromagnetic Induction, AC Circuits, and Electrical Technologies (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Metric Prefixes | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="metric-prefixes">Metric Prefixes</h2>
+<p>A <strong>metric prefix</strong> is a symbol attached to a unit that multiplies it by a specific power of 10. In $5\ \text{km}$, the prefix k means $10^3$, so $5\ \text{km} = 5\times10^3\ \text{m}$.</p>
+<p>| Prefix | Symbol | Factor | Prefix | Symbol | Factor | |---|---|---|---|---|---| | tera | T | $10^{12}$ | centi | c | $10^{-2}$ | | giga | G | $10^{9}$ | milli | m | $10^{-3}$ | | mega | M | $10^{6}$ | micro | μ | $10^{-6}$ | | kilo | k | $10^{3}$ | nano | n | $10^{-9}$ | | | | | pico | p | $10^{-12}$ |</p>
+<p>Three rules prevent most errors:</p>
+<li><strong>Case matters.</strong> $1\ \text{MW}$ is $10^9$ times larger than $1\ \text{mW}$.</li>
+<li><strong>An exponent applies to the prefix too.</strong> $1\ \text{cm}^2 = (10^{-2}\ \text{m})^2 = 10^{-4}\ \text{m}^2$.</li>
+<li><strong>Mass is special.</strong> The SI base unit is the kilogram, although prefixes attach to "gram."</li>
+<h3 id="worked-example">Worked Example</h3>
+<p>A processor runs at $3.2\ \text{GHz}$. How long is one clock cycle, and how far can light travel in that time?</p>
+<p>Replace the prefix with its power of 10, then take the reciprocal to find the period:</p>
+$$T = \frac{1}{f} = \frac{1}{3.2\times10^{9}\ \text{s}^{-1}} \approx 3.1\times10^{-10}\ \text{s} = 0.31\ \text{ns}$$
+<p>Using $c = 3.00\times10^8\ \text{m/s}$:</p>
+$$d = cT = (3.00\times10^8)(3.125\times10^{-10}) \approx 0.094\ \text{m} = 9.4\ \text{cm}$$
+<p>Even light covers only about the width of your hand in one cycle, which is why chip and circuit board layout matters.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem:</strong> A copper wire is $25\ \text{m}$ long with cross-sectional area $2.5\ \text{mm}^2$ and resistivity $1.68\times10^{-8}\ \Omega\cdot\text{m}$. Find the voltage drop when it carries $10\ \text{A}$.</p>
+<p><strong>Plan:</strong> Convert to unprefixed units, calculate, then choose a readable prefix.</p>
+<p><strong>Convert</strong> (square the prefix):</p>
+$$A = 2.5\times(10^{-3}\ \text{m})^2 = 2.5\times10^{-6}\ \text{m}^2$$
+<p><strong>Calculate:</strong></p>
+$$R = \frac{\rho L}{A} = \frac{(1.68\times10^{-8})(25)}{2.5\times10^{-6}} = 0.168\ \Omega = 168\ \text{m}\Omega$$
+$$V = IR = (10)(0.168) \approx 1.7\ \text{V}$$
+<p><strong>Check:</strong> Treating $\text{mm}^2$ as $10^{-3}\ \text{m}^2$ would give a resistance 1000 times too small. Estimating powers of 10 first, $10^{-8}\times10^{1}/10^{-6} = 10^{-1}\ \Omega$, confirms the scale.</p>
+<p><strong>Your turn:</strong> Express $4.7\ \text{μF} \times 2.2\ \text{k}\Omega$ in milliseconds. (Since $\text{F}\cdot\Omega = \text{s}$, you should get about $10\ \text{ms}$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

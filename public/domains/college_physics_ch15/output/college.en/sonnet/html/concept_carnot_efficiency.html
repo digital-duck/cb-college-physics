@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Carnot Efficiency | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="carnot-efficiency">Carnot Efficiency</h2>
+<p>A <strong>heat engine</strong> absorbs heat $Q_h$ from a hot reservoir at temperature $T_h$, does work $W$, and rejects heat $Q_c$ to a cold reservoir at $T_c$. Its efficiency is</p>
+$$\eta = \frac{W}{Q_h} = 1 - \frac{Q_c}{Q_h}$$
+<p>where $Q_h$ and $Q_c$ are positive magnitudes and $W = Q_h - Q_c$ by energy conservation. The <strong>Carnot efficiency</strong>, $\eta_C = 1 - T_c/T_h$, is the highest efficiency any engine can achieve between these two reservoirs. Temperatures must be in kelvin.</p>
+<p><strong>Theorem.</strong> Every cyclic engine operating between these reservoirs satisfies $\eta \le 1 - T_c/T_h$.</p>
+<p><strong>Proof.</strong> Over one cycle, the engine returns to its initial state, so its entropy change is zero. The hot reservoir loses entropy $Q_h/T_h$ and the cold reservoir gains $Q_c/T_c$. The second law requires</p>
+$$\Delta S_{\text{total}} = -\frac{Q_h}{T_h} + \frac{Q_c}{T_c} \ge 0 \quad\Longrightarrow\quad \frac{Q_c}{Q_h} \ge \frac{T_c}{T_h}$$
+<p>Substituting into $\eta = 1 - Q_c/Q_h$ gives the result. Equality holds only for a reversible engine, such as the idealized Carnot cycle. $\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>An engine absorbs $2000\ \text{J}$ per cycle from steam at $327^\circ\text{C}$ and exhausts to surroundings at $27^\circ\text{C}$. What is its maximum work output?</p>
+<p>Convert first: $T_h = 600\ \text{K}$ and $T_c = 300\ \text{K}$. Then $\eta_C = 1 - 300/600 = 0.50$, so $W_{\max} = 0.50(2000) = 1000\ \text{J}$. At least $1000\ \text{J}$ must be rejected as heat. (Using Celsius would give a badly wrong $92\%$.)</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Testing a claim.</strong> An inventor reports that an engine running between $500\ \text{K}$ and $300\ \text{K}$ produces $450\ \text{J}$ of work from $1000\ \text{J}$ of heat. Here $\eta_C = 40\%$, but the claimed efficiency is $45\%$. The engine would give $\Delta S_{\text{total}} = -1000/500 + 550/300 \approx -0.17\ \text{J/K} < 0$, violating the second law.</p>
+<p><strong>Choosing an upgrade.</strong> For the same reservoirs, is it better to raise $T_h$ by $50\ \text{K}$ or lower $T_c$ by $50\ \text{K}$?</p>
+<li>Raise $T_h$: $\eta_C = 1 - 300/550 \approx 45.5\%$</li>
+<li>Lower $T_c$: $\eta_C = 1 - 250/500 = 50\%$</li>
+<p>Lowering $T_c$ wins. In practice, however, $T_c$ is usually limited by the surrounding air or water, so engineers often pursue higher $T_h$.</p>
+<p><strong>Your turn.</strong> What $T_h$ is needed for $\eta_C = 60\%$ if $T_c = 300\ \text{K}$? <em>(Answer: $750\ \text{K}$.)</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

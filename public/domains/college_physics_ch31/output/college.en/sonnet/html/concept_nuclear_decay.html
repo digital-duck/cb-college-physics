@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nuclear Decay | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="nuclear-decay">Nuclear Decay</h2>
+<p><strong>Nuclear decay</strong> is the spontaneous transformation of an unstable <em>parent</em> nucleus into a <em>daughter</em> nucleus by emitting particles or radiation. Every decay conserves electric charge, nucleon number $A$, lepton number, momentum, and total mass-energy.</p>
+<p>| Mode | Emitted | Change in $(Z, A)$ | |---|---|---| | Alpha | ${}^{4}_{2}\text{He}$ | $(-2, -4)$ | | Beta-minus | $e^- + \bar{\nu}_e$ | $(+1, 0)$ | | Beta-plus | $e^+ + \nu_e$ | $(-1, 0)$ | | Gamma | photon | $(0, 0)$ |</p>
+<p><strong>The decay law.</strong> Each undecayed nucleus has the same constant probability per unit time, $\lambda$, of decaying, regardless of its age. For a large number $N$ of nuclei,</p>
+$$\frac{dN}{dt} = -\lambda N \quad\Longrightarrow\quad N(t) = N_0 e^{-\lambda t}.$$
+<p>Setting $N = N_0/2$ gives the half-life, $t_{1/2} = \ln 2/\lambda$. The <strong>activity</strong> (decays per second) is $R = \lambda N$, so it falls off with the same exponential.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>How much energy is released when uranium-238 alpha decays?</p>
+$${}^{238}_{92}\text{U} \rightarrow {}^{234}_{90}\text{Th} + {}^{4}_{2}\text{He}$$
+<p>The atomic masses are $238.050788$ u, $234.043601$ u, and $4.002603$ u. The missing mass is</p>
+$$\Delta m = 238.050788 - (234.043601 + 4.002603) = 0.004584\ \text{u}.$$
+<p>The energy released is $Q = \Delta m c^2 = (0.004584)(931.494\ \text{MeV}) \approx 4.27$ MeV.</p>
+<p>If the parent is at rest, the two products have equal and opposite momenta. Since $K = p^2/2m$, the lighter alpha particle takes most of the energy: $K_\alpha \approx Q\left(\frac{234}{238}\right) \approx 4.20$ MeV.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Problem 1: Counting decays in a chain.</strong> ${}^{238}_{92}\text{U}$ eventually becomes stable ${}^{206}_{82}\text{Pb}$. How many alpha and beta-minus decays occur?</p>
+<p><em>Strategy:</em> Solve for $A$ first, because only alpha decay changes it.</p>
+<li>Nucleon number: $238 - 4n_\alpha = 206$, so $n_\alpha = 8$.</li>
+<li>Charge: $92 - 2(8) + n_\beta = 82$, so $n_\beta = 6$.</li>
+<p><strong>Problem 2: Radiocarbon dating.</strong> A wooden artifact has $60\%$ of the carbon-14 activity of living wood. Given $t_{1/2} = 5730$ years, how old is it?</p>
+<p><em>Strategy:</em> Activity is proportional to $N$, so</p>
+$$\frac{R}{R_0} = e^{-\lambda t} \;\Rightarrow\; t = -\frac{t_{1/2}}{\ln 2}\ln(0.60) \approx 4.2 \times 10^3\ \text{years}.$$
+<p><em>Check:</em> More than half the activity remains, so the age must be less than one half-life. It is. This estimate assumes the atmospheric carbon-14 level matched today's reference value when the tree was alive; precise dating corrects for its variation with calibration curves.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

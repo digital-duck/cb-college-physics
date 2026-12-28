@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pitch | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="pitch">Pitch</h2>
+<p><strong>定义</strong></p>
+<p>音高（pitch）是人耳对声音频率的<strong>知觉</strong>。频率 $f$ 是客观物理量，单位为赫兹（Hz）；音高是主观感受。一般而言，频率越高，听到的音高越高。人耳可听范围约为 $20$ Hz 到 $20\,000$ Hz，上限通常随年龄下降。</p>
+<p>频率与周期 $T$、波速 $v$、波长 $\lambda$ 的关系为：</p>
+$$f=\frac{1}{T},\qquad v=f\lambda$$
+<p>音高感知大致按频率的<strong>比值</strong>而非差值进行。频率加倍对应升高一个<strong>八度</strong>。在十二平均律中，一个八度分为 12 个相等的比值，因此比参考音 $f_0$ 高 $n$ 个半音的频率为：</p>
+$$f_n=f_0\cdot 2^{n/12}\quad\Longleftrightarrow\quad n=12\log_2\frac{f_n}{f_0}$$
+<p>注意区分：<strong>响度</strong>主要取决于振幅，<strong>音高</strong>主要取决于频率。不过强度等因素也会轻微影响音高感知。</p>
+<p><strong>例题</strong></p>
+<p>以 $A_4=440$ Hz 为参考，求其上方 3 个半音的 $C_5$ 的频率，以及它在 $343$ m/s 空气中的波长。</p>
+$$f_3=440\times 2^{3/12}\approx 523.3\ \text{Hz}$$
+$$\lambda=\frac{v}{f}=\frac{343}{523.3}\approx 0.655\ \text{m}$$
+<p><strong>解题应用</strong></p>
+<p><strong>问题：</strong> 一根两端固定的吉他弦，长 $L=0.65$ m，基频为 $110$ Hz。要让音高升高 7 个半音，手指按弦后的有效弦长应为多少？（设张力与线密度不变。）</p>
+<p><strong>思路：</strong> 基频满足</p>
+$$f=\frac{v_{\text{弦}}}{2L}$$
+<p>其中 $v_{\text{弦}}=\sqrt{F_T/\mu}$，$F_T$ 为张力，$\mu$ 为线密度。两者不变时 $v_{\text{弦}}$ 恒定，故 $f\propto 1/L$。</p>
+<p><strong>求解：</strong> 目标频率为</p>
+$$f'=110\times 2^{7/12}\approx 164.8\ \text{Hz}$$
+<p>因此</p>
+$$L'=L\cdot\frac{f}{f'}=\frac{0.65}{2^{7/12}}\approx 0.434\ \text{m}$$
+<p><strong>检验：</strong> 弦变短，频率升高，符合预期。$L'/L\approx 0.667\approx 2/3$，对应频率比约 $3:2$，即音乐中的“纯五度”。</p>
+<p><strong>自测：</strong> 若弦长不变，要把音高升高一个八度，张力需变为原来的几倍？（提示：$f\propto\sqrt{F_T}$，答案为 4 倍。）</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

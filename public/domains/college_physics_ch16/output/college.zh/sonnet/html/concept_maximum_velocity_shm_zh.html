@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Maximum Velocity Shm | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="maximum-velocity-shm">Maximum Velocity Shm</h2>
+<p><strong>定义</strong>：简谐运动（SHM）的最大速率是振子在运动过程中速度大小的最大值。对劲度系数为 $k$、质量为 $m$、振幅为 $X$ 的理想弹簧振子（无摩擦、弹簧质量不计）：</p>
+$$v_{\max}=\sqrt{\frac{k}{m}}\,X=\omega X$$
+<p>其中 $\omega=\sqrt{k/m}$ 是角频率。最大速率出现在<strong>平衡位置</strong> $x=0$。</p>
+<p><strong>定理与证明</strong>：机械能守恒给出</p>
+$$\frac12mv^2+\frac12kx^2=\frac12kX^2\quad\Longrightarrow\quad v=\pm\sqrt{\frac{k}{m}\left(X^2-x^2\right)}$$
+<p>当 $x^2=0$ 时，根号内的值最大，故 $v_{\max}=X\sqrt{k/m}$。∎</p>
+<p>也可以用微积分验证：由 $x(t)=X\cos(\omega t+\phi)$ 求导，得 $v(t)=-\omega X\sin(\omega t+\phi)$。由于 $|\sin|\le 1$，所以 $|v|\le\omega X$。</p>
+<p><strong>例题</strong>：质量 $m=0.50\ \text{kg}$ 的滑块连在 $k=200\ \text{N/m}$ 的弹簧上，从偏离平衡位置 $0.10\ \text{m}$ 处静止释放。求最大速率。</p>
+<p>由静止释放，所以 $X=0.10\ \text{m}$。</p>
+$$\omega=\sqrt{\frac{200}{0.50}}=20\ \text{rad/s},\qquad v_{\max}=20\times0.10=2.0\ \text{m/s}$$
+<p><strong>解题应用</strong>：如果滑块不是静止释放，初始位置就<strong>不等于</strong>振幅。</p>
+<p><em>问题</em>：同一系统中，滑块在 $x_0=0.060\ \text{m}$ 处具有速度 $v_0=1.6\ \text{m/s}$。求振幅和最大速率。</p>
+<p><em>思路</em>：先用能量守恒，两边同除以 $\tfrac12 m$：</p>
+$$v_{\max}^2=v_0^2+\omega^2x_0^2=(1.6)^2+(20\times0.060)^2=4.0\ \text{m}^2/\text{s}^2$$
+<p>因此 $v_{\max}=2.0\ \text{m/s}$，振幅 $X=v_{\max}/\omega=0.10\ \text{m}$。</p>
+<p><strong>比例推理</strong>：</p>
+<li>振幅加倍，$v_{\max}$ 加倍；</li>
+<li>劲度系数变为 4 倍（$X$ 不变），$v_{\max}$ 加倍；</li>
+<li>质量变为 4 倍（$X$ 不变），$v_{\max}$ 减半。</li>
+<p>注意，周期 $T=2\pi\sqrt{m/k}$ 与振幅无关。振幅越大，路程越长，但速度也按相同比例增大，所以周期保持不变。</p>
+<p><strong>常见错误</strong>：最大速率与最大加速度并不同时出现。平衡位置处速率最大、加速度为零；两端 $x=\pm X$ 处速率为零，而加速度大小达到最大值 $a_{\max}=\omega^2X$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

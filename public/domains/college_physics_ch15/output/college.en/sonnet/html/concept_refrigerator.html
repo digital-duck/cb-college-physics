@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Refrigerator | College Physics Ch15</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="refrigerator">Refrigerator</h2>
+<p>A <strong>refrigerator</strong> is a heat engine run backward. It uses work $W$ to remove heat $Q_C$ from a cold reservoir at temperature $T_C$ and deliver heat $Q_H$ to a warm reservoir at $T_H$. Over one complete cycle the working fluid returns to its initial state ($\Delta U = 0$), so the first law gives</p>
+$$Q_H = Q_C + W$$
+<p>where all three quantities are taken as positive. Performance is measured by the <strong>coefficient of performance</strong>, the desired effect divided by its cost:</p>
+$$K = \frac{Q_C}{W} = \frac{Q_C}{Q_H - Q_C}$$
+<p>Unlike engine efficiency, $K$ can exceed 1.</p>
+<p><strong>Theorem (Carnot limit).</strong> No refrigerator operating between $T_C$ and $T_H$ (in kelvin) can have $K$ greater than $T_C/(T_H - T_C)$.</p>
+<p><strong>Proof.</strong> The second law requires that the total entropy of the universe not decrease. The fluid's entropy is unchanged over a cycle, so for the reservoirs</p>
+$$\Delta S = \frac{Q_H}{T_H} - \frac{Q_C}{T_C} \ge 0 \quad\Rightarrow\quad \frac{Q_H}{Q_C} \ge \frac{T_H}{T_C}$$
+<p>Substituting into $K = 1/(Q_H/Q_C - 1)$ gives</p>
+$$K \le \frac{T_C}{T_H - T_C}$$
+<p>Equality holds only for a reversible (Carnot) refrigerator. $\blacksquare$</p>
+<h3 id="worked-example">Worked example</h3>
+<p>A refrigerator uses $150\ \text{J}$ of work to remove $600\ \text{J}$ from its interior at $4^\circ\text{C}$ (277 K), in a room at $25^\circ\text{C}$ (298 K).</p>
+<li>Heat released to the room: $Q_H = 600 + 150 = 750\ \text{J}$</li>
+<li>Actual performance: $K = 600/150 = 4.0$</li>
+<li>Carnot limit: $K_{\max} = 277/21 \approx 13$</li>
+<p>The device is physically possible, but reaches only about 30% of the ideal.</p>
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem.</strong> A freezer at $-18^\circ\text{C}$ in a $25^\circ\text{C}$ room operates at 40% of the Carnot limit and draws $120\ \text{W}$. How long does it take to turn $0.50\ \text{kg}$ of water at $0^\circ\text{C}$ into ice at $-18^\circ\text{C}$? Use $L_f = 334\ \text{kJ/kg}$ and $c_{\text{ice}} = 2.10\ \text{kJ/(kg·K)}$, and ignore other heat loads.</p>
+<p><strong>1. Find the heat to be removed</strong> (freezing, then cooling):</p>
+$$Q_C = (0.50)(334) + (0.50)(2.10)(18) \approx 186\ \text{kJ}$$
+<p><strong>2. Find the actual coefficient:</strong></p>
+$$K = 0.40 \times \frac{255}{298 - 255} \approx 2.37$$
+<p><strong>3. Find the work and time:</strong></p>
+$$W = \frac{Q_C}{K} \approx 78.4\ \text{kJ}, \qquad t = \frac{W}{P} = \frac{78{,}400}{120} \approx 650\ \text{s}$$
+<p>This is about 11 minutes. The room receives $Q_H = Q_C + W \approx 264\ \text{kJ}$, which explains why leaving a refrigerator door open cannot cool a closed kitchen: the net effect is to add heat equal to the electrical work consumed.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch15: Thermodynamics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

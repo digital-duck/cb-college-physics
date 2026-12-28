@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polarization By Scattering | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="polarization-by-scattering">Polarization By Scattering</h2>
+<p><strong>定义。</strong> 自然光是横波，其电场 $\vec E$ 在垂直于传播方向的平面内随机取向。光照射到尺寸远小于波长的粒子（如空气分子）时，分子中的电子在 $\vec E$ 驱动下做受迫振动，成为振荡电偶极子并向外再辐射。因为 $\vec E$ 垂直于入射方向，偶极子的振动也垂直于入射光线。散射光因此部分偏振，这就是<strong>散射致偏振</strong>。</p>
+<p><strong>原理与定律。</strong> 偶极辐射场是横向的，振幅正比于偶极矩在垂直于观察方向上的投影，即 $E \propto \sin\alpha$，其中 $\alpha$ 是振动方向与观察方向的夹角。沿振动方向看不到辐射。</p>
+<p>设入射光沿 $z$ 轴，观察方向在 $xz$ 平面内，散射角为 $\theta$。自然光可分解为两个强度相等、互不相干的分量：</p>
+<li>$y$ 方向振动（垂直于散射平面）：$\alpha=90^\circ$，$I_\perp \propto 1$</li>
+<li>$x$ 方向振动（在散射平面内）：$\alpha=90^\circ-\theta$，$I_\parallel \propto \cos^2\theta$</li>
+<p>由此得总强度 $I\propto 1+\cos^2\theta$，偏振度为</p>
+$$P(\theta)=\frac{I_\perp-I_\parallel}{I_\perp+I_\parallel}=\frac{\sin^2\theta}{1+\cos^2\theta}$$
+<p>当 $\theta=90^\circ$ 时 $P=1$（完全线偏振）；当 $\theta=0^\circ$ 或 $180^\circ$ 时 $P=0$。</p>
+<pre class="mermaid">flowchart LR
+    A["入射自然光（沿 z 轴）"] --> B["空气分子：电子垂直于 z 轴振动"]
+    B --> C["前向 θ=0°：非偏振"]
+    B --> D["斜向：部分偏振"]
+    B --> E["侧向 θ=90°：沿 y 方向线偏振"]</pre>
+<p><em>图示：散射光的偏振状态取决于观察方向与入射方向的夹角。</em></p>
+<p><strong>例题。</strong> 求 $\theta=60^\circ$ 处散射光的偏振度。</p>
+$$P=\frac{\sin^2 60^\circ}{1+\cos^2 60^\circ}=\frac{3/4}{5/4}=0.60$$
+<p><strong>解题应用。</strong> 在 $\theta=90^\circ$ 方向放一片理想偏振片观察晴空，透振方向与 $y$ 轴成角 $\phi$。</p>
+<li>理想模型中，散射光沿 $y$ 方向完全偏振，设其强度为 $I_0$。</li>
+<li>由马吕斯定律，$I(\phi)=I_0\cos^2\phi$，故转到 $\phi=90^\circ$ 时应全黑。</li>
+<li>实际天空并不全黑。若测得 $I_{\max}/I_{\min}=7$，则</li>
+$$P=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}=\frac{7-1}{7+1}=0.75$$
+<p>偏振不完全的主要原因包括多次散射、地面反射光，以及空气分子的各向异性。</p>
+<p><strong>解题要点：</strong> 先确定太阳方向与视线方向的夹角，再代入 $P(\theta)$。偏振方向总是垂直于由入射光线和视线构成的散射平面。例如日落时太阳在正西方地平线上，天顶处 $\theta=90^\circ$，偏振最强，且电场沿南北方向。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

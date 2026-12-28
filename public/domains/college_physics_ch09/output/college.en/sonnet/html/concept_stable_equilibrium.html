@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stable Equilibrium | College Physics Ch09</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="stable-equilibrium">Stable Equilibrium</h2>
+<p><strong>Definition.</strong> A system is in <em>equilibrium</em> when the net force (or torque) on it is zero. The equilibrium is <strong>stable</strong> if a small displacement produces a restoring force or torque directed back toward the equilibrium point.</p>
+<p>For one-dimensional motion with a conservative force, $F(x) = -\dfrac{dU}{dx}$. Equilibrium at $x_0$ requires $U'(x_0)=0$, and a sufficient condition for stability is</p>
+$$U''(x_0) > 0.$$
+<p><strong>Why this works.</strong> Let $x = x_0 + \delta$. Taylor expanding the force gives</p>
+$$F(x_0+\delta) = -U'(x_0) - U''(x_0)\,\delta + \dots \approx -k\delta, \quad k = U''(x_0).$$
+<p>If $k>0$, the force opposes $\delta$. A mass $m$ therefore oscillates with small-amplitude angular frequency $\omega = \sqrt{k/m}$. If $k<0$, the equilibrium is unstable. If $k=0$, the test is inconclusive: $U=x^4$ is stable at $0$, but $U=x^3$ is not.</p>
+<p>In short, stable equilibria are local minima of potential energy, like the bottom of a bowl.</p>
+<p><strong>Worked example.</strong> A particle of mass $0.50\ \text{kg}$ moves with $U(x) = x^3 - 3x$ (joules, $x$ in meters). Find the stable equilibrium and its oscillation frequency.</p>
+<li>Set $U'(x) = 3x^2 - 3 = 0$, so $x = \pm 1$.</li>
+<li>Compute $U''(x) = 6x$.</li>
+<li>At $x=+1$, $U''=6>0$, so it is <strong>stable</strong>. At $x=-1$, $U''=-6<0$, so it is unstable.</li>
+<li>The frequency is $\omega = \sqrt{6/0.50} \approx 3.5\ \text{rad/s}$.</li>
+<p><strong>Problem-solving application.</strong> How far can stability be pushed? Suppose the particle starts at rest-point $x=1$, where $U=-2\ \text{J}$, and is given a kick. It stays trapped near $x=1$ only if it cannot cross the "hill" at $x=-1$, where $U=+2\ \text{J}$. For a leftward kick, the kinetic energy must satisfy</p>
+$$\tfrac12 m v^2 < U(-1) - U(1) = 4\ \text{J} \;\Rightarrow\; v < 4.0\ \text{m/s}.$$
+<p>A rightward kick of the same speed sends the particle up the rising wall, after which it returns leftward with that speed at $x=1$, so the same limit applies. Stability is therefore a <em>local</em> property: a large enough disturbance can escape a stable equilibrium.</p>
+<p><strong>Strategy for problems:</strong></p>
+<li>Write $U$ in terms of one coordinate (position or angle).</li>
+<li>Solve $U'=0$.</li>
+<li>Check the sign of $U''$, or examine $U$ directly if $U''=0$.</li>
+<li>Use $U''$ for small oscillations and barrier height for escape questions.</li>
+<p>For rotation, replace $x$ with $\theta$ and $m$ with the moment of inertia $I$. A pendulum has $U = mgL(1-\cos\theta)$, so $U''(0)=mgL>0$. With $I=mL^2$, this gives $\omega=\sqrt{g/L}$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch9: Statics and Torque (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

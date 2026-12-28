@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>No Magnetic Monopoles | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="no-magnetic-monopoles">No Magnetic Monopoles</h2>
+<p><strong>Definition.</strong> No isolated north or south magnetic pole (a <em>monopole</em>) has ever been confirmed experimentally. Cutting a bar magnet in half gives two smaller magnets, each with both poles. Mathematically, this is Gauss's law for magnetism, one of Maxwell's equations:</p>
+$$\oint_S \vec{B}\cdot d\vec{A} = 0 \quad \Longleftrightarrow \quad \nabla\cdot\vec{B}=0$$
+<p>The net magnetic flux through <em>any closed surface</em> $S$ is zero. Compare the electric case, $\oint_S \vec{E}\cdot d\vec{A} = Q_{\text{enc}}/\varepsilon_0$: electric field lines can start and end on charges, but magnetic field lines have no sources or sinks. The two forms are equivalent by the divergence theorem, $\oint_S \vec{B}\cdot d\vec{A}=\int_V \nabla\cdot\vec{B}\,dV$, since the volume $V$ is arbitrary.</p>
+<p>This is an empirical law, not a logical necessity. A discovered monopole would add a source term to the right-hand side.</p>
+<p><strong>Worked example.</strong> A closed cylinder of radius $R=0.10\ \text{m}$ sits in a uniform field $B=0.50\ \text{T}$ parallel to its axis. Find the flux through each surface.</p>
+<li>Entry cap (outward normal opposes $\vec{B}$): $\Phi_1=-B\pi R^2\approx -0.0157\ \text{Wb}$</li>
+<li>Exit cap: $\Phi_2=+B\pi R^2\approx +0.0157\ \text{Wb}$</li>
+<li>Curved side ($\vec{B}\perp d\vec{A}$): $\Phi_3=0$</li>
+<p>The total is $\Phi_1+\Phi_2+\Phi_3=0$, as required.</p>
+<p><strong>Problem-solving application.</strong> The law lets you find a hard flux without integrating over a hard surface.</p>
+<p><em>Problem:</em> A hemispherical bowl of radius $R$ is placed in a uniform field $\vec{B}$ that makes angle $\theta$ with the bowl's symmetry axis. Find the magnitude of the flux through the curved surface.</p>
+<p><em>Solution:</em> Close the bowl with a flat circular lid. The closed surface has zero net flux, so</p>
+$$\Phi_{\text{curved}} = -\Phi_{\text{lid}} \;\Rightarrow\; |\Phi_{\text{curved}}| = B\pi R^2|\cos\theta|$$
+<p>The same answer holds for <em>any</em> surface bounded by that rim, however distorted.</p>
+<p><em>Check a proposed field:</em> Could $\vec{B}=k(x\,\hat{x}+y\,\hat{y}+cz\,\hat{z})$, with $k\neq 0$, be magnetic? We need $\nabla\cdot\vec{B}=k(1+1+c)=0$, so only $c=-2$ is allowed.</p>
+<p><strong>Strategy:</strong> For an awkward open surface, swap it for a simpler one with the same boundary. For a proposed field, test its divergence first.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

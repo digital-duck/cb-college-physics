@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hall Emf | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="hall-emf">Hall Emf</h2>
+<p><strong>Definition.</strong> When a current-carrying conductor sits in a magnetic field perpendicular to the current, the field pushes the moving charge carriers toward one side. Charge accumulates there, leaving the opposite side oppositely charged, and this creates a transverse electric field $E_H$. Accumulation stops when the electric force balances the magnetic force:</p>
+$$qE_H = qv_dB \quad\Rightarrow\quad E_H = v_dB$$
+<p>Here $v_d$ is the drift speed. For a conductor of width $d$ with a uniform transverse field, the resulting <strong>Hall emf</strong> is</p>
+$$V_H = E_Hd = v_dBd$$
+<p>Drift speed is hard to measure directly, but current is not. With carrier number density $n$, carrier charge magnitude $q$, and thickness $t$ (measured along $\vec B$), the current is $I = nqv_d(td)$. Substituting for $v_d$ gives</p>
+$$V_H = \frac{IB}{nqt}$$
+<p>A large Hall emf therefore requires a thin sample with few carriers per unit volume.</p>
+<p><strong>Worked example.</strong> A copper strip has width $d = 2.0$ cm and thickness $t = 1.0$ mm. It carries $I = 10$ A in a 1.5 T perpendicular field. For copper, $n = 8.5\times10^{28}\ \text{m}^{-3}$.</p>
+$$v_d = \frac{I}{netd} = \frac{10}{(8.5\times10^{28})(1.6\times10^{-19})(1.0\times10^{-3})(0.020)} = 3.7\times10^{-5}\ \text{m/s}$$
+$$V_H = v_dBd = (3.7\times10^{-5})(1.5)(0.020) = 1.1\times10^{-6}\ \text{V}$$
+<p>The signal is only about a microvolt because metals have enormous carrier densities.</p>
+<p><strong>Problem-solving application.</strong> A semiconductor sample with $t = 0.20$ mm carries 2.0 mA in the $+x$ direction, with $B = 0.50$ T in the $+z$ direction. The face on the $-y$ side is measured to be 6.25 mV <em>below</em> the $+y$ face. What are the carrier sign and density?</p>
+<p><em>Step 1: Find the deflection direction.</em> Positive carriers would move in $+x$, and $q\vec v\times\vec B$ would push them toward $-y$. Negative carriers move in $-x$, but their negative charge means they are <em>also</em> pushed toward $-y$.</p>
+<p><em>Step 2: Read the polarity.</em> The $-y$ face collects the carriers, whatever their sign. Since that face is at the lower potential, the carriers are negative (electrons).</p>
+<p><em>Step 3: Solve for density.</em></p>
+$$n = \frac{IB}{etV_H} = \frac{(2.0\times10^{-3})(0.50)}{(1.6\times10^{-19})(2.0\times10^{-4})(6.25\times10^{-3})} = 5.0\times10^{21}\ \text{m}^{-3}$$
+<p>The same relation works in reverse: in a <strong>Hall probe</strong>, $n$, $t$, and $I$ are known, so measuring $V_H$ gives the field: $B = netV_H/I$.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

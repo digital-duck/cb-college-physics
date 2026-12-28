@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mechanical Equivalent Of Heat | College Physics Ch14</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="mechanical-equivalent-of-heat">Mechanical Equivalent Of Heat</h2>
+<p><strong>热功当量</strong>指产生同一热效应所需的机械功与热量之间的固定换算比：</p>
+$$W = JQ,\qquad J = 4186\ \mathrm{J/kcal}$$
+<p>即 $1\ \mathrm{kcal}=4186\ \mathrm{J}$（$1\ \mathrm{cal}=4.186\ \mathrm{J}$）。1 kcal 约为使 1 kg 水升温 1 °C 所需的热量。</p>
+<p>19 世纪 40 年代，焦耳让重物下落，带动桨轮搅拌绝热容器中的水，测得水温升高与机械功成正比。这说明做功与传热都能改变系统的内能。热力学第一定律将其概括为</p>
+$$\Delta U = Q - W_{\text{对外}}$$
+<p>注意，热量和功都是能量<strong>传递</strong>的方式，而不是物体“储存”的东西。</p>
+<h3 id="例题-焦耳实验">例题：焦耳实验</h3>
+<p>总质量 $m=20\ \mathrm{kg}$ 的重物下落 $h=2.0\ \mathrm{m}$，重复 10 次，搅拌 $M=1.0\ \mathrm{kg}$ 的水。设机械能全部转化为水的内能，取 $g=9.8\ \mathrm{m/s^2}$，求水的温升。</p>
+<p><strong>解：</strong> 总机械功为</p>
+$$W = 10\,mgh = 10\times20\times9.8\times2.0 = 3920\ \mathrm{J}$$
+<p>水的比热容 $c=4186\ \mathrm{J/(kg\cdot K)}$，故</p>
+$$\Delta T=\frac{W}{Mc}=\frac{3920}{1.0\times 4186}\approx 0.94\ \mathrm{K}$$
+<p>重物共下落了 20 m，水温却升高不到 1 °C，可见精确测量热功当量需要很灵敏的温度计和良好的绝热。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>解题步骤：</strong> ① 找出能量来源；② 确定有多大比例 $\eta$ 转化为目标形式；③ 统一用焦耳，列出 $E_{\text{目标}}=\eta E_{\text{来源}}$。</p>
+<p><strong>问题 1（热 → 功）：</strong> 一名 60 kg 的同学吃下 250 kcal 的食物，若人体效率为 20%，这些能量可供其爬升多高？</p>
+$$mgh=\eta E \;\Rightarrow\; h=\frac{0.20\times250\times4186}{60\times9.8}\approx 3.6\times10^{2}\ \mathrm{m}$$
+<p>食物标签上的“大卡”就是 kcal，误当作 cal 会使结果缩小 1000 倍。</p>
+<p><strong>问题 2（功 → 热）：</strong> 铅弹以 $300\ \mathrm{m/s}$ 射入固定靶并停下，一半动能留在弹内。已知铅的 $c=128\ \mathrm{J/(kg\cdot K)}$，求温升。</p>
+$$\tfrac12\left(\tfrac12 mv^2\right)=mc\,\Delta T \;\Rightarrow\; \Delta T=\frac{v^2}{4c}=\frac{300^2}{4\times128}\approx 176\ \mathrm{K}$$
+<p>质量 $m$ 被约去，因此温升与子弹大小无关。若初温为 25 °C，末温约 201 °C，低于铅的熔点 327 °C，子弹不会熔化。计算后应做这类相变检查：一旦达到熔点，多余的能量将用于熔化，不能继续套用 $Q=mc\,\Delta T$。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch14: Heat and Heat Transfer Methods (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

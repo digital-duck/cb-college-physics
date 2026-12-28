@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ultrasound Medical Imaging | College Physics Ch17</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="ultrasound-medical-imaging">Ultrasound Medical Imaging</h2>
+<p><strong>Ultrasound imaging</strong> builds pictures of internal structures by sending short pulses of high-frequency sound (typically 2–15 MHz) into the body and timing the echoes. It uses no ionizing radiation. An echo's delay gives the reflector's depth, and its strength sets the brightness of that point.</p>
+<p>Echoes arise where <strong>acoustic impedance</strong> changes. Impedance measures how much pressure $p$ is needed to give the material's particles a velocity $u$. For a traveling wave,</p>
+$$Z = \frac{p}{u} = \rho c,$$
+<p>where $\rho$ is density and $c$ is the speed of sound.</p>
+<p><strong>Reflection theorem (normal incidence).</strong> At a flat boundary from $Z_1$ to $Z_2$, the fraction of intensity reflected is</p>
+$$R = \left(\frac{Z_2 - Z_1}{Z_2 + Z_1}\right)^2$$
+<p><em>Proof.</em> Pressure and particle velocity must both be continuous across the boundary. For incident, reflected, and transmitted pressure amplitudes,</p>
+$$p_i + p_r = p_t, \qquad \frac{p_i - p_r}{Z_1} = \frac{p_t}{Z_2}.$$
+<p>Eliminating $p_t$ gives $p_r/p_i = (Z_2 - Z_1)/(Z_2 + Z_1)$. Intensity is proportional to $p^2/Z$, and both incident and reflected waves travel in medium 1, so $R = (p_r/p_i)^2$. $\blacksquare$</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>An echo from a fat–muscle boundary returns after $65\ \mu\text{s}$. Take $Z_{\text{fat}} = 1.38$ and $Z_{\text{muscle}} = 1.70$ MRayl, and use $c \approx 1540$ m/s for soft tissue.</p>
+<li><strong>Depth:</strong> The pulse travels there <em>and back</em>, so $d = ct/2 = (1540)(65 \times 10^{-6})/2 \approx 0.050$ m, or 5.0 cm.</li>
+<li><strong>Reflection:</strong> $R = (0.32/3.08)^2 \approx 0.011$.</li>
+<p>Only about 1.1% reflects, leaving 98.9% to probe deeper structures.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>Why use coupling gel?</strong> For air $(Z = 0.0004)$ against skin $(Z = 1.63)$, $R \approx 0.999$, so almost nothing enters the body. Gel $(Z \approx 1.5)$ eliminates the air gap, reducing reflection at the skin to about 0.2%.</p>
+<p><strong>Identifying a boundary:</strong> A boundary below muscle $(Z_1 = 1.70)$ reflects 1% of the intensity. What is $Z_2$?</p>
+<p>Taking the square root gives two possibilities:</p>
+$$\frac{Z_2 - 1.70}{Z_2 + 1.70} = \pm 0.1 \quad\Rightarrow\quad Z_2 \approx 2.08 \text{ or } 1.39 \text{ MRayl}.$$
+<p>Echo intensity alone cannot tell whether impedance rose or fell. You would need the echo's phase: a negative $p_r/p_i$ means the pressure wave is inverted, indicating $Z_2 < Z_1$.</p>
+<p><strong>Try it:</strong> How long must the scanner wait for an echo from 15 cm before sending the next pulse along that line? (Answer: about $195\ \mu\text{s}$.)</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch17: Physics of Hearing (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

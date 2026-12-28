@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Classical Physics | College Physics Ch01</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="classical-physics">Classical Physics</h2>
+<p><strong>Classical physics</strong> is the body of theory, developed from the Renaissance through the 19th century, that includes Newtonian mechanics, thermodynamics, electromagnetism and optics. It treats space and time as a fixed stage (with light and electromagnetism later straining that picture), and energy as continuously variable. In mechanics, if you know a system's forces and its initial positions and velocities, the future follows from a differential equation:</p>
+$$\vec F_{\text{net}} = m\,\frac{d^2\vec r}{dt^2}$$
+<p>This law is accurate within a <strong>domain of validity</strong>:</p>
+<li><strong>Speed:</strong> $v \ll c \approx 3.00\times10^8$ m/s. The Lorentz factor $\gamma = 1/\sqrt{1-v^2/c^2} \approx 1 + \tfrac12 v^2/c^2$ must be close to 1.</li>
+<li><strong>Gravity:</strong> weak fields, $GM/(rc^2) \ll 1$.</li>
+<li><strong>Scale:</strong> the system's action (roughly momentum × size) must greatly exceed $\hbar \approx 1.05\times10^{-34}$ J·s.</li>
+<p>Outside these limits, relativity or quantum mechanics is needed. Both reduce to classical results in the appropriate limit.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p>A satellite orbits Earth at radius $r = 7.0\times10^6$ m. Find its speed and check that classical physics applies. Use $GM = 3.99\times10^{14}\ \text{m}^3/\text{s}^2$.</p>
+<p>Gravity supplies the centripetal force:</p>
+$$\frac{GMm}{r^2} = \frac{mv^2}{r} \;\Rightarrow\; v = \sqrt{\frac{GM}{r}} \approx 7.5\times10^3\ \text{m/s}$$
+<p>Now test the assumptions. First, $\tfrac12 v^2/c^2 \approx 3.2\times10^{-10}$. Second, $GM/(rc^2) \approx 6.3\times10^{-10}$. Both are tiny, and a satellite's action vastly exceeds $\hbar$. Classical mechanics is an excellent model.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p>"Excellent" depends on the precision required. GPS satellites orbit at $r \approx 2.66\times10^7$ m with $v \approx 3.87$ km/s. Can their clocks be treated classically?</p>
+<li><strong>Speed effect:</strong> the moving clock runs slow by the fraction $v^2/2c^2 \approx 8.3\times10^{-11}$, about $7\ \mu$s per day.</li>
+<li><strong>Gravity effect:</strong> compared with a ground clock ($R = 6.37\times10^6$ m), the higher clock runs fast by $\frac{GM}{c^2}\left(\frac1R - \frac1r\right) \approx 5.3\times10^{-10}$, about $46\ \mu$s per day.</li>
+<li><strong>Net drift:</strong> about $+38\ \mu$s per day. Light travels roughly 11 km in that time.</li>
+<p>The orbit is well described classically, but uncorrected timing would ruin navigation. When solving problems, compare the size of the neglected correction with your required tolerance, not merely with 1.</p>
+<pre class="mermaid">flowchart TD
+    A["Physical system"] --> B{"Action much larger than ħ?"}
+    B -- No --> Q["Quantum theory"]
+    B -- Yes --> C{"Relativistic corrections within tolerance?"}
+    C -- No --> R["Relativity"]
+    C -- Yes --> D["Classical physics"]</pre>
+<p><em>A simplified test for choosing a theory: check quantum effects, then whether speed and gravity corrections matter at your required precision.</em></p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch1: Introduction: The Nature of Science and Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

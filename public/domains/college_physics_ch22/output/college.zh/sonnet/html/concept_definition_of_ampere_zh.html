@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Definition Of Ampere | College Physics Ch22</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="definition-of-ampere">Definition Of Ampere</h2>
+<p><strong>定义。</strong> 在真空中，两根相距 $1\ \text{m}$、无限长、截面可忽略的平行直导线通以相等的恒定电流，若每米导线受力恰为 $2\times10^{-7}\ \text{N}$，则每根导线中的电流为 $1$ 安培（A）。</p>
+<p>这是 1948 年确立的经典定义。2019 年 5 月起，国际单位制改为固定元电荷 $e=1.602176634\times10^{-19}\ \text{C}$ 来定义安培：$1\ \text{A}=1\ \text{C/s}$，约合每秒通过 $6.24\times10^{18}$ 个元电荷。经典定义在极高精度上仍然成立，是分析导线受力的实用工具。</p>
+<p><strong>原理推导。</strong> 导线 1 在距离 $d$ 处产生的磁场为 $B_1=\dfrac{\mu_0 I_1}{2\pi d}$。导线 2 上长度为 $L$ 的一段与该磁场垂直，受力 $F=I_2LB_1$，因此</p>
+$$\frac{F}{L}=\frac{\mu_0 I_1I_2}{2\pi d},\qquad \mu_0\approx4\pi\times10^{-7}\ \text{N/A}^2$$
+<p>同向电流相吸，反向电流相斥。代入 $I_1=I_2=1\ \text{A}$、$d=1\ \text{m}$，即得 $2\times10^{-7}\ \text{N/m}$。</p>
+<p><strong>例题。</strong> 两平行导线相距 $5\ \text{cm}$，分别通有方向相反的 $10\ \text{A}$ 和 $20\ \text{A}$ 电流。求 $3\ \text{m}$ 长导线段的受力。</p>
+$$\frac{F}{L}=(2\times10^{-7})\times\frac{10\times20}{0.05}=8\times10^{-4}\ \text{N/m}$$
+<p>故 $F=2.4\times10^{-3}\ \text{N}$，方向为相互排斥。注意距离必须换算为米。</p>
+<p><strong>解题应用一：反求电流。</strong> 两导线通有相等电流，相距 $2\ \text{cm}$，单位长度受力 $1\times10^{-3}\ \text{N/m}$。由公式得</p>
+$$I=\sqrt{\frac{(F/L)\,d}{2\times10^{-7}}}=\sqrt{\frac{10^{-3}\times0.02}{2\times10^{-7}}}=10\ \text{A}$$
+<p><strong>解题应用二：寻找平衡位置。</strong> 导线 A（$4\ \text{A}$）与 B（$12\ \text{A}$）电流同向，相距 $8\ \text{cm}$。第三根平行导线放在何处所受合力为零？</p>
+<p>两个力必须大小相等、方向相反，所以它应位于 A、B 之间。设它距 A 为 $x$（单位 cm），电流为 $I_3$。两项中的公共因子 $I_3$ 与常数可约去：</p>
+$$\frac{4}{x}=\frac{12}{8-x}\quad\Rightarrow\quad x=2\ \text{cm}$$
+<p>平衡点靠近电流较小的导线，且与第三根导线电流的大小和方向无关。解此类问题时，应先判断各力方向，再列大小方程。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch22: Magnetism (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

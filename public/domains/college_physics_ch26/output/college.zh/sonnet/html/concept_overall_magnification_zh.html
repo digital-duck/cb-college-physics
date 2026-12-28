@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Overall Magnification | College Physics Ch26</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="overall-magnification">Overall Magnification</h2>
+<p><strong>总放大率</strong>（overall magnification）是多元件光学系统中最终像高与原始物高之比。设系统依次包含 $n$ 个元件，则</p>
+$$M=\frac{h_n'}{h_0}=m_1m_2\cdots m_n=\prod_{i=1}^{n}m_i,\qquad m_i=\frac{h_i'}{h_i}=-\frac{s_i'}{s_i}$$
+<p>其中 $h_0$ 为原始物高，$s_i$、$s_i'$ 分别为第 $i$ 个元件的物距和像距。$M>0$ 表示最终像正立，$M<0$ 表示倒立；$|M|>1$ 表示放大。</p>
+<p><strong>证明</strong>：前一元件所成的像就是后一元件的物，因此 $h_1=h_0$，且 $h_i=h_{i-1}'\ (i\ge 2)$。当各像高不为零时，</p>
+$$\frac{h_n'}{h_0}=\frac{h_1'}{h_0}\cdot\frac{h_2'}{h_1'}\cdots\frac{h_n'}{h_{n-1}'}=\prod_{i=1}^{n}m_i$$
+<p>中间像高逐项相消。注意放大率是<strong>相乘</strong>，而不是相加。</p>
+<h3 id="例题">例题</h3>
+<p>两薄透镜相距 $d=40\text{ cm}$，$f_1=10\text{ cm}$，$f_2=15\text{ cm}$。物体高 $1.0\text{ cm}$，位于第一透镜前 $15\text{ cm}$。求最终像。</p>
+<p><strong>第一透镜</strong>：由 $\dfrac1s+\dfrac1{s'}=\dfrac1f$ 得 $s_1'=30\text{ cm}$，故 $m_1=-2$。</p>
+<p><strong>第二透镜</strong>：$s_2=d-s_1'=10\text{ cm}$，解得 $s_2'=-30\text{ cm}$，故 $m_2=+3$。</p>
+<p><strong>结果</strong>：$M=(-2)(+3)=-6$。最终像高 $6.0\text{ cm}$，相对原物倒立；$s_2'<0$ 说明它是第二透镜前方 $30\text{ cm}$ 处的虚像。</p>
+<h3 id="解题应用-反向设计">解题应用：反向设计</h3>
+<p>保持上述物体和第一透镜不变，另选 $f_2=10\text{ cm}$ 的透镜。要得到 $M=+4$ 的实像，它应放在哪里？</p>
+<li><strong>分解目标</strong>：$m_2=M/m_1=4/(-2)=-2$。</li>
+<li><strong>建立约束</strong>：由 $m_2=-s_2'/s_2$ 得 $s_2'=2s_2$。</li>
+<li><strong>代入成像公式</strong>：$\dfrac1{s_2}+\dfrac1{2s_2}=\dfrac1{10}$，解得 $s_2=15\text{ cm}$，$s_2'=30\text{ cm}$。</li>
+<li><strong>确定间距</strong>：$d=s_1'+s_2=45\text{ cm}$。</li>
+<p><strong>检验与提醒</strong>：$(-2)(-2)=+4$，且 $s_2'>0$，符合要求。若某次计算中 $d<s_{1}'$，则 $s_2<0$，即第二透镜面对的是虚物；保留符号代入即可，乘积公式依然成立。另外，望远镜等目视仪器常用<strong>角放大率</strong>描述性能，不能直接套用上述横向放大率的定义。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch26: Vision and Optical Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

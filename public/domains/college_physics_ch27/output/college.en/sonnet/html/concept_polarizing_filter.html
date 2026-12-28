@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polarizing Filter | College Physics Ch27</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="polarizing-filter">Polarizing Filter</h2>
+<p><strong>Definition.</strong> A polarizing filter (polarizer) is a material, typically containing long aligned molecules, that transmits only the component of an electromagnetic wave's electric field $\vec{E}$ along its <strong>transmission axis</strong>. Electrons move readily along the molecular chains, so the field component parallel to the chains is absorbed. The transmission axis is therefore <em>perpendicular</em> to the molecules.</p>
+<p>If linearly polarized light with amplitude $E_0$ strikes a filter whose axis makes angle $\theta$ with the field, only the projection $E_0\cos\theta$ passes. Since intensity is proportional to amplitude squared, this gives <strong>Malus's law</strong>:</p>
+$$I = I_0\cos^2\theta$$
+<p>Unpolarized light contains all field directions equally. Averaging $\cos^2\theta$ over all angles gives $\tfrac12$, so an ideal polarizer transmits $I = I_0/2$. In every case, the emerging light is polarized along the filter's axis, and its earlier polarization direction is "forgotten."</p>
+<p><strong>Worked example.</strong> Unpolarized light of intensity $800\ \text{W/m}^2$ passes through a polarizer with a vertical axis, then a second one (the <em>analyzer</em>) at $30^\circ$ from vertical.</p>
+<li>After the first filter: $I_1 = \tfrac12(800) = 400\ \text{W/m}^2$, polarized vertically.</li>
+<li>After the second: $I_2 = 400\cos^2 30^\circ = 400(0.75) = 300\ \text{W/m}^2$.</li>
+<p><strong>Problem-solving application.</strong> Two <em>crossed</em> polarizers (axes at $0^\circ$ and $90^\circ$) transmit nothing, since $\cos^2 90^\circ = 0$. Can inserting a third filter between them let light through? Place it at angle $\phi$, with unpolarized input $I_0$. Apply Malus's law one filter at a time, always measuring the angle from the <em>previous</em> axis:</p>
+$$I_3 = \frac{I_0}{2}\cos^2\phi\,\cos^2(90^\circ-\phi) = \frac{I_0}{2}\cos^2\phi\,\sin^2\phi = \frac{I_0}{8}\sin^2 2\phi$$
+<p>The output is maximized when $\sin^2 2\phi = 1$, so $\phi = 45^\circ$ and $I_3 = I_0/8$. Adding an absorber <em>increases</em> the transmitted light because the middle filter rotates the polarization, giving the light a component along the final axis.</p>
+<pre class="mermaid">flowchart LR
+    A["Unpolarized light: I₀"] --> B["Polarizer at 0°: I₀/2"]
+    B --> C["Polarizer at 45°: I₀/4"]
+    C --> D["Polarizer at 90°: I₀/8"]</pre>
+<p><em>Intensity through three polarizers, each rotated 45° from the one before.</em></p>
+<p><strong>Strategy.</strong> For any stack, track two quantities after each filter: the intensity and the polarization direction.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch27: Wave Optics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Meter Circuit Loading | College Physics Ch21</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="meter-circuit-loading">Meter Circuit Loading</h2>
+<h3 id="定义">定义</h3>
+<p><strong>电表负载效应</strong>（meter loading）是指把电表接入电路后，电表自身的内阻改变了原电路，使读数偏离未接电表时的真实值。</p>
+<li><strong>电压表</strong>与被测元件<strong>并联</strong>，会分走电流。内阻 $R_V$ 越大越好，理想值为 $\infty$。</li>
+<li><strong>电流表</strong>与被测支路<strong>串联</strong>，会增加电阻。内阻 $R_A$ 越小越好，理想值为 $0$。</li>
+<p>对线性电路，可用戴维南定理定量分析。设 $R_{th}$ 是从电表接入处看进去的等效电阻（独立电压源短路，独立电流源开路），则</p>
+$$V_{\text{读}}=V_{\text{真}}\frac{R_V}{R_V+R_{th}},\qquad I_{\text{读}}=I_{\text{真}}\frac{R_{th}}{R_{th}+R_A}$$
+<p><strong>推导：</strong> 测电压时，原电路等效为电源 $V_{\text{真}}$ 串联 $R_{th}$，接上电压表后构成分压器，即得第一式。测电流时，原电流为 $I_{\text{真}}=V_{th}/R_{th}$，接入电流表后变为 $V_{th}/(R_{th}+R_A)$，两者相比即得第二式。</p>
+<p>因此，“内阻大小是否合适”要与 $R_{th}$ 比较：需要 $R_V\gg R_{th}$，$R_A\ll R_{th}$。</p>
+<h3 id="例题">例题</h3>
+<p>理想 $12\ \text{V}$ 电源与两个 $100\ \text{k}\Omega$ 电阻串联。用 $R_V=1\ \text{M}\Omega$ 的电压表测下方电阻的电压。</p>
+<li>真实值：$V_{\text{真}}=6.00\ \text{V}$。</li>
+<li>等效电阻：$R_{th}=100\parallel100=50\ \text{k}\Omega$。</li>
+<li>读数：$V_{\text{读}}=6.00\times\dfrac{1000}{1050}\approx5.71\ \text{V}$。</li>
+<p>读数偏低约 $4.8\%$。这不是电压表刻度不准，而是测量时电路本身已经改变。</p>
+<h3 id="解题应用">解题应用</h3>
+<p><strong>问题一（选表）：</strong> 上述电路要求误差不超过 $1\%$，电压表内阻至少多大？</p>
+<p>相对误差大小为</p>
+$$\varepsilon=\frac{R_{th}}{R_{th}+R_V}\le0.01\;\Rightarrow\;R_V\ge99R_{th}=4.95\ \text{M}\Omega$$
+<p>常见的 $10\ \text{M}\Omega$ 数字万用表满足要求。</p>
+<p><strong>问题二（修正读数）：</strong> 某支路 $R_{th}=10\ \Omega$，用 $R_A=1.0\ \Omega$ 的电流表读得 $136\ \text{mA}$。求接表前的电流。</p>
+$$I_{\text{真}}=I_{\text{读}}\frac{R_{th}+R_A}{R_{th}}=136\times\frac{11}{10}\approx150\ \text{mA}$$
+<p><strong>解题步骤：</strong> 先移去电表，求 $R_{th}$；再判断电表是并联还是串联；最后代入对应公式。注意 $R_{th}$ 通常<strong>不等于</strong>被测电阻本身，直接拿 $R_V$ 与被测电阻比较，可能错误估计负载效应。</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch21: Circuits and DC Instruments (Level: College &middot; Language: ZH &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

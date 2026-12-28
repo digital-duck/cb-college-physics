@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Underdamping | College Physics Ch16</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="underdamping">Underdamping</h2>
+<p><strong>Underdamping</strong> occurs when an oscillator's damping is weak enough that the system still swings back and forth through equilibrium, with an amplitude that shrinks over time. For a mass $m$ on a spring of stiffness $k$ with damping force $-b\dot{x}$, Newton's second law gives</p>
+$$m\ddot{x} + b\dot{x} + kx = 0.$$
+<p>Trying $x = e^{rt}$ yields $mr^2 + br + k = 0$, so</p>
+$$r = \frac{-b \pm \sqrt{b^2 - 4mk}}{2m}.$$
+<p>The system is underdamped when $b^2 < 4mk$. The roots are then complex, $r = -\gamma \pm i\omega_d$, where</p>
+$$\gamma = \frac{b}{2m}, \qquad \omega_d = \sqrt{\frac{k}{m} - \gamma^2}.$$
+<p>Euler's formula turns these roots into the real solution</p>
+$$x(t) = A e^{-\gamma t}\cos(\omega_d t - \phi).$$
+<p>The factor $Ae^{-\gamma t}$ makes the swings shrink, while the cosine keeps the system oscillating. It does so at an angular frequency $\omega_d$ that is lower than the value $\sqrt{k/m}$ it would have without damping.</p>
+<h3 id="worked-example">Worked example</h3>
+<p>Let $m = 1\ \text{kg}$, $k = 100\ \text{N/m}$, and $b = 2\ \text{kg/s}$. The mass is released from rest at $x(0) = 0.10\ \text{m}$.</p>
+<p>Since $b^2 = 4 < 4mk = 400$, the system is underdamped, with $\gamma = 1\ \text{s}^{-1}$ and $\omega_d = \sqrt{99} \approx 9.95\ \text{rad/s}$.</p>
+<p>The initial conditions require $A\cos\phi = 0.10$ and $\dot{x}(0) = A(-\gamma\cos\phi + \omega_d\sin\phi) = 0$. Therefore $\tan\phi = \gamma/\omega_d$, giving $\phi \approx 0.100\ \text{rad}$ and $A \approx 0.1005\ \text{m}$:</p>
+$$x(t) \approx 0.1005\,e^{-t}\cos(9.95t - 0.100)\ \text{m}.$$
+<h3 id="problem-solving-application">Problem-solving application</h3>
+<p><strong>Problem:</strong> A sensor on a spring oscillates with period $0.50\ \text{s}$. Its peaks fall from $8.0\ \text{mm}$ to $2.0\ \text{mm}$ in 6 full cycles. Find $\gamma$. How many cycles from the start until the peaks drop below $0.50\ \text{mm}$?</p>
+<p><strong>Solution:</strong> Successive peaks are separated by one period, $T = 2\pi/\omega_d$, so after $n$ cycles the peak height is</p>
+$$A_n = A_0 e^{-\gamma n T}.$$
+<p>Six cycles take $3.0\ \text{s}$, so $\gamma = \ln(8.0/2.0)/3.0 \approx 0.462\ \text{s}^{-1}$.</p>
+<p>For the threshold, $8.0e^{-\gamma n(0.50)} < 0.50$ requires</p>
+$$n > \frac{\ln 16}{(0.462)(0.50)} = 12.$$
+<p>At exactly $n = 12$ the peak equals $0.50\ \text{mm}$, so it is first <em>below</em> that value at <strong>cycle 13</strong>.</p>
+<p><strong>Strategy:</strong> Taking logarithms of peak ratios turns exponential decay into a linear calculation, letting you measure damping directly from data.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch16: Oscillatory Motion and Waves (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>

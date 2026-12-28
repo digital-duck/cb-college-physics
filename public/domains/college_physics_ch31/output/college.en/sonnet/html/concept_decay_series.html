@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Decay Series | College Physics Ch31</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] }
+};
+</script>
+<script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js" async></script>
+<script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+<script>mermaid.initialize({ startOnLoad: true, theme: 'neutral' });</script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Georgia,serif;background:#fafaf8;color:#1a1a1a;line-height:1.7}
+h2{font-size:1.45rem;color:#1e3a5f;margin-bottom:12px}
+h3{font-size:1.1rem;color:#2e4a7f;margin:20px 0 8px}
+h4{font-size:1rem;color:#3a5a8f;margin:16px 0 6px}
+p{margin-bottom:16px;font-size:1rem}
+li{margin-bottom:6px;margin-left:24px;font-size:1rem}
+pre{background:#f4f4f0;border:1px solid #d8d8d0;border-radius:6px;
+    padding:16px 20px;overflow-x:auto;margin:16px 0}
+code{font-family:Menlo,Consolas,monospace;font-size:.87em}
+p code{background:#f0f0ea;padding:1px 4px;border-radius:3px}
+footer.spl-credit{margin-top:32px;padding-top:16px;border-top:1px solid #e0e0d8;
+      font-family:system-ui,sans-serif;font-size:.78rem;color:#999;text-align:center}
+footer.spl-credit a{color:#2563eb;text-decoration:none}
+footer.spl-credit span{display:block}
+footer.spl-credit .spl-credit__meta{margin-bottom:4px}
+.cb-figure{margin:24px 0;text-align:center}
+.cb-figure img{max-width:100%;height:auto;border:1px solid #e0e0d8;border-radius:6px}
+figcaption{font-size:.82rem;color:#666;margin-top:8px;font-style:italic;text-align:center}
+pre.mermaid{background:none;border:none;padding:0;overflow:visible;margin:16px 0}
+.page{max-width:780px;margin:0 auto;padding:40px 32px}
+section{margin-bottom:48px;border-top:1px solid #e0e0d8;padding-top:36px}
+section:first-of-type{border-top:none;padding-top:0}
+</style>
+</head>
+<body>
+<div class="page">
+  <main>
+    <h2 id="decay-series">Decay Series</h2>
+<p>A <strong>decay series</strong> (or decay chain) is the sequence of radioactive decays leading from an unstable parent, through intermediate daughters, to a stable nuclide. Alpha decay lowers the mass number $A$ by 4 and the atomic number $Z$ by 2. Beta-minus decay raises $Z$ by 1 and leaves $A$ unchanged. Gamma emission changes neither.</p>
+<p>If each nuclide has decay constant $\lambda_i = \ln 2/T_i$, where $T_i$ is its half-life, the populations in an unbranched chain obey</p>
+$$\frac{dN_1}{dt}=-\lambda_1N_1,\qquad \frac{dN_i}{dt}=\lambda_{i-1}N_{i-1}-\lambda_iN_i \quad (i\ge 2)$$
+<p>Each daughter is fed by the decay above it and drained by its own decay. For a daughter that is initially absent, with $\lambda_1\ne\lambda_2$, solving these gives the <strong>Bateman result</strong>:</p>
+$$N_2(t)=\frac{\lambda_1N_1(0)}{\lambda_2-\lambda_1}\left(e^{-\lambda_1t}-e^{-\lambda_2t}\right)$$
+<p>If the parent lives far longer than the daughter ($\lambda_1\ll\lambda_2$), then after several daughter half-lives this reduces to <strong>secular equilibrium</strong>:</p>
+$$\lambda_1N_1\approx\lambda_2N_2$$
+<p>The two <em>activities</em> are equal, although the numbers of nuclei may differ enormously.</p>
+<h3 id="worked-example">Worked Example</h3>
+<p><strong>How many alpha and beta-minus decays turn ${}^{238}_{92}\text{U}$ into ${}^{206}_{82}\text{Pb}$?</strong></p>
+<p>Only alpha decay changes $A$, so</p>
+$$n_\alpha=\frac{238-206}{4}=8$$
+<p>Eight alpha decays would lower $Z$ to $92-16=76$. Reaching 82 requires $n_\beta=6$.</p>
+<h3 id="problem-solving-application">Problem-Solving Application</h3>
+<p><strong>1. How much radium is in old, undisturbed ore containing 1.00 kg of ${}^{238}$U?</strong> Take $T_{\text{U}}=4.47\times10^9$ y and $T_{\text{Ra}}=1600$ y for ${}^{226}$Ra.</p>
+<p>Secular equilibrium extends down the chain, so</p>
+$$\frac{N_{\text{Ra}}}{N_{\text{U}}}=\frac{T_{\text{Ra}}}{T_{\text{U}}}=3.58\times10^{-7}$$
+<p>Converting from number of atoms to mass:</p>
+$$m_{\text{Ra}}=(1000\ \text{g})(3.58\times10^{-7})\left(\tfrac{226}{238}\right)\approx 0.34\ \text{mg}$$
+<p><strong>2. A hospital generator holds ${}^{99}$Mo ($T=66$ h), which decays to ${}^{99m}$Tc ($T=6.0$ h). After all the Tc is extracted, when is it next at a maximum?</strong></p>
+<p>Set $dN_2/dt=0$ in the Bateman result:</p>
+$$t_{\max}=\frac{\ln(\lambda_2/\lambda_1)}{\lambda_2-\lambda_1}$$
+<p>Here $\lambda_1=0.0105\ \text{h}^{-1}$ and $\lambda_2=0.1155\ \text{h}^{-1}$, so $t_{\max}\approx 23$ h. This is why extracting the generator about once a day works well.</p>
+<p><strong>Strategy:</strong> use conservation of $A$ and $Z$ to count decays, equal activities for long-established chains, and the differential equations when populations are still building up.</p>
+  </main>
+  <footer class="spl-credit"><span class="spl-credit__meta">Physics Ch31: Radioactivity and Nuclear Physics (Level: College &middot; Language: EN &middot; Model: sonnet)</span><span class="spl-credit__powered">Generated and Powered by <a href="https://github.com/digital-duck/SPL.py" target="_blank" rel="noopener">SPL</a></span></footer>
+</div>
+</body>
+</html>
